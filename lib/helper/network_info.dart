@@ -1,5 +1,5 @@
 import 'package:connectivity/connectivity.dart';
-import 'package:efood_multivendor_driver/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

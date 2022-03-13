@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:efood_multivendor_driver/data/model/body/record_location_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 import 'package:path/path.dart';
 import 'package:http_parser/http_parser.dart';
 
-import 'package:efood_multivendor_driver/data/api/api_client.dart';
-import 'package:efood_multivendor_driver/data/model/response/profile_model.dart';
-import 'package:efood_multivendor_driver/util/app_constants.dart';
+import 'package:sixam_mart_delivery/data/api/api_client.dart';
+import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';

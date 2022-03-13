@@ -1,19 +1,19 @@
-import 'package:efood_multivendor_driver/controller/auth_controller.dart';
-import 'package:efood_multivendor_driver/controller/localization_controller.dart';
-import 'package:efood_multivendor_driver/controller/order_controller.dart';
-import 'package:efood_multivendor_driver/controller/splash_controller.dart';
-import 'package:efood_multivendor_driver/data/model/response/order_model.dart';
-import 'package:efood_multivendor_driver/util/dimensions.dart';
-import 'package:efood_multivendor_driver/util/images.dart';
-import 'package:efood_multivendor_driver/util/styles.dart';
-import 'package:efood_multivendor_driver/view/base/confirmation_dialog.dart';
-import 'package:efood_multivendor_driver/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor_driver/view/base/custom_button.dart';
-import 'package:efood_multivendor_driver/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor_driver/view/screens/order/widget/order_product_widget.dart';
-import 'package:efood_multivendor_driver/view/screens/order/widget/verify_delivery_sheet.dart';
-import 'package:efood_multivendor_driver/view/screens/order/widget/info_card.dart';
-import 'package:efood_multivendor_driver/view/screens/order/widget/slider_button.dart';
+import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/controller/localization_controller.dart';
+import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/order_product_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/info_card.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/slider_button.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -72,10 +72,10 @@ class OrderDetailsScreen extends StatelessWidget {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 InfoCard(
-                  title: 'restaurant_details'.tr, address: orderModel.restaurantAddress,
-                  image: '${Get.find<SplashController>().configModel.baseUrls.restaurantImageUrl}/${orderModel.restaurantLogo}',
-                  name: orderModel.restaurantName, phone: orderModel.restaurantPhone,
-                  latitude: orderModel.restaurantLat, longitude: orderModel.restaurantLng,
+                  title: 'restaurant_details'.tr, address: orderModel.storeAddress,
+                  image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+                  name: orderModel.storeName, phone: orderModel.storePhone,
+                  latitude: orderModel.storeLat, longitude: orderModel.storeLng,
                   showButton: orderModel.orderStatus != 'delivered',
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
@@ -156,7 +156,7 @@ class OrderDetailsScreen extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                orderModel.orderStatus == 'processing' ? 'food_is_preparing'.tr : 'food_waiting_for_cook'.tr,
+                orderModel.orderStatus == 'processing' ? 'order_is_preparing'.tr : 'order_waiting_for_cook'.tr,
                 style: robotoMedium,
               ),
             ) : _showSlider ? (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted'

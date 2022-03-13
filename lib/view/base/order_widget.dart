@@ -1,11 +1,11 @@
-import 'package:efood_multivendor_driver/data/model/response/order_model.dart';
-import 'package:efood_multivendor_driver/helper/route_helper.dart';
-import 'package:efood_multivendor_driver/util/dimensions.dart';
-import 'package:efood_multivendor_driver/util/images.dart';
-import 'package:efood_multivendor_driver/util/styles.dart';
-import 'package:efood_multivendor_driver/view/base/custom_button.dart';
-import 'package:efood_multivendor_driver/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor_driver/view/screens/order/order_details_screen.dart';
+import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -91,8 +91,8 @@ class OrderWidget extends StatelessWidget {
                 _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress.latitude}'
                     ',${orderModel.deliveryAddress.longitude}&mode=d';
               }else {
-                _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.restaurantLat}'
-                    ',${orderModel.restaurantLng}&mode=d';
+                _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat}'
+                    ',${orderModel.storeLng}&mode=d';
               }
               if (await canLaunch(_url)) {
                 await launch(_url);

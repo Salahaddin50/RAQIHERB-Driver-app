@@ -1,6 +1,6 @@
-import 'package:efood_multivendor_driver/data/api/api_checker.dart';
-import 'package:efood_multivendor_driver/data/model/response/config_model.dart';
-import 'package:efood_multivendor_driver/data/repository/splash_repo.dart';
+import 'package:sixam_mart_delivery/data/api/api_checker.dart';
+import 'package:sixam_mart_delivery/data/model/response/config_model.dart';
+import 'package:sixam_mart_delivery/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -12,15 +12,21 @@ class SplashController extends GetxController implements GetxService {
   ConfigModel _configModel;
   DateTime _currentTime = DateTime.now();
   bool _firstTimeConnectionCheck = true;
+  int _storeCategoryID;
+  String _storeType;
+  Map<String, dynamic> _data = Map();
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
+  int get storeCategoryID => _storeCategoryID;
+  String get storeType => _storeType;
 
   Future<bool> getConfigData() async {
     Response response = await splashRepo.getConfigData();
     bool _isSuccess = false;
     if(response.statusCode == 200) {
+      _data = response.body;
       _configModel = ConfigModel.fromJson(response.body);
       _isSuccess = true;
     }else {
@@ -54,8 +60,15 @@ class SplashController extends GetxController implements GetxService {
     }
   }
 
-
   void setFirstTimeConnectionCheck(bool isChecked) {
     _firstTimeConnectionCheck = isChecked;
   }
+
+  Future<void> setStoreCategory(int storeCategoryID, String storeType) async {
+    _storeCategoryID = storeCategoryID;
+    _storeType = storeType;
+    _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][storeType]);
+    update();
+  }
+
 }

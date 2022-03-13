@@ -1,15 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:efood_multivendor_driver/data/api/api_checker.dart';
-import 'package:efood_multivendor_driver/data/model/body/record_location_body.dart';
-import 'package:efood_multivendor_driver/data/model/response/profile_model.dart';
-import 'package:efood_multivendor_driver/data/model/response/response_model.dart';
-import 'package:efood_multivendor_driver/data/repository/auth_repo.dart';
-import 'package:efood_multivendor_driver/util/images.dart';
-import 'package:efood_multivendor_driver/view/base/confirmation_dialog.dart';
-import 'package:efood_multivendor_driver/view/base/custom_alert_dialog.dart';
-import 'package:efood_multivendor_driver/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/data/api/api_checker.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
+import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
+import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
+import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -272,6 +273,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<bool> clearSharedData() async {
+    Get.find<SplashController>().setStoreCategory(null, null);
     return await authRepo.clearSharedData();
   }
 

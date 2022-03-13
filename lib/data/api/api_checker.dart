@@ -1,6 +1,6 @@
-import 'package:efood_multivendor_driver/controller/auth_controller.dart';
-import 'package:efood_multivendor_driver/helper/route_helper.dart';
-import 'package:efood_multivendor_driver/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:get/get.dart';
 
 class ApiChecker {

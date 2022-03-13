@@ -1,4 +1,4 @@
-package com.sixamtech.stack_food_delivery
+package com.sixamtech.sixam_mart_delivery
 
 import android.app.Activity
 import android.app.Application

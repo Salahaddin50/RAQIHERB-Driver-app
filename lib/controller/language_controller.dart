@@ -1,5 +1,5 @@
-import 'package:efood_multivendor_driver/data/model/response/language_model.dart';
-import 'package:efood_multivendor_driver/util/app_constants.dart';
+import 'package:sixam_mart_delivery/data/model/response/language_model.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';

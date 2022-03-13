@@ -1,15 +1,15 @@
-import 'package:efood_multivendor_driver/controller/auth_controller.dart';
-import 'package:efood_multivendor_driver/controller/splash_controller.dart';
-import 'package:efood_multivendor_driver/controller/theme_controller.dart';
-import 'package:efood_multivendor_driver/helper/route_helper.dart';
-import 'package:efood_multivendor_driver/util/app_constants.dart';
-import 'package:efood_multivendor_driver/util/dimensions.dart';
-import 'package:efood_multivendor_driver/util/images.dart';
-import 'package:efood_multivendor_driver/util/styles.dart';
-import 'package:efood_multivendor_driver/view/base/confirmation_dialog.dart';
-import 'package:efood_multivendor_driver/view/screens/profile/widget/profile_bg_widget.dart';
-import 'package:efood_multivendor_driver/view/screens/profile/widget/profile_button.dart';
-import 'package:efood_multivendor_driver/view/screens/profile/widget/profile_card.dart';
+import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/controller/theme_controller.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_bg_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_button.dart';
+import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

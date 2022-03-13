@@ -1,11 +1,11 @@
-import 'package:efood_multivendor_driver/controller/splash_controller.dart';
-import 'package:efood_multivendor_driver/data/model/response/order_model.dart';
-import 'package:efood_multivendor_driver/helper/date_converter.dart';
-import 'package:efood_multivendor_driver/helper/route_helper.dart';
-import 'package:efood_multivendor_driver/util/dimensions.dart';
-import 'package:efood_multivendor_driver/util/images.dart';
-import 'package:efood_multivendor_driver/util/styles.dart';
-import 'package:efood_multivendor_driver/view/screens/order/order_details_screen.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -36,8 +36,8 @@ class HistoryOrderWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
             child: FadeInImage.assetNetwork(
               placeholder: Images.placeholder, height: 70, width: 70, fit: BoxFit.cover,
-              image: '${Get.find<SplashController>().configModel.baseUrls.restaurantImageUrl}'
-                  '/${orderModel.restaurantLogo}',
+              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}'
+                  '/${orderModel.storeLogo}',
               imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 70, width: 70, fit: BoxFit.cover),
             ),
           ),
@@ -57,7 +57,7 @@ class HistoryOrderWidget extends StatelessWidget {
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               Text(
-                orderModel.restaurantName,
+                orderModel.storeName,
                 style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),

@@ -1,12 +1,12 @@
 class OrderDetailsModel {
   int id;
-  int foodId;
+  int itemId;
   int orderId;
   double price;
-  FoodDetails foodDetails;
+  ItemDetails itemDetails;
   List<Variations> variation;
   List<AddOn> addOns;
-  double discountOnFood;
+  double discountOnItem;
   String discountType;
   int quantity;
   double taxAmount;
@@ -18,13 +18,13 @@ class OrderDetailsModel {
 
   OrderDetailsModel(
       {this.id,
-        this.foodId,
+        this.itemId,
         this.orderId,
         this.price,
-        this.foodDetails,
+        this.itemDetails,
         this.variation,
         this.addOns,
-        this.discountOnFood,
+        this.discountOnItem,
         this.discountType,
         this.quantity,
         this.taxAmount,
@@ -36,11 +36,11 @@ class OrderDetailsModel {
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    foodId = json['food_id'];
+    itemId = json['item_id'];
     orderId = json['order_id'];
     price = json['price'].toDouble();
-    foodDetails = json['food_details'] != null
-        ? new FoodDetails.fromJson(json['food_details'])
+    itemDetails = json['item_details'] != null
+        ? new ItemDetails.fromJson(json['item_details'])
         : null;
     if (json['variation'] != null) {
       variation = [];
@@ -54,7 +54,7 @@ class OrderDetailsModel {
         addOns.add(new AddOn.fromJson(v));
       });
     }
-    discountOnFood = json['discount_on_food'].toDouble();
+    discountOnItem = json['discount_on_item'].toDouble();
     discountType = json['discount_type'];
     quantity = json['quantity'];
     taxAmount = json['tax_amount'].toDouble();
@@ -68,11 +68,11 @@ class OrderDetailsModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['food_id'] = this.foodId;
+    data['item_id'] = this.itemId;
     data['order_id'] = this.orderId;
     data['price'] = this.price;
-    if (this.foodDetails != null) {
-      data['food_details'] = this.foodDetails.toJson();
+    if (this.itemDetails != null) {
+      data['item_details'] = this.itemDetails.toJson();
     }
     if (this.variation != null) {
       data['variation'] = this.variation.map((v) => v.toJson()).toList();
@@ -80,7 +80,7 @@ class OrderDetailsModel {
     if (this.addOns != null) {
       data['add_ons'] = this.addOns.map((v) => v.toJson()).toList();
     }
-    data['discount_on_food'] = this.discountOnFood;
+    data['discount_on_item'] = this.discountOnItem;
     data['discount_type'] = this.discountType;
     data['quantity'] = this.quantity;
     data['tax_amount'] = this.taxAmount;
@@ -116,7 +116,7 @@ class AddOn {
 }
 
 
-class FoodDetails {
+class ItemDetails {
   int id;
   String name;
   String description;
@@ -132,16 +132,16 @@ class FoodDetails {
   String discountType;
   String availableTimeStarts;
   String availableTimeEnds;
-  int restaurantId;
+  int storeId;
   String createdAt;
   String updatedAt;
-  String restaurantName;
-  double restaurantDiscount;
+  String storeName;
+  double storeDiscount;
   double avgRating;
   int veg;
   int ratingCount;
 
-  FoodDetails(
+  ItemDetails(
       {this.id,
         this.name,
         this.description,
@@ -157,16 +157,16 @@ class FoodDetails {
         this.discountType,
         this.availableTimeStarts,
         this.availableTimeEnds,
-        this.restaurantId,
+        this.storeId,
         this.createdAt,
         this.updatedAt,
-        this.restaurantName,
-        this.restaurantDiscount,
+        this.storeName,
+        this.storeDiscount,
         this.avgRating,
         this.veg,
         this.ratingCount});
 
-  FoodDetails.fromJson(Map<String, dynamic> json) {
+  ItemDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
@@ -202,11 +202,11 @@ class FoodDetails {
     discountType = json['discount_type'];
     availableTimeStarts = json['available_time_starts'];
     availableTimeEnds = json['available_time_ends'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    restaurantName = json['restaurant_name'];
-    restaurantDiscount = json['restaurant_discount'].toDouble();
+    storeName = json['store_name'];
+    storeDiscount = json['store_discount'].toDouble();
     avgRating = json['avg_rating'].toDouble();
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
     ratingCount = json['rating_count'];
@@ -238,11 +238,11 @@ class FoodDetails {
     data['discount_type'] = this.discountType;
     data['available_time_starts'] = this.availableTimeStarts;
     data['available_time_ends'] = this.availableTimeEnds;
-    data['restaurant_id'] = this.restaurantId;
+    data['store_id'] = this.storeId;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_discount'] = this.restaurantDiscount;
+    data['store_name'] = this.storeName;
+    data['store_discount'] = this.storeDiscount;
     data['avg_rating'] = this.avgRating;
     data['veg'] = this.veg;
     data['rating_count'] = this.ratingCount;

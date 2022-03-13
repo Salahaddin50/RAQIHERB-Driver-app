@@ -44,18 +44,18 @@ class OrderModel {
   int deliveryAddressId;
   int deliveryManId;
   String orderType;
-  int restaurantId;
+  int storeId;
   String createdAt;
   String updatedAt;
   double deliveryCharge;
   double originalDeliveryCharge;
   String scheduleAt;
-  String restaurantName;
-  String restaurantAddress;
-  String restaurantLat;
-  String restaurantLng;
-  String restaurantLogo;
-  String restaurantPhone;
+  String storeName;
+  String storeAddress;
+  String storeLat;
+  String storeLng;
+  String storeLogo;
+  String storePhone;
   int detailsCount;
   String orderNote;
   DeliveryAddress deliveryAddress;
@@ -74,18 +74,18 @@ class OrderModel {
         this.deliveryAddressId,
         this.deliveryManId,
         this.orderType,
-        this.restaurantId,
+        this.storeId,
         this.createdAt,
         this.updatedAt,
         this.deliveryCharge,
         this.originalDeliveryCharge,
         this.scheduleAt,
-        this.restaurantName,
-        this.restaurantAddress,
-        this.restaurantLat,
-        this.restaurantLng,
-        this.restaurantLogo,
-        this.restaurantPhone,
+        this.storeName,
+        this.storeAddress,
+        this.storeLat,
+        this.storeLng,
+        this.storeLogo,
+        this.storePhone,
         this.detailsCount,
         this.orderNote,
         this.deliveryAddress,
@@ -104,18 +104,18 @@ class OrderModel {
     deliveryAddressId = json['delivery_address_id'];
     deliveryManId = json['delivery_man_id'];
     orderType = json['order_type'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deliveryCharge = json['delivery_charge'].toDouble();
     originalDeliveryCharge = json['original_delivery_charge'].toDouble();
     scheduleAt = json['schedule_at'];
-    restaurantName = json['restaurant_name'];
-    restaurantAddress = json['restaurant_address'];
-    restaurantLat = json['restaurant_lat'];
-    restaurantLng = json['restaurant_lng'];
-    restaurantLogo = json['restaurant_logo'];
-    restaurantPhone = json['restaurant_phone'];
+    storeName = json['store_name'];
+    storeAddress = json['store_address'];
+    storeLat = json['store_lat'];
+    storeLng = json['store_lng'];
+    storeLogo = json['store_logo'];
+    storePhone = json['store_phone'];
     detailsCount = json['details_count'];
     orderNote = json['order_note'];
     deliveryAddress = json['delivery_address'] != null
@@ -140,18 +140,18 @@ class OrderModel {
     data['delivery_address_id'] = this.deliveryAddressId;
     data['delivery_man_id'] = this.deliveryManId;
     data['order_type'] = this.orderType;
-    data['restaurant_id'] = this.restaurantId;
+    data['store_id'] = this.storeId;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['delivery_charge'] = this.deliveryCharge;
     data['original_delivery_charge'] = this.originalDeliveryCharge;
     data['schedule_at'] = this.scheduleAt;
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_address'] = this.restaurantAddress;
-    data['restaurant_lat'] = this.restaurantLat;
-    data['restaurant_lng'] = this.restaurantLng;
-    data['restaurant_logo'] = this.restaurantLogo;
-    data['restaurant_phone'] = this.restaurantPhone;
+    data['store_name'] = this.storeName;
+    data['store_address'] = this.storeAddress;
+    data['store_lat'] = this.storeLat;
+    data['store_lng'] = this.storeLng;
+    data['store_logo'] = this.storeLogo;
+    data['store_phone'] = this.storePhone;
     data['details_count'] = this.detailsCount;
     data['order_note'] = this.orderNote;
     if (this.deliveryAddress != null) {

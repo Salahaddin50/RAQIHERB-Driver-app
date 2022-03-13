@@ -1,5 +1,5 @@
-import 'package:efood_multivendor_driver/data/api/api_client.dart';
-import 'package:efood_multivendor_driver/util/app_constants.dart';
+import 'package:sixam_mart_delivery/data/api/api_client.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
