@@ -10,7 +10,7 @@ import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/order_product_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/info_card.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/slider_button.dart';
@@ -72,7 +72,8 @@ class OrderDetailsScreen extends StatelessWidget {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 InfoCard(
-                  title: 'restaurant_details'.tr, address: orderModel.storeAddress,
+                  title: 'store_details'.tr,
+                  address: orderModel.storeAddress,
                   image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
                   name: orderModel.storeName, phone: orderModel.storePhone,
                   latitude: orderModel.storeLat, longitude: orderModel.storeLng,
@@ -119,7 +120,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     physics: NeverScrollableScrollPhysics(),
                     itemCount: orderController.orderDetailsModel.length,
                     itemBuilder: (context, index) {
-                      return OrderProductWidget(order: orderModel, orderDetails: orderController.orderDetailsModel[index]);
+                      return OrderItemWidget(order: orderModel, orderDetails: orderController.orderDetailsModel[index]);
                     },
                   ),
 

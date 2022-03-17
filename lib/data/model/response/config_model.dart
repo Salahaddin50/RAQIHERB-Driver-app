@@ -37,7 +37,6 @@ class ConfigModel {
   int scheduleOrderSlotDuration;
   int digitAfterDecimalPoint;
   bool canceledByStore;
-  ModuleConfig moduleConfig;
 
   ConfigModel(
       {this.businessName,
@@ -77,7 +76,6 @@ class ConfigModel {
         this.toggleStoreRegistration,
         this.scheduleOrderSlotDuration,
         this.digitAfterDecimalPoint,
-        this.moduleConfig,
         this.canceledByStore,
       });
 
@@ -129,9 +127,6 @@ class ConfigModel {
     scheduleOrderSlotDuration = json['schedule_order_slot_duration'] == 0 ? 30 : json['schedule_order_slot_duration'];
     digitAfterDecimalPoint = json['digit_after_decimal_point'];
     canceledByStore = json['canceled_by_store'];
-    moduleConfig = json['module_config'] != null
-        ? new ModuleConfig.fromJson(json['module_config'])
-        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -180,9 +175,6 @@ class ConfigModel {
     data['schedule_order_slot_duration'] = this.scheduleOrderSlotDuration;
     data['digit_after_decimal_point'] = this.digitAfterDecimalPoint;
     data['canceled_by_store'] = this.canceledByStore;
-    if (this.moduleConfig != null) {
-      data['module_config'] = this.moduleConfig.toJson();
-    }
     return data;
   }
 }
@@ -291,94 +283,6 @@ class Language {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['key'] = this.key;
     data['value'] = this.value;
-    return data;
-  }
-}
-
-class ModuleConfig {
-  List<String> moduleType;
-  Module module;
-
-  ModuleConfig({this.moduleType, this.module});
-
-  ModuleConfig.fromJson(Map<String, dynamic> json) {
-    moduleType = json['module_type'].cast<String>();
-    module = json[moduleType[0]] != null ? new Module.fromJson(json[moduleType[0]]) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['module_type'] = this.moduleType;
-    if (this.module != null) {
-      data[this.moduleType[0]] = this.module.toJson();
-    }
-    return data;
-  }
-}
-
-class Module {
-  OrderStatus orderStatus;
-  bool orderPlaceToScheduleInterval;
-  bool addOn;
-  bool stock;
-  bool vegNonVeg;
-  bool unit;
-  bool orderAttachment;
-  bool showRestaurantText;
-
-  Module(
-      {this.orderStatus,
-        this.orderPlaceToScheduleInterval,
-        this.addOn,
-        this.stock,
-        this.vegNonVeg,
-        this.unit,
-        this.orderAttachment,
-        this.showRestaurantText,
-      });
-
-  Module.fromJson(Map<String, dynamic> json) {
-    orderStatus = json['order_status'] != null
-        ? new OrderStatus.fromJson(json['order_status'])
-        : null;
-    orderPlaceToScheduleInterval = json['order_place_to_schedule_interval'];
-    addOn = json['add_on'];
-    stock = json['stock'];
-    vegNonVeg = json['veg_non_veg'];
-    unit = json['unit'];
-    orderAttachment = json['order_attachment'];
-    showRestaurantText = json['show_restaurant_text'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.orderStatus != null) {
-      data['order_status'] = this.orderStatus.toJson();
-    }
-    data['order_place_to_schedule_interval'] =
-        this.orderPlaceToScheduleInterval;
-    data['add_on'] = this.addOn;
-    data['stock'] = this.stock;
-    data['veg_non_veg'] = this.vegNonVeg;
-    data['unit'] = this.unit;
-    data['order_attachment'] = this.orderAttachment;
-    data['show_restaurant_text'] = this.showRestaurantText;
-    return data;
-  }
-}
-
-class OrderStatus {
-  bool accepted;
-
-  OrderStatus({this.accepted});
-
-  OrderStatus.fromJson(Map<String, dynamic> json) {
-    accepted = json['accepted'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['accepted'] = this.accepted;
     return data;
   }
 }

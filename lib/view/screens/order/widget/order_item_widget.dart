@@ -8,10 +8,10 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OrderProductWidget extends StatelessWidget {
+class OrderItemWidget extends StatelessWidget {
   final OrderModel order;
   final OrderDetailsModel orderDetails;
-  OrderProductWidget({@required this.order, @required this.orderDetails});
+  OrderItemWidget({@required this.order, @required this.orderDetails});
   
   @override
   Widget build(BuildContext context) {
@@ -76,17 +76,6 @@ class OrderProductWidget extends StatelessWidget {
                   color: Theme.of(context).disabledColor,
                 ),
               )) : Expanded(child: SizedBox()),
-              Get.find<SplashController>().configModel.toggleVegNonVeg ? Container(
-                padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                  color: Theme.of(context).primaryColor,
-                ),
-                child: Text(
-                  orderDetails.itemDetails.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white),
-                ),
-              ) : SizedBox(),
             ]),
 
           ]),

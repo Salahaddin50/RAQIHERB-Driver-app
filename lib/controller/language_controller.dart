@@ -27,9 +27,9 @@ class LanguageController extends GetxController implements GetxService {
     } else {
       _selectIndex = -1;
       _languages = [];
-      AppConstants.languages.forEach((product) async {
-        if (product.languageName.toLowerCase().contains(query.toLowerCase())) {
-          _languages.add(product);
+      AppConstants.languages.forEach((language) async {
+        if (language.languageName.toLowerCase().contains(query.toLowerCase())) {
+          _languages.add(language);
         }
       });
       update();

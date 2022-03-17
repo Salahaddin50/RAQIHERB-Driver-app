@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
@@ -273,7 +272,6 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<bool> clearSharedData() async {
-    Get.find<SplashController>().setStoreCategory(null, null);
     return await authRepo.clearSharedData();
   }
 

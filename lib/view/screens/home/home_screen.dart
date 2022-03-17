@@ -4,6 +4,7 @@ import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -48,10 +49,9 @@ class HomeScreen extends StatelessWidget {
           child: Image.asset(Images.logo, height: 30, width: 30),
         ),
         titleSpacing: 0, elevation: 0,
-        /*title: Text(AppConstants.APP_NAME, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium.copyWith(
+        title: Text(AppConstants.APP_NAME, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium.copyWith(
           color: Theme.of(context).textTheme.bodyText1.color, fontSize: Dimensions.FONT_SIZE_DEFAULT,
-        )),*/
-        title: Image.asset(Images.logo_name, width: 120),
+        )),
         actions: [
           IconButton(
             icon: GetBuilder<NotificationController>(builder: (notificationController) {

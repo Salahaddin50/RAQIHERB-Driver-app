@@ -9,10 +9,10 @@ PODS:
   - Firebase/Messaging (8.11.0):
     - Firebase/CoreOnly
     - FirebaseMessaging (~> 8.11.0)
-  - firebase_core (1.13.0):
+  - firebase_core (1.13.1):
     - Firebase/CoreOnly (= 8.11.0)
     - Flutter
-  - firebase_messaging (11.2.7):
+  - firebase_messaging (11.2.8):
     - Firebase/Messaging (= 8.11.0)
     - firebase_core
     - Flutter
@@ -170,8 +170,8 @@ SPEC CHECKSUMS:
   audioplayers: 455322b54050b30ea4b1af7cd9e9d105f74efa8c
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
   Firebase: 44dd9724c84df18b486639e874f31436eaa9a20c
-  firebase_core: 80a05c91b091a4eca8a6fb98c2c8b1391974c99c
-  firebase_messaging: ad581310adcd3c9ab493d6f394c935af45a8f07b
+  firebase_core: 08f6a85f62060111de5e98d6a214810d11365de9
+  firebase_messaging: 36238f3d0b933af8c919aef608408aae06ba22e8
   FirebaseCore: 2f4f85b453cc8fea4bb2b37e370007d2bcafe3f0
   FirebaseCoreDiagnostics: 3b40dfadef5b90433a60ae01f01e90fe87aa76aa
   FirebaseInstallations: 25764cf322e77f99449395870a65b2bef88e1545

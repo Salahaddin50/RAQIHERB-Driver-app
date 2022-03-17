@@ -139,6 +139,7 @@ class ItemDetails {
   double storeDiscount;
   double avgRating;
   int veg;
+  String unitType;
   int ratingCount;
 
   ItemDetails(
@@ -164,6 +165,7 @@ class ItemDetails {
         this.storeDiscount,
         this.avgRating,
         this.veg,
+        this.unitType,
         this.ratingCount});
 
   ItemDetails.fromJson(Map<String, dynamic> json) {
@@ -209,6 +211,7 @@ class ItemDetails {
     storeDiscount = json['store_discount'].toDouble();
     avgRating = json['avg_rating'].toDouble();
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
+    unitType = json['unit_type'];
     ratingCount = json['rating_count'];
   }
 
@@ -245,6 +248,7 @@ class ItemDetails {
     data['store_discount'] = this.storeDiscount;
     data['avg_rating'] = this.avgRating;
     data['veg'] = this.veg;
+    data['unit_type'] = this.unitType;
     data['rating_count'] = this.ratingCount;
     return data;
   }

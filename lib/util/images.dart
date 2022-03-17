@@ -1,6 +1,5 @@
 class Images {
   static const String logo = 'assets/image/logo.png';
-  static const String logo_name = 'assets/image/logo_name.png';
   static const String call = 'assets/image/call.png';
   static const String lock = 'assets/image/lock.png';
   static const String english = 'assets/image/english.png';

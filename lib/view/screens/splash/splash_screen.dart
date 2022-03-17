@@ -83,9 +83,8 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Padding(
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset(Images.logo, width: 150),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-            Image.asset(Images.logo_name, width: 150),
+            Image.asset(Images.logo, width: 200),
+            // SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
             //Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25), textAlign: TextAlign.center),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Text('suffix_name'.tr, style: robotoMedium, textAlign: TextAlign.center),
