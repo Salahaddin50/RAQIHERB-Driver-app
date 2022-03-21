@@ -58,7 +58,11 @@ class OrderModel {
   String storePhone;
   int detailsCount;
   String orderNote;
+  String orderAttachment;
+  String chargePayer;
   DeliveryAddress deliveryAddress;
+  DeliveryAddress receiverDetails;
+  ParcelCategory parcelCategory;
   Customer customer;
 
   OrderModel(
@@ -87,9 +91,14 @@ class OrderModel {
         this.storeLogo,
         this.storePhone,
         this.detailsCount,
+        this.chargePayer,
+        this.orderAttachment,
         this.orderNote,
         this.deliveryAddress,
-        this.customer});
+        this.receiverDetails,
+        this.parcelCategory,
+        this.customer,
+      });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -118,12 +127,12 @@ class OrderModel {
     storePhone = json['store_phone'];
     detailsCount = json['details_count'];
     orderNote = json['order_note'];
-    deliveryAddress = json['delivery_address'] != null
-        ? new DeliveryAddress.fromJson(json['delivery_address'])
-        : null;
-    customer = json['customer'] != null
-        ? new Customer.fromJson(json['customer'])
-        : null;
+    chargePayer = json['charge_payer'];
+    orderAttachment = json['order_attachment'];
+    deliveryAddress = json['delivery_address'] != null ? new DeliveryAddress.fromJson(json['delivery_address']) : null;
+    receiverDetails = json['receiver_details'] != null ? new DeliveryAddress.fromJson(json['receiver_details']) : null;
+    parcelCategory = json['parcel_category'] != null ? new ParcelCategory.fromJson(json['parcel_category']) : null;
+    customer = json['customer'] != null ? new Customer.fromJson(json['customer']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -153,9 +162,17 @@ class OrderModel {
     data['store_logo'] = this.storeLogo;
     data['store_phone'] = this.storePhone;
     data['details_count'] = this.detailsCount;
+    data['order_attachment'] = this.orderAttachment;
+    data['order_attachment'] = this.chargePayer;
     data['order_note'] = this.orderNote;
     if (this.deliveryAddress != null) {
       data['delivery_address'] = this.deliveryAddress.toJson();
+    }
+    if (this.receiverDetails != null) {
+      data['receiver_details'] = this.receiverDetails.toJson();
+    }
+    if (this.parcelCategory != null) {
+      data['parcel_category'] = this.parcelCategory.toJson();
     }
     if (this.customer != null) {
       data['customer'] = this.customer.toJson();
@@ -266,6 +283,43 @@ class Customer {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['cm_firebase_token'] = this.cmFirebaseToken;
+    return data;
+  }
+}
+
+class ParcelCategory {
+  int id;
+  String image;
+  String name;
+  String description;
+  String createdAt;
+  String updatedAt;
+
+  ParcelCategory(
+      {this.id,
+        this.image,
+        this.name,
+        this.description,
+        this.createdAt,
+        this.updatedAt});
+
+  ParcelCategory.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    image = json['image'];
+    name = json['name'];
+    description = json['description'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['image'] = this.image;
+    data['name'] = this.name;
+    data['description'] = this.description;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
     return data;
   }
 }

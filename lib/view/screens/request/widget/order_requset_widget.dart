@@ -10,6 +10,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,8 @@ class OrderRequestWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool _parcel = orderModel.orderType == 'parcel';
+
     return Container(
       margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
@@ -35,19 +38,19 @@ class OrderRequestWidget extends StatelessWidget {
         return Column(children: [
 
           Row(children: [
-            ClipRRect(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), child: FadeInImage.assetNetwork(
-              placeholder: Images.placeholder, height: 45, width: 45, fit: BoxFit.cover,
-              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 45, width: 45, fit: BoxFit.cover),
+            ClipRRect(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), child: CustomImage(
+              image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}'
+                  : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+              height: 45, width: 45, fit: BoxFit.cover,
             )),
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                orderModel.storeName, maxLines: 2, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory.name : orderModel.storeName, maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
               Text(
-                orderModel.storeAddress, maxLines: 1, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory.description : orderModel.storeAddress, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
               ),
             ])),
@@ -72,7 +75,7 @@ class OrderRequestWidget extends StatelessWidget {
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
           Text(
-            '${orderModel.detailsCount} ${orderModel.detailsCount > 1 ? 'items'.tr : 'item'.tr}',
+            _parcel ? 'parcel'.tr : '${orderModel.detailsCount} ${orderModel.detailsCount > 1 ? 'items'.tr : 'item'.tr}',
             style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(

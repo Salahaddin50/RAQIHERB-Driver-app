@@ -4,9 +4,9 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/base/my_text_field.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_bg_widget.dart';
@@ -58,11 +58,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               authController.pickedFile.path, width: 100, height: 100, fit: BoxFit.cover,
             ) : Image.file(
               File(authController.pickedFile.path), width: 100, height: 100, fit: BoxFit.cover,
-            ) : FadeInImage.assetNetwork(
-              placeholder: Images.placeholder,
+            ) : CustomImage(
               image: '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${authController.profileModel.image}',
               height: 100, width: 100, fit: BoxFit.cover,
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 100, width: 100, fit: BoxFit.cover),
             )),
             Positioned(
               bottom: 0, right: 0, top: 0, left: 0,

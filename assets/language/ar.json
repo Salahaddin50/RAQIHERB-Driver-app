@@ -179,5 +179,13 @@
   "non_veg": "غير نباتي",
   "version": "الإصدار",
   "we_are_under_maintenance": "نحن تحت الصيانة",
-  "we_will_be_right_back": "سوف نعود"
+  "we_will_be_right_back": "سوف نعود",
+  "sender_details": "بيانات المرسل",
+  "receiver_details": "تفاصيل المتلقي",
+  "parcel": "قطعة",
+  "parcel_category": "فئة الطرد",
+  "charge_payer": "دافع المسؤول",
+  "sender": "مرسل",
+  "receiver": "المتلقي",
+  "prescription": "روشتة"
 }

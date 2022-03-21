@@ -182,16 +182,20 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getOrderDetails(int orderID) async {
-    _orderDetailsModel = null;
-    Response response = await orderRepo.getOrderDetails(orderID);
-    if(response.statusCode == 200) {
+  Future<void> getOrderDetails(int orderID, bool parcel) async {
+    if(parcel) {
       _orderDetailsModel = [];
-      response.body.forEach((orderDetails) => _orderDetailsModel.add(OrderDetailsModel.fromJson(orderDetails)));
     }else {
-      ApiChecker.checkApi(response);
+      _orderDetailsModel = null;
+      Response response = await orderRepo.getOrderDetails(orderID);
+      if(response.statusCode == 200) {
+        _orderDetailsModel = [];
+        response.body.forEach((orderDetails) => _orderDetailsModel.add(OrderDetailsModel.fromJson(orderDetails)));
+      }else {
+        ApiChecker.checkApi(response);
+      }
+      update();
     }
-    update();
   }
 
   Future<bool> acceptOrder(int orderID, int index, OrderModel orderModel) async {

@@ -179,5 +179,13 @@
   "non_veg": "Non Veg",
   "version": "Version",
   "we_are_under_maintenance": "We Are Under Maintenance",
-  "we_will_be_right_back": "We Will Be Right Back"
+  "we_will_be_right_back": "We Will Be Right Back",
+  "sender_details": "Sender Details",
+  "receiver_details": "Receiver Details",
+  "parcel": "Parcel",
+  "parcel_category": "Parcel Category",
+  "charge_payer": "Charge Payer",
+  "sender": "Sender",
+  "receiver": "Receiver",
+  "prescription": "Prescription"
 }

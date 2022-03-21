@@ -1,6 +1,6 @@
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,11 +35,7 @@ class InfoCard extends StatelessWidget {
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          ClipOval(child: FadeInImage.assetNetwork(
-            placeholder: Images.placeholder, height: 40, width: 40, fit: BoxFit.cover,
-            image: image,
-            imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 40, width: 40, fit: BoxFit.cover),
-          )),
+          ClipOval(child: CustomImage(image: image, height: 40, width: 40, fit: BoxFit.cover)),
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

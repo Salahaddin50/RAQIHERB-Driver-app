@@ -30,8 +30,8 @@ class HomeScreen extends StatelessWidget {
     await Get.find<AuthController>().getProfile();
     await Get.find<OrderController>().getCurrentOrders();
     await Get.find<NotificationController>().getNotificationList();
-    bool _isBatteryOptimizationDisabled = await DisableBatteryOptimization.isBatteryOptimizationDisabled;
-    if(!_isBatteryOptimizationDisabled) {
+    bool _isBatteryOptimizationDisabled = GetPlatform.isAndroid ? await DisableBatteryOptimization.isBatteryOptimizationDisabled : true;
+    if(!_isBatteryOptimizationDisabled && GetPlatform.isAndroid) {
       DisableBatteryOptimization.showDisableBatteryOptimizationSettings();
     }
   }

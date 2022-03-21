@@ -7,6 +7,7 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_bg_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_button.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_card.dart';
@@ -40,12 +41,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: ClipOval(child: FadeInImage.assetNetwork(
-              placeholder: Images.placeholder,
+            child: ClipOval(child: CustomImage(
               image: '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}'
                   '/${authController.profileModel != null ? authController.profileModel.image : ''}',
               height: 100, width: 100, fit: BoxFit.cover,
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 100, width: 100, fit: BoxFit.cover),
             )),
           ),
           mainWidget: SingleChildScrollView(physics: BouncingScrollPhysics(), child: Center(child: Container(

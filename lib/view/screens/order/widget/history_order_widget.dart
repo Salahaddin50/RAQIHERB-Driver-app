@@ -3,8 +3,8 @@ import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,6 +17,8 @@ class HistoryOrderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool _parcel = orderModel.orderType == 'parcel';
+
     return InkWell(
       onTap: () => Get.toNamed(
         RouteHelper.getOrderDetailsRoute(orderModel.id),
@@ -34,11 +36,10 @@ class HistoryOrderWidget extends StatelessWidget {
 
           ClipRRect(
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-            child: FadeInImage.assetNetwork(
-              placeholder: Images.placeholder, height: 70, width: 70, fit: BoxFit.cover,
-              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}'
-                  '/${orderModel.storeLogo}',
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 70, width: 70, fit: BoxFit.cover),
+            child: CustomImage(
+              image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}'
+                  : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+              height: 70, width: 70, fit: BoxFit.cover,
             ),
           ),
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
@@ -49,15 +50,25 @@ class HistoryOrderWidget extends StatelessWidget {
               Row(children: [
                 Text('${'order_id'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)),
                 SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                Text(
+                Expanded(child: Text(
                   '#${orderModel.id}',
                   style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                )),
+                _parcel ? Container(
+                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    color: Theme.of(context).primaryColor,
+                  ),
+                  child: Text('parcel'.tr, style: robotoMedium.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white,
+                  )),
+                ) : SizedBox(),
               ]),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               Text(
-                orderModel.storeName,
+                _parcel ? orderModel.parcelCategory.name : orderModel.storeName,
                 style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
