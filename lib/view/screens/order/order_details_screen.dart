@@ -40,11 +40,13 @@ class OrderDetailsScreen extends StatelessWidget {
     });
     Get.find<OrderController>().getOrderDetails(orderModel.id, _parcel);
     bool _restConfModel = Get.find<SplashController>().configModel.orderConfirmationModel != 'deliveryman';
-    bool _showBottomView = orderModel.orderStatus == 'accepted' || orderModel.orderStatus == 'confirmed'
+    bool _showBottomView = (orderModel.orderType == 'parcel' && orderModel.orderStatus == 'accepted')
+        || orderModel.orderStatus == 'accepted' || orderModel.orderStatus == 'confirmed'
         || orderModel.orderStatus == 'processing' || orderModel.orderStatus == 'handover'
         || orderModel.orderStatus == 'picked_up' || isRunningOrder;
     bool _showSlider = (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
-        || orderModel.orderStatus == 'handover' || orderModel.orderStatus == 'picked_up';
+        || orderModel.orderStatus == 'handover' || orderModel.orderStatus == 'picked_up'
+        || (orderModel.orderType == 'parcel' && orderModel.orderStatus == 'accepted');
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
@@ -59,7 +61,7 @@ class OrderDetailsScreen extends StatelessWidget {
               child: Column(children: [
 
                 Row(children: [
-                  Text('${'order_id'.tr}:', style: robotoRegular),
+                  Text('${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Text(orderModel.id.toString(), style: robotoMedium),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
@@ -117,27 +119,35 @@ class OrderDetailsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                _parcel ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('parcel_category'.tr, style: robotoRegular),
-                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  Row(children: [
-                    ClipOval(child: CustomImage(
-                      image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}',
-                      height: 35, width: 35, fit: BoxFit.cover,
-                    )),
-                    SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(
-                        orderModel.parcelCategory.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
-                      ),
-                      Text(
-                        orderModel.parcelCategory.description, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
-                      ),
-                    ])),
+                _parcel ? Container(
+                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], spreadRadius: 1, blurRadius: 5)],
+                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('parcel_category'.tr, style: robotoRegular),
+                    SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    Row(children: [
+                      ClipOval(child: CustomImage(
+                        image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}',
+                        height: 35, width: 35, fit: BoxFit.cover,
+                      )),
+                      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(
+                          orderModel.parcelCategory.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
+                        ),
+                        Text(
+                          orderModel.parcelCategory.description, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
+                        ),
+                      ])),
+                    ]),
                   ]),
-                ]) : ListView.builder(
+                ) : ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: orderController.orderDetailsModel.length,
@@ -163,7 +173,8 @@ class OrderDetailsScreen extends StatelessWidget {
                   ),
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                  (orderModel.orderAttachment != null && orderModel.orderAttachment.isNotEmpty)
+                  (Get.find<SplashController>().getModule(orderModel.moduleType).orderAttachment
+                  && orderModel.orderAttachment != null && orderModel.orderAttachment.isNotEmpty)
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('prescription'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -182,7 +193,7 @@ class OrderDetailsScreen extends StatelessWidget {
               ]),
             )),
 
-            _showBottomView ? ((orderModel.orderStatus == 'accepted' && (orderModel.paymentMethod != 'cash_on_delivery' || _restConfModel || _selfDelivery))
+            _showBottomView ? ((orderModel.orderStatus == 'accepted' && !_parcel && (orderModel.paymentMethod != 'cash_on_delivery' || _restConfModel || _selfDelivery))
              || orderModel.orderStatus == 'processing' || orderModel.orderStatus == 'confirmed') ? Container(
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
               width: MediaQuery.of(context).size.width,
@@ -192,14 +203,16 @@ class OrderDetailsScreen extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                orderModel.orderStatus == 'processing' ? 'order_is_preparing'.tr : 'order_waiting_for_cook'.tr,
+                orderModel.orderStatus == 'processing' ? 'order_is_preparing'.tr : 'order_waiting_for_process'.tr,
                 style: robotoMedium,
               ),
-            ) : _showSlider ? (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted'
-            && !_restConfModel && _cancelPermission && !_selfDelivery) ? Row(children: [
+            ) : _showSlider ? ((orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted'
+            && !_restConfModel && _cancelPermission && !_selfDelivery)
+            || (_parcel && orderModel.orderStatus == 'accepted' && _cancelPermission)) ? Row(children: [
               Expanded(child: TextButton(
                 onPressed: () => Get.dialog(ConfirmationDialog(
-                  icon: Images.warning, title: 'are_you_sure_to_cancel'.tr, description: 'you_want_to_cancel_this_order'.tr,
+                  icon: Images.warning, title: 'are_you_sure_to_cancel'.tr,
+                  description: _parcel ? 'you_want_to_cancel_this_delivery'.tr : 'you_want_to_cancel_this_order'.tr,
                   onYesPressed: () {
                     orderController.updateOrderStatus(orderIndex, 'canceled', back: true).then((success) {
                       if(success) {
@@ -226,9 +239,10 @@ class OrderDetailsScreen extends StatelessWidget {
                 buttonText: 'confirm'.tr, height: 40,
                 onPressed: () {
                   Get.dialog(ConfirmationDialog(
-                    icon: Images.warning, title: 'are_you_sure_to_confirm'.tr, description: 'you_want_to_confirm_this_order'.tr,
+                    icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
+                    description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
-                      orderController.updateOrderStatus(orderIndex, 'confirmed', back: true).then((success) {
+                      orderController.updateOrderStatus(orderIndex, _parcel ? 'handover' : 'confirmed', back: true).then((success) {
                         if(success) {
                           Get.find<AuthController>().getProfile();
                           Get.find<OrderController>().getCurrentOrders();
@@ -240,11 +254,13 @@ class OrderDetailsScreen extends StatelessWidget {
               )),
             ]) : SliderButton(
               action: () {
-                if(orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery) {
+                if((orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
+                || (_parcel && orderModel.orderStatus == 'accepted')) {
                   Get.dialog(ConfirmationDialog(
-                    icon: Images.warning, title: 'are_you_sure_to_confirm'.tr, description: 'you_want_to_confirm_this_order'.tr,
+                    icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
+                    description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
-                      orderController.updateOrderStatus(orderIndex, 'confirmed', back: true).then((success) {
+                      orderController.updateOrderStatus(orderIndex, _parcel ? 'handover' : 'confirmed', back: true).then((success) {
                         if(success) {
                           Get.find<AuthController>().getProfile();
                           Get.find<OrderController>().getCurrentOrders();
@@ -281,9 +297,11 @@ class OrderDetailsScreen extends StatelessWidget {
                 }
               },
               label: Text(
-                (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
-                    ? 'swipe_to_confirm_order'.tr : orderModel.orderStatus == 'picked_up' ? 'swipe_to_deliver_order'.tr
-                    : orderModel.orderStatus == 'handover' ? 'swipe_to_pick_up_order'.tr : '',
+                (_parcel && orderModel.orderStatus == 'accepted') ? 'swipe_to_confirm_delivery'.tr
+                    : (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
+                    ? 'swipe_to_confirm_order'.tr : orderModel.orderStatus == 'picked_up' ? _parcel ? 'swipe_to_deliver_parcel'.tr
+                    : 'swipe_to_deliver_order'.tr : orderModel.orderStatus == 'handover' ? _parcel
+                    ? 'swipe_to_pick_up_parcel'.tr : 'swipe_to_pick_up_order'.tr : '',
                 style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE, color: Theme.of(context).primaryColor),
               ),
               dismissThresholds: 0.5, dismissible: false, shimmer: true,

@@ -34,12 +34,19 @@ class HistoryOrderWidget extends StatelessWidget {
         ),
         child: Row(children: [
 
-          ClipRRect(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-            child: CustomImage(
-              image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}'
-                  : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
-              height: 70, width: 70, fit: BoxFit.cover,
+          Container(
+            height: 70, width: 70, alignment: Alignment.center,
+            decoration: _parcel ? BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              color: Theme.of(context).primaryColor.withOpacity(0.2),
+            ) : null,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              child: CustomImage(
+                image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}'
+                    : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+                height: _parcel ? 45 : 70, width: _parcel ? 45 : 70, fit: BoxFit.cover,
+              ),
             ),
           ),
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
@@ -48,7 +55,10 @@ class HistoryOrderWidget extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Row(children: [
-                Text('${'order_id'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)),
+                Text(
+                  '${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
                 SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                 Expanded(child: Text(
                   '#${orderModel.id}',

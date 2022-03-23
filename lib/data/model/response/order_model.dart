@@ -60,6 +60,7 @@ class OrderModel {
   String orderNote;
   String orderAttachment;
   String chargePayer;
+  String moduleType;
   DeliveryAddress deliveryAddress;
   DeliveryAddress receiverDetails;
   ParcelCategory parcelCategory;
@@ -94,6 +95,7 @@ class OrderModel {
         this.chargePayer,
         this.orderAttachment,
         this.orderNote,
+        this.moduleType,
         this.deliveryAddress,
         this.receiverDetails,
         this.parcelCategory,
@@ -128,6 +130,7 @@ class OrderModel {
     detailsCount = json['details_count'];
     orderNote = json['order_note'];
     chargePayer = json['charge_payer'];
+    moduleType = json['module_type'];
     orderAttachment = json['order_attachment'];
     deliveryAddress = json['delivery_address'] != null ? new DeliveryAddress.fromJson(json['delivery_address']) : null;
     receiverDetails = json['receiver_details'] != null ? new DeliveryAddress.fromJson(json['receiver_details']) : null;
@@ -165,6 +168,7 @@ class OrderModel {
     data['order_attachment'] = this.orderAttachment;
     data['order_attachment'] = this.chargePayer;
     data['order_note'] = this.orderNote;
+    data['module_type'] = this.moduleType;
     if (this.deliveryAddress != null) {
       data['delivery_address'] = this.deliveryAddress.toJson();
     }

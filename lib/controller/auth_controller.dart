@@ -175,7 +175,6 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<void> recordLocation() async {
-    print('--------------Adding location');
     final LocationData _locationResult = await _location.getLocation();
     print('This is current Location: Latitude: ${_locationResult.latitude} Longitude: ${_locationResult.longitude}');
     String _address;
@@ -190,12 +189,7 @@ class AuthController extends GetxController implements GetxService {
       location: _address, latitude: _locationResult.latitude, longitude: _locationResult.longitude,
     );
 
-    Response _response = await authRepo.recordLocation(_recordLocation);
-    if(_response.statusCode == 200) {
-      print('--------------Added record Lat: ${_recordLocation.latitude} Lng: ${_recordLocation.longitude} Loc: ${_recordLocation.location}');
-    }else {
-      print('--------------Failed record');
-    }
+    await authRepo.recordLocation(_recordLocation);
   }
 
   Future<ResponseModel> forgetPassword(String email) async {

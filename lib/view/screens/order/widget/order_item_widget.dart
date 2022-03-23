@@ -74,13 +74,26 @@ class OrderItemWidget extends StatelessWidget {
                   color: Theme.of(context).disabledColor,
                 ),
               )) : Expanded(child: SizedBox()),
+              ((Get.find<SplashController>().getModule(order.moduleType).unit && orderDetails.itemDetails.unitType != null)
+              || (Get.find<SplashController>().configModel.toggleVegNonVeg && Get.find<SplashController>().getModule(order.moduleType).vegNonVeg)) ? Container(
+                padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  color: Theme.of(context).primaryColor,
+                ),
+                child: Text(
+                  Get.find<SplashController>().getModule(order.moduleType).unit ? orderDetails.itemDetails.unitType ?? ''
+                      : orderDetails.itemDetails.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                  style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white),
+                ),
+              ) : SizedBox(),
             ]),
 
           ]),
         ),
       ]),
 
-      _addOnText.isNotEmpty ? Padding(
+      (Get.find<SplashController>().getModule(order.moduleType).addOn && _addOnText.isNotEmpty) ? Padding(
         padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
         child: Row(children: [
           SizedBox(width: 60),

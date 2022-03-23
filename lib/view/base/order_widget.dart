@@ -18,6 +18,8 @@ class OrderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool _parcel = orderModel.orderType == 'parcel';
+
     return Container(
       margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
@@ -29,7 +31,10 @@ class OrderWidget extends StatelessWidget {
       child: Column(children: [
 
         Row(children: [
-          Text('${'order_id'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)),
+          Text(
+            '${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:',
+            style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Text('#${orderModel.id}', style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)),
           Expanded(child: SizedBox()),
@@ -48,11 +53,19 @@ class OrderWidget extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start, children: [
           Image.asset(orderModel.orderStatus == 'picked_up' ? Images.user : Images.house, width: 20, height: 15),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-          Text(
-            orderModel.orderStatus == 'picked_up' ? 'customer_location'.tr :'restaurant_location'.tr,
+          Expanded(child: Text(
+            orderModel.orderStatus == 'picked_up' ? 'customer_location'.tr :'store_location'.tr,
             style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
             maxLines: 1, overflow: TextOverflow.ellipsis,
-          ),
+          )),
+          _parcel ? Container(
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              color: Theme.of(context).primaryColor,
+            ),
+            child: Text('parcel'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white)),
+          ) : SizedBox(),
         ]),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 

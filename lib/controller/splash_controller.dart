@@ -12,6 +12,7 @@ class SplashController extends GetxController implements GetxService {
   bool _firstTimeConnectionCheck = true;
   int _storeCategoryID;
   String _storeType;
+  Map<String, dynamic> _data = Map();
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -23,6 +24,7 @@ class SplashController extends GetxController implements GetxService {
     Response response = await splashRepo.getConfigData();
     bool _isSuccess = false;
     if(response.statusCode == 200) {
+      _data = response.body;
       _configModel = ConfigModel.fromJson(response.body);
       _isSuccess = true;
     }else {
@@ -32,6 +34,8 @@ class SplashController extends GetxController implements GetxService {
     update();
     return _isSuccess;
   }
+
+  Module getModule(String moduleType) => Module.fromJson(_data['module_config'][moduleType]);
 
   Future<bool> initSharedData() {
     return splashRepo.initSharedData();
