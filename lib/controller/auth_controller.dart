@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
+import 'package:sixam_mart_delivery/helper/network_info.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
@@ -14,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:http/http.dart' as http;
 import 'package:geocoding/geocoding.dart' as GeoCoding;
 import 'package:location/location.dart';
 
@@ -27,14 +27,14 @@ class AuthController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool _notification = true;
   ProfileModel _profileModel;
-  XFile _pickedFile;
+  Uint8List _pickedFile;
   Timer _timer;
   Location _location = Location();
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
   ProfileModel get profileModel => _profileModel;
-  XFile get pickedFile => _pickedFile;
+  Uint8List get pickedFile => _pickedFile;
 
   Future<ResponseModel> login(String phone, String password) async {
     _isLoading = true;
@@ -86,17 +86,15 @@ class AuthController extends GetxController implements GetxService {
   Future<bool> updateUserInfo(ProfileModel updateUserModel, String token) async {
     _isLoading = true;
     update();
-    http.StreamedResponse response = await authRepo.updateProfile(updateUserModel, _pickedFile, token);
+    Response response = await authRepo.updateProfile(updateUserModel, _pickedFile, token);
     _isLoading = false;
     bool _isSuccess;
     if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
-      String message = map["message"];
       _profileModel = updateUserModel;
-      showCustomSnackBar(message, isError: false);
+      showCustomSnackBar(response.body['message'], isError: false);
       _isSuccess = true;
     } else {
-      ApiChecker.checkApi(Response(statusCode: response.statusCode, statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      ApiChecker.checkApi(response);
       _isSuccess = false;
     }
     update();
@@ -104,7 +102,10 @@ class AuthController extends GetxController implements GetxService {
   }
 
   void pickImage() async {
-    _pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
+    XFile _picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if(_picked != null) {
+      _pickedFile = await NetworkInfo.compressImage(_picked);
+    }
     update();
   }
 

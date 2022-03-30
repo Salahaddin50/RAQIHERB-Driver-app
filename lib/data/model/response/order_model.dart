@@ -33,6 +33,7 @@ class PaginatedOrderModel {
 
 class OrderModel {
   int id;
+  int itemCampaignId;
   int userId;
   double orderAmount;
   double couponDiscountAmount;
@@ -68,6 +69,7 @@ class OrderModel {
 
   OrderModel(
       {this.id,
+        this.itemCampaignId,
         this.userId,
         this.orderAmount,
         this.couponDiscountAmount,
@@ -104,6 +106,7 @@ class OrderModel {
 
   OrderModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
+    itemCampaignId = json['item_campaign_id'];
     userId = json['user_id'];
     orderAmount = json['order_amount'].toDouble();
     couponDiscountAmount = json['coupon_discount_amount'].toDouble();
@@ -141,6 +144,7 @@ class OrderModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
+    data['item_campaign_id'] = this.itemCampaignId;
     data['user_id'] = this.userId;
     data['order_amount'] = this.orderAmount;
     data['coupon_discount_amount'] = this.couponDiscountAmount;

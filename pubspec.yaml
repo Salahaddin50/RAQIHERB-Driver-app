@@ -39,6 +39,7 @@ dependencies:
   flutter_widget_from_html_core: ^0.8.4
   fwfh_text_style: ^2.7.2
   cached_network_image: ^3.2.0
+  image_compression_flutter: ^1.0.2
 
 dev_dependencies:
   flutter_test:

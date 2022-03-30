@@ -1,7 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
-import 'package:http_parser/http_parser.dart';
 
 import 'package:sixam_mart_delivery/data/model/response/error_response.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -9,8 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:path/path.dart';
-import 'package:flutter/foundation.dart' as Foundation;
 import 'package:http/http.dart' as Http;
 
 class ApiClient extends GetxService {
@@ -72,19 +68,10 @@ class ApiClient extends GetxService {
       _request.headers.addAll(headers ?? _mainHeaders);
       for(MultipartBody multipart in multipartBody) {
         if(multipart.file != null) {
-          if(Foundation.kIsWeb) {
-            Uint8List _list = await multipart.file.readAsBytes();
-            Http.MultipartFile _part = Http.MultipartFile(
-              multipart.key, multipart.file.readAsBytes().asStream(), _list.length,
-              filename: basename(multipart.file.path), contentType: MediaType('image', 'jpg'),
-            );
-            _request.files.add(_part);
-          }else {
-            File _file = File(multipart.file.path);
-            _request.files.add(Http.MultipartFile(
-              multipart.key, _file.readAsBytes().asStream(), _file.lengthSync(), filename: _file.path.split('/').last,
-            ));
-          }
+          _request.files.add(Http.MultipartFile(
+            multipart.key, XFile.fromData(multipart.file).readAsBytes().asStream(), multipart.file.length,
+            filename: '${DateTime.now().toString()}.png',
+          ));
         }
       }
       _request.fields.addAll(body);
@@ -149,7 +136,7 @@ class ApiClient extends GetxService {
 
 class MultipartBody {
   String key;
-  PickedFile file;
+  Uint8List file;
 
   MultipartBody(this.key, this.file);
 }

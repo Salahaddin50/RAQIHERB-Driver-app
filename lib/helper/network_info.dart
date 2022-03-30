@@ -1,4 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:connectivity/connectivity.dart';
+import 'package:flutter/foundation.dart';
+import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,4 +34,21 @@ class NetworkInfo {
       }
     });
   }
+
+  static Future<Uint8List> compressImage(XFile file) async {
+    final ImageFile _input = ImageFile(filePath: file.path, rawBytes: await file.readAsBytes());
+    final Configuration _config = Configuration(
+      outputType: ImageOutputType.webpThenPng,
+      useJpgPngNativeCompressor: false,
+      quality: (_input.sizeInBytes/1048576) < 2 ? 90 : (_input.sizeInBytes/1048576) < 5
+          ? 50 : (_input.sizeInBytes/1048576) < 10 ? 10 : 1,
+    );
+    final ImageFile _output = await compressor.compress(ImageFileConfiguration(input: _input, config: _config));
+    if(kDebugMode) {
+      print('Input size : ${_input.sizeInBytes / 1048576}');
+      print('Output size : ${_output.sizeInBytes / 1048576}');
+    }
+    return _output.rawBytes;
+  }
+
 }

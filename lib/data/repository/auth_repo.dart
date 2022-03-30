@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
-import 'package:path/path.dart';
-import 'package:http_parser/http_parser.dart';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
@@ -11,9 +8,7 @@ import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 class AuthRepo {
   final ApiClient apiClient;
@@ -33,26 +28,13 @@ class AuthRepo {
     return apiClient.postData(AppConstants.RECORD_LOCATION_URI, recordLocationBody.toJson());
   }
 
-  Future<http.StreamedResponse> updateProfile(ProfileModel userInfoModel, XFile data, String token) async {
-    http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse('${AppConstants.BASE_URL}${AppConstants.UPDATE_PROFILE_URI}'));
-    request.headers.addAll(<String,String>{'Authorization': 'Bearer $token'});
-    if(GetPlatform.isMobile && data != null) {
-      File _file = File(data.path);
-      request.files.add(http.MultipartFile('image', _file.readAsBytes().asStream(), _file.lengthSync(), filename: _file.path.split('/').last));
-    }else if(GetPlatform.isWeb && data != null) {
-      Uint8List _list = await data.readAsBytes();
-      var part = http.MultipartFile('image', data.readAsBytes().asStream(), _list.length, filename: basename(data.path),
-          contentType: MediaType('image', 'jpg'));
-      request.files.add(part);
-    }
+  Future<Response> updateProfile(ProfileModel userInfoModel, Uint8List data, String token) async {
     Map<String, String> _fields = Map();
     _fields.addAll(<String, String>{
       '_method': 'put', 'f_name': userInfoModel.fName, 'l_name': userInfoModel.lName,
       'email': userInfoModel.email, 'token': getUserToken()
     });
-    request.fields.addAll(_fields);
-    http.StreamedResponse response = await request.send();
-    return response;
+    return await apiClient.postMultipartData(AppConstants.UPDATE_PROFILE_URI, _fields, [MultipartBody('image', data)]);
   }
 
   Future<Response> changePassword(ProfileModel userInfoModel, String password) async {
