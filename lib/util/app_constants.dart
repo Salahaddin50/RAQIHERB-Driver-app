@@ -3,7 +3,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
-  static const double APP_VERSION = 1.0;
+  static const double APP_VERSION = 1.2;
 
   static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
   static const String CONFIG_URI = '/api/v1/config';
@@ -24,6 +24,9 @@ class AppConstants {
   static const String ACTIVE_STATUS_URI = '/api/v1/delivery-man/update-active-status';
   static const String UPDATE_PROFILE_URI = '/api/v1/delivery-man/update-profile';
   static const String NOTIFICATION_URI = '/api/v1/delivery-man/notifications?token=';
+  static const String ABOUT_US_URI = '/about-us';
+  static const String PRIVACY_POLICY_URI = '/privacy-policy';
+  static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
 
   // Shared Key
   static const String THEME = 'sixam_mart_delivery_theme';

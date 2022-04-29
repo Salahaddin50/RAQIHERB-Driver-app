@@ -36,8 +36,7 @@ dependencies:
   country_code_picker: ^2.0.2
   location: ^4.3.0
   audioplayers: ^0.20.1
-  flutter_widget_from_html_core: ^0.8.4
-  fwfh_text_style: ^2.7.2
+  flutter_html: ^2.2.1
   cached_network_image: ^3.2.0
   image_compression_flutter: ^1.0.2
 

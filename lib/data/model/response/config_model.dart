@@ -18,9 +18,6 @@ class ConfigModel {
   bool orderDeliveryVerification;
   bool cashOnDelivery;
   bool digitalPayment;
-  String termsAndConditions;
-  String privacyPolicy;
-  String aboutUs;
   double perKmShippingCharge;
   double minimumShippingCharge;
   double freeDeliveryOver;
@@ -60,9 +57,6 @@ class ConfigModel {
         this.orderDeliveryVerification,
         this.cashOnDelivery,
         this.digitalPayment,
-        this.termsAndConditions,
-        this.privacyPolicy,
-        this.aboutUs,
         this.perKmShippingCharge,
         this.minimumShippingCharge,
         this.freeDeliveryOver,
@@ -107,9 +101,6 @@ class ConfigModel {
     orderDeliveryVerification = json['order_delivery_verification'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    termsAndConditions = json['terms_and_conditions'];
-    privacyPolicy = json['privacy_policy'];
-    aboutUs = json['about_us'];
     perKmShippingCharge = json['per_km_shipping_charge'].toDouble();
     minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
     freeDeliveryOver = json['free_delivery_over'] != null ? json['free_delivery_over'].toDouble() : null;
@@ -162,9 +153,6 @@ class ConfigModel {
     data['order_delivery_verification'] = this.orderDeliveryVerification;
     data['cash_on_delivery'] = this.cashOnDelivery;
     data['digital_payment'] = this.digitalPayment;
-    data['terms_and_conditions'] = this.termsAndConditions;
-    data['privacy_policy'] = this.privacyPolicy;
-    data['about_us'] = this.aboutUs;
     data['per_km_shipping_charge'] = this.perKmShippingCharge;
     data['minimum_shipping_charge'] = this.minimumShippingCharge;
     data['free_delivery_over'] = this.freeDeliveryOver;

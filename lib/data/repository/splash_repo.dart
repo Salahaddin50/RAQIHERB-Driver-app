@@ -39,4 +39,16 @@ class SplashRepo {
   Future<bool> removeSharedData() {
     return sharedPreferences.clear();
   }
+
+  Future<Response> getHtmlText(bool isPrivacyPolicy) async {
+    return await apiClient.getData(
+      isPrivacyPolicy ? AppConstants.PRIVACY_POLICY_URI : AppConstants.TERMS_AND_CONDITIONS_URI,
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Accept': 'application/json',
+        'moduleId': ''
+      },
+    );
+  }
+
 }
