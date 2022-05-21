@@ -193,5 +193,9 @@
   "sender": "مرسل",
   "receiver": "المتلقي",
   "prescription": "روشتة",
-  "delivery_id": "معرف التسليم"
+  "delivery_id": "معرف التسليم",
+
+  "street_number": "رقم الشارع",
+  "house": "منزل",
+  "floor": "أرضية"
 }

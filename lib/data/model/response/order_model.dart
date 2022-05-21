@@ -201,6 +201,10 @@ class DeliveryAddress {
   String createdAt;
   String updatedAt;
   int zoneId;
+  String streetNumber;
+  String house;
+  String floor;
+
 
   DeliveryAddress(
       {this.id,
@@ -213,7 +217,10 @@ class DeliveryAddress {
         this.contactPersonName,
         this.createdAt,
         this.updatedAt,
-        this.zoneId});
+        this.zoneId,
+        this.streetNumber,
+        this.house,
+        this.floor});
 
   DeliveryAddress.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -227,6 +234,10 @@ class DeliveryAddress {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     zoneId = json['zone_id'];
+    streetNumber = json['road'];
+    house = json['house'];
+    floor = json['floor'];
+
   }
 
   Map<String, dynamic> toJson() {
@@ -242,6 +253,9 @@ class DeliveryAddress {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['zone_id'] = this.zoneId;
+    data['road'] = this.streetNumber;
+    data['house'] = this.house;
+    data['floor'] = this.floor;
     return data;
   }
 }

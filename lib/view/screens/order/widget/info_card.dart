@@ -46,6 +46,7 @@ class InfoCard extends StatelessWidget {
             Text(
               address,
               style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
+              maxLines: 4,
             ),
 
             showButton ? Row(children: [

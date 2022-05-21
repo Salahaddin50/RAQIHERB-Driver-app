@@ -53,11 +53,11 @@ class OrderRequestWidget extends StatelessWidget {
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                _parcel ? orderModel.parcelCategory.name ?? '' : orderModel.storeName, maxLines: 2, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.name ?? '' : '' : orderModel.storeName, maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
               Text(
-                _parcel ? orderModel.parcelCategory.description ?? '' : orderModel.storeAddress, maxLines: 1, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.description ?? '' : '' : orderModel.storeAddress, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
               ),
             ])),
