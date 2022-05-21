@@ -1,3 +1,4 @@
+import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
@@ -10,7 +11,7 @@ class InfoCard extends StatelessWidget {
   final String title;
   final String image;
   final String name;
-  final String address;
+  final DeliveryAddress address;
   final String phone;
   final String latitude;
   final String longitude;
@@ -44,10 +45,25 @@ class InfoCard extends StatelessWidget {
             SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
             Text(
-              address,
-              style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
-              maxLines: 4,
+              address.address ,
+              style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor), maxLines: 2, overflow: TextOverflow.ellipsis,
             ),
+            SizedBox(height: 5),
+
+            Wrap(children: [
+              (address.streetNumber != null && address.streetNumber.isNotEmpty) ? Text('street_number'.tr+ ': ' + address.streetNumber  + ', ',
+                style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).disabledColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+              ) : SizedBox(),
+
+              (address.house != null && address.house.isNotEmpty) ? Text('house'.tr +': ' + address.house  + ', ',
+                style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).disabledColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+              ) : SizedBox(),
+
+              (address.floor != null && address.floor.isNotEmpty) ? Text('floor'.tr+': ' + address.floor ,
+                style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).disabledColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+              ) : SizedBox(),
+
+            ]),
 
             showButton ? Row(children: [
 

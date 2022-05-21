@@ -97,11 +97,7 @@ class OrderDetailsScreen extends StatelessWidget {
 
                 InfoCard(
                   title: _parcel ? 'sender_details'.tr : 'store_details'.tr,
-                  address: _parcel ? orderModel.deliveryAddress.address + '. ' +'\n' + 'street_number'.tr+ ': '
-                      + orderModel.deliveryAddress.streetNumber+', ' + 'house'.tr +': ' +orderModel.deliveryAddress.house +', '
-                      + 'floor'.tr+': ' +orderModel.deliveryAddress.floor
-                      : orderModel.storeAddress,
-
+                  address: _parcel ? orderModel.deliveryAddress : DeliveryAddress(address: orderModel.storeAddress),
                   image: _parcel ? '' : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
                   name: _parcel ? orderModel.deliveryAddress.contactPersonName : orderModel.storeName,
                   phone: _parcel ? orderModel.deliveryAddress.contactPersonNumber : orderModel.storePhone,
@@ -113,14 +109,7 @@ class OrderDetailsScreen extends StatelessWidget {
 
                 InfoCard(
                   title: _parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
-                  address: _parcel ? orderModel.receiverDetails.address + '. ' +'\n' + 'street_number'.tr+ ': '
-                      + orderModel.receiverDetails.streetNumber+', ' + 'house'.tr +': ' +orderModel.receiverDetails.house +', '
-                      + 'floor'.tr+': ' +orderModel.receiverDetails.floor
-
-                      : orderModel.deliveryAddress.address + '. ' +'\n' + 'street_number'.tr+ ': '
-                      + orderModel.deliveryAddress.streetNumber+', ' + 'house'.tr +': ' +orderModel.deliveryAddress.house +', '
-                      + 'floor'.tr+': ' +orderModel.deliveryAddress.floor ,
-
+                  address: _parcel ? orderModel.receiverDetails : orderModel.deliveryAddress,
                   image: _parcel ? '' : '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${orderModel.customer.image}',
                   name: _parcel ? orderModel.receiverDetails.contactPersonName : orderModel.deliveryAddress.contactPersonName,
                   phone: _parcel ? orderModel.receiverDetails.contactPersonNumber : orderModel.deliveryAddress.contactPersonNumber,
