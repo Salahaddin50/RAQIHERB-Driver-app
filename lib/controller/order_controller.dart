@@ -1,3 +1,4 @@
+import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
@@ -6,6 +7,7 @@ import 'package:sixam_mart_delivery/data/model/response/ignore_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
@@ -54,7 +56,7 @@ class OrderController extends GetxController implements GetxService {
       response.body.forEach((order) => _allOrderList.add(OrderModel.fromJson(order)));
       _deliveredOrderList = [];
       _allOrderList.forEach((order) {
-        if(order.orderStatus == 'delivered'){
+        if(order.orderStatus == AppConstants.DELIVERED){
           _deliveredOrderList.add(order);
         }
       });
@@ -146,7 +148,7 @@ class OrderController extends GetxController implements GetxService {
     update();
     UpdateStatusBody _updateStatusBody = UpdateStatusBody(
       orderId: _currentOrderList[index].id, status: status,
-      otp: status == 'delivered' ? _otp : null,
+      otp: status == AppConstants.DELIVERED ? _otp : null,
     );
     Response response = await orderRepo.updateOrderStatus(_updateStatusBody);
     Get.back();
@@ -155,6 +157,8 @@ class OrderController extends GetxController implements GetxService {
       if(back) {
         Get.back();
       }
+      Get.find<AuthController>().getProfile();
+      getCurrentOrders();
       _currentOrderList[index].orderStatus = status;
       showCustomSnackBar(response.body['message'], isError: false);
       _isSuccess = true;

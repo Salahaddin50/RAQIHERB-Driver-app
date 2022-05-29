@@ -3,9 +3,9 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
-  static const double APP_VERSION = 1.2;
+  static const double APP_VERSION = 1.4;
 
-  static const String BASE_URL = 'https://6ammart.6am.one/dev';
+  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/delivery-man/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/delivery-man/verify-token';
@@ -43,6 +43,18 @@ class AppConstants {
   static const String TOPIC = 'all_zone_delivery_man';
   static const String ZONE_TOPIC = 'zone_topic';
   static const String LOCALIZATION_KEY = 'X-localization';
+
+  // Status
+  static const String PENDING = 'pending';
+  static const String CONFIRMED = 'confirmed';
+  static const String ACCEPTED = 'accepted';
+  static const String PROCESSING = 'processing';
+  static const String HANDOVER = 'handover';
+  static const String PICKED_UP = 'picked_up';
+  static const String DELIVERED = 'delivered';
+  static const String CANCELED = 'canceled';
+  static const String FAILED = 'failed';
+  static const String REFUNDED = 'refunded';
 
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),

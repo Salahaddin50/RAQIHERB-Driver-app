@@ -15,11 +15,11 @@ dependencies:
   cupertino_icons: ^1.0.2
   get: ^4.6.1
   shared_preferences: ^2.0.6
-  connectivity: ^3.0.6
+  connectivity_plus: ^2.3.0
   firebase_core: ^1.2.1
   firebase_messaging: ^11.2.4
-  flutter_local_notifications: ^9.2.0
-  path_provider: ^2.0.2
+  flutter_local_notifications: ^9.5.3+1
+  path_provider: ^2.0.10
   url_strategy: ^0.2.0
   pin_code_fields: ^7.2.0
   http: ^0.13.3
@@ -34,11 +34,13 @@ dependencies:
   disable_battery_optimization: ^1.1.0+1
   phone_number: ^0.12.0+1
   country_code_picker: ^2.0.2
-  location: ^4.3.0
+  location: ^4.4.0
   audioplayers: ^0.20.1
   flutter_html: ^2.2.1
   cached_network_image: ^3.2.0
   image_compression_flutter: ^1.0.2
+  win32: ^2.6.1
+  modal_bottom_sheet: ^2.0.1
 
 dev_dependencies:
   flutter_test:

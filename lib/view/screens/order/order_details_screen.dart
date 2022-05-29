@@ -3,6 +3,7 @@ import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -28,6 +29,13 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool _parcel = orderModel.orderType == 'parcel';
+    bool _processing = orderModel.orderType == AppConstants.PROCESSING;
+    bool _accepted = orderModel.orderType == AppConstants.ACCEPTED;
+    bool _confirmed = orderModel.orderType == AppConstants.CONFIRMED;
+    bool _handover = orderModel.orderType == AppConstants.HANDOVER;
+    bool _pickedUp = orderModel.orderType == AppConstants.PICKED_UP;
+    bool _cod = orderModel.paymentMethod == 'cash_on_delivery';
+    
     bool _cancelPermission = Get.find<SplashController>().configModel.canceledByDeliveryman;
     bool _selfDelivery = Get.find<AuthController>().profileModel.type != 'zone_wise';
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -40,13 +48,10 @@ class OrderDetailsScreen extends StatelessWidget {
     });
     Get.find<OrderController>().getOrderDetails(orderModel.id, _parcel);
     bool _restConfModel = Get.find<SplashController>().configModel.orderConfirmationModel != 'deliveryman';
-    bool _showBottomView = (orderModel.orderType == 'parcel' && orderModel.orderStatus == 'accepted')
-        || orderModel.orderStatus == 'accepted' || orderModel.orderStatus == 'confirmed'
-        || orderModel.orderStatus == 'processing' || orderModel.orderStatus == 'handover'
-        || orderModel.orderStatus == 'picked_up' || isRunningOrder;
-    bool _showSlider = (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
-        || orderModel.orderStatus == 'handover' || orderModel.orderStatus == 'picked_up'
-        || (orderModel.orderType == 'parcel' && orderModel.orderStatus == 'accepted');
+    bool _showBottomView = (_parcel && _accepted) || _accepted || _confirmed || _processing || _handover 
+        || _pickedUp || isRunningOrder;
+    bool _showSlider = (_cod && _accepted && !_restConfModel && !_selfDelivery) || _handover || _pickedUp
+        || (_parcel && _accepted);
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
@@ -87,7 +92,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(5)),
                     child: Text(
-                      orderModel.paymentMethod == 'cash_on_delivery' ? 'cod'.tr : 'digitally_paid'.tr,
+                      _cod ? 'cod'.tr : 'digitally_paid'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).cardColor),
                     ),
                   ),
@@ -193,8 +198,8 @@ class OrderDetailsScreen extends StatelessWidget {
               ]),
             )),
 
-            _showBottomView ? ((orderModel.orderStatus == 'accepted' && !_parcel && (orderModel.paymentMethod != 'cash_on_delivery' || _restConfModel || _selfDelivery))
-             || orderModel.orderStatus == 'processing' || orderModel.orderStatus == 'confirmed') ? Container(
+            _showBottomView ? ((_accepted && !_parcel && (!_cod || _restConfModel || _selfDelivery))
+             || _processing || _confirmed) ? Container(
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
@@ -203,23 +208,18 @@ class OrderDetailsScreen extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                orderModel.orderStatus == 'processing' ? 'order_is_preparing'.tr : 'order_waiting_for_process'.tr,
+                _processing ? 'order_is_preparing'.tr : 'order_waiting_for_process'.tr,
                 style: robotoMedium,
               ),
-            ) : _showSlider ? ((orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted'
-            && !_restConfModel && _cancelPermission && !_selfDelivery)
-            || (_parcel && orderModel.orderStatus == 'accepted' && _cancelPermission)) ? Row(children: [
+            ) : _showSlider ? ((_cod && _accepted && !_restConfModel && _cancelPermission && !_selfDelivery)
+            || (_parcel && _accepted && _cancelPermission)) ? Row(children: [
+
               Expanded(child: TextButton(
                 onPressed: () => Get.dialog(ConfirmationDialog(
                   icon: Images.warning, title: 'are_you_sure_to_cancel'.tr,
                   description: _parcel ? 'you_want_to_cancel_this_delivery'.tr : 'you_want_to_cancel_this_order'.tr,
                   onYesPressed: () {
-                    orderController.updateOrderStatus(orderIndex, 'canceled', back: true).then((success) {
-                      if(success) {
-                        Get.find<AuthController>().getProfile();
-                        Get.find<OrderController>().getCurrentOrders();
-                      }
-                    });
+                    orderController.updateOrderStatus(orderIndex, AppConstants.CANCELED, back: true);
                   },
                 ), barrierDismissible: false),
                 style: TextButton.styleFrom(
@@ -242,66 +242,55 @@ class OrderDetailsScreen extends StatelessWidget {
                     icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                     description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
-                      orderController.updateOrderStatus(orderIndex, _parcel ? 'handover' : 'confirmed', back: true).then((success) {
-                        if(success) {
-                          Get.find<AuthController>().getProfile();
-                          Get.find<OrderController>().getCurrentOrders();
-                        }
-                      });
+                      orderController.updateOrderStatus(
+                        orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                      );
                     },
                   ), barrierDismissible: false);
                 },
               )),
+
             ]) : SliderButton(
               action: () {
-                if((orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
-                || (_parcel && orderModel.orderStatus == 'accepted')) {
+
+                if((_cod && _accepted && !_restConfModel && !_selfDelivery) || (_parcel && _accepted)) {
                   Get.dialog(ConfirmationDialog(
                     icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                     description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
-                      orderController.updateOrderStatus(orderIndex, _parcel ? 'handover' : 'confirmed', back: true).then((success) {
-                        if(success) {
-                          Get.find<AuthController>().getProfile();
-                          Get.find<OrderController>().getCurrentOrders();
-                        }
-                      });
+                      orderController.updateOrderStatus(
+                        orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                      );
                     },
                   ), barrierDismissible: false);
-                }else if(orderModel.orderStatus == 'picked_up') {
-                  if(Get.find<SplashController>().configModel.orderDeliveryVerification
-                      || orderModel.paymentMethod == 'cash_on_delivery') {
+                }
+
+                else if(_pickedUp) {
+                  if(Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) {
                     Get.bottomSheet(VerifyDeliverySheet(
                       orderIndex: orderIndex, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
-                      orderAmount: orderModel.orderAmount, cod: orderModel.paymentMethod == 'cash_on_delivery',
+                      orderAmount: orderModel.orderAmount, cod: _cod,
                     ), isScrollControlled: true);
                   }else {
-                    Get.find<OrderController>().updateOrderStatus(orderIndex, 'delivered').then((success) {
-                      if(success) {
-                        Get.find<AuthController>().getProfile();
-                        Get.find<OrderController>().getCurrentOrders();
-                      }
-                    });
+                    Get.find<OrderController>().updateOrderStatus(orderIndex, AppConstants.DELIVERED);
                   }
-                }else if(orderModel.orderStatus == 'handover') {
+                }
+
+                else if(_handover) {
                   if(Get.find<AuthController>().profileModel.active == 1) {
-                    Get.find<OrderController>().updateOrderStatus(orderIndex, 'picked_up').then((success) {
-                      if(success) {
-                        Get.find<AuthController>().getProfile();
-                        Get.find<OrderController>().getCurrentOrders();
-                      }
-                    });
+                    Get.find<OrderController>().updateOrderStatus(orderIndex, AppConstants.PICKED_UP);
                   }else {
                     showCustomSnackBar('make_yourself_online_first'.tr);
                   }
                 }
+
               },
               label: Text(
-                (_parcel && orderModel.orderStatus == 'accepted') ? 'swipe_to_confirm_delivery'.tr
-                    : (orderModel.paymentMethod == 'cash_on_delivery' && orderModel.orderStatus == 'accepted' && !_restConfModel && !_selfDelivery)
-                    ? 'swipe_to_confirm_order'.tr : orderModel.orderStatus == 'picked_up' ? _parcel ? 'swipe_to_deliver_parcel'.tr
-                    : 'swipe_to_deliver_order'.tr : orderModel.orderStatus == 'handover' ? _parcel
-                    ? 'swipe_to_pick_up_parcel'.tr : 'swipe_to_pick_up_order'.tr : '',
+                (_parcel && _accepted) ? 'swipe_to_confirm_delivery'.tr
+                    : (_cod && _accepted && !_restConfModel && !_selfDelivery) ? 'swipe_to_confirm_order'.tr
+                    : _pickedUp ? _parcel ? 'swipe_to_deliver_parcel'.tr
+                    : 'swipe_to_deliver_order'.tr : _handover ? _parcel ? 'swipe_to_pick_up_parcel'.tr
+                    : 'swipe_to_pick_up_order'.tr : '',
                 style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE, color: Theme.of(context).primaryColor),
               ),
               dismissThresholds: 0.5, dismissible: false, shimmer: true,
