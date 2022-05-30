@@ -29,11 +29,11 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool _parcel = orderModel.orderType == 'parcel';
-    bool _processing = orderModel.orderType == AppConstants.PROCESSING;
-    bool _accepted = orderModel.orderType == AppConstants.ACCEPTED;
-    bool _confirmed = orderModel.orderType == AppConstants.CONFIRMED;
-    bool _handover = orderModel.orderType == AppConstants.HANDOVER;
-    bool _pickedUp = orderModel.orderType == AppConstants.PICKED_UP;
+    bool _processing = orderModel.orderStatus == AppConstants.PROCESSING;
+    bool _accepted = orderModel.orderStatus == AppConstants.ACCEPTED;
+    bool _confirmed = orderModel.orderStatus == AppConstants.CONFIRMED;
+    bool _handover = orderModel.orderStatus == AppConstants.HANDOVER;
+    bool _pickedUp = orderModel.orderStatus == AppConstants.PICKED_UP;
     bool _cod = orderModel.paymentMethod == 'cash_on_delivery';
     
     bool _cancelPermission = Get.find<SplashController>().configModel.canceledByDeliveryman;
