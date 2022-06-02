@@ -5,7 +5,7 @@ import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class InfoCard extends StatelessWidget {
   final String title;
@@ -69,8 +69,8 @@ class InfoCard extends StatelessWidget {
 
               TextButton.icon(
                 onPressed: () async {
-                  if(await canLaunch('tel:$phone')) {
-                    launch('tel:$phone');
+                  if(await canLaunchUrlString('tel:$phone')) {
+                    launchUrlString('tel:$phone', mode: LaunchMode.externalApplication);
                   }else {
                     showCustomSnackBar('invalid_phone_number_found');
                   }
@@ -85,8 +85,8 @@ class InfoCard extends StatelessWidget {
               TextButton.icon(
                 onPressed: () async {
                   String url ='https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&mode=d';
-                  if (await canLaunch(url)) {
-                    await launch(url);
+                  if (await canLaunchUrlString(url)) {
+                    await launchUrlString(url, mode: LaunchMode.externalApplication);
                   } else {
                     throw '${'could_not_launch'.tr} $url';
                   }

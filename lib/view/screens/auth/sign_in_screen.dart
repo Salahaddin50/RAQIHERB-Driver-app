@@ -14,7 +14,7 @@ import 'package:sixam_mart_delivery/view/screens/auth/widget/code_picker_widget.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class SignInScreen extends StatelessWidget {
   final FocusNode _phoneFocus = FocusNode();
@@ -134,8 +134,8 @@ class SignInScreen extends StatelessWidget {
                         minimumSize: Size(1, 40),
                       ),
                       onPressed: () async {
-                        if(await canLaunch('${AppConstants.BASE_URL}/deliveryman/apply')) {
-                          launch('${AppConstants.BASE_URL}/deliveryman/apply');
+                        if(await canLaunchUrlString('${AppConstants.BASE_URL}/deliveryman/apply')) {
+                          launchUrlString('${AppConstants.BASE_URL}/deliveryman/apply', mode: LaunchMode.externalApplication);
                         }
                       },
                       child: RichText(text: TextSpan(children: [

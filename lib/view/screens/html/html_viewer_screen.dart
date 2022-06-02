@@ -3,8 +3,8 @@ import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 
 class HtmlViewerScreen extends StatefulWidget {
@@ -44,7 +44,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   url = 'https://' + url;
                 }
                 print('Redirect to url: $url');
-                launch(url);
+                launchUrlString(url, mode: LaunchMode.externalApplication);
               },
             ),
           ) : Center(child: CircularProgressIndicator()),
