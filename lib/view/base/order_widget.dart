@@ -8,7 +8,7 @@ import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderWidget extends StatelessWidget {
   final OrderModel orderModel;
@@ -107,8 +107,8 @@ class OrderWidget extends StatelessWidget {
                 _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat}'
                     ',${orderModel.storeLng}&mode=d';
               }
-              if (await canLaunch(_url)) {
-                await launch(_url);
+              if (await canLaunchUrlString(_url)) {
+                await launchUrlString(_url, mode: LaunchMode.externalApplication);
               } else {
                 showCustomSnackBar('${'could_not_launch'.tr} $_url');
               }

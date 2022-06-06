@@ -28,7 +28,7 @@ dependencies:
   geolocator: ^8.0.1
   geocoding: ^2.0.0
   google_maps_flutter: ^2.0.6
-  url_launcher: ^6.0.9
+  url_launcher: ^6.1.2
   vibration: 1.7.4-nullsafety.0
   image_picker: ^0.8.0+4
   disable_battery_optimization: ^1.1.0+1
