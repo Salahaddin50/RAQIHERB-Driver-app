@@ -115,7 +115,7 @@ class OrderDetailsScreen extends StatelessWidget {
                 InfoCard(
                   title: _parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
                   address: _parcel ? orderModel.receiverDetails : orderModel.deliveryAddress,
-                  image: _parcel ? '' : '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${orderModel.customer.image}',
+                  image: _parcel ? '' : orderModel.customer != null ? '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${orderModel.customer.image}' : '',
                   name: _parcel ? orderModel.receiverDetails.contactPersonName : orderModel.deliveryAddress.contactPersonName,
                   phone: _parcel ? orderModel.receiverDetails.contactPersonNumber : orderModel.deliveryAddress.contactPersonNumber,
                   latitude: _parcel ? orderModel.receiverDetails.latitude : orderModel.deliveryAddress.latitude,

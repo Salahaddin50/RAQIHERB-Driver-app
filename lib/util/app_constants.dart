@@ -5,7 +5,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
   static const double APP_VERSION = 1.4;
 
-  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
+  static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/delivery-man/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/delivery-man/verify-token';
@@ -27,6 +27,7 @@ class AppConstants {
   static const String ABOUT_US_URI = '/about-us';
   static const String PRIVACY_POLICY_URI = '/privacy-policy';
   static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
+  static const String DRIVER_REMOVE = '/api/v1/delivery-man/remove-account?token=';
 
   // Shared Key
   static const String THEME = 'sixam_mart_delivery_theme';

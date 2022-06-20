@@ -34,7 +34,7 @@ class InfoCard extends StatelessWidget {
         Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor)),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        (name != null && name.isNotEmpty) ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           ClipOval(child: CustomImage(image: image, height: 40, width: 40, fit: BoxFit.cover)),
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
@@ -102,7 +102,8 @@ class InfoCard extends StatelessWidget {
 
           ])),
 
-        ]),
+        ]) : Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          child: Text('no_store_data_found'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)))),
 
       ]),
     );

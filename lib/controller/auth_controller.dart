@@ -7,6 +7,7 @@ import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/helper/network_info.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
@@ -323,6 +324,22 @@ class AuthController extends GetxController implements GetxService {
       }), barrierDismissible: false);
     }else {
       callback();
+    }
+  }
+
+  Future removeDriver() async {
+    _isLoading = true;
+    update();
+    Response response = await authRepo.deleteDriver();
+    _isLoading = false;
+    if (response.statusCode == 200) {
+      showCustomSnackBar('your_account_remove_successfully'.tr, isError: false);
+      Get.find<AuthController>().clearSharedData();
+      Get.find<AuthController>().stopLocationRecord();
+      Get.offAllNamed(RouteHelper.getSignInRoute());
+    }else{
+      Get.back();
+      ApiChecker.checkApi(response);
     }
   }
 

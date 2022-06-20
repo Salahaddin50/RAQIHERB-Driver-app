@@ -44,7 +44,7 @@ class HistoryOrderWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
               child: CustomImage(
                 image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}'
-                    : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+                    : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo ?? ''}',
                 height: _parcel ? 45 : 70, width: _parcel ? 45 : 70, fit: BoxFit.cover,
               ),
             ),
@@ -78,7 +78,7 @@ class HistoryOrderWidget extends StatelessWidget {
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               Text(
-                _parcel ? orderModel.parcelCategory.name : orderModel.storeName,
+                _parcel ? orderModel.parcelCategory.name : orderModel.storeName ?? 'no_store_data_found'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),

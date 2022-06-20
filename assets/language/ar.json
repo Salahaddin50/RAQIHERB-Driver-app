@@ -197,5 +197,12 @@
 
   "street_number": "رقم الشارع",
   "house": "منزل",
-  "floor": "أرضية"
+  "floor": "أرضية",
+
+  "your_account_remove_successfully": "تمت إزالة حسابك بنجاح",
+  "there_is_a_problem_on_removing_your_account": "هناك مشكلة في إزالة حسابك",
+  "remove_account": "إزالة الحساب",
+  "are_you_sure_to_delete_account": "هل أنت متأكد من حذف حسابك?",
+  "it_will_remove_your_all_information": "سوف يزيل كل المعلومات الخاصة بك.",
+  "no_store_data_found": "لم يتم العثور على بيانات مطعم"
 }

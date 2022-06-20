@@ -103,6 +103,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
+              ProfileButton(
+                icon: Icons.delete, title: 'delete_account'.tr,
+                onTap: () {
+                  Get.dialog(ConfirmationDialog(icon: Images.warning, title: 'are_you_sure_to_delete_account'.tr,
+                      description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
+                      onYesPressed: () => authController.removeDriver()),
+                      useSafeArea: false);
+                },
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
               ProfileButton(icon: Icons.logout, title: 'logout'.tr, onTap: () {
                 Get.back();
                 Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
