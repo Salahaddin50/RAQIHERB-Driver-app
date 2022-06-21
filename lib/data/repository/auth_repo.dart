@@ -164,4 +164,8 @@ class AuthRepo {
     await sharedPreferences.remove(AppConstants.USER_COUNTRY_CODE);
     return await sharedPreferences.remove(AppConstants.USER_NUMBER);
   }
+
+  Future<Response> deleteDriver() async {
+    return await apiClient.deleteData(AppConstants.DRIVER_REMOVE + getUserToken());
+  }
 }

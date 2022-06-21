@@ -73,7 +73,7 @@ class OrderWidget extends StatelessWidget {
           Icon(Icons.location_on, size: 20),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Expanded(child: Text(
-            orderModel.deliveryAddress.address.toString(),
+            orderModel.orderStatus == 'picked_up' ? orderModel.deliveryAddress.address.toString() : orderModel.storeAddress ?? '',
             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.FONT_SIZE_SMALL),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           )),
@@ -104,8 +104,8 @@ class OrderWidget extends StatelessWidget {
                 _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress.latitude}'
                     ',${orderModel.deliveryAddress.longitude}&mode=d';
               }else {
-                _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat}'
-                    ',${orderModel.storeLng}&mode=d';
+                _url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat ?? '0'}'
+                    ',${orderModel.storeLng ?? '0'}&mode=d';
               }
               if (await canLaunchUrlString(_url)) {
                 await launchUrlString(_url, mode: LaunchMode.externalApplication);

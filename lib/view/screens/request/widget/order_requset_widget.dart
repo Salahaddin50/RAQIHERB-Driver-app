@@ -46,18 +46,19 @@ class OrderRequestWidget extends StatelessWidget {
               ) : null,
               child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), child: CustomImage(
                 image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory != null
-                    ? orderModel.parcelCategory.image : ''}' : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
+                    ? orderModel.parcelCategory.image : ''}' : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo ?? ''}',
                 height: _parcel ? 30 : 45, width: _parcel ? 30 : 45, fit: BoxFit.cover,
               )),
             ),
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.name ?? '' : '' : orderModel.storeName, maxLines: 2, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.name ?? ''
+                    : '' : orderModel.storeName ?? 'no_store_data_found'.tr, maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
               Text(
-                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.description ?? '' : '' : orderModel.storeAddress, maxLines: 1, overflow: TextOverflow.ellipsis,
+                _parcel ? orderModel.parcelCategory != null ? orderModel.parcelCategory.description ?? '' : '' : orderModel.storeAddress ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
               ),
             ])),
