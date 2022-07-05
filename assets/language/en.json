@@ -204,5 +204,6 @@
   "delete_account": "Delete Account",
   "are_you_sure_to_delete_account": "Are you sure to delete your account?",
   "it_will_remove_your_all_information": "It will remove your all information.",
-  "no_store_data_found": "No store data found"
+  "no_store_data_found": "No store data found",
+  "wallet": "Wallet"
 }

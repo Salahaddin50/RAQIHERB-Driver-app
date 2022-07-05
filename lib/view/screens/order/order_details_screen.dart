@@ -35,7 +35,8 @@ class OrderDetailsScreen extends StatelessWidget {
     bool _handover = orderModel.orderStatus == AppConstants.HANDOVER;
     bool _pickedUp = orderModel.orderStatus == AppConstants.PICKED_UP;
     bool _cod = orderModel.paymentMethod == 'cash_on_delivery';
-    
+    bool _wallet = orderModel.paymentMethod == 'wallet';
+
     bool _cancelPermission = Get.find<SplashController>().configModel.canceledByDeliveryman;
     bool _selfDelivery = Get.find<AuthController>().profileModel.type != 'zone_wise';
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -92,7 +93,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(5)),
                     child: Text(
-                      _cod ? 'cod'.tr : 'digitally_paid'.tr,
+                      _cod ? 'cod'.tr : _wallet ? 'wallet'.tr : 'digitally_paid'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).cardColor),
                     ),
                   ),
