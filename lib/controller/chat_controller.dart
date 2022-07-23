@@ -68,11 +68,9 @@ class ChatController extends GetxController implements GetxService{
     update();
 
     List<MultipartBody> _myImages = [];
-    file.forEach((image) {
-      File f = File(image.path);
-      Uint8List byte = f.readAsBytesSync();
-      _myImages.add(MultipartBody('images[]', byte));
-    });
+    for(XFile image in file) {
+      _myImages.add(MultipartBody('images[]', await image.readAsBytes()));
+    }
     Response response = await chatRepo.sendMessage(message: message, orderId: orderId, file: _myImages, userId: userId);
     if (response.statusCode == 200) {
       _imageFile = [];
