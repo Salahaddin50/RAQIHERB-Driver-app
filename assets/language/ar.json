@@ -205,5 +205,8 @@
   "are_you_sure_to_delete_account": "هل أنت متأكد من حذف حسابك?",
   "it_will_remove_your_all_information": "سوف يزيل كل المعلومات الخاصة بك.",
   "no_store_data_found": "لم يتم العثور على بيانات مطعم",
-  "wallet": "محفظة"
+  "wallet": "محفظة",
+
+  "write_some_thing": "أكتب شيئا",
+  "message": "بعث رسالة"
 }

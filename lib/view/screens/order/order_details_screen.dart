@@ -3,6 +3,7 @@ import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -109,7 +110,8 @@ class OrderDetailsScreen extends StatelessWidget {
                   phone: _parcel ? orderModel.deliveryAddress.contactPersonNumber : orderModel.storePhone,
                   latitude: _parcel ? orderModel.deliveryAddress.latitude : orderModel.storeLat,
                   longitude: _parcel ? orderModel.deliveryAddress.longitude : orderModel.storeLng,
-                  showButton: orderModel.orderStatus != 'delivered',
+                  showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? true : false,
+                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(orderModel: orderModel)),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -121,7 +123,8 @@ class OrderDetailsScreen extends StatelessWidget {
                   phone: _parcel ? orderModel.receiverDetails.contactPersonNumber : orderModel.deliveryAddress.contactPersonNumber,
                   latitude: _parcel ? orderModel.receiverDetails.latitude : orderModel.deliveryAddress.latitude,
                   longitude: _parcel ? orderModel.receiverDetails.longitude : orderModel.deliveryAddress.longitude,
-                  showButton: orderModel.orderStatus != 'delivered',
+                  showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? false : true,
+                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(orderModel: orderModel)),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 

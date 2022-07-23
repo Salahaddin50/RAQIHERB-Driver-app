@@ -16,8 +16,10 @@ class InfoCard extends StatelessWidget {
   final String latitude;
   final String longitude;
   final bool showButton;
+  final bool isStore;
+  final Function messageOnTap;
   InfoCard({@required this.title, @required this.image, @required this.name, @required this.address, @required this.phone,
-    @required this.latitude, @required this.longitude, @required this.showButton});
+    @required this.latitude, @required this.longitude, @required this.showButton, this.messageOnTap, this.isStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +83,15 @@ class InfoCard extends StatelessWidget {
                   style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
                 ),
               ),
+
+              isStore ? TextButton.icon(
+                onPressed: messageOnTap,
+                icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
+                label: Text(
+                  'message'.tr,
+                  style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
+                ),
+              ) : SizedBox(),
 
               TextButton.icon(
                 onPressed: () async {

@@ -25,4 +25,6 @@ class Images {
   static const String location_permission = 'assets/image/location_permission.png';
   static const String update = 'assets/image/update.png';
   static const String maintenance = 'assets/image/maintenance.png';
+  static const String image = 'assets/image/image.png';
+  static const String send = 'assets/image/send.png';
 }

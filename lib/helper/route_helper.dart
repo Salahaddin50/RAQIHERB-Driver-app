@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/forget_pass_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/new_pass_screen.dart';
@@ -30,6 +33,7 @@ class RouteHelper {
   static const String privacy = '/privacy-policy';
   static const String language = '/language';
   static const String update = '/update';
+  static const String chatScreen = '/chat-screen';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute() => '$splash';
@@ -46,6 +50,10 @@ class RouteHelper {
   static String getPrivacyRoute() => '$privacy';
   static String getLanguageRoute() => '$language';
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
+  static String getChatRoute({OrderModel orderModel}) {
+    String _orderModel = base64Encode(utf8.encode(jsonEncode(orderModel)));
+    return '$chatScreen?order=$_orderModel';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
@@ -73,5 +81,9 @@ class RouteHelper {
     GetPage(name: privacy, page: () => HtmlViewerScreen(isPrivacyPolicy: true)),
     GetPage(name: language, page: () => ChooseLanguageScreen()),
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),
+    GetPage(name: chatScreen, page: () {
+      final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
+      return ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null);
+    }),
   ];
 }

@@ -65,4 +65,8 @@ class DateConverter {
     return Get.find<SplashController>().configModel.timeformat == '24' ? 'HH:mm' : 'hh:mm a';
   }
 
+  static String localDateToIsoStringAMPM(DateTime dateTime) {
+    return DateFormat('${_timeFormatter()} | d-MMM-yyyy ').format(dateTime.toLocal());
+  }
+
 }
