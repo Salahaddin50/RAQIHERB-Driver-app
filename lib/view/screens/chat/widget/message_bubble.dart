@@ -59,7 +59,7 @@ class _MessageBubbleState extends State<MessageBubble> {
           ClipRRect(
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${_baseUrl.customerImageUrl}/${_receiverImage ?? ''}',
+              image: _receiverImage,
             ),
             borderRadius: BorderRadius.circular(20.0),
           ),
@@ -175,7 +175,7 @@ class _MessageBubbleState extends State<MessageBubble> {
                       itemBuilder: (BuildContext context, index){
                         return  widget.messages.image.length > 0 ?
                         InkWell(
-                          onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialog(imageUrl: widget.messages.image[index])),
+                          onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialog(imageUrl: '${_baseUrl.chatImageUrl}/${widget.messages.image[index] ?? ''}')),
                           child: Padding(
                             padding: EdgeInsets.only(
                               left: Dimensions.PADDING_SIZE_SMALL , right:  0,
