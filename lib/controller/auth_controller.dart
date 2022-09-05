@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:typed_data';
-
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
-import 'package:sixam_mart_delivery/helper/network_info.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
@@ -28,14 +25,14 @@ class AuthController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool _notification = true;
   ProfileModel _profileModel;
-  Uint8List _pickedFile;
+  XFile _pickedFile;
   Timer _timer;
   Location _location = Location();
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
   ProfileModel get profileModel => _profileModel;
-  Uint8List get pickedFile => _pickedFile;
+  XFile get pickedFile => _pickedFile;
 
   Future<ResponseModel> login(String phone, String password) async {
     _isLoading = true;
@@ -103,10 +100,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   void pickImage() async {
-    XFile _picked = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if(_picked != null) {
-      _pickedFile = await NetworkInfo.compressImage(_picked);
-    }
+    _pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     update();
   }
 

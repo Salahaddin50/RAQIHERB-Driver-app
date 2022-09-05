@@ -16,4 +16,6 @@ class Dimensions {
   static const double RADIUS_DEFAULT = 10.0;
   static const double RADIUS_LARGE = 15.0;
   static const double RADIUS_EXTRA_LARGE = 20.0;
+
+  static const int MESSAGE_INPUT_LENGTH = 250;
 }

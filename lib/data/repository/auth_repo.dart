@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:typed_data';
+import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
@@ -28,7 +28,7 @@ class AuthRepo {
     return apiClient.postData(AppConstants.RECORD_LOCATION_URI, recordLocationBody.toJson());
   }
 
-  Future<Response> updateProfile(ProfileModel userInfoModel, Uint8List data, String token) async {
+  Future<Response> updateProfile(ProfileModel userInfoModel, XFile data, String token) async {
     Map<String, String> _fields = Map();
     _fields.addAll(<String, String>{
       '_method': 'put', 'f_name': userInfoModel.fName, 'l_name': userInfoModel.lName,

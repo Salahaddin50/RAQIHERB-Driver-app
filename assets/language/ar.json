@@ -208,5 +208,7 @@
   "wallet": "محفظة",
 
   "write_some_thing": "أكتب شيئا",
-  "message": "بعث رسالة"
+  "message": "بعث رسالة",
+  "conversation_list": "قائمة المحادثة",
+  "write_somethings": "اكتب شيئا"
 }

@@ -19,7 +19,7 @@ class MessageBubbleShimmer extends StatelessWidget {
           Flexible(
             child: Shimmer(
               duration: Duration(seconds: 2),
-              enabled: Get.find<ChatController>().messages == null,
+              enabled: Get.find<ChatController>().messageModel == null,
               child: Container(
                 height: 30, width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(

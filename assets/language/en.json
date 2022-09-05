@@ -208,5 +208,7 @@
   "wallet": "Wallet",
 
   "write_some_thing": "Write something",
-  "message": "Message"
+  "message": "Message",
+  "conversation_list": "Conversation List",
+  "write_somethings": "Write Somethings"
 }

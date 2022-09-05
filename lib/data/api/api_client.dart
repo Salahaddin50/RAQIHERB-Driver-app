@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:sixam_mart_delivery/data/model/response/error_response.dart';
@@ -8,6 +9,9 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as Http;
+import 'package:flutter/foundation.dart' as Foundation;
+import 'package:path/path.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ApiClient extends GetxService {
   final String appBaseUrl;
@@ -63,15 +67,24 @@ class ApiClient extends GetxService {
   Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String> headers}) async {
     try {
       debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
-      debugPrint('====> API Body: $body');
+      debugPrint('====> API Body: $body with ${multipartBody.length} files');
       Http.MultipartRequest _request = Http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
       _request.headers.addAll(headers ?? _mainHeaders);
       for(MultipartBody multipart in multipartBody) {
         if(multipart.file != null) {
-          _request.files.add(Http.MultipartFile(
-            multipart.key, XFile.fromData(multipart.file).readAsBytes().asStream(), multipart.file.length,
-            filename: '${DateTime.now().toString()}.png',
-          ));
+          if(Foundation.kIsWeb) {
+            Uint8List _list = await multipart.file.readAsBytes();
+            Http.MultipartFile _part = Http.MultipartFile(
+              multipart.key, multipart.file.readAsBytes().asStream(), _list.length,
+              filename: basename(multipart.file.path), contentType: MediaType('image', 'jpg'),
+            );
+            _request.files.add(_part);
+          }else {
+            File _file = File(multipart.file.path);
+            _request.files.add(Http.MultipartFile(
+              multipart.key, _file.readAsBytes().asStream(), _file.lengthSync(), filename: _file.path.split('/').last,
+            ));
+          }
         }
       }
       _request.fields.addAll(body);
@@ -136,7 +149,7 @@ class ApiClient extends GetxService {
 
 class MultipartBody {
   String key;
-  Uint8List file;
+  XFile file;
 
   MultipartBody(this.key, this.file);
 }

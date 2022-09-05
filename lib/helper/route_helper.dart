@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
@@ -50,9 +53,18 @@ class RouteHelper {
   static String getPrivacyRoute() => '$privacy';
   static String getLanguageRoute() => '$language';
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
-  static String getChatRoute({OrderModel orderModel}) {
-    String _orderModel = base64Encode(utf8.encode(jsonEncode(orderModel)));
-    return '$chatScreen?order=$_orderModel';
+  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationId}) {
+
+    String _notificationBody = 'null';
+    String _user = 'null';
+
+    if(notificationBody != null) {
+      _notificationBody = base64Encode(utf8.encode(jsonEncode(notificationBody)));
+    }
+    if(user != null) {
+      _user = base64Encode(utf8.encode(jsonEncode(user.toJson())));
+    }
+    return '$chatScreen?notification_body=$_notificationBody&user=$_user&conversation_id=$conversationId';
   }
 
   static List<GetPage> routes = [
@@ -82,8 +94,19 @@ class RouteHelper {
     GetPage(name: language, page: () => ChooseLanguageScreen()),
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),
     GetPage(name: chatScreen, page: () {
-      final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
-      return ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null);
+
+      NotificationBody _notificationBody;
+      if(Get.parameters['notification_body'] != 'null') {
+        _notificationBody = NotificationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification_body'].replaceAll(' ', '+')))));
+      }
+      User _user;
+      if(Get.parameters['user'] != 'null') {
+        _user = User.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['user'].replaceAll(' ', '+')))));
+      }
+      return ChatScreen(
+        notificationBody : _notificationBody, user: _user,
+        conversationId: Get.parameters['conversation_id'] != null && Get.parameters['conversation_id'] != 'null' ? int.parse(Get.parameters['conversation_id']) : null,
+      );
     }),
   ];
 }

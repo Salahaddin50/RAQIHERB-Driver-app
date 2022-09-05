@@ -2,6 +2,8 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -111,7 +113,15 @@ class OrderDetailsScreen extends StatelessWidget {
                   latitude: _parcel ? orderModel.deliveryAddress.latitude : orderModel.storeLat,
                   longitude: _parcel ? orderModel.deliveryAddress.longitude : orderModel.storeLng,
                   showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? true : false,
-                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(orderModel: orderModel)),
+                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
+                    notificationBody: NotificationBody(
+                      orderId: orderModel.id, vendorId: orderModel.storeId,
+                    ),
+                    user: User(
+                      id: orderModel.storeId, fName: orderModel.storeName,
+                      image: orderModel.storeLogo,
+                    ),
+                  )),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -124,7 +134,15 @@ class OrderDetailsScreen extends StatelessWidget {
                   latitude: _parcel ? orderModel.receiverDetails.latitude : orderModel.deliveryAddress.latitude,
                   longitude: _parcel ? orderModel.receiverDetails.longitude : orderModel.deliveryAddress.longitude,
                   showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? false : true,
-                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(orderModel: orderModel)),
+                  messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
+                    notificationBody: NotificationBody(
+                      orderId: orderModel.id, customerId: orderModel.customer.id,
+                    ),
+                    user: User(
+                      id: orderModel.customer.id, fName: orderModel.customer.fName,
+                      lName: orderModel.customer.lName, image: orderModel.customer.image,
+                    ),
+                  )),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
