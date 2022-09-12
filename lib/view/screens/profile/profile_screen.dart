@@ -78,6 +78,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
+              ProfileButton(icon: Icons.chat_bubble, title: 'conversation'.tr, onTap: () {
+                Get.toNamed(RouteHelper.getConversationListRoute());
+              }),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
               ProfileButton(icon: Icons.language, title: 'Language'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getLanguageRoute());
               }),

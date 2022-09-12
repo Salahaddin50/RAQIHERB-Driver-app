@@ -5,7 +5,9 @@ import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/auth/widget/delivery_man_registration_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/forget_pass_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/new_pass_screen.dart';
@@ -37,6 +39,8 @@ class RouteHelper {
   static const String language = '/language';
   static const String update = '/update';
   static const String chatScreen = '/chat-screen';
+  static const String conversationListScreen = '/conversation-list-screen';
+  static const String deliveryManRegistration = '/delivery-man-registration';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute() => '$splash';
@@ -66,6 +70,8 @@ class RouteHelper {
     }
     return '$chatScreen?notification_body=$_notificationBody&user=$_user&conversation_id=$conversationId';
   }
+  static String getConversationListRoute() => '$conversationListScreen';
+  static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
@@ -108,5 +114,7 @@ class RouteHelper {
         conversationId: Get.parameters['conversation_id'] != null && Get.parameters['conversation_id'] != 'null' ? int.parse(Get.parameters['conversation_id']) : null,
       );
     }),
+    GetPage(name: conversationListScreen, page: () => ConversationScreen()),
+    GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
   ];
 }

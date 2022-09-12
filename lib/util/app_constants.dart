@@ -5,7 +5,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
   static const double APP_VERSION = 1.5;
 
-  static const String BASE_URL = 'http://192.168.68.154/6ammart-backend';
+  static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/delivery-man/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/delivery-man/verify-token';
@@ -28,6 +28,9 @@ class AppConstants {
   static const String PRIVACY_POLICY_URI = '/privacy-policy';
   static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
   static const String DRIVER_REMOVE = '/api/v1/delivery-man/remove-account?token=';
+  static const String DM_REGISTER_URI = '/api/v1/auth/delivery-man/store';
+  static const String ZONE_LIST_URI = '/api/v1/zone/list';
+  static const String ZONE_URI = '/api/v1/config/get-zone-id';
 
   //chat url
   static const String GET_CONVERSATION_LIST = '/api/v1/delivery-man/message/list';
@@ -50,6 +53,8 @@ class AppConstants {
   static const String TOPIC = 'all_zone_delivery_man';
   static const String ZONE_TOPIC = 'zone_topic';
   static const String LOCALIZATION_KEY = 'X-localization';
+  static const String ZONE_ID = 'zoneId';
+  static const String LANG_INTRO = 'language_intro';
 
   // Status
   static const String PENDING = 'pending';

@@ -102,7 +102,7 @@ class MessageBubble extends StatelessWidget {
         ),
       ]),
     )
-        : Container(
+    : Container(
       padding: const EdgeInsets.symmetric(horizontal:Dimensions.PADDING_SIZE_DEFAULT, vertical: Dimensions.PADDING_SIZE_LARGE),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [

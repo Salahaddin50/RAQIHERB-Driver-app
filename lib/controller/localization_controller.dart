@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
+import 'package:sixam_mart_delivery/data/model/response/address_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/language_model.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:flutter/material.dart';
@@ -29,10 +32,14 @@ class LocalizationController extends GetxController implements GetxService {
     }else {
       _isLtr = true;
     }
-    saveLanguage(_locale);
+    AddressModel _addressModel;
+    try {
+      _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
+    }catch(e) {}
     apiClient.updateHeader(
-      sharedPreferences.getString(AppConstants.TOKEN), locale.languageCode,
+      sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneIds, locale.languageCode,
     );
+    saveLanguage(_locale);
     update();
   }
 

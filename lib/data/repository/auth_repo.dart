@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
@@ -95,7 +96,7 @@ class AuthRepo {
 
   Future<bool> saveUserToken(String token, String zoneTopic) async {
     apiClient.token = token;
-    apiClient.updateHeader(token, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
+    apiClient.updateHeader(token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
     sharedPreferences.setString(AppConstants.ZONE_TOPIC, zoneTopic);
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }
@@ -117,7 +118,7 @@ class AuthRepo {
     await sharedPreferences.remove(AppConstants.TOKEN);
     await sharedPreferences.setStringList(AppConstants.IGNORE_LIST, []);
     await sharedPreferences.remove(AppConstants.USER_ADDRESS);
-    apiClient.updateHeader(null, null);
+    apiClient.updateHeader(null, null, null);
     return true;
   }
 
@@ -168,4 +169,29 @@ class AuthRepo {
   Future<Response> deleteDriver() async {
     return await apiClient.deleteData(AppConstants.DRIVER_REMOVE + getUserToken());
   }
+
+  Future<Response> getZoneList() async {
+    return await apiClient.getData(AppConstants.ZONE_LIST_URI);
+  }
+
+  Future<Response> getZone(String lat, String lng) async {
+    return await apiClient.getData('${AppConstants.ZONE_URI}?lat=$lat&lng=$lng');
+  }
+
+  Future<bool> saveUserAddress(String address, List<int> zoneIDs) async {
+    apiClient.updateHeader(
+      sharedPreferences.getString(AppConstants.TOKEN), zoneIDs,
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
+    );
+    return await sharedPreferences.setString(AppConstants.USER_ADDRESS, address);
+  }
+
+  String getUserAddress() {
+    return sharedPreferences.getString(AppConstants.USER_ADDRESS);
+  }
+
+  Future<Response> registerDeliveryMan(DeliveryManBody deliveryManBody, List<MultipartBody> multiParts) async {
+    return apiClient.postMultipartData(AppConstants.DM_REGISTER_URI, deliveryManBody.toJson(), multiParts);
+  }
+
 }

@@ -133,10 +133,8 @@ class SignInScreen extends StatelessWidget {
                       style: TextButton.styleFrom(
                         minimumSize: Size(1, 40),
                       ),
-                      onPressed: () async {
-                        if(await canLaunchUrlString('${AppConstants.BASE_URL}/deliveryman/apply')) {
-                          launchUrlString('${AppConstants.BASE_URL}/deliveryman/apply', mode: LaunchMode.externalApplication);
-                        }
+                      onPressed: () {
+                        Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
                       },
                       child: RichText(text: TextSpan(children: [
                         TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),

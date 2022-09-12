@@ -1,8 +1,16 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
+import 'package:sixam_mart_delivery/data/api/api_client.dart';
+import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
+import 'package:sixam_mart_delivery/data/model/response/address_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
+import 'package:sixam_mart_delivery/data/model/response/zone_model.dart';
+import 'package:sixam_mart_delivery/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -29,10 +37,42 @@ class AuthController extends GetxController implements GetxService {
   Timer _timer;
   Location _location = Location();
 
+  XFile _pickedImage;
+  List<XFile> _pickedIdentities = [];
+  List<String> _identityTypeList = ['passport', 'driving_license', 'nid'];
+  int _identityTypeIndex = 0;
+  List<String> _dmTypeList = ['freelancer', 'salary_based'];
+  int _dmTypeIndex = 0;
+  XFile _pickedLogo;
+  XFile _pickedCover;
+  List<ZoneModel> _zoneList;
+  int _selectedZoneIndex = 0;
+  LatLng _restaurantLocation;
+  List<int> _zoneIds;
+  bool _loading = false;
+  bool _inZone = false;
+  int _zoneID = 0;
+
   bool get isLoading => _isLoading;
   bool get notification => _notification;
   ProfileModel get profileModel => _profileModel;
   XFile get pickedFile => _pickedFile;
+
+  XFile get pickedImage => _pickedImage;
+  List<XFile> get pickedIdentities => _pickedIdentities;
+  List<String> get identityTypeList => _identityTypeList;
+  int get identityTypeIndex => _identityTypeIndex;
+  List<String> get dmTypeList => _dmTypeList;
+  int get dmTypeIndex => _dmTypeIndex;
+  XFile get pickedLogo => _pickedLogo;
+  XFile get pickedCover => _pickedCover;
+  List<ZoneModel> get zoneList => _zoneList;
+  int get selectedZoneIndex => _selectedZoneIndex;
+  LatLng get restaurantLocation => _restaurantLocation;
+  List<int> get zoneIds => _zoneIds;
+  bool get loading => _loading;
+  bool get inZone => _inZone;
+  int get zoneID => _zoneID;
 
   Future<ResponseModel> login(String phone, String password) async {
     _isLoading = true;
@@ -335,6 +375,167 @@ class AuthController extends GetxController implements GetxService {
       Get.back();
       ApiChecker.checkApi(response);
     }
+  }
+
+  void setDMTypeIndex(String dmType, bool notify) {
+    _dmTypeIndex = _dmTypeList.indexOf(dmType);
+    if(notify) {
+      update();
+    }
+  }
+
+  void setZoneIndex(int index) {
+    _selectedZoneIndex = index;
+    update();
+  }
+
+  Future<void> getZoneList() async {
+    _pickedLogo = null;
+    _pickedCover = null;
+    _selectedZoneIndex = 0;
+    _restaurantLocation = null;
+    _zoneIds = null;
+    Response response = await authRepo.getZoneList();
+    if (response.statusCode == 200) {
+      _zoneList = [];
+      response.body.forEach((zone) => _zoneList.add(ZoneModel.fromJson(zone)));
+      setLocation(LatLng(
+        double.parse(Get.find<SplashController>().configModel.defaultLocation.lat ?? '0'),
+        double.parse(Get.find<SplashController>().configModel.defaultLocation.lng ?? '0'),
+      ));
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  void setLocation(LatLng location) async {
+    ZoneResponseModel _response = await getZone(
+      location.latitude.toString(), location.longitude.toString(), false,
+    );
+    if(_response != null && _response.isSuccess && _response.zoneIds.length > 0) {
+      _restaurantLocation = location;
+      _zoneIds = _response.zoneIds;
+      for(int index=0; index<_zoneList.length; index++) {
+        if(_zoneIds.contains(_zoneList[index].id)) {
+          _selectedZoneIndex = index;
+          break;
+        }
+      }
+    }else {
+      _restaurantLocation = null;
+      _zoneIds = null;
+    }
+    update();
+  }
+
+  Future<ZoneResponseModel> getZone(String lat, String long, bool markerLoad, {bool updateInAddress = false}) async {
+    if(markerLoad) {
+      _loading = true;
+    }else {
+      _isLoading = true;
+    }
+    print('problem start');
+    if(!updateInAddress){
+      update();
+    }
+    ZoneResponseModel _responseModel;
+    Response response = await authRepo.getZone(lat, long);
+    if(response.statusCode == 200) {
+      _inZone = true;
+      _zoneID = int.parse(jsonDecode(response.body['zone_id'])[0].toString());
+      List<int> _zoneIds = [];
+      jsonDecode(response.body['zone_id']).forEach((zoneId){
+        _zoneIds.add(int.parse(zoneId.toString()));
+      });
+      List<ZoneData> _zoneData = [];
+      response.body['zone_data'].forEach((zoneData) => _zoneData.add(ZoneData.fromJson(zoneData)));
+      _responseModel = ZoneResponseModel(true, '' , _zoneIds, _zoneData);
+      if(updateInAddress) {
+        print('here problem');
+        AddressModel _address = getUserAddress();
+        _address.zoneData = _zoneData;
+        saveUserAddress(_address);
+      }
+    }else {
+      _inZone = false;
+      _responseModel = ZoneResponseModel(false, response.statusText, [], []);
+    }
+    if(markerLoad) {
+      _loading = false;
+    }else {
+      _isLoading = false;
+    }
+    update();
+    return _responseModel;
+  }
+
+  AddressModel getUserAddress() {
+    AddressModel _addressModel;
+    try {
+      _addressModel = AddressModel.fromJson(jsonDecode(authRepo.getUserAddress()));
+    }catch(e) {}
+    return _addressModel;
+  }
+
+  Future<bool> saveUserAddress(AddressModel address) async {
+    String userAddress = jsonEncode(address.toJson());
+    return await authRepo.saveUserAddress(userAddress, address.zoneIds);
+  }
+
+  void setIdentityTypeIndex(String identityType, bool notify) {
+    int _index = 0;
+    for(int index=0; index<_identityTypeList.length; index++) {
+      if(_identityTypeList[index] == identityType) {
+        _index = index;
+        break;
+      }
+    }
+    _identityTypeIndex = _index;
+    if(notify) {
+      update();
+    }
+  }
+
+  void pickDmImage(bool isLogo, bool isRemove) async {
+    if(isRemove) {
+      _pickedImage = null;
+      _pickedIdentities = [];
+    }else {
+      if (isLogo) {
+        _pickedImage = await ImagePicker().pickImage(source: ImageSource.gallery);
+      } else {
+        XFile _xFile = await ImagePicker().pickImage(source: ImageSource.gallery);
+        if(_xFile != null) {
+          _pickedIdentities.add(_xFile);
+        }
+      }
+      update();
+    }
+  }
+
+  void removeIdentityImage(int index) {
+    _pickedIdentities.removeAt(index);
+    update();
+  }
+
+  Future<void> registerDeliveryMan(DeliveryManBody deliveryManBody) async {
+    _isLoading = true;
+    update();
+    List<MultipartBody> _multiParts = [];
+    _multiParts.add(MultipartBody('image', _pickedImage));
+    for(XFile file in _pickedIdentities) {
+      _multiParts.add(MultipartBody('identity_image[]', file));
+    }
+    Response response = await authRepo.registerDeliveryMan(deliveryManBody, _multiParts);
+    if (response.statusCode == 200) {
+      Get.offAllNamed(RouteHelper.getInitialRoute());
+      showCustomSnackBar('delivery_man_registration_successful'.tr, isError: false);
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
   }
 
 }

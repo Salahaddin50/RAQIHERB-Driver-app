@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:sixam_mart_delivery/data/model/response/address_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/error_response.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:flutter/material.dart';
@@ -25,12 +26,19 @@ class ApiClient extends GetxService {
   ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
     token = sharedPreferences.getString(AppConstants.TOKEN);
     debugPrint('Token: $token');
-    updateHeader(token, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
+    AddressModel _addressModel;
+    try {
+      _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
+      print('-------------');
+      print( _addressModel.toJson());
+    }catch(e) {}
+    updateHeader(token, _addressModel == null ? null : _addressModel.zoneIds, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
   }
 
-  void updateHeader(String token, String languageCode) {
+  void updateHeader(String token, List<int> zoneIDs, String languageCode) {
     _mainHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
+      AppConstants.ZONE_ID: zoneIDs != null ? jsonEncode(zoneIDs) : null,
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };

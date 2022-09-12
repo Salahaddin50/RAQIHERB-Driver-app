@@ -18,6 +18,7 @@ class CustomTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final String prefixIcon;
   final bool divider;
+  final bool showTitle;
 
   CustomTextField(
       {this.hintText = 'Write something...',
@@ -33,8 +34,9 @@ class CustomTextField extends StatefulWidget {
       this.prefixIcon,
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
-      this.divider = false}
-  );
+      this.divider = false,
+      this.showTitle = false,
+      });
 
   @override
   _CustomTextFieldState createState() => _CustomTextFieldState();
@@ -45,8 +47,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+        widget.showTitle ? Text(widget.hintText, style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL)) : SizedBox(),
+        SizedBox(height: widget.showTitle ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+
         TextField(
           maxLines: widget.maxLines,
           controller: widget.controller,

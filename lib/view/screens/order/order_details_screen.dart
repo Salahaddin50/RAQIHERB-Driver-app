@@ -112,7 +112,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   phone: _parcel ? orderModel.deliveryAddress.contactPersonNumber : orderModel.storePhone,
                   latitude: _parcel ? orderModel.deliveryAddress.latitude : orderModel.storeLat,
                   longitude: _parcel ? orderModel.deliveryAddress.longitude : orderModel.storeLng,
-                  showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? true : false,
+                  showButton: orderModel.orderStatus != 'delivered', isStore: true,
                   messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                     notificationBody: NotificationBody(
                       orderId: orderModel.id, vendorId: orderModel.storeId,
