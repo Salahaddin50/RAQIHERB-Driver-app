@@ -3,7 +3,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
-  static const double APP_VERSION = 1.5;
+  static const double APP_VERSION = 1.6;
 
   static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CONFIG_URI = '/api/v1/config';
@@ -53,7 +53,6 @@ class AppConstants {
   static const String TOPIC = 'all_zone_delivery_man';
   static const String ZONE_TOPIC = 'zone_topic';
   static const String LOCALIZATION_KEY = 'X-localization';
-  static const String ZONE_ID = 'zoneId';
   static const String LANG_INTRO = 'language_intro';
 
   // Status

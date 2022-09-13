@@ -96,7 +96,7 @@ class AuthRepo {
 
   Future<bool> saveUserToken(String token, String zoneTopic) async {
     apiClient.token = token;
-    apiClient.updateHeader(token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
+    apiClient.updateHeader(token, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
     sharedPreferences.setString(AppConstants.ZONE_TOPIC, zoneTopic);
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }
@@ -118,7 +118,7 @@ class AuthRepo {
     await sharedPreferences.remove(AppConstants.TOKEN);
     await sharedPreferences.setStringList(AppConstants.IGNORE_LIST, []);
     await sharedPreferences.remove(AppConstants.USER_ADDRESS);
-    apiClient.updateHeader(null, null, null);
+    apiClient.updateHeader(null, null);
     return true;
   }
 
@@ -180,7 +180,7 @@ class AuthRepo {
 
   Future<bool> saveUserAddress(String address, List<int> zoneIDs) async {
     apiClient.updateHeader(
-      sharedPreferences.getString(AppConstants.TOKEN), zoneIDs,
+      sharedPreferences.getString(AppConstants.TOKEN),
       sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
     );
     return await sharedPreferences.setString(AppConstants.USER_ADDRESS, address);

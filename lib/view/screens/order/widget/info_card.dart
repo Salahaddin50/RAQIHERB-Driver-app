@@ -88,7 +88,7 @@ class InfoCard extends StatelessWidget {
                 onPressed: messageOnTap,
                 icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
                 label: Text(
-                  'message'.tr,
+                  'chat'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).primaryColor),
                 ),
               ) : SizedBox(),

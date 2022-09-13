@@ -210,5 +210,7 @@
   "write_some_thing": "أكتب شيئا",
   "message": "بعث رسالة",
   "conversation_list": "قائمة المحادثة",
-  "write_somethings": "اكتب شيئا"
+  "write_somethings": "اكتب شيئا",
+  "chat": "دردشة",
+  "no_parcel_category_data_found": "لم يتم العثور على بيانات فئة الطرد"
 }

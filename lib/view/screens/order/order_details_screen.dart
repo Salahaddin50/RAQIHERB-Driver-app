@@ -153,7 +153,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], spreadRadius: 1, blurRadius: 5)],
                   ),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  child: orderModel.parcelCategory != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('parcel_category'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     Row(children: [
@@ -173,7 +173,15 @@ class OrderDetailsScreen extends StatelessWidget {
                         ),
                       ])),
                     ]),
-                  ]),
+                  ]) : SizedBox(
+                    width: context.width,
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('parcel_category'.tr, style: robotoRegular),
+                      SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                      Text('no_parcel_category_data_found'.tr, style: robotoMedium),
+                    ]),
+                  ),
                 ) : ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),

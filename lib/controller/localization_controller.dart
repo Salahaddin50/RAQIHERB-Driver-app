@@ -32,13 +32,7 @@ class LocalizationController extends GetxController implements GetxService {
     }else {
       _isLtr = true;
     }
-    AddressModel _addressModel;
-    try {
-      _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
-    }catch(e) {}
-    apiClient.updateHeader(
-      sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneIds, locale.languageCode,
-    );
+    apiClient.updateHeader(sharedPreferences.getString(AppConstants.TOKEN), locale.languageCode);
     saveLanguage(_locale);
     update();
   }

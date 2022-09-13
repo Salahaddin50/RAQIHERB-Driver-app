@@ -246,5 +246,7 @@
   "search": "Search",
   "not_found": "Not Found",
   "deleted": "Deleted",
-  "customer_not_found": "Customer Not Found"
+  "customer_not_found": "Customer Not Found",
+  "chat": "Chat",
+  "no_parcel_category_data_found": "No parcel category data found"
 }
