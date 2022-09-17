@@ -43,7 +43,14 @@ class RouteHelper {
   static const String deliveryManRegistration = '/delivery-man-registration';
 
   static String getInitialRoute() => '$initial';
-  static String getSplashRoute() => '$splash';
+  static String getSplashRoute(NotificationBody body) {
+    String _data = 'null';
+    if(body != null) {
+      List<int> _encoded = utf8.encode(jsonEncode(body.toJson()));
+      _data = base64Encode(_encoded);
+    }
+    return '$splash?data=$_data';
+  }
   static String getSignInRoute() => '$signIn';
   static String getVerificationRoute(String number) => '$verification?number=$number';
   static String getMainRoute(String page) => '$main?page=$page';
@@ -75,7 +82,14 @@ class RouteHelper {
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
-    GetPage(name: splash, page: () => SplashScreen()),
+    GetPage(name: splash, page: () {
+      NotificationBody _data;
+      if(Get.parameters['data'] != 'null') {
+        List<int> _decode = base64Decode(Get.parameters['data'].replaceAll(' ', '+'));
+        _data = NotificationBody.fromJson(jsonDecode(utf8.decode(_decode)));
+      }
+      return SplashScreen(body: _data);
+    }),
     GetPage(name: signIn, page: () => SignInScreen()),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
     GetPage(name: main, page: () => DashboardScreen(

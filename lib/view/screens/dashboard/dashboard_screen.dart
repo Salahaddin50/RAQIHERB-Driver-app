@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/main.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/widget/bottom_nav_item.dart';
@@ -13,7 +16,6 @@ import 'package:sixam_mart_delivery/view/screens/order/order_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -29,7 +31,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int _pageIndex = 0;
   List<Widget> _screens;
   final _channel = const MethodChannel('com.sixamtech/app_retain');
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
+  StreamSubscription _stream;
   //Timer _timer;
   //int _orderCount;
 
@@ -48,29 +50,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ProfileScreen(),
     ];
 
-    var androidInitialize = AndroidInitializationSettings('notification_icon');
-    var iOSInitialize = IOSInitializationSettings();
-    var initializationsSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
-    flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-    flutterLocalNotificationsPlugin.initialize(initializationsSettings);
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    print('dashboard call');
+    _stream = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       // if(Get.find<OrderController>().latestOrderList != null) {
       //   _orderCount = Get.find<OrderController>().latestOrderList.length;
       // }
-      print("onMessage: ${message.data}");
+      print("dashboard onMessage: ${message.data}/ ${message.data['type']}");
       String _type = message.notification.bodyLocKey;
       String _orderID = message.notification.titleLocKey;
-      if(_type != 'assign' && _type != 'new_order') {
-        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
+      if(_type != 'assign' && _type != 'new_order' && _type != 'message' && _type != 'order_request'&& _type != 'order_status') {
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }
-      Get.find<OrderController>().getCurrentOrders();
-      Get.find<OrderController>().getLatestOrders();
+      /*Get.find<OrderController>().getCurrentOrders();
+      Get.find<OrderController>().getLatestOrders();*/
       //Get.find<OrderController>().getAllOrders();
       if(_type == 'new_order') {
         //_orderCount = _orderCount + 1;
+        Get.find<OrderController>().getCurrentOrders();
+        Get.find<OrderController>().getLatestOrders();
         Get.dialog(NewRequestDialog(isRequest: true, onTap: () => _navigateRequestPage()));
       }else if(_type == 'assign' && _orderID != null && _orderID.isNotEmpty) {
+        Get.find<OrderController>().getCurrentOrders();
+        Get.find<OrderController>().getLatestOrders();
         Get.dialog(NewRequestDialog(isRequest: false, onTap: () => _setPage(0)));
       }else if(_type == 'block') {
         Get.find<AuthController>().clearSharedData();
@@ -109,6 +110,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _setPage(1);
       }
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _stream.cancel();
   }
 
   @override

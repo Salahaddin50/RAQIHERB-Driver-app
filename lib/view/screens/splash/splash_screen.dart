@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:connectivity/connectivity.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -11,6 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
+  final NotificationBody body;
+  SplashScreen({@required this.body});
+
   @override
   _SplashScreenState createState() => _SplashScreenState();
 }
@@ -61,13 +65,25 @@ class _SplashScreenState extends State<SplashScreen> {
         Timer(Duration(seconds: 1), () async {
           if(Get.find<SplashController>().configModel.maintenanceMode) {
             Get.offNamed(RouteHelper.getUpdateRoute(false));
-          }else {
-            if (Get.find<AuthController>().isLoggedIn()) {
-              Get.find<AuthController>().updateToken();
-              await Get.find<AuthController>().getProfile();
-              Get.offNamed(RouteHelper.getInitialRoute());
-            } else {
-              Get.offNamed(RouteHelper.getSignInRoute());
+          }else{
+            if(widget.body != null) {
+              if (widget.body.notificationType == NotificationType.order) {
+                Get.offNamed(RouteHelper.getOrderDetailsRoute(widget.body.orderId));
+              }else if(widget.body.notificationType == NotificationType.order_request){
+                Get.toNamed(RouteHelper.getMainRoute('order-request'));
+              }else if(widget.body.notificationType == NotificationType.general){
+                Get.toNamed(RouteHelper.getNotificationRoute());
+              } else {
+                Get.toNamed(RouteHelper.getChatRoute(notificationBody: widget.body, conversationId: widget.body.conversationId));
+              }
+            }else {
+              if (Get.find<AuthController>().isLoggedIn()) {
+                Get.find<AuthController>().updateToken();
+                await Get.find<AuthController>().getProfile();
+                Get.offNamed(RouteHelper.getInitialRoute());
+              } else {
+                Get.offNamed(RouteHelper.getSignInRoute());
+              }
             }
           }
         });

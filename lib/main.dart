@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/controller/theme_controller.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/theme/dark_theme.dart';
@@ -29,19 +30,25 @@ Future<void> main() async {
   await Firebase.initializeApp();
   Map<String, Map<String, String>> _languages = await di.init();
 
+  NotificationBody _body;
   try {
     if (GetPlatform.isMobile) {
+      final RemoteMessage remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
+      if(remoteMessage != null){
+        _body = NotificationHelper.convertNotification(remoteMessage.data);
+      }
       await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
       FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
     }
   }catch(e) {}
 
-  runApp(MyApp(languages: _languages));
+  runApp(MyApp(languages: _languages, body: _body));
 }
 
 class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>> languages;
-  MyApp({@required this.languages});
+  final NotificationBody body;
+  MyApp({@required this.languages, this.body});
 
   void _route() {
     Get.find<SplashController>().getConfigData().then((bool isSuccess) async {
@@ -71,7 +78,7 @@ class MyApp extends StatelessWidget {
             locale: localizeController.locale,
             translations: Messages(languages: languages),
             fallbackLocale: Locale(AppConstants.languages[0].languageCode, AppConstants.languages[0].countryCode),
-            initialRoute: RouteHelper.getSplashRoute(),
+            initialRoute: RouteHelper.getSplashRoute(body),
             getPages: RouteHelper.routes,
             defaultTransition: Transition.topLevel,
             transitionDuration: Duration(milliseconds: 500),
