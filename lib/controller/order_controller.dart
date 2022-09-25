@@ -69,6 +69,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getOrderWithId(int orderId) async {
+    _orderModel = null;
     Response response = await orderRepo.getOrderWithId(orderId);
     if(response.statusCode == 200) {
       _orderModel = OrderModel.fromJson(response.body);

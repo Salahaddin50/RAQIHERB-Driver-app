@@ -45,7 +45,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Future<void> _loadData() async {
-     Get.find<OrderController>().getOrderWithId(widget.orderId);
+    await Get.find<OrderController>().getOrderWithId(widget.orderId);
     Get.find<OrderController>().getOrderDetails(widget.orderId, Get.find<OrderController>().orderModel.orderType == 'parcel');
   }
 

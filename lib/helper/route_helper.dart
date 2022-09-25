@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
-import 'package:sixam_mart_delivery/view/screens/auth/widget/delivery_man_registration_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/auth/delivery_man_registration_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';

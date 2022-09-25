@@ -41,7 +41,6 @@ class HomeScreen extends StatelessWidget {
     _loadData();
 
     return Scaffold(
-
       appBar: AppBar(
         backgroundColor: Theme.of(context).cardColor,
         leading: Padding(
@@ -55,14 +54,10 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: GetBuilder<NotificationController>(builder: (notificationController) {
-              bool _hasNewNotification = false;
-              if(notificationController.notificationList != null) {
-                _hasNewNotification = notificationController.notificationList.length
-                    != notificationController.getSeenNotificationCount();
-              }
+
               return Stack(children: [
                 Icon(Icons.notifications, size: 25, color: Theme.of(context).textTheme.bodyText1.color),
-                _hasNewNotification ? Positioned(top: 0, right: 0, child: Container(
+                notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                   height: 10, width: 10, decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor, shape: BoxShape.circle,
                   border: Border.all(width: 1, color: Theme.of(context).cardColor),

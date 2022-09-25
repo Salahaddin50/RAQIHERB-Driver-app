@@ -52,6 +52,7 @@ class NotificationScreen extends StatelessWidget {
                     });
                   },
                   leading: ClipOval(child: CustomImage(
+                    isNotification: true,
                     image: '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}'
                         '/${notificationController.notificationList[index].image}',
                     height: 40, width: 40, fit: BoxFit.cover,

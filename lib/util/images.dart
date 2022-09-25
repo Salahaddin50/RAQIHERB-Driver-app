@@ -27,4 +27,5 @@ class Images {
   static const String maintenance = 'assets/image/maintenance.png';
   static const String image = 'assets/image/image.png';
   static const String send = 'assets/image/send.png';
+  static const String notification_placeholder = 'assets/image/notification_placeholder.jpg';
 }

@@ -448,15 +448,15 @@ class AuthController extends GetxController implements GetxService {
       jsonDecode(response.body['zone_id']).forEach((zoneId){
         _zoneIds.add(int.parse(zoneId.toString()));
       });
-      List<ZoneData> _zoneData = [];
-      response.body['zone_data'].forEach((zoneData) => _zoneData.add(ZoneData.fromJson(zoneData)));
-      _responseModel = ZoneResponseModel(true, '' , _zoneIds, _zoneData);
-      if(updateInAddress) {
-        print('here problem');
-        AddressModel _address = getUserAddress();
-        _address.zoneData = _zoneData;
-        saveUserAddress(_address);
-      }
+      // List<ZoneData> _zoneData = [];
+      // response.body['zone_data'].forEach((zoneData) => _zoneData.add(ZoneData.fromJson(zoneData)));
+      // _responseModel = ZoneResponseModel(true, '' , _zoneIds, _zoneData);
+      // if(updateInAddress) {
+      //   print('here problem');
+      //   AddressModel _address = getUserAddress();
+      //   _address.zoneData = _zoneData;
+      //   saveUserAddress(_address);
+      // }
     }else {
       _inZone = false;
       _responseModel = ZoneResponseModel(false, response.statusText, [], []);
