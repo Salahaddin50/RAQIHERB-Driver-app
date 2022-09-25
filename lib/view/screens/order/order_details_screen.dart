@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
@@ -23,39 +25,49 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OrderDetailsScreen extends StatelessWidget {
-  final OrderModel orderModel;
+class OrderDetailsScreen extends StatefulWidget {
+  final int orderId;
   final bool isRunningOrder;
   final int orderIndex;
-  OrderDetailsScreen({@required this.orderModel, @required this.isRunningOrder, @required this.orderIndex});
+  OrderDetailsScreen({@required this.orderId, @required this.isRunningOrder, @required this.orderIndex});
+
+  @override
+  State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
+}
+
+class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+  Timer _timer;
+
+  void _startApiCalling(){
+    _timer = Timer.periodic(Duration(seconds: 10), (timer) {
+      Get.find<OrderController>().getOrderWithId(Get.find<OrderController>().orderModel.id);
+    });
+  }
+
+  Future<void> _loadData() async {
+     Get.find<OrderController>().getOrderWithId(widget.orderId);
+    Get.find<OrderController>().getOrderDetails(widget.orderId, Get.find<OrderController>().orderModel.orderType == 'parcel');
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadData();
+    _startApiCalling();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer?.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
-    bool _parcel = orderModel.orderType == 'parcel';
-    bool _processing = orderModel.orderStatus == AppConstants.PROCESSING;
-    bool _accepted = orderModel.orderStatus == AppConstants.ACCEPTED;
-    bool _confirmed = orderModel.orderStatus == AppConstants.CONFIRMED;
-    bool _handover = orderModel.orderStatus == AppConstants.HANDOVER;
-    bool _pickedUp = orderModel.orderStatus == AppConstants.PICKED_UP;
-    bool _cod = orderModel.paymentMethod == 'cash_on_delivery';
-    bool _wallet = orderModel.paymentMethod == 'wallet';
 
     bool _cancelPermission = Get.find<SplashController>().configModel.canceledByDeliveryman;
     bool _selfDelivery = Get.find<AuthController>().profileModel.type != 'zone_wise';
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print("onMessage: ${message.data}");
-      Get.find<OrderController>().getCurrentOrders();
-      String _type = message.data['type'];
-      if(isRunningOrder && _type == 'order_status') {
-        Get.back();
-      }
-    });
-    Get.find<OrderController>().getOrderDetails(orderModel.id, _parcel);
-    bool _restConfModel = Get.find<SplashController>().configModel.orderConfirmationModel != 'deliveryman';
-    bool _showBottomView = (_parcel && _accepted) || _accepted || _confirmed || _processing || _handover 
-        || _pickedUp || isRunningOrder;
-    bool _showSlider = (_cod && _accepted && !_restConfModel && !_selfDelivery) || _handover || _pickedUp
-        || (_parcel && _accepted);
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
@@ -63,7 +75,34 @@ class OrderDetailsScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: GetBuilder<OrderController>(builder: (orderController) {
-          return orderController.orderDetailsModel != null ? Column(children: [
+
+          OrderModel controllerOrderModel = orderController.orderModel;
+
+          bool _restConfModel = Get.find<SplashController>().configModel.orderConfirmationModel != 'deliveryman';
+
+          bool _parcel, _processing, _accepted, _confirmed, _handover, _pickedUp, _cod, _wallet;
+
+          bool _showBottomView;
+          bool _showSlider;
+
+          if(controllerOrderModel != null){
+               _parcel = controllerOrderModel.orderType == 'parcel';
+               _processing = controllerOrderModel.orderStatus == AppConstants.PROCESSING;
+               _accepted = controllerOrderModel.orderStatus == AppConstants.ACCEPTED;
+               _confirmed = controllerOrderModel.orderStatus == AppConstants.CONFIRMED;
+               _handover = controllerOrderModel.orderStatus == AppConstants.HANDOVER;
+               _pickedUp = controllerOrderModel.orderStatus == AppConstants.PICKED_UP;
+               _cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
+               _wallet = controllerOrderModel.paymentMethod == 'wallet';
+
+            bool _restConfModel = Get.find<SplashController>().configModel.orderConfirmationModel != 'deliveryman';
+            _showBottomView = (_parcel && _accepted) || _accepted || _confirmed || _processing || _handover
+                || _pickedUp || (widget.isRunningOrder ?? true);
+            _showSlider = (_cod && _accepted && !_restConfModel && !_selfDelivery) || _handover || _pickedUp
+                || (_parcel && _accepted);
+          }
+
+          return (orderController.orderDetailsModel != null && controllerOrderModel != null) ? Column(children: [
 
             Expanded(child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
@@ -72,13 +111,13 @@ class OrderDetailsScreen extends StatelessWidget {
                 Row(children: [
                   Text('${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  Text(orderModel.id.toString(), style: robotoMedium),
+                  Text(controllerOrderModel.id.toString(), style: robotoMedium),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Expanded(child: SizedBox()),
                   Container(height: 7, width: 7, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.green)),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Text(
-                    orderModel.orderStatus.tr,
+                    controllerOrderModel.orderStatus.tr,
                     style: robotoRegular,
                   ),
                 ]),
@@ -88,7 +127,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   Text('${_parcel ? 'charge_payer'.tr : 'item'.tr}:', style: robotoRegular),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Text(
-                    _parcel ? orderModel.chargePayer.tr : orderController.orderDetailsModel.length.toString(),
+                    _parcel ? controllerOrderModel.chargePayer.tr : orderController.orderDetailsModel.length.toString(),
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
                   ),
                   Expanded(child: SizedBox()),
@@ -106,20 +145,20 @@ class OrderDetailsScreen extends StatelessWidget {
 
                 InfoCard(
                   title: _parcel ? 'sender_details'.tr : 'store_details'.tr,
-                  address: _parcel ? orderModel.deliveryAddress : DeliveryAddress(address: orderModel.storeAddress),
-                  image: _parcel ? '' : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderModel.storeLogo}',
-                  name: _parcel ? orderModel.deliveryAddress.contactPersonName : orderModel.storeName,
-                  phone: _parcel ? orderModel.deliveryAddress.contactPersonNumber : orderModel.storePhone,
-                  latitude: _parcel ? orderModel.deliveryAddress.latitude : orderModel.storeLat,
-                  longitude: _parcel ? orderModel.deliveryAddress.longitude : orderModel.storeLng,
-                  showButton: orderModel.orderStatus != 'delivered', isStore: true,
+                  address: _parcel ? controllerOrderModel.deliveryAddress : DeliveryAddress(address: controllerOrderModel.storeAddress),
+                  image: _parcel ? '' : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${controllerOrderModel.storeLogo}',
+                  name: _parcel ? controllerOrderModel.deliveryAddress.contactPersonName : controllerOrderModel.storeName,
+                  phone: _parcel ? controllerOrderModel.deliveryAddress.contactPersonNumber : controllerOrderModel.storePhone,
+                  latitude: _parcel ? controllerOrderModel.deliveryAddress.latitude : controllerOrderModel.storeLat,
+                  longitude: _parcel ? controllerOrderModel.deliveryAddress.longitude : controllerOrderModel.storeLng,
+                  showButton: controllerOrderModel.orderStatus != 'delivered', isStore: true,
                   messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                     notificationBody: NotificationBody(
-                      orderId: orderModel.id, vendorId: orderModel.storeId,
+                      orderId: controllerOrderModel.id, vendorId: controllerOrderModel.storeId,
                     ),
                     user: User(
-                      id: orderModel.storeId, fName: orderModel.storeName,
-                      image: orderModel.storeLogo,
+                      id: controllerOrderModel.storeId, fName: controllerOrderModel.storeName,
+                      image: controllerOrderModel.storeLogo,
                     ),
                   )),
                 ),
@@ -127,20 +166,20 @@ class OrderDetailsScreen extends StatelessWidget {
 
                 InfoCard(
                   title: _parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
-                  address: _parcel ? orderModel.receiverDetails : orderModel.deliveryAddress,
-                  image: _parcel ? '' : orderModel.customer != null ? '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${orderModel.customer.image}' : '',
-                  name: _parcel ? orderModel.receiverDetails.contactPersonName : orderModel.deliveryAddress.contactPersonName,
-                  phone: _parcel ? orderModel.receiverDetails.contactPersonNumber : orderModel.deliveryAddress.contactPersonNumber,
-                  latitude: _parcel ? orderModel.receiverDetails.latitude : orderModel.deliveryAddress.latitude,
-                  longitude: _parcel ? orderModel.receiverDetails.longitude : orderModel.deliveryAddress.longitude,
-                  showButton: orderModel.orderStatus != 'delivered', isStore: _parcel ? false : true,
+                  address: _parcel ? controllerOrderModel.receiverDetails : controllerOrderModel.deliveryAddress,
+                  image: _parcel ? '' : controllerOrderModel.customer != null ? '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${controllerOrderModel.customer.image}' : '',
+                  name: _parcel ? controllerOrderModel.receiverDetails.contactPersonName : controllerOrderModel.deliveryAddress.contactPersonName,
+                  phone: _parcel ? controllerOrderModel.receiverDetails.contactPersonNumber : controllerOrderModel.deliveryAddress.contactPersonNumber,
+                  latitude: _parcel ? controllerOrderModel.receiverDetails.latitude : controllerOrderModel.deliveryAddress.latitude,
+                  longitude: _parcel ? controllerOrderModel.receiverDetails.longitude : controllerOrderModel.deliveryAddress.longitude,
+                  showButton: controllerOrderModel.orderStatus != 'delivered', isStore: _parcel ? false : true,
                   messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                     notificationBody: NotificationBody(
-                      orderId: orderModel.id, customerId: orderModel.customer.id,
+                      orderId: controllerOrderModel.id, customerId: controllerOrderModel.customer.id,
                     ),
                     user: User(
-                      id: orderModel.customer.id, fName: orderModel.customer.fName,
-                      lName: orderModel.customer.lName, image: orderModel.customer.image,
+                      id: controllerOrderModel.customer.id, fName: controllerOrderModel.customer.fName,
+                      lName: controllerOrderModel.customer.lName, image: controllerOrderModel.customer.image,
                     ),
                   )),
                 ),
@@ -153,22 +192,22 @@ class OrderDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], spreadRadius: 1, blurRadius: 5)],
                   ),
-                  child: orderModel.parcelCategory != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  child: controllerOrderModel.parcelCategory != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('parcel_category'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     Row(children: [
                       ClipOval(child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${orderModel.parcelCategory.image}',
+                        image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${controllerOrderModel.parcelCategory.image}',
                         height: 35, width: 35, fit: BoxFit.cover,
                       )),
                       SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(
-                          orderModel.parcelCategory.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          controllerOrderModel.parcelCategory.name, maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          orderModel.parcelCategory.description, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          controllerOrderModel.parcelCategory.description, maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
                         ),
                       ])),
@@ -187,11 +226,11 @@ class OrderDetailsScreen extends StatelessWidget {
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: orderController.orderDetailsModel.length,
                   itemBuilder: (context, index) {
-                    return OrderItemWidget(order: orderModel, orderDetails: orderController.orderDetailsModel[index]);
+                    return OrderItemWidget(order: controllerOrderModel, orderDetails: orderController.orderDetailsModel[index]);
                   },
                 ),
 
-                (orderModel.orderNote  != null && orderModel.orderNote.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                (controllerOrderModel.orderNote  != null && controllerOrderModel.orderNote.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('additional_note'.tr, style: robotoRegular),
                   SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                   Container(
@@ -202,21 +241,21 @@ class OrderDetailsScreen extends StatelessWidget {
                       border: Border.all(width: 1, color: Theme.of(context).disabledColor),
                     ),
                     child: Text(
-                      orderModel.orderNote,
+                      controllerOrderModel.orderNote,
                       style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor),
                     ),
                   ),
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                  (Get.find<SplashController>().getModule(orderModel.moduleType).orderAttachment
-                  && orderModel.orderAttachment != null && orderModel.orderAttachment.isNotEmpty)
+                  (Get.find<SplashController>().getModule(controllerOrderModel.moduleType).orderAttachment
+                  && controllerOrderModel.orderAttachment != null && controllerOrderModel.orderAttachment.isNotEmpty)
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('prescription'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                     Center(child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                       child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${orderModel.orderAttachment}',
+                        image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${controllerOrderModel.orderAttachment}',
                         width: 200,
                       ),
                     )),
@@ -249,7 +288,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   icon: Images.warning, title: 'are_you_sure_to_cancel'.tr,
                   description: _parcel ? 'you_want_to_cancel_this_delivery'.tr : 'you_want_to_cancel_this_order'.tr,
                   onYesPressed: () {
-                    orderController.updateOrderStatus(orderIndex, AppConstants.CANCELED, back: true);
+                    orderController.updateOrderStatus(widget.orderIndex, AppConstants.CANCELED, back: true);
                   },
                 ), barrierDismissible: false),
                 style: TextButton.styleFrom(
@@ -273,7 +312,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
                       orderController.updateOrderStatus(
-                        orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                        widget.orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
                       );
                     },
                   ), barrierDismissible: false);
@@ -289,7 +328,7 @@ class OrderDetailsScreen extends StatelessWidget {
                     description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                     onYesPressed: () {
                       orderController.updateOrderStatus(
-                        orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                        widget.orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
                       );
                     },
                   ), barrierDismissible: false);
@@ -298,17 +337,17 @@ class OrderDetailsScreen extends StatelessWidget {
                 else if(_pickedUp) {
                   if(Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) {
                     Get.bottomSheet(VerifyDeliverySheet(
-                      orderIndex: orderIndex, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
-                      orderAmount: orderModel.orderAmount, cod: _cod,
+                      orderIndex: widget.orderIndex, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
+                      orderAmount: controllerOrderModel.orderAmount, cod: _cod,
                     ), isScrollControlled: true);
                   }else {
-                    Get.find<OrderController>().updateOrderStatus(orderIndex, AppConstants.DELIVERED);
+                    Get.find<OrderController>().updateOrderStatus(widget.orderIndex, AppConstants.DELIVERED);
                   }
                 }
 
                 else if(_handover) {
                   if(Get.find<AuthController>().profileModel.active == 1) {
-                    Get.find<OrderController>().updateOrderStatus(orderIndex, AppConstants.PICKED_UP);
+                    Get.find<OrderController>().updateOrderStatus(widget.orderIndex, AppConstants.PICKED_UP);
                   }else {
                     showCustomSnackBar('make_yourself_online_first'.tr);
                   }

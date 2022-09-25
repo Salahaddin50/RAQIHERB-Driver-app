@@ -1,7 +1,8 @@
+import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -17,7 +18,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: isBackButtonExist ? IconButton(
         icon: Icon(Icons.arrow_back_ios),
         color: Theme.of(context).textTheme.bodyText1.color,
-        onPressed: () => onBackPressed != null ? onBackPressed() : Navigator.pop(context),
+        onPressed: (){
+         if(onBackPressed != null){
+           onBackPressed();
+         }else if(Get.previousRoute.isNotEmpty){
+           Get.back();
+         }else{
+           Get.offAllNamed(RouteHelper.getInitialRoute());
+         }
+        } ,
       ) : SizedBox(),
       backgroundColor: Theme.of(context).cardColor,
       elevation: 0,

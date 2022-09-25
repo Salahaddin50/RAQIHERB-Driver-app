@@ -139,7 +139,7 @@ class OrderRequestWidget extends StatelessWidget {
                       Get.toNamed(
                         RouteHelper.getOrderDetailsRoute(orderModel.id),
                         arguments: OrderDetailsScreen(
-                          orderModel: orderModel, isRunningOrder: true, orderIndex: orderController.currentOrderList.length-1,
+                          orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList.length-1,
                         ),
                       );
                     }else {

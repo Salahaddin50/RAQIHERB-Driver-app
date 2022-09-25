@@ -248,5 +248,6 @@
   "deleted": "Deleted",
   "customer_not_found": "Customer Not Found",
   "chat": "Chat",
-  "no_parcel_category_data_found": "No parcel category data found"
+  "no_parcel_category_data_found": "No parcel category data found",
+  "you_do_not_send_more_then_3_photos": "You do not send more then 3 photos"
 }

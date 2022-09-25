@@ -207,16 +207,20 @@ class _ChatScreenState extends State<ChatScreen> {
                         return InkWell(
                           onTap: () async {
                             if(chatController.isSendButtonActive) {
-                              await chatController.sendMessage(
-                                message: _inputMessageController.text, notificationBody: widget.notificationBody, conversationId: widget.conversationId,
-                              ).then((value) {
-                                if(value.statusCode == 200){
-                                  Future.delayed(Duration(seconds: 2),() {
-                                    Get.find<ChatController>().getMessages(1, widget.notificationBody, widget.user, widget.conversationId);
-                                  });
-                                }
-                              });
-                              _inputMessageController.clear();
+                              if(chatController.chatImage.length > 4){
+                              showCustomSnackBar('you_do_not_send_more_then_3_photos'.tr);
+                              }else{
+                                await chatController.sendMessage(
+                                  message: _inputMessageController.text, notificationBody: widget.notificationBody, conversationId: widget.conversationId,
+                                ).then((value) {
+                                  if(value.statusCode == 200){
+                                    Future.delayed(Duration(seconds: 2),() {
+                                      Get.find<ChatController>().getMessages(1, widget.notificationBody, widget.user, widget.conversationId);
+                                    });
+                                  }
+                                });
+                                _inputMessageController.clear();
+                              }
                             }else{
                               showCustomSnackBar('write_somethings'.tr);
                             }

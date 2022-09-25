@@ -85,7 +85,7 @@ class OrderWidget extends StatelessWidget {
             onPressed: () {
               Get.toNamed(
                 RouteHelper.getOrderDetailsRoute(orderModel.id),
-                arguments: OrderDetailsScreen(orderModel: orderModel, isRunningOrder: isRunningOrder, orderIndex: orderIndex),
+                arguments: OrderDetailsScreen(orderId: orderModel.id, isRunningOrder: isRunningOrder, orderIndex: orderIndex),
               );
             },
             style: TextButton.styleFrom(minimumSize: Size(1170, 45), padding: EdgeInsets.zero, shape: RoundedRectangleBorder(

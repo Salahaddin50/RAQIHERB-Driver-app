@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
-import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/widget/delivery_man_registration_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
@@ -103,8 +102,8 @@ class RouteHelper {
     GetPage(name: orderDetails, page: () {
       OrderDetailsScreen _orderDetails = Get.arguments;
       return _orderDetails != null ? _orderDetails : OrderDetailsScreen(
-        orderModel: OrderModel(id: int.parse(Get.parameters['id'])), orderIndex: null, isRunningOrder: null,
-      );
+      isRunningOrder: null, orderIndex: null, orderId: int.parse(Get.parameters['id']
+      ));
     }),
     GetPage(name: updateProfile, page: () => UpdateProfileScreen()),
     GetPage(name: notification, page: () => NotificationScreen()),

@@ -33,6 +33,7 @@ class OrderController extends GetxController implements GetxService {
   int _pageSize;
   List<int> _offsetList = [];
   int _offset = 1;
+  OrderModel _orderModel;
 
   List<OrderModel> get allOrderList => _allOrderList;
   List<OrderModel> get currentOrderList => _currentOrderList;
@@ -48,6 +49,7 @@ class OrderController extends GetxController implements GetxService {
   bool get paginate => _paginate;
   int get pageSize => _pageSize;
   int get offset => _offset;
+  OrderModel get orderModel => _orderModel;
 
   Future<void> getAllOrders() async {
     Response response = await orderRepo.getAllOrders();
@@ -60,6 +62,16 @@ class OrderController extends GetxController implements GetxService {
           _deliveredOrderList.add(order);
         }
       });
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getOrderWithId(int orderId) async {
+    Response response = await orderRepo.getOrderWithId(orderId);
+    if(response.statusCode == 200) {
+      _orderModel = OrderModel.fromJson(response.body);
     }else {
       ApiChecker.checkApi(response);
     }

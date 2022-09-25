@@ -75,4 +75,8 @@ class OrderRepo extends GetxService {
     return _ignoreList;
   }
 
+  Future<Response> getOrderWithId(int orderId) {
+    return apiClient.getData('${AppConstants.CURRENT_ORDER_URI}${getUserToken()}&order_id=$orderId');
+  }
+
 }

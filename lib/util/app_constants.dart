@@ -31,6 +31,7 @@ class AppConstants {
   static const String DM_REGISTER_URI = '/api/v1/auth/delivery-man/store';
   static const String ZONE_LIST_URI = '/api/v1/zone/list';
   static const String ZONE_URI = '/api/v1/config/get-zone-id';
+  static const String CURRENT_ORDER_URI = '/api/v1/delivery-man/order?token=';
 
   //chat url
   static const String GET_CONVERSATION_LIST = '/api/v1/delivery-man/message/list';

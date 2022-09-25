@@ -22,7 +22,7 @@ class HistoryOrderWidget extends StatelessWidget {
     return InkWell(
       onTap: () => Get.toNamed(
         RouteHelper.getOrderDetailsRoute(orderModel.id),
-        arguments: OrderDetailsScreen(orderModel: orderModel, isRunningOrder: isRunning, orderIndex: index),
+        arguments: OrderDetailsScreen(orderId: orderModel.id, isRunningOrder: isRunning, orderIndex: index),
       ),
       child: Container(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
