@@ -72,7 +72,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }else if(_type == 'assign' && _orderID != null && _orderID.isNotEmpty) {
         Get.find<OrderController>().getCurrentOrders();
         Get.find<OrderController>().getLatestOrders();
-        Get.dialog(NewRequestDialog(isRequest: false, onTap: () => _setPage(0)));
+        Get.dialog(NewRequestDialog(isRequest: false, onTap: () {
+          // _setPage(0);
+          Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(_orderID), fromNotification: true));
+        }));
       }else if(_type == 'block') {
         Get.find<AuthController>().clearSharedData();
         Get.find<AuthController>().stopLocationRecord();

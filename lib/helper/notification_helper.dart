@@ -31,6 +31,7 @@ class NotificationHelper {
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(_payload.orderId, fromNotification: true));
           }else if(_payload.notificationType == NotificationType.order_request){
             Get.toNamed(RouteHelper.getMainRoute('order-request'));
+
           }else if(_payload.notificationType == NotificationType.general){
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
           }else{

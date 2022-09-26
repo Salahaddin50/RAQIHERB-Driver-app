@@ -156,11 +156,11 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<bool> updateOrderStatus(int index, String status, {bool back = false}) async {
+  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false}) async {
     _isLoading = true;
     update();
     UpdateStatusBody _updateStatusBody = UpdateStatusBody(
-      orderId: _currentOrderList[index].id, status: status,
+      orderId: currentOrder.id, status: status,
       otp: status == AppConstants.DELIVERED ? _otp : null,
     );
     Response response = await orderRepo.updateOrderStatus(_updateStatusBody);
@@ -172,7 +172,7 @@ class OrderController extends GetxController implements GetxService {
       }
       Get.find<AuthController>().getProfile();
       getCurrentOrders();
-      _currentOrderList[index].orderStatus = status;
+      currentOrder.orderStatus = status;
       showCustomSnackBar(response.body['message'], isError: false);
       _isSuccess = true;
     }else {

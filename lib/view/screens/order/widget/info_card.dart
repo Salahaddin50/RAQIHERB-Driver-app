@@ -47,10 +47,10 @@ class InfoCard extends StatelessWidget {
             SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
             Text(
-              address.address ,
+              address.address ?? '',
               style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Theme.of(context).disabledColor), maxLines: 2, overflow: TextOverflow.ellipsis,
             ),
-            SizedBox(height: 5),
+            SizedBox(height: address.address != null ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
             Wrap(children: [
               (address.streetNumber != null && address.streetNumber.isNotEmpty) ? Text('street_number'.tr+ ': ' + address.streetNumber  + ', ',

@@ -1,5 +1,6 @@
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -11,11 +12,11 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class VerifyDeliverySheet extends StatelessWidget {
-  final int orderIndex;
+  final OrderModel currentOrderModel;
   final bool verify;
   final bool cod;
   final double orderAmount;
-  VerifyDeliverySheet({@required this.orderIndex, @required this.verify, @required this.orderAmount, @required this.cod});
+  VerifyDeliverySheet({@required this.currentOrderModel, @required this.verify, @required this.orderAmount, @required this.cod});
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +91,7 @@ class VerifyDeliverySheet extends StatelessWidget {
               buttonText: verify ? 'verify'.tr : 'ok'.tr,
               margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_LARGE),
               onPressed: () {
-                Get.find<OrderController>().updateOrderStatus(orderIndex, 'delivered').then((success) {
+                Get.find<OrderController>().updateOrderStatus(currentOrderModel, 'delivered').then((success) {
                   if(success) {
                     Get.find<AuthController>().getProfile();
                     Get.find<OrderController>().getCurrentOrders();

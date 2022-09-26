@@ -308,7 +308,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     icon: Images.warning, title: 'are_you_sure_to_cancel'.tr,
                     description: _parcel ? 'you_want_to_cancel_this_delivery'.tr : 'you_want_to_cancel_this_order'.tr,
                     onYesPressed: () {
-                      orderController.updateOrderStatus(widget.orderIndex, AppConstants.CANCELED, back: true);
+                      orderController.updateOrderStatus(controllerOrderModel, AppConstants.CANCELED, back: true);
                     },
                   ), barrierDismissible: false),
                   style: TextButton.styleFrom(
@@ -332,7 +332,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                       onYesPressed: () {
                         orderController.updateOrderStatus(
-                          widget.orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                          controllerOrderModel, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
                         );
                       },
                     ), barrierDismissible: false);
@@ -348,7 +348,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                       onYesPressed: () {
                         orderController.updateOrderStatus(
-                          widget.orderIndex, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
+                          controllerOrderModel, _parcel ? AppConstants.HANDOVER : AppConstants.CONFIRMED, back: true,
                         );
                       },
                     ), barrierDismissible: false);
@@ -357,17 +357,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   else if(_pickedUp) {
                     if(Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) {
                       Get.bottomSheet(VerifyDeliverySheet(
-                        orderIndex: widget.orderIndex, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: _cod,
                       ), isScrollControlled: true);
                     }else {
-                      Get.find<OrderController>().updateOrderStatus(widget.orderIndex, AppConstants.DELIVERED);
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.DELIVERED);
                     }
                   }
 
                   else if(_handover) {
                     if(Get.find<AuthController>().profileModel.active == 1) {
-                      Get.find<OrderController>().updateOrderStatus(widget.orderIndex, AppConstants.PICKED_UP);
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.PICKED_UP);
                     }else {
                       showCustomSnackBar('make_yourself_online_first'.tr);
                     }
