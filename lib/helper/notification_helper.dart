@@ -28,13 +28,13 @@ class NotificationHelper {
           NotificationBody _payload = NotificationBody.fromJson(jsonDecode(payload));
 
           if(_payload.notificationType == NotificationType.order){
-            Get.toNamed(RouteHelper.getOrderDetailsRoute(_payload.orderId));
+            Get.offAllNamed(RouteHelper.getOrderDetailsRoute(_payload.orderId, fromNotification: true));
           }else if(_payload.notificationType == NotificationType.order_request){
             Get.toNamed(RouteHelper.getMainRoute('order-request'));
           }else if(_payload.notificationType == NotificationType.general){
-            Get.toNamed(RouteHelper.getNotificationRoute());
+            Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
           }else{
-            Get.toNamed(RouteHelper.getChatRoute(notificationBody: _payload, conversationId: _payload.conversationId));
+            Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: _payload, conversationId: _payload.conversationId, fromNotification: true));
           }
 
         }

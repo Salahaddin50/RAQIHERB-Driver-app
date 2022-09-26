@@ -55,15 +55,15 @@ class RouteHelper {
   static String getMainRoute(String page) => '$main?page=$page';
   static String getForgotPassRoute() => '$forgotPassword';
   static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
-  static String getOrderDetailsRoute(int id) => '$orderDetails?id=$id';
+  static String getOrderDetailsRoute(int id, {bool fromNotification}) => '$orderDetails?id=$id&from=${fromNotification.toString()}';
   static String getUpdateProfileRoute() => '$updateProfile';
-  static String getNotificationRoute() => '$notification';
+  static String getNotificationRoute({bool fromNotification}) => '$notification?from=${fromNotification.toString()}';
   static String getRunningOrderRoute() => '$runningOrder';
   static String getTermsRoute() => '$terms';
   static String getPrivacyRoute() => '$privacy';
   static String getLanguageRoute() => '$language';
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
-  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationId}) {
+  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationId, bool fromNotification}) {
 
     String _notificationBody = 'null';
     String _user = 'null';
@@ -74,7 +74,7 @@ class RouteHelper {
     if(user != null) {
       _user = base64Encode(utf8.encode(jsonEncode(user.toJson())));
     }
-    return '$chatScreen?notification_body=$_notificationBody&user=$_user&conversation_id=$conversationId';
+    return '$chatScreen?notification_body=$_notificationBody&user=$_user&conversation_id=$conversationId&from=${fromNotification.toString()}';
   }
   static String getConversationListRoute() => '$conversationListScreen';
   static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
@@ -102,11 +102,11 @@ class RouteHelper {
     GetPage(name: orderDetails, page: () {
       OrderDetailsScreen _orderDetails = Get.arguments;
       return _orderDetails != null ? _orderDetails : OrderDetailsScreen(
-      isRunningOrder: null, orderIndex: null, orderId: int.parse(Get.parameters['id']
+        fromNotification: Get.parameters['from'] == 'true', isRunningOrder: null, orderIndex: null, orderId: int.parse(Get.parameters['id']
       ));
     }),
     GetPage(name: updateProfile, page: () => UpdateProfileScreen()),
-    GetPage(name: notification, page: () => NotificationScreen()),
+    GetPage(name: notification, page: () => NotificationScreen(fromNotification: Get.parameters['from'] == 'true')),
     GetPage(name: runningOrder, page: () => RunningOrderScreen()),
     GetPage(name: terms, page: () => HtmlViewerScreen(isPrivacyPolicy: false)),
     GetPage(name: privacy, page: () => HtmlViewerScreen(isPrivacyPolicy: true)),
@@ -123,7 +123,7 @@ class RouteHelper {
         _user = User.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['user'].replaceAll(' ', '+')))));
       }
       return ChatScreen(
-        notificationBody : _notificationBody, user: _user,
+        notificationBody : _notificationBody, user: _user, fromNotification: Get.parameters['from'] == 'true',
         conversationId: Get.parameters['conversation_id'] != null && Get.parameters['conversation_id'] != 'null' ? int.parse(Get.parameters['conversation_id']) : null,
       );
     }),
