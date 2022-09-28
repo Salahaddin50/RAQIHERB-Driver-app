@@ -95,6 +95,7 @@ class InfoCard extends StatelessWidget {
 
               TextButton.icon(
                 onPressed: () async {
+                  print('00000000000000000--------$latitude / $longitude');
                   String url ='https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&mode=d';
                   if (await canLaunchUrlString(url)) {
                     await launchUrlString(url, mode: LaunchMode.externalApplication);

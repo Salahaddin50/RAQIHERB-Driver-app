@@ -50,7 +50,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if(widget.notificationBody.customerId != null) {
         _baseUrl = Get.find<SplashController>().configModel.baseUrls.customerImageUrl;
       }else {
-        _baseUrl = Get.find<SplashController>().configModel.baseUrls.vendorImageUrl;
+        _baseUrl = Get.find<SplashController>().configModel.baseUrls.storeImageUrl;
       }
       return WillPopScope(
         onWillPop: () async{

@@ -38,7 +38,7 @@ class MessageBubble extends StatelessWidget {
           ClipRRect(
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == UserType.vendor ? _baseUrl.vendorImageUrl : _baseUrl.customerImageUrl}/${user.image ?? ''}',
+              image: '${userType == UserType.vendor ? _baseUrl.storeImageUrl : _baseUrl.customerImageUrl}/${user.image ?? ''}',
             ),
             borderRadius: BorderRadius.circular(20.0),
           ),

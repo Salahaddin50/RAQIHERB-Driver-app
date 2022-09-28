@@ -116,7 +116,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               if(_type == UserType.customer.name) {
                                 _baseUrl = Get.find<SplashController>().configModel.baseUrls.customerImageUrl;
                               }else {
-                                _baseUrl = Get.find<SplashController>().configModel.baseUrls.vendorImageUrl;
+                                _baseUrl = Get.find<SplashController>().configModel.baseUrls.storeImageUrl;
                               }
 
                               return Container(

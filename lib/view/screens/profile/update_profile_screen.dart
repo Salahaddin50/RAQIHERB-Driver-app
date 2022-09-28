@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
@@ -51,12 +53,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         return authController.profileModel != null ? ProfileBgWidget(
           backButton: true,
           circularImage: Center(child: Stack(children: [
-            ClipOval(child: authController.pickedFile != null ? Image.network(
+
+            ClipOval(child: authController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
               authController.pickedFile.path, width: 100, height: 100, fit: BoxFit.cover,
+            ) : Image.file(
+              File(authController.pickedFile.path), width: 100, height: 100, fit: BoxFit.cover,
             ) : CustomImage(
               image: '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${authController.profileModel.image}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
+
             Positioned(
               bottom: 0, right: 0, top: 0, left: 0,
               child: InkWell(
