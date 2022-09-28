@@ -45,6 +45,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Future<void> _loadData() async {
+    if(Get.find<AuthController>().profileModel == null) {
+      Get.find<AuthController>().getProfile();
+    }
     await Get.find<OrderController>().getOrderWithId(widget.orderId);
     Get.find<OrderController>().getOrderDetails(widget.orderId, Get.find<OrderController>().orderModel.orderType == 'parcel');
   }
@@ -343,6 +346,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 action: () {
 
                   if((_cod && _accepted && !_restConfModel && !_selfDelivery) || (_parcel && _accepted)) {
+
+                    if(orderController.isLoading){
+                      orderController.initLoading();
+                    }
                     Get.dialog(ConfirmationDialog(
                       icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                       description: _parcel ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,

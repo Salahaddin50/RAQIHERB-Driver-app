@@ -51,6 +51,11 @@ class OrderController extends GetxController implements GetxService {
   int get offset => _offset;
   OrderModel get orderModel => _orderModel;
 
+  void initLoading(){
+    _isLoading = false;
+    update();
+  }
+
   Future<void> getAllOrders() async {
     Response response = await orderRepo.getAllOrders();
     if(response.statusCode == 200) {

@@ -144,6 +144,7 @@ class OrderRequestWidget extends StatelessWidget {
                           orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList.length-1,
                         ),
                       );
+                      print('-----------------------loading----${orderController.isLoading}.');
                     }else {
                       Get.find<OrderController>().getLatestOrders();
                     }
