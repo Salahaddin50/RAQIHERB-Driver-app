@@ -69,10 +69,12 @@ class OrderRequestWidget extends StatelessWidget {
                 border: Border.all(color: Theme.of(context).primaryColor, width: 1),
               ),
               child: Column(children: [
-                (Get.find<SplashController>().configModel.showDmEarning && Get.find<AuthController>().profileModel.earnings == 1) ? Text(
+                (Get.find<SplashController>().configModel.showDmEarning && Get.find<AuthController>().profileModel != null
+                    && Get.find<AuthController>().profileModel.earnings == 1) ? Text(
                   PriceConverter.convertPrice(orderModel.originalDeliveryCharge + orderModel.dmTips),
                   style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).primaryColor),
                 ) : SizedBox(),
+
                 Text(
                   orderModel.paymentMethod == 'cash_on_delivery' ? 'cod'.tr : orderModel.paymentMethod == 'wallet' ? 'wallet'.tr : 'digitally_paid'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).primaryColor),
