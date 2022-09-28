@@ -5,7 +5,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
   static const double APP_VERSION = 1.6;
 
-  static const String BASE_URL = 'https://6ammart.6am.one/dev';
+  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/delivery-man/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/delivery-man/verify-token';

@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1000163153346-niqbh3h12lh50ukindqg2jk5do13m2at.apps.googleusercontent.com</string>
+	<string>1000163153346-dut1f04ahq32eeovgrnoep81pe91af3q.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1000163153346-niqbh3h12lh50ukindqg2jk5do13m2at</string>
+	<string>com.googleusercontent.apps.1000163153346-dut1f04ahq32eeovgrnoep81pe91af3q</string>
 	<key>API_KEY</key>
 	<string>AIzaSyDjxRDIuTc6ErANoftU-FtgLBSUxMlLCeA</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.sixamtech.sixamMartDelivery</string>
+	<string>com.sixamtech.6amMartDelivery</string>
 	<key>PROJECT_ID</key>
 	<string>ammart-8885e</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1000163153346:ios:2c8480f7e122653606b25b</string>
+	<string>1:1000163153346:ios:505069d74110b22a06b25b</string>
 </dict>
 </plist>
