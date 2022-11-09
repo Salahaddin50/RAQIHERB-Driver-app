@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
@@ -192,10 +193,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       showCustomSnackBar('enter_a_valid_phone_number'.tr);
     } else {
       ProfileModel _updatedUser = ProfileModel(fName: _firstName, lName: _lastName, email: _email, phone: _phoneNumber);
-      bool _isSuccess = await authController.updateUserInfo(_updatedUser, Get.find<AuthController>().getUserToken());
-      if(_isSuccess) {
-        authController.getProfile();
-      }
+      authController.updateUserInfo(_updatedUser, Get.find<AuthController>().getUserToken()).then((isSuccess) async {
+        if(isSuccess){
+          await authController.getProfile();
+          Get.offAllNamed(RouteHelper.getMainRoute('profile'));
+        }
+      });
     }
   }
 }
