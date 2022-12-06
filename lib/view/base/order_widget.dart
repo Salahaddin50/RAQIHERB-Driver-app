@@ -51,10 +51,10 @@ class OrderWidget extends StatelessWidget {
         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start, children: [
-          Image.asset(orderModel.orderStatus == 'picked_up' ? Images.user : Images.house, width: 20, height: 15),
+          Image.asset((_parcel || orderModel.orderStatus == 'picked_up') ? Images.user : Images.house, width: 20, height: 15),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Expanded(child: Text(
-            orderModel.orderStatus == 'picked_up' ? 'customer_location'.tr :'store_location'.tr,
+            _parcel ? 'customer_location'.tr : (_parcel && orderModel.orderStatus == 'picked_up') ? 'receiver_location'.tr : 'store_location'.tr,
             style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           )),
@@ -62,9 +62,9 @@ class OrderWidget extends StatelessWidget {
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-              color: Theme.of(context).primaryColor,
+              color: Theme.of(context).primaryColor.withOpacity(0.1),
             ),
-            child: Text('parcel'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white)),
+            child: Text('parcel'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).primaryColor)),
           ) : SizedBox(),
         ]),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -73,7 +73,7 @@ class OrderWidget extends StatelessWidget {
           Icon(Icons.location_on, size: 20),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Expanded(child: Text(
-            orderModel.orderStatus == 'picked_up' ? orderModel.deliveryAddress.address.toString() : orderModel.storeAddress ?? '',
+            _parcel ? orderModel.deliveryAddress.address.toString() : (_parcel && orderModel.orderStatus == 'picked_up') ? orderModel.receiverDetails.address.toString() : orderModel.storeAddress ?? '',
             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.FONT_SIZE_SMALL),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           )),

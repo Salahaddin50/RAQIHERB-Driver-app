@@ -87,12 +87,12 @@ class OrderRequestWidget extends StatelessWidget {
           Container(
             padding: _parcel ? EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL) : null,
             decoration: _parcel ? BoxDecoration(
-              color: Theme.of(context).primaryColor,
+              color: Theme.of(context).primaryColor.withOpacity(0.1),
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
             ) : null,
             child: Text(
               _parcel ? 'parcel'.tr : '${orderModel.detailsCount} ${orderModel.detailsCount > 1 ? 'items'.tr : 'item'.tr}',
-              style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: _parcel ? Colors.white : null),
+              style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: _parcel ? Theme.of(context).primaryColor : null),
             ),
           ),
           SizedBox(height: _parcel ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),

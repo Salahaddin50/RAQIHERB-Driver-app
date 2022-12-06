@@ -249,5 +249,6 @@
   "customer_not_found": "الزبون غير موجود",
   "chat": "دردشة",
   "no_parcel_category_data_found": "لم يتم العثور على بيانات فئة الطرد",
-  "you_do_not_send_more_then_3_photos": "لا ترسل أكثر من 3 صور"
+  "you_do_not_send_more_then_3_photos": "لا ترسل أكثر من 3 صور",
+  "receiver_location": "موقع المتلقي"
 }

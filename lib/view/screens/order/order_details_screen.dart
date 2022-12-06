@@ -149,10 +149,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     Expanded(child: SizedBox()),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                      decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(5)),
+                      decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(5)),
                       child: Text(
                         _cod ? 'cod'.tr : _wallet ? 'wallet'.tr : 'digitally_paid'.tr,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).cardColor),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).primaryColor),
                       ),
                     ),
                   ]),
@@ -359,14 +359,27 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   }
 
                   else if(_pickedUp) {
-                    if(Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) {
+                    if(_parcel && _cod && controllerOrderModel.chargePayer != 'sender') {
                       Get.bottomSheet(VerifyDeliverySheet(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: _cod,
                       ), isScrollControlled: true);
-                    }else {
+                    }
+                    else if((Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) && !_parcel){
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
+                        orderAmount: controllerOrderModel.orderAmount, cod: _cod,
+                      ), isScrollControlled: true);
+                    } else {
                       Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.DELIVERED);
                     }
+                  }
+
+                  else if(_parcel && controllerOrderModel.chargePayer == 'sender' && _cod){
+                    Get.bottomSheet(VerifyDeliverySheet(
+                      currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
+                      orderAmount: controllerOrderModel.orderAmount, cod: _cod, isSenderPay: true,
+                    ), isScrollControlled: true);
                   }
 
                   else if(_handover) {

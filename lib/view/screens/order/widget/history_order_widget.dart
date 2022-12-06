@@ -69,10 +69,10 @@ class HistoryOrderWidget extends StatelessWidget {
                   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).primaryColor.withOpacity(0.1),
                   ),
                   child: Text('parcel'.tr, style: robotoMedium.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Colors.white,
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL, color: Theme.of(context).primaryColor,
                   )),
                 ) : SizedBox(),
               ]),

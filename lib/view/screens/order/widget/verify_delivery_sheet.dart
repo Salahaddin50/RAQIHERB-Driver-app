@@ -16,7 +16,8 @@ class VerifyDeliverySheet extends StatelessWidget {
   final bool verify;
   final bool cod;
   final double orderAmount;
-  VerifyDeliverySheet({@required this.currentOrderModel, @required this.verify, @required this.orderAmount, @required this.cod});
+  final bool isSenderPay;
+  VerifyDeliverySheet({@required this.currentOrderModel, @required this.verify, @required this.orderAmount, @required this.cod, this.isSenderPay = false});
 
   @override
   Widget build(BuildContext context) {
@@ -91,11 +92,13 @@ class VerifyDeliverySheet extends StatelessWidget {
               buttonText: verify ? 'verify'.tr : 'ok'.tr,
               margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_LARGE),
               onPressed: () {
-                Get.find<OrderController>().updateOrderStatus(currentOrderModel, 'delivered').then((success) {
+                Get.find<OrderController>().updateOrderStatus(currentOrderModel, isSenderPay ? 'picked_up' : 'delivered').then((success) {
                   if(success) {
                     Get.find<AuthController>().getProfile();
                     Get.find<OrderController>().getCurrentOrders();
-                    Get.offAllNamed(RouteHelper.getInitialRoute());
+                    if(!isSenderPay) {
+                      Get.offAllNamed(RouteHelper.getInitialRoute());
+                    }
                   }
                 });
               },
