@@ -73,7 +73,7 @@ class OrderWidget extends StatelessWidget {
           Icon(Icons.location_on, size: 20),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Expanded(child: Text(
-            _parcel ? orderModel.deliveryAddress.address.toString() : (_parcel && orderModel.orderStatus == 'picked_up') ? orderModel.receiverDetails.address.toString() : orderModel.storeAddress ?? '',
+            (_parcel && orderModel.orderStatus != 'picked_up') ? orderModel.deliveryAddress.address.toString() : (_parcel && orderModel.orderStatus == 'picked_up') ? orderModel.receiverDetails.address.toString() : orderModel.storeAddress ?? '',
             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.FONT_SIZE_SMALL),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           )),
