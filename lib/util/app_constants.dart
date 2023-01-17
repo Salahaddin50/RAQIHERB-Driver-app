@@ -3,7 +3,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart Delivery';
-  static const double APP_VERSION = 1.7;
+  static const double APP_VERSION = 1.8;
 
   static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CONFIG_URI = '/api/v1/config';
@@ -71,5 +71,6 @@ class AppConstants {
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
+    LanguageModel(imageUrl: Images.arabic, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
   ];
 }
