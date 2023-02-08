@@ -22,7 +22,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:geocoding/geocoding.dart' as GeoCoding;
-import 'package:location/location.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
@@ -35,7 +34,6 @@ class AuthController extends GetxController implements GetxService {
   ProfileModel _profileModel;
   XFile _pickedFile;
   Timer _timer;
-  Location _location = Location();
 
   XFile _pickedImage;
   List<XFile> _pickedIdentities = [];
@@ -198,7 +196,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   void startLocationRecord() {
-    _location.enableBackgroundMode(enable: true);
+    // _location.enableBackgroundMode(enable: true);
     _timer?.cancel();
     _timer = Timer.periodic(Duration(seconds: 10), (timer) {
       recordLocation();
@@ -206,12 +204,12 @@ class AuthController extends GetxController implements GetxService {
   }
 
   void stopLocationRecord() {
-    _location.enableBackgroundMode(enable: false);
+    // _location.enableBackgroundMode(enable: false);
     _timer?.cancel();
   }
 
   Future<void> recordLocation() async {
-    final LocationData _locationResult = await _location.getLocation();
+    final Position _locationResult = await Geolocator.getCurrentPosition();
     print('This is current Location: Latitude: ${_locationResult.latitude} Longitude: ${_locationResult.longitude}');
     String _address;
     try{

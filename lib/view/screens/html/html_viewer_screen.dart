@@ -37,15 +37,22 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             physics: BouncingScrollPhysics(),
             child: Html(
-              data: splashController.htmlText ?? '', shrinkWrap: true,
+              data: splashController.htmlText ?? '', /*shrinkWrap: true,*/
               key: Key(widget.isPrivacyPolicy ? 'privacy_policy' : 'terms_condition'),
-              onLinkTap: (String url, RenderContext context, Map<String, String> attributes, element) {
+              onLinkTap: (String url){
                 if(url.startsWith('www.')) {
                   url = 'https://' + url;
                 }
                 print('Redirect to url: $url');
                 launchUrlString(url, mode: LaunchMode.externalApplication);
               },
+              // onLinkTap: (String url, RenderContext context, Map<String, String> attributes, element) {
+              //   if(url.startsWith('www.')) {
+              //     url = 'https://' + url;
+              //   }
+              //   print('Redirect to url: $url');
+              //   launchUrlString(url, mode: LaunchMode.externalApplication);
+              // },
             ),
           ) : Center(child: CircularProgressIndicator()),
         );
