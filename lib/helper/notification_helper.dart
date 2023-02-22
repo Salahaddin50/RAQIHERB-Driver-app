@@ -21,6 +21,8 @@ class NotificationHelper {
     var androidInitialize = new AndroidInitializationSettings('notification_icon');
     var iOSInitialize = new DarwinInitializationSettings();
     var initializationsSettings = new InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+    flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>().requestPermission();
     flutterLocalNotificationsPlugin.initialize(initializationsSettings, onDidReceiveNotificationResponse: (payload) async{
       try{
         if(payload != null && payload.payload.isNotEmpty){
