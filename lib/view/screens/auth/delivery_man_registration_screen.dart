@@ -159,7 +159,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     showFlagMain: true,
                     flagWidth: 30,
                     textStyle: robotoRegular.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE, color: Theme.of(context).textTheme.bodyText1.color,
+                      fontSize: Dimensions.FONT_SIZE_LARGE, color: Theme.of(context).textTheme.bodyLarge.color,
                     ),
                   ),
                 ),
