@@ -250,5 +250,9 @@
   "chat": "دردشة",
   "no_parcel_category_data_found": "لم يتم العثور على بيانات فئة الطرد",
   "you_do_not_send_more_then_3_photos": "لا ترسل أكثر من 3 صور",
-  "receiver_location": "موقع المتلقي"
+  "receiver_location": "موقع المتلقي",
+  "vehicle_type": "نوع السيارة",
+  "please_select_vehicle_for_the_deliveryman": "الرجاء تحديد السيارة لرجل التوصيل",
+  "your_app_is_deprecated": "تم إيقاف تطبيقك",
+  "update_now": "تحديث الان"
 }

@@ -92,10 +92,10 @@ class ConfigModel {
         : null;
     currencySymbol = json['currency_symbol'];
     currencySymbolDirection = json['currency_symbol_direction'];
-    appMinimumVersionAndroid = json['app_minimum_version_android'] != null ? json['app_minimum_version_android'].toDouble() : null;
-    appUrlAndroid = json['app_url_android'];
-    appMinimumVersionIos = json['app_minimum_version_ios'] != null ? json['app_minimum_version_ios'] : null;
-    appUrlIos = json['app_url_ios'];
+    appMinimumVersionAndroid = json['app_minimum_version_android_deliveryman'] != null ? json['app_minimum_version_android_deliveryman'].toDouble() : null;
+    appUrlAndroid = json['app_url_android_deliveryman'];
+    appMinimumVersionIos = json['app_minimum_version_ios_deliveryman'] != null ? json['app_minimum_version_ios_deliveryman'].toDouble() : null;
+    appUrlIos = json['app_url_ios_deliveryman'];
     customerVerification = json['customer_verification'];
     scheduleOrder = json['schedule_order'];
     orderDeliveryVerification = json['order_delivery_verification'];
