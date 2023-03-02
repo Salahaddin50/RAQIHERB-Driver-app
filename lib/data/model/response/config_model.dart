@@ -9,9 +9,9 @@ class ConfigModel {
   DefaultLocation defaultLocation;
   String currencySymbol;
   String currencySymbolDirection;
-  int appMinimumVersionAndroid;
+  double appMinimumVersionAndroid;
   String appUrlAndroid;
-  int appMinimumVersionIos;
+  double appMinimumVersionIos;
   String appUrlIos;
   bool customerVerification;
   bool scheduleOrder;
@@ -92,9 +92,9 @@ class ConfigModel {
         : null;
     currencySymbol = json['currency_symbol'];
     currencySymbolDirection = json['currency_symbol_direction'];
-    appMinimumVersionAndroid = json['app_minimum_version_android'];
+    appMinimumVersionAndroid = json['app_minimum_version_android'] != null ? json['app_minimum_version_android'].toDouble() : null;
     appUrlAndroid = json['app_url_android'];
-    appMinimumVersionIos = json['app_minimum_version_ios'];
+    appMinimumVersionIos = json['app_minimum_version_ios'] != null ? json['app_minimum_version_ios'] : null;
     appUrlIos = json['app_url_ios'];
     customerVerification = json['customer_verification'];
     scheduleOrder = json['schedule_order'];
