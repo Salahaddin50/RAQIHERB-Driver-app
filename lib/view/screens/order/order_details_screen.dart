@@ -17,6 +17,7 @@ import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/cancellation_dialogue.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/info_card.dart';
@@ -304,13 +305,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               || (_parcel && _accepted && _cancelPermission)) ? Row(children: [
 
                 Expanded(child: TextButton(
-                  onPressed: () => Get.dialog(ConfirmationDialog(
-                    icon: Images.warning, title: 'are_you_sure_to_cancel'.tr,
-                    description: _parcel ? 'you_want_to_cancel_this_delivery'.tr : 'you_want_to_cancel_this_order'.tr,
-                    onYesPressed: () {
-                      orderController.updateOrderStatus(controllerOrderModel, AppConstants.CANCELED, back: true);
-                    },
-                  ), barrierDismissible: false),
+                  onPressed: () {
+                    orderController.setOrderCancelReason('');
+                    Get.dialog(CancellationDialogue(orderId: widget.orderId));
+                  },
                   style: TextButton.styleFrom(
                     minimumSize: Size(1170, 40), padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(

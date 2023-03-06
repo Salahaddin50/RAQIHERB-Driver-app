@@ -33,6 +33,7 @@ class AppConstants {
   static const String ZONE_URI = '/api/v1/config/get-zone-id';
   static const String CURRENT_ORDER_URI = '/api/v1/delivery-man/order?token=';
   static const String VEHICLES_URI = '/api/v1/get-vehicles';
+  static const String ORDER_CANCELLATION_URI = '/api/v1/customer/order/cancellation-reasons';
 
   //chat url
   static const String GET_CONVERSATION_LIST = '/api/v1/delivery-man/message/list';

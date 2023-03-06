@@ -254,5 +254,8 @@
   "vehicle_type": "Vehicle Type",
   "please_select_vehicle_for_the_deliveryman": "Please select vehicle for the deliveryman",
   "your_app_is_deprecated": "Your app is deprecated",
-  "update_now": "Update Now"
+  "update_now": "Update Now",
+  "select_cancellation_reasons": "Select Cancellation Reasons",
+  "no_reasons_available": "No reasons available",
+  "you_did_not_select_select_any_reason": "You did not select select any reason"
 }
