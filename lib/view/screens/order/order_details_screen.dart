@@ -340,6 +340,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               ]) : SliderButton(
                 action: () {
 
+                  print('---1--> : ${(_cod && _accepted && !_restConfModel && !_selfDelivery) || (_parcel && _accepted)}');
+                  print('---2--->  $_pickedUp');
+                  print('---2(1)--->  ${_parcel && _cod && controllerOrderModel.chargePayer != 'sender'}');
+                  print('---2(2)--->  ${(Get.find<SplashController>().configModel.orderDeliveryVerification || _cod) && !_parcel}');
+                  print('---3--->  ${_parcel && controllerOrderModel.chargePayer == 'sender' && _cod}');
+                  print('---4--->  $_handover');
                   if((_cod && _accepted && !_restConfModel && !_selfDelivery) || (_parcel && _accepted)) {
 
                     if(orderController.isLoading){
@@ -376,7 +382,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   else if(_parcel && controllerOrderModel.chargePayer == 'sender' && _cod){
                     Get.bottomSheet(VerifyDeliverySheet(
                       currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
-                      orderAmount: controllerOrderModel.orderAmount, cod: _cod, isSenderPay: true,
+                      orderAmount: controllerOrderModel.orderAmount, cod: _cod, isSenderPay: true, isParcel: _parcel,
                     ), isScrollControlled: true);
                   }
 

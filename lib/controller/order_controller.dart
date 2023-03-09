@@ -188,12 +188,12 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String reason}) async {
+  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String reason, bool parcel = false}) async {
     _isLoading = true;
     update();
     UpdateStatusBody _updateStatusBody = UpdateStatusBody(
       orderId: currentOrder.id, status: status,
-      otp: status == AppConstants.DELIVERED ? _otp : null, reason: reason,
+      otp: status == AppConstants.DELIVERED || (parcel && status == AppConstants.PICKED_UP) ? _otp : null, reason: reason,
     );
     Response response = await orderRepo.updateOrderStatus(_updateStatusBody);
     Get.back();
