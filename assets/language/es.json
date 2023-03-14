@@ -251,5 +251,6 @@
   "vehicle_type": "tipo de vehiculo",
   "please_select_vehicle_for_the_deliveryman": "Seleccione el vehículo para el repartidor",
   "your_app_is_deprecated": "Tu aplicación está obsoleta",
-  "update_now": "Actualizar ahora"
+  "update_now": "Actualizar ahora",
+  "select": "Seleccionar"
 }

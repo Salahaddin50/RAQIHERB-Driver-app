@@ -306,7 +306,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     items: authController.vehicleIds.map((int value) {
                       return DropdownMenuItem<int>(
                         value: authController.vehicleIds.indexOf(value),
-                        child: Text(value != 0 ? authController.vehicles[(authController.vehicleIds.indexOf(value)-1)].type : 'Select'),
+                        child: Text(value != 0 ? authController.vehicles[(authController.vehicleIds.indexOf(value)-1)].type : 'select'.tr),
                       );
                     }).toList(),
                     onChanged: (int value) {

@@ -257,5 +257,6 @@
   "update_now": "Update Now",
   "select_cancellation_reasons": "Select Cancellation Reasons",
   "no_reasons_available": "No reasons available",
-  "you_did_not_select_select_any_reason": "You did not select select any reason"
+  "you_did_not_select_select_any_reason": "You did not select select any reason",
+  "select": "Select"
 }

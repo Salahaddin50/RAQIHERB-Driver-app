@@ -374,7 +374,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: _cod,
                       ), isScrollControlled: true);
-                    } else {
+                    }
+                    else if(!_cod && _parcel && controllerOrderModel.chargePayer == 'sender'){
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel.orderDeliveryVerification,
+                        orderAmount: controllerOrderModel.orderAmount, cod: _cod,
+                      ), isScrollControlled: true);
+                    }
+                    else {
                       Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.DELIVERED);
                     }
                   }
