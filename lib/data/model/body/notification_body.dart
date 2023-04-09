@@ -3,6 +3,7 @@ enum NotificationType{
   message,
   order,
   general,
+  // ignore: constant_identifier_names
   order_request
 }
 
