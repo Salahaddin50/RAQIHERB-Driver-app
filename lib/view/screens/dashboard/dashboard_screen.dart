@@ -63,13 +63,13 @@ class DashboardScreenState extends State<DashboardScreen> {
       }
       String? type = message.notification!.bodyLocKey;
       String? orderID = message.notification!.titleLocKey;
-      if(type != 'assign' && type != 'new_order' && type != 'message' && type != 'order_request'&& type != 'order_status') {
+      if(type != 'assign' && type != 'new_order' && type != 'message' && type != 'order_request' && type != 'order_status') {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }
       /*Get.find<OrderController>().getCurrentOrders();
       Get.find<OrderController>().getLatestOrders();*/
       //Get.find<OrderController>().getAllOrders();
-      if(type == 'new_order') {
+      if(type == 'new_order' || type == 'order_request') {
         //_orderCount = _orderCount + 1;
         Get.find<OrderController>().getCurrentOrders();
         Get.find<OrderController>().getLatestOrders();

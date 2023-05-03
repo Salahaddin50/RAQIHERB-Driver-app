@@ -77,7 +77,7 @@ class NotificationHelper {
       }else {
         String? type = message.data['type'];
 
-        if (type != 'assign' && type != 'new_order' /*&& _type != 'order_request'*/) {
+        if (type != 'assign' && type != 'new_order' && type != 'order_request') {
           NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
           Get.find<OrderController>().getCurrentOrders();
           Get.find<OrderController>().getLatestOrders();
