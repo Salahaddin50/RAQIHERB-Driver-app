@@ -65,7 +65,7 @@ class ApiClient extends GetxService {
     }
   }
 
-  Future<Response> postMultipartData(String uri, Map<String, String?> body, List<MultipartBody> multipartBody, {Map<String, String>? headers}) async {
+  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers}) async {
     try {
       debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
       debugPrint('====> API Body: $body with ${multipartBody.length} files');
@@ -88,7 +88,7 @@ class ApiClient extends GetxService {
           }
         }
       }
-      request.fields.addAll(body as Map<String, String>);
+      request.fields.addAll(body);
       http.Response response = await http.Response.fromStream(await request.send());
       return handleResponse(response, uri);
     } catch (e) {

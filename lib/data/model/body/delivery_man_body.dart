@@ -36,18 +36,18 @@ class DeliveryManBody {
     vehicleId = json['vehicle_id'];
   }
 
-  Map<String, String?> toJson() {
-    final Map<String, String?> data = <String, String?>{};
-    data['f_name'] = fName;
-    data['l_name'] = lName;
-    data['phone'] = phone;
-    data['email'] = email;
-    data['password'] = password;
-    data['identity_type'] = identityType;
-    data['identity_number'] = identityNumber;
-    data['earning'] = earning;
-    data['zone_id'] = zoneId;
-    data['vehicle_id'] = vehicleId;
+  Map<String, String> toJson() {
+    final Map<String, String> data = <String, String>{};
+    data['f_name'] = fName!;
+    data['l_name'] = lName!;
+    data['phone'] = phone!;
+    data['email'] = email!;
+    data['password'] = password!;
+    data['identity_type'] = identityType!;
+    data['identity_number'] = identityNumber!;
+    data['earning'] = earning!;
+    data['zone_id'] = zoneId!;
+    data['vehicle_id'] = vehicleId!;
     return data;
   }
 }
