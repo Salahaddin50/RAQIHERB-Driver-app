@@ -54,6 +54,14 @@ class AuthController extends GetxController implements GetxService {
   List<VehicleModel>? _vehicles;
   List<int?>? _vehicleIds;
   int? _vehicleIndex = 0;
+  double _dmStatus = 0.4;
+  bool _lengthCheck = false;
+  bool _numberCheck = false;
+  bool _uppercaseCheck = false;
+  bool _lowercaseCheck = false;
+  bool _spatialCheck = false;
+  bool _showPassView = false;
+  bool _acceptTerms = true;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -78,6 +86,60 @@ class AuthController extends GetxController implements GetxService {
   List<VehicleModel>? get vehicles => _vehicles;
   List<int?>? get vehicleIds => _vehicleIds;
   int? get vehicleIndex => _vehicleIndex;
+  double get dmStatus => _dmStatus;
+  bool get lengthCheck => _lengthCheck;
+  bool get numberCheck => _numberCheck;
+  bool get uppercaseCheck => _uppercaseCheck;
+  bool get lowercaseCheck => _lowercaseCheck;
+  bool get spatialCheck => _spatialCheck;
+  bool get showPassView => _showPassView;
+  bool get acceptTerms => _acceptTerms;
+
+  void showHidePass({bool isUpdate = true}){
+    _showPassView = ! _showPassView;
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void validPassCheck(String pass, {bool isUpdate = true}){
+    _lengthCheck = false;
+    _numberCheck = false;
+    _uppercaseCheck = false;
+    _lowercaseCheck = false;
+    _spatialCheck = false;
+
+    if(pass.length > 7){
+      _lengthCheck = true;
+    }
+    if(pass.contains(RegExp(r'[a-z]'))){
+      _lowercaseCheck = true;
+    }
+    if(pass.contains(RegExp(r'[A-Z]'))){
+      _uppercaseCheck = true;
+    }
+    if(pass.contains(RegExp(r'[ .!@#$&*~&^%]'))){
+      _spatialCheck = true;
+    }
+    if(pass.contains(RegExp(r'[\d+]'))){
+      _numberCheck = true;
+    }
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void dmStatusChange(double value, {bool isUpdate = true}){
+    _dmStatus = value;
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void toggleTerms() {
+    _acceptTerms = !_acceptTerms;
+    update();
+  }
 
   Future<ResponseModel> login(String phone, String password) async {
     _isLoading = true;
@@ -406,8 +468,8 @@ class AuthController extends GetxController implements GetxService {
     }
   }
 
-  void setDMTypeIndex(String? dmType, bool notify) {
-    _dmTypeIndex = _dmTypeList.indexOf(dmType);
+  void setDMTypeIndex(int dmType, bool notify) {
+    _dmTypeIndex = dmType;
     if(notify) {
       update();
     }
@@ -540,6 +602,11 @@ class AuthController extends GetxController implements GetxService {
       }
       update();
     }
+  }
+
+  void removeDmImage(){
+    _pickedImage = null;
+    update();
   }
 
   void removeIdentityImage(int index) {

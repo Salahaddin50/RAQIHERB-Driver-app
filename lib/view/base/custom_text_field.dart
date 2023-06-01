@@ -1,7 +1,9 @@
+import 'package:country_code_picker/country_code.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sixam_mart_delivery/view/base/code_picker_widget.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hintText;
@@ -16,9 +18,15 @@ class CustomTextField extends StatefulWidget {
   final bool isEnabled;
   final int maxLines;
   final TextCapitalization capitalization;
-  final String? prefixIcon;
+  final IconData? prefixIcon;
   final bool divider;
   final bool showTitle;
+  final String? prefixImage;
+  final double prefixSize;
+  final double iconSize;
+  final bool isPhone;
+  final String? countryDialCode;
+  final Function(CountryCode countryCode)? onCountryChanged;
 
   const CustomTextField(
       {Key? key, this.hintText = 'Write something...',
@@ -36,6 +44,12 @@ class CustomTextField extends StatefulWidget {
       this.isPassword = false,
       this.divider = false,
       this.showTitle = false,
+      this.prefixImage,
+      this.prefixSize = Dimensions.paddingSizeSmall,
+      this.iconSize = 18,
+      this.isPhone = false,
+      this.countryDialCode,
+      this.onCountryChanged,
       }) : super(key: key);
 
   @override
@@ -75,10 +89,39 @@ class CustomTextFieldState extends State<CustomTextField> {
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,
-            prefixIcon: widget.prefixIcon != null ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-              child: Image.asset(widget.prefixIcon!, height: 20, width: 20),
-            ) : null,
+            prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
+              Container(
+                  width: 85,height: 50,
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(Dimensions.radiusSmall),
+                      bottomLeft: Radius.circular(Dimensions.radiusSmall),
+                    ),
+                  ),
+                  margin: const EdgeInsets.only(right: 0),
+                  padding: const EdgeInsets.only(left: 5),
+                  child: Center(
+                    child: CodePickerWidget(
+                      flagWidth: 25,
+                      padding: EdgeInsets.zero,
+                      onChanged: widget.onCountryChanged,
+                      initialSelection: widget.countryDialCode,
+                      favorite: [widget.countryDialCode!],
+                      textStyle: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,
+                      ),
+                    ),
+                  )),
+
+              Container(
+                height: 20, width: 2,
+                color: Theme.of(context).disabledColor,
+              )
+            ]),
+            ) : widget.prefixImage != null && widget.prefixIcon == null ? Padding(
+              padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
+              child: Image.asset(widget.prefixImage!, height: 20, width: 20),
+            ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize) : null,
             suffixIcon: widget.isPassword ? IconButton(
               icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),
               onPressed: _toggle,

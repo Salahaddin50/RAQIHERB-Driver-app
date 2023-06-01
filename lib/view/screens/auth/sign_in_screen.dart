@@ -89,7 +89,7 @@ class SignInScreen extends StatelessWidget {
                           focusNode: _passwordFocus,
                           inputAction: TextInputAction.done,
                           inputType: TextInputType.visiblePassword,
-                          prefixIcon: Images.lock,
+                          prefixImage: Images.lock,
                           isPassword: true,
                           onSubmit: (text) => GetPlatform.isWeb ? _login(
                             authController, _phoneController, _passwordController, countryDialCode!, context,
