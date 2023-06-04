@@ -624,7 +624,7 @@ class AuthController extends GetxController implements GetxService {
     }
     Response response = await authRepo.registerDeliveryMan(deliveryManBody, multiParts);
     if (response.statusCode == 200) {
-      Get.offAllNamed(RouteHelper.getInitialRoute());
+      Get.offAllNamed(RouteHelper.getSignInRoute());
       showCustomSnackBar('delivery_man_registration_successful'.tr, isError: false);
     } else {
       ApiChecker.checkApi(response);

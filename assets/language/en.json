@@ -258,5 +258,17 @@
   "select_cancellation_reasons": "Select Cancellation Reasons",
   "no_reasons_available": "No reasons available",
   "you_did_not_select_select_any_reason": "You did not select select any reason",
-  "select": "Select"
+  "select": "Select",
+  "complete_registration_process_to_serve_as_delivery_man_in_this_platform": "Complete registration process to serve as delivery man in this platform",
+  "upload_deliveryman_photo": "Upload deliveryman \nphoto",
+  "select_vehicle_type": "Select Vehicle Type",
+  "upload_identity_image": "Upload Identity Image",
+  "8_or_more_character": "8 or more character",
+  "1_number": "1 number",
+  "1_upper_case": "1 upper case",
+  "1_lower_case": "1 lower case",
+  "1_special_character": "1 special character",
+  "by_login_i_agree_with_all_the": "By login I Agree with all the",
+  "terms_conditions": "Terms & Conditions",
+  "upload_profile_picture": "Upload Profile\n Picture"
 }

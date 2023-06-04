@@ -252,5 +252,17 @@
   "please_select_vehicle_for_the_deliveryman": "Seleccione el vehículo para el repartidor",
   "your_app_is_deprecated": "Tu aplicación está obsoleta",
   "update_now": "Actualizar ahora",
-  "select": "Seleccionar"
+  "select": "Seleccionar",
+  "complete_registration_process_to_serve_as_delivery_man_in_this_platform": "Completar proceso de registro para servir como repartidor en esta plataforma",
+  "upload_deliveryman_photo": "Subir repartidor\nfoto",
+  "8_or_more_character": "8 o más caracteres",
+  "1_number": "1 número",
+  "1_upper_case": "1 mayúscula",
+  "1_lower_case": "1 minúscula",
+  "1_special_character": "1 caracter especial",
+  "select_vehicle_type": "Seleccionar tipo de vehículo",
+  "upload_identity_image": "Cargar imagen de identidad",
+  "by_login_i_agree_with_all_the": "Al iniciar sesión Estoy de acuerdo con todas las",
+  "terms_conditions": "Términos y condiciones",
+  "upload_profile_picture": "Subir perfil\n Imagen"
 }

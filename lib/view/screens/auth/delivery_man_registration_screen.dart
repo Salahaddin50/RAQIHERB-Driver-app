@@ -11,7 +11,6 @@ import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
@@ -48,6 +47,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     super.initState();
 
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    if(Get.find<AuthController>().showPassView){
+      Get.find<AuthController>().showHidePass();
+    }
     Get.find<AuthController>().pickDmImage(false, true);
     Get.find<AuthController>().dmStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().validPassCheck('', isUpdate: false);
@@ -60,7 +62,13 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'delivery_man_registration'.tr),
+      appBar: CustomAppBar(title: 'delivery_man_registration'.tr, onBackPressed: (){
+        if(Get.find<AuthController>().dmStatus != 0.4){
+          Get.find<AuthController>().dmStatusChange(0.4);
+        }else{
+          Get.back();
+        }
+      }),
       body: GetBuilder<AuthController>(builder: (authController) {
         List<int> zoneIndexList = [];
         List<DropdownItem<int>> zoneList = [];
@@ -547,12 +555,10 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
 
     String numberWithCountryCode = _countryDialCode!+phone;
-    bool isValid = GetPlatform.isAndroid ? true : false;
     if(GetPlatform.isAndroid) {
       try {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-        isValid = true;
       } catch (_) {}
     }
     if(identityNumber.isEmpty) {

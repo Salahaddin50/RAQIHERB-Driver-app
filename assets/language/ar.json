@@ -256,5 +256,17 @@
   "please_select_vehicle_for_the_deliveryman": "الرجاء تحديد السيارة لرجل التوصيل",
   "your_app_is_deprecated": "تم إيقاف تطبيقك",
   "update_now": "تحديث الان",
-  "select": "يختار"
+  "select": "يختار",
+  "complete_registration_process_to_serve_as_delivery_man_in_this_platform": "إكمال عملية التسجيل للعمل كرجل توصيل في هذه المنصة",
+  "upload_deliveryman_photo": "تحميل صورة مندوب التوصيل",
+  "select_vehicle_type": "حدد نوع السيارة",
+  "upload_identity_image": "تحميل صورة الهوية",
+  "8_or_more_character": "8 شخصيات أو أكثر",
+  "1_number": "رقم واحد",
+  "1_upper_case": "1 الأحرف الكبيرة",
+  "1_lower_case": "1 حالة صغيرة",
+  "1_special_character": "شخصية خاصة واحدة",
+  "by_login_i_agree_with_all_the": "عن طريق تسجيل الدخول أنا أوافق مع جميع",
+  "terms_conditions": "الشروط والأحكام",
+  "upload_profile_picture": "تحميل ملف تعريف \n صورة"
 }
