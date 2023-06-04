@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-class VerifyDeliverySheet extends StatelessWidget {
+class VerifyDeliverySheet extends StatefulWidget {
   final OrderModel currentOrderModel;
   final bool? verify;
   final bool? cod;
@@ -21,8 +21,18 @@ class VerifyDeliverySheet extends StatelessWidget {
   const VerifyDeliverySheet({Key? key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
+  State<VerifyDeliverySheet> createState() => _VerifyDeliverySheetState();
+}
+
+class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
+  @override
+  void initState() {
+    super.initState();
     Get.find<OrderController>().setOtp('');
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -33,7 +43,7 @@ class VerifyDeliverySheet extends StatelessWidget {
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-            cod! ? Column(children: [
+            widget.cod! ? Column(children: [
               Image.asset(Images.money, height: 100, width: 100),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -50,14 +60,14 @@ class VerifyDeliverySheet extends StatelessWidget {
                 ),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text(
-                  PriceConverter.convertPrice(orderAmount), textAlign: TextAlign.center,
+                  PriceConverter.convertPrice(widget.orderAmount), textAlign: TextAlign.center,
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ),
               ]),
-              SizedBox(height: verify! ? 20 : 40),
+              SizedBox(height: widget.verify! ? 20 : 40),
             ]) : const SizedBox(),
 
-            verify! ? Column(children: [
+            widget.verify! ? Column(children: [
               const SizedBox(height: Dimensions.paddingSizeLarge),
               Text('collect_otp_from_customer'.tr, style: robotoRegular, textAlign: TextAlign.center),
               const SizedBox(height: 40),
@@ -89,15 +99,15 @@ class VerifyDeliverySheet extends StatelessWidget {
               const SizedBox(height: 40),
             ]) : const SizedBox(),
 
-            (verify! && orderController.otp.length != 4) ? const SizedBox() : !orderController.isLoading ? CustomButton(
-              buttonText: verify! ? 'verify'.tr : 'ok'.tr,
+            (widget.verify! && orderController.otp.length != 4) ? const SizedBox() : !orderController.isLoading ? CustomButton(
+              buttonText: widget.verify! ? 'verify'.tr : 'ok'.tr,
               margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
               onPressed: () {
-                Get.find<OrderController>().updateOrderStatus(currentOrderModel, isSenderPay ? 'picked_up' : 'delivered', parcel: isParcel).then((success) {
+                Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                   if(success) {
                     Get.find<AuthController>().getProfile();
                     Get.find<OrderController>().getCurrentOrders();
-                    if(!isSenderPay) {
+                    if(!widget.isSenderPay) {
                       Get.offAllNamed(RouteHelper.getInitialRoute());
                     }
                   }
