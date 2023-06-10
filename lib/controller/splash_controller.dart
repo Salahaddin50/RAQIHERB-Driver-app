@@ -54,9 +54,8 @@ class SplashController extends GetxController implements GetxService {
     _htmlText = null;
     Response response = await splashRepo.getHtmlText(isPrivacyPolicy);
     if (response.statusCode == 200) {
-      _htmlText = response.body;
-      if(_htmlText != null && _htmlText!.isNotEmpty) {
-        _htmlText = _htmlText!.replaceAll('href=', 'target="_blank" href=');
+      if(response.body != null && response.body.isNotEmpty && response.body is String) {
+        _htmlText = response.body.replaceAll('href=', 'target="_blank" href=');
       }else {
         _htmlText = '';
       }
