@@ -158,6 +158,51 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ),
                     ),
                   ]),
+
+                  orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
+                  ? Column(children: [
+                    const Divider(height: Dimensions.paddingSizeLarge),
+
+                    Row(children: [
+                      Text('${'cutlery'.tr}: ', style: robotoRegular),
+                      const Expanded(child: SizedBox()),
+
+                      Text(
+                        controllerOrderModel.cutlery! ? 'yes'.tr : 'no'.tr,
+                        style: robotoRegular,
+                      ),
+                    ]),
+                  ]) : const SizedBox(),
+
+                  controllerOrderModel.unavailableItemNote != null ? Column(
+                    children: [
+                      const Divider(height: Dimensions.paddingSizeLarge),
+
+                      Row(children: [
+                        Text('${'unavailable_item_note'.tr}: ', style: robotoMedium),
+
+                        Text(
+                          controllerOrderModel.unavailableItemNote!,
+                          style: robotoRegular,
+                        ),
+                      ]),
+                    ],
+                  ) : const SizedBox(),
+
+                  controllerOrderModel.deliveryInstruction != null ? Column(children: [
+                    const Divider(height: Dimensions.paddingSizeLarge),
+
+                    Row(children: [
+                      Text('${'delivery_instruction'.tr}: ', style: robotoMedium),
+
+                      Text(
+                        controllerOrderModel.deliveryInstruction!,
+                        style: robotoRegular,
+                      ),
+                    ]),
+                  ]) : const SizedBox(),
+                  SizedBox(height: controllerOrderModel.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
+
                   const Divider(height: Dimensions.paddingSizeLarge),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 

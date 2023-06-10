@@ -70,6 +70,9 @@ class OrderModel {
   ParcelCategory? parcelCategory;
   Customer? customer;
   double? dmTips;
+  bool? cutlery;
+  String? unavailableItemNote;
+  String? deliveryInstruction;
 
   OrderModel(
       {this.id,
@@ -108,6 +111,9 @@ class OrderModel {
         this.parcelCategory,
         this.customer,
         this.dmTips,
+        this.cutlery,
+        this.unavailableItemNote,
+        this.deliveryInstruction,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -157,6 +163,9 @@ class OrderModel {
     parcelCategory = json['parcel_category'] != null ? ParcelCategory.fromJson(json['parcel_category']) : null;
     customer = json['customer'] != null ? Customer.fromJson(json['customer']) : null;
     dmTips = json['dm_tips'].toDouble();
+    cutlery = json['cutlery'];
+    unavailableItemNote = json['unavailable_item_note'];
+    deliveryInstruction = json['delivery_instruction'];
   }
 
   Map<String, dynamic> toJson() {
@@ -205,6 +214,9 @@ class OrderModel {
       data['customer'] = customer!.toJson();
     }
     data['dm_tips'] = dmTips;
+    data['cutlery'] = cutlery;
+    data['unavailable_item_note'] = unavailableItemNote;
+    data['delivery_instruction'] = deliveryInstruction;
     return data;
   }
 }

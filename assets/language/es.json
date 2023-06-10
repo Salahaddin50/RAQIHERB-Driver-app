@@ -264,5 +264,8 @@
   "upload_identity_image": "Cargar imagen de identidad",
   "by_login_i_agree_with_all_the": "Al iniciar sesión Estoy de acuerdo con todas las",
   "terms_conditions": "Términos y condiciones",
-  "upload_profile_picture": "Subir perfil\n Imagen"
+  "upload_profile_picture": "Subir perfil\n Imagen",
+  "delivery_instruction": "Instrucción de entrega",
+  "unavailable_item_note": "Artículo no disponible Nota",
+  "cutlery": "Cuchillería"
 }

@@ -107,7 +107,10 @@ class OrderRequestWidget extends StatelessWidget {
               onPressed: () => Get.dialog(ConfirmationDialog(
                 icon: Images.warning, title: 'are_you_sure_to_ignore'.tr,
                 description: parcel ? 'you_want_to_ignore_this_delivery'.tr : 'you_want_to_ignore_this_order'.tr,
-                onYesPressed: () {
+                onYesPressed: ()  {
+                  if(Get.isSnackbarOpen){
+                    Get.back();
+                  }
                   orderController.ignoreOrder(index);
                   Get.back();
                   showCustomSnackBar('order_ignored'.tr, isError: false);

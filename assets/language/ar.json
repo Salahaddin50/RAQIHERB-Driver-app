@@ -268,5 +268,8 @@
   "1_special_character": "شخصية خاصة واحدة",
   "by_login_i_agree_with_all_the": "عن طريق تسجيل الدخول أنا أوافق مع جميع",
   "terms_conditions": "الشروط والأحكام",
-  "upload_profile_picture": "تحميل ملف تعريف \n صورة"
+  "upload_profile_picture": "تحميل ملف تعريف \n صورة",
+  "delivery_instruction": "تعليمات التسليم",
+  "unavailable_item_note": "ملاحظة عنصر غير متوفر",
+  "cutlery": "السكاكين"
 }

@@ -151,6 +151,7 @@ class ItemDetails {
   int? veg;
   String? unitType;
   int? ratingCount;
+  String? moduleType;
 
   ItemDetails(
       {this.id,
@@ -177,7 +178,9 @@ class ItemDetails {
         this.avgRating,
         this.veg,
         this.unitType,
-        this.ratingCount});
+        this.ratingCount,
+        this.moduleType,
+      });
 
   ItemDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -229,6 +232,7 @@ class ItemDetails {
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
     unitType = json['unit_type'];
     ratingCount = json['rating_count'];
+    moduleType = json['module_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -268,6 +272,7 @@ class ItemDetails {
     data['veg'] = veg;
     data['unit_type'] = unitType;
     data['rating_count'] = ratingCount;
+    data['module_type'] = moduleType;
     return data;
   }
 }

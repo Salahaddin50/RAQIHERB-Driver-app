@@ -156,12 +156,14 @@ class SignInScreen extends StatelessWidget {
     String password = passText.text.trim();
 
     String numberWithCountryCode = countryCode+phone;
-    bool isValid = false;
-    try {
-      PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-      numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-      isValid = true;
-    }catch(_) {}
+    bool isValid = GetPlatform.isAndroid ? false : true;
+    if(GetPlatform.isAndroid) {
+      try {
+        PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
+        numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
+        isValid = true;
+      }catch(_) {}
+    }
 
     if (phone.isEmpty) {
       showCustomSnackBar('enter_phone_number'.tr);
