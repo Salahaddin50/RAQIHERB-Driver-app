@@ -104,12 +104,12 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           }
         }
         if(authController.vehicles != null){
-          vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text('select_vehicle_type'.tr),
-            ),
-          )));
+          // vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
+          //   child: Padding(
+          //     padding: const EdgeInsets.all(8.0),
+          //     child: Text('select_vehicle_type'.tr),
+          //   ),
+          // )));
           for(int index=0; index<authController.vehicles!.length; index++) {
             vehicleList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
               child: Padding(
@@ -378,7 +378,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       ),
                       items: vehicleList,
-                      child: Text('${authController.vehicles![0].type}'),
+                      child: Text('select_vehicle_type'.tr),
                     ),
                   ) : const CircularProgressIndicator(),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
