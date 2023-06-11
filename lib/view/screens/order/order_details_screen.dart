@@ -159,7 +159,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                   ]),
 
-                  orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
+                  orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
                   ? Column(children: [
                     const Divider(height: Dimensions.paddingSizeLarge),
 

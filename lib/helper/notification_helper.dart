@@ -10,7 +10,6 @@ import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/helper/user_type.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -60,8 +59,8 @@ class NotificationHelper {
             Get.find<ChatController>().getMessages(
               1, NotificationBody(
               notificationType: NotificationType.message,
-              customerId: message.data['sender_type'] == UserType.user.name ? 0 : null,
-              vendorId: message.data['sender_type'] == UserType.vendor.name ? 0 : null,
+              customerId: message.data['sender_type'] == AppConstants.user ? 0 : null,
+              vendorId: message.data['sender_type'] == AppConstants.vendor ? 0 : null,
             ),
               null, int.parse(message.data['conversation_id'].toString()),
             );
@@ -210,7 +209,7 @@ class NotificationHelper {
       return NotificationBody(
         conversationId: (data['conversation_id'] != null && data['conversation_id'].isNotEmpty) ? int.parse(data['conversation_id']) : null,
         notificationType: NotificationType.message,
-        type: data['sender_type'] == UserType.user.name ? UserType.user.name : UserType.vendor.name,
+        type: data['sender_type'] == AppConstants.user ? AppConstants.user : AppConstants.vendor,
       );
     }else{
       return null;

@@ -70,6 +70,12 @@ class AppConstants {
   static const String failed = 'failed';
   static const String refunded = 'refunded';
 
+  ///user type..
+  static const String user = 'user';
+  static const String customer = 'customer';
+  static const String deliveryMan = 'delivery_man';
+  static const String vendor = 'vendor';
+
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),

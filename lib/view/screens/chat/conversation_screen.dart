@@ -6,7 +6,7 @@ import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/helper/user_type.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
@@ -104,7 +104,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                               User? user;
                               String? type;
-                              if(conversation.senderType == UserType.delivery_man.name) {
+                              if(conversation.senderType == AppConstants.deliveryMan) {
                                 user = conversation.receiver;
                                 type = conversation.receiverType;
                               }else {
@@ -113,7 +113,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               }
 
                               String? baseUrl = '';
-                              if(type == UserType.customer.name) {
+                              if(type == AppConstants.customer) {
                                 baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
                               }else {
                                 baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
@@ -131,8 +131,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                       Get.toNamed(RouteHelper.getChatRoute(
                                         notificationBody: NotificationBody(
                                           type: conversation.senderType, notificationType: NotificationType.message,
-                                          customerId: type == UserType.customer.name ? user.userId : null,
-                                          vendorId: type == UserType.vendor.name ? user.vendorId : null,
+                                          customerId: type == AppConstants.customer ? user.userId : null,
+                                          vendorId: type == AppConstants.vendor ? user.vendorId : null,
                                         ),
                                         conversationId: conversation.id,
                                       ))!.then((value) => Get.find<ChatController>().getConversationList(1));
@@ -177,10 +177,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                                     conversation.unreadMessageCount! > 0 ? Positioned( right: 5,top: 5,
                                       child: Container(
-                                          padding: EdgeInsets.all((conversation.lastMessage!.senderId == user!.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
+                                          padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
                                           decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
                                           child: Text(
-                                            conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user.id)
+                                            conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user?.id)
                                                 ? conversation.unreadMessageCount.toString() : '' : conversation.unreadMessageCount.toString(),
                                             style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
                                           )),

@@ -9,7 +9,7 @@ import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/helper/user_type.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -122,7 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             message: chatController.messageModel!.messages![index],
                             user: chatController.messageModel!.conversation!.receiver,
                             sender: chatController.messageModel!.conversation!.sender,
-                            userType: widget.notificationBody!.customerId != null ? UserType.user : UserType.vendor,
+                            userType: widget.notificationBody!.customerId != null ? AppConstants.user : AppConstants.vendor,
                           );
                         },
                       ),

@@ -6,7 +6,7 @@ import 'package:sixam_mart_delivery/data/model/response/config_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/message_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter.dart';
-import 'package:sixam_mart_delivery/helper/user_type.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
@@ -16,7 +16,7 @@ class MessageBubble extends StatelessWidget {
   final Message message;
   final User? user;
   final User? sender;
-  final UserType userType;
+  final String userType;
   const MessageBubble({Key? key, required this.message, required this.user, required this.userType, required this.sender}) : super(key: key);
 
   @override
@@ -39,7 +39,7 @@ class MessageBubble extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == UserType.vendor ? baseUrl!.storeImageUrl : baseUrl!.customerImageUrl}/${user!.image ?? ''}',
+              image: '${userType == AppConstants.vendor ? baseUrl!.storeImageUrl : baseUrl!.customerImageUrl}/${user!.image ?? ''}',
             ),
           ),
           const SizedBox(width: 10),

@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/message_model.dart';
 import 'package:sixam_mart_delivery/data/repository/chat_repo.dart';
-import 'package:sixam_mart_delivery/helper/user_type.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 
 class ChatController extends GetxController implements GetxService{
 
@@ -84,10 +84,10 @@ class ChatController extends GetxController implements GetxService{
       _messageModel = null;
     }
 
-    if(notificationBody.customerId != null || notificationBody.type == UserType.user.name) {
-      response = await chatRepo.getMessages(offset, notificationBody.customerId, UserType.user, conversationID);
-    }else if(notificationBody.vendorId != null || notificationBody.type == UserType.vendor.name) {
-      response = await chatRepo.getMessages(offset, notificationBody.vendorId, UserType.vendor, conversationID);
+    if(notificationBody.customerId != null || notificationBody.type == AppConstants.user) {
+      response = await chatRepo.getMessages(offset, notificationBody.customerId, AppConstants.user, conversationID);
+    }else if(notificationBody.vendorId != null || notificationBody.type == AppConstants.vendor) {
+      response = await chatRepo.getMessages(offset, notificationBody.vendorId, AppConstants.vendor, conversationID);
     }
 
     if (response != null && response.body['messages'] != {} && response.statusCode == 200) {
@@ -170,10 +170,10 @@ class ChatController extends GetxController implements GetxService{
       myImages.add(MultipartBody('image[]', image));
     }
 
-    if(notificationBody != null && (notificationBody.customerId != null || notificationBody.type == UserType.user.name)) {
-      response = await chatRepo.sendMessage(message, myImages, conversationId, notificationBody.customerId, UserType.customer);
-    }else if(notificationBody != null && (notificationBody.vendorId != null || notificationBody.type == UserType.vendor.name)){
-      response = await chatRepo.sendMessage(message, myImages, conversationId, notificationBody.vendorId, UserType.vendor);
+    if(notificationBody != null && (notificationBody.customerId != null || notificationBody.type == AppConstants.user)) {
+      response = await chatRepo.sendMessage(message, myImages, conversationId, notificationBody.customerId, AppConstants.customer);
+    }else if(notificationBody != null && (notificationBody.vendorId != null || notificationBody.type == AppConstants.vendor)){
+      response = await chatRepo.sendMessage(message, myImages, conversationId, notificationBody.vendorId, AppConstants.vendor);
     }
 
     if (response!.statusCode == 200) {
