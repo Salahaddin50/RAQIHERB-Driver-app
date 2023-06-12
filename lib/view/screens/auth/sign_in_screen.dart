@@ -57,31 +57,47 @@ class SignInScreen extends StatelessWidget {
                       ),
                       child: Column(children: [
 
-                        Row(children: [
-                          CountryCodePicker(
-                            onChanged: (CountryCode countryCode) {
-                              countryDialCode = countryCode.dialCode;
-                            },
-                            initialSelection: countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
-                            favorite: [countryDialCode!],
-                            showDropDownButton: true,
-                            padding: EdgeInsets.zero,
-                            showFlagMain: true,
-                            dialogBackgroundColor: Theme.of(context).cardColor,
-                            flagWidth: 30,
-                            textStyle: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                            ),
-                          ),
-                          Expanded(child: CustomTextField(
-                            hintText: 'phone'.tr,
-                            controller: _phoneController,
-                            focusNode: _phoneFocus,
-                            nextFocus: _passwordFocus,
-                            inputType: TextInputType.phone,
-                            divider: false,
-                          )),
-                        ]),
+                        // Row(children: [
+                        //   CountryCodePicker(
+                        //     onChanged: (CountryCode countryCode) {
+                        //       countryDialCode = countryCode.dialCode;
+                        //     },
+                        //     initialSelection: countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                        //     favorite: [countryDialCode!],
+                        //     showDropDownButton: true,
+                        //     padding: EdgeInsets.zero,
+                        //     showFlagMain: true,
+                        //     dialogBackgroundColor: Theme.of(context).cardColor,
+                        //     flagWidth: 30,
+                        //     textStyle: robotoRegular.copyWith(
+                        //       fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
+                        //     ),
+                        //   ),
+                        //   Expanded(child: CustomTextField(
+                        //     hintText: 'phone'.tr,
+                        //     controller: _phoneController,
+                        //     focusNode: _phoneFocus,
+                        //     nextFocus: _passwordFocus,
+                        //     inputType: TextInputType.phone,
+                        //     divider: false,
+                        //   )),
+                        // ]),
+
+                        CustomTextField(
+                          hintText: 'phone'.tr,
+                          controller: _phoneController,
+                          focusNode: _phoneFocus,
+                          nextFocus: _passwordFocus,
+                          inputType: TextInputType.phone,
+                          divider: true,
+                          isPhone: true,
+                          border: false,
+                          onCountryChanged: (CountryCode countryCode) {
+                            countryDialCode = countryCode.dialCode;
+                          },
+                          countryDialCode: countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                              : Get.find<LocalizationController>().locale.countryCode,
+                        ),
 
                         CustomTextField(
                           hintText: 'password'.tr,
@@ -91,6 +107,7 @@ class SignInScreen extends StatelessWidget {
                           inputType: TextInputType.visiblePassword,
                           prefixImage: Images.lock,
                           isPassword: true,
+                          border: false,
                           onSubmit: (text) => GetPlatform.isWeb ? _login(
                             authController, _phoneController, _passwordController, countryDialCode!, context,
                           ) : null,

@@ -27,6 +27,7 @@ class CustomTextField extends StatefulWidget {
   final bool isPhone;
   final String? countryDialCode;
   final Function(CountryCode countryCode)? onCountryChanged;
+  final bool border;
 
   const CustomTextField(
       {Key? key, this.hintText = 'Write something...',
@@ -50,6 +51,7 @@ class CustomTextField extends StatefulWidget {
       this.isPhone = false,
       this.countryDialCode,
       this.onCountryChanged,
+      this.border = true,
       }) : super(key: key);
 
   @override
@@ -82,15 +84,15 @@ class CustomTextFieldState extends State<CustomTextField> {
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(style: BorderStyle.solid, width: 0.3, color: Theme.of(context).primaryColor),
+              borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(style: BorderStyle.solid, width: 0.3, color: Theme.of(context).primaryColor),
+              borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(style: BorderStyle.solid, width: 1, color: Theme.of(context).primaryColor),
+              borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 1, color: Theme.of(context).primaryColor),
             ),
             isDense: true,
             hintText: widget.hintText,
