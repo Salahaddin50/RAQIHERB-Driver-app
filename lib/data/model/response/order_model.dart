@@ -265,7 +265,7 @@ class DeliveryAddress {
     contactPersonName = json['contact_person_name'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    zoneId = json['zone_id'];
+    zoneId = json['zone_id'] != null && json['zone_id'] != 'null' ? int.parse(json['zone_id'].toString()) : null;
     streetNumber = json['road'];
     house = json['house'];
     floor = json['floor'];
