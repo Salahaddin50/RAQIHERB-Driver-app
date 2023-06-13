@@ -3,7 +3,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart Delivery';
-  static const double appVersion = 3.0;
+  static const double appVersion = 2.2;
 
   static const String baseUrl = 'https://6ammart-admin.6amtech.com';
   static const String configUri = '/api/v1/config';
