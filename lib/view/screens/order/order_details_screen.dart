@@ -385,15 +385,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
               ]) : SliderButton(
                 action: () {
-
-                  if (kDebugMode) {
-                    print('---1--> : ${(cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)}');
-                    print('---2--->  $pickedUp');
-                    print('---2(1)--->  ${parcel! && cod && controllerOrderModel.chargePayer != 'sender'}');
-                    print('---2(2)--->  ${(Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel}');
-                    print('---3--->  ${parcel && controllerOrderModel.chargePayer == 'sender' && cod}');
-                    print('---4--->  $handover');
-                  }
                   if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
 
                     if(orderController.isLoading){
