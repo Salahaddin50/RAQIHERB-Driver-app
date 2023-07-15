@@ -267,5 +267,7 @@
   "upload_profile_picture": "Subir perfil\n Imagen",
   "delivery_instruction": "Instrucción de entrega",
   "unavailable_item_note": "Artículo no disponible Nota",
-  "cutlery": "Cuchillería"
+  "cutlery": "Cuchillería",
+  "complete_delivery": "Entrega completa",
+  "take_a_picture": "Toma una foto"
 }

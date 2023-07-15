@@ -271,5 +271,7 @@
   "upload_profile_picture": "تحميل ملف تعريف \n صورة",
   "delivery_instruction": "تعليمات التسليم",
   "unavailable_item_note": "ملاحظة عنصر غير متوفر",
-  "cutlery": "السكاكين"
+  "cutlery": "السكاكين",
+  "complete_delivery": "التسليم الكامل",
+  "take_a_picture": "Take a Picture"
 }

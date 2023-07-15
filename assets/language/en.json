@@ -273,5 +273,10 @@
   "upload_profile_picture": "Upload Profile\n Picture",
   "delivery_instruction": "Delivery Instruction",
   "unavailable_item_note": "Unavailable Item Note",
-  "cutlery": "Cutlery"
+  "cutlery": "Cutlery",
+  "complete_delivery": "Complete Delivery",
+  "from_camera": "From Camera",
+  "from_gallery": "From Gallery",
+  "completed_after_delivery_picture": "Completed After Delivery Picture",
+  "take_a_picture": "Take a Picture"
 }

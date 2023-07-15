@@ -36,6 +36,7 @@ class ConfigModel {
   double? parcelPerKmShippingCharge;
   double? parcelMinimumShippingCharge;
   ModuleConfig? moduleConfig;
+  bool? dmPictureUploadStatus;
 
   ConfigModel(
       {this.businessName,
@@ -74,7 +75,8 @@ class ConfigModel {
         this.digitAfterDecimalPoint,
         this.moduleConfig,
         this.parcelPerKmShippingCharge,
-        this.parcelMinimumShippingCharge
+        this.parcelMinimumShippingCharge,
+        this.dmPictureUploadStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -126,6 +128,7 @@ class ConfigModel {
         : null;
     parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'].toDouble();
     parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
+    dmPictureUploadStatus = json['dm_picture_upload_status'] == 1 ? true : false;
   }
 
   Map<String, dynamic> toJson() {
@@ -175,6 +178,7 @@ class ConfigModel {
     }
     data['parcel_per_km_shipping_charge'] = parcelPerKmShippingCharge;
     data['parcel_minimum_shipping_charge'] = parcelMinimumShippingCharge;
+    data['dm_picture_upload_status'] = dmPictureUploadStatus;
     return data;
   }
 }
