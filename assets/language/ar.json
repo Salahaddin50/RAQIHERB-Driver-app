@@ -273,5 +273,9 @@
   "unavailable_item_note": "ملاحظة عنصر غير متوفر",
   "cutlery": "السكاكين",
   "complete_delivery": "التسليم الكامل",
-  "take_a_picture": "Take a Picture"
+  "from_camera": "من الكاميرا",
+  "from_gallery": "من المعرض",
+  "completed_after_delivery_picture": "اكتمل بعد صورة التسليم",
+  "take_a_picture": "التقط صوره",
+  "order_proof": "دليل على الطلب"
 }

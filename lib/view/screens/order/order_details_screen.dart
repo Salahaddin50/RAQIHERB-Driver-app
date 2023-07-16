@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
@@ -11,6 +12,7 @@ import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -341,6 +343,40 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     ]) : const SizedBox(),
 
+                    (controllerOrderModel.orderStatus == 'delivered' && controllerOrderModel.orderProof != null
+                    && controllerOrderModel.orderProof!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('order_proof'.tr, style: robotoRegular),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                      GridView.builder(
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: 1.5,
+                            crossAxisCount: ResponsiveHelper.isTab(context) ? 5 : 3,
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 5,
+                          ),
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: controllerOrderModel.orderProof!.length,
+                          itemBuilder: (BuildContext context, index) {
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: InkWell(
+                                onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}'),
+                                child: Center(child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  child: CustomImage(
+                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}',
+                                    width: 100, height: 100,
+                                  ),
+                                )),
+                              ),
+                            );
+                          }),
+
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                    ]) : const SizedBox(),
+
                     showDeliveryConfirmImage ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('completed_after_delivery_picture'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -550,4 +586,31 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       ),
     );
   }
+
+  void openDialog(BuildContext context, String imageUrl) => showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+        child: Stack(children: [
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+            child: PhotoView(
+              tightMode: true,
+              imageProvider: NetworkImage(imageUrl),
+              heroAttributes: PhotoViewHeroAttributes(tag: imageUrl),
+            ),
+          ),
+
+          Positioned(top: 0, right: 0, child: IconButton(
+            splashRadius: 5,
+            onPressed: () => Get.back(),
+            icon: const Icon(Icons.cancel, color: Colors.red),
+          )),
+
+        ]),
+      );
+    },
+  );
 }

@@ -73,6 +73,7 @@ class OrderModel {
   bool? cutlery;
   String? unavailableItemNote;
   String? deliveryInstruction;
+  List<String>? orderProof;
 
   OrderModel(
       {this.id,
@@ -114,6 +115,7 @@ class OrderModel {
         this.cutlery,
         this.unavailableItemNote,
         this.deliveryInstruction,
+        this.orderProof,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -166,6 +168,23 @@ class OrderModel {
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
+    if(json['order_proof'] != null){
+      if(json['order_proof'].toString().startsWith('[')){
+        orderProof = [];
+        if(json['order_proof'] is String) {
+          jsonDecode(json['order_proof']).forEach((v) {
+            orderProof!.add(v);
+          });
+        }else{
+          json['order_proof'].forEach((v) {
+            orderProof!.add(v);
+          });
+        }
+      }else{
+        orderProof = [];
+        orderProof!.add(json['order_proof'].toString());
+      }
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -217,6 +236,7 @@ class OrderModel {
     data['cutlery'] = cutlery;
     data['unavailable_item_note'] = unavailableItemNote;
     data['delivery_instruction'] = deliveryInstruction;
+    data['order_proof'] = orderProof;
     return data;
   }
 }

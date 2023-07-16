@@ -269,5 +269,9 @@
   "unavailable_item_note": "Artículo no disponible Nota",
   "cutlery": "Cuchillería",
   "complete_delivery": "Entrega completa",
-  "take_a_picture": "Toma una foto"
+  "from_camera": "De la cámara",
+  "from_gallery": "De la galería",
+  "completed_after_delivery_picture": "Imagen completada después de la entrega",
+  "take_a_picture": "Toma una foto",
+  "order_proof": "Prueba de pedido"
 }
