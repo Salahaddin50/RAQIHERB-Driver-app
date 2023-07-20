@@ -279,5 +279,7 @@
   "from_gallery": "From Gallery",
   "completed_after_delivery_picture": "Completed After Delivery Picture",
   "take_a_picture": "Take a Picture",
-  "order_proof": "Order Proof"
+  "order_proof": "Order Proof",
+  "partially_pay": "Partially Pay",
+  "wallet_pay": "Wallet Pay"
 }

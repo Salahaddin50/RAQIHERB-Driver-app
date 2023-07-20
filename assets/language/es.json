@@ -273,5 +273,7 @@
   "from_gallery": "De la galería",
   "completed_after_delivery_picture": "Imagen completada después de la entrega",
   "take_a_picture": "Toma una foto",
-  "order_proof": "Prueba de pedido"
+  "order_proof": "Prueba de pedido",
+  "partially_pay": "Pagar parcialmente",
+  "wallet_pay": "Wallet Pay"
 }

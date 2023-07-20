@@ -22,7 +22,7 @@ class UpdateStatusBody {
     data['token'] = token!;
     data['order_id'] = orderId.toString();
     data['status'] = status!;
-    data['otp'] = otp!;
+    data['otp'] = otp??'';
     data['_method'] = method;
     if(reason != '' && reason != null) {
       data['reason'] = reason!;

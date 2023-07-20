@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
@@ -12,6 +10,7 @@ import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -54,6 +53,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Future<void> _loadData() async {
+    Get.find<OrderController>().pickPrescriptionImage(isRemove: true, isCamera: false);
     await Get.find<OrderController>().getOrderWithId(widget.orderId);
     Get.find<OrderController>().getOrderDetails(widget.orderId, Get.find<OrderController>().orderModel!.orderType == 'parcel');
     if(Get.find<OrderController>().showDeliveryImageField){
@@ -109,7 +109,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
               bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
 
-              bool? parcel, processing, accepted, confirmed, handover, pickedUp, cod, wallet;
+              bool? parcel, processing, accepted, confirmed, handover, pickedUp, cod, wallet, partialPay;
 
               late bool showBottomView;
               late bool showSlider;
@@ -124,6 +124,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                    pickedUp = controllerOrderModel.orderStatus == AppConstants.pickedUp;
                    cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
                    wallet = controllerOrderModel.paymentMethod == 'wallet';
+                   partialPay = controllerOrderModel.paymentMethod == 'partial_payment';
 
                 bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
                 showBottomView = (parcel && accepted) || accepted || confirmed || processing || handover
@@ -165,11 +166,36 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(5)),
                         child: Text(
-                          cod! ? 'cod'.tr : wallet! ? 'wallet'.tr : 'digitally_paid'.tr,
+                          cod! ? 'cod'.tr : wallet! ? 'wallet'.tr : partialPay! ? 'partially_pay'.tr : 'digitally_paid'.tr,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                         ),
                       ),
                     ]),
+
+                    partialPay! ? Column(children: [
+                      const Divider(height: Dimensions.paddingSizeLarge),
+
+                      Row(children: [
+                        Text('${'wallet_pay'.tr}: ', style: robotoRegular),
+                        const Expanded(child: SizedBox()),
+
+                        Text(
+                          PriceConverter.convertPrice(controllerOrderModel.payments![0].amount),
+                          style: robotoRegular,
+                        ),
+                      ]),
+                      const Divider(height: Dimensions.paddingSizeLarge),
+
+                      Row(children: [
+                        Text('${'${controllerOrderModel.payments![1].paymentMethod}'.tr}: ', style: robotoRegular),
+                        const Expanded(child: SizedBox()),
+
+                        Text(
+                          PriceConverter.convertPrice(controllerOrderModel.payments![1].amount),
+                          style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+                        ),
+                      ]),
+                    ]) : const SizedBox(),
 
                     orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
                     ? Column(children: [
@@ -447,7 +473,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   onPressed: () {
                     Get.bottomSheet(VerifyDeliverySheet(
                       currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                      orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                      orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
+                      cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
                     ), isScrollControlled: true);
                   },
                 ) : showBottomView ? ((accepted! && !parcel && (!cod || restConfModel || selfDelivery))
@@ -501,6 +528,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                 ]) : SliderButton(
                   action: () {
+
                     if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
 
                       if(orderController.isLoading){

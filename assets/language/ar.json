@@ -277,5 +277,7 @@
   "from_gallery": "من المعرض",
   "completed_after_delivery_picture": "اكتمل بعد صورة التسليم",
   "take_a_picture": "التقط صوره",
-  "order_proof": "دليل على الطلب"
+  "order_proof": "دليل على الطلب",
+  "partially_pay": "دفع جزئي",
+  "wallet_pay": "دفع المحفظة"
 }

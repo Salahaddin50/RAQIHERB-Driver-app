@@ -227,7 +227,8 @@ class OrderController extends GetxController implements GetxService {
     }
     UpdateStatusBody updateStatusBody = UpdateStatusBody(
       orderId: currentOrder.id, status: status,
-      otp: status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp) ? _otp : null, reason: reason,
+      otp: status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp) ? _otp : null,
+      reason: reason,
     );
     Response response = await orderRepo.updateOrderStatus(updateStatusBody, multiParts);
     Get.back();
