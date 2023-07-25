@@ -47,14 +47,14 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               height: 5, width: 50,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-                color: Theme.of(context).disabledColor,
+                color: Theme.of(context).disabledColor.withOpacity(0.5),
               ),
             ),
 
-            widget.cod! ? Column(children: [
+            widget.cod! /*&& (orderController.showCollectMoney && !widget.verify!) */? Column(children: [
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              Image.asset(Images.money, height: 50, width: 50),
+              Image.asset(Images.deliveredSuccess, height: 100, width: 100),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(
@@ -77,10 +77,13 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               SizedBox(height: widget.verify! ? 20 : 40),
             ]) : const SizedBox(),
 
-            widget.verify! ? Column(children: [
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+            widget.verify! /*&& !orderController.showCollectMoney*/ ? Column(children: [
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              Text('enter_otp_number'.tr, style: robotoRegular, textAlign: TextAlign.center),
+              Text('otp_verification'.tr, style: robotoBold, textAlign: TextAlign.center),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Text('enter_otp_number'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               SizedBox(
@@ -118,23 +121,42 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
             ]) : const SizedBox(),
 
            !orderController.isLoading ? CustomButton(
-              buttonText: widget.verify! ? 'submit'.tr : 'ok'.tr,
+              buttonText: widget.verify! && !orderController.showCollectMoney ? 'submit'.tr : 'ok'.tr,
               radius: Dimensions.radiusDefault,
               margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-              onPressed: (widget.verify! && orderController.otp.length != 4) ? null : () {
-                Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
-                  if(success) {
-                    Get.find<AuthController>().getProfile();
-                    Get.find<OrderController>().getCurrentOrders();
-                    if(!widget.isSenderPay) {
-                      Get.offAllNamed(RouteHelper.getInitialRoute());
+              onPressed: (widget.verify! && orderController.otp.length != 4) && !orderController.showCollectMoney ? null : () {
+
+                if(orderController.showCollectMoney){
+                  Get.back();
+                }else if(widget.verify! && !orderController.showCollectMoney){
+                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel, back: false).then((success) {
+                    if(success) {
+                      if(!orderController.showCollectMoney){
+                        orderController.changeCollectMoneyViewStatus();
+                      }
+                      Get.find<AuthController>().getProfile();
+                      Get.find<OrderController>().getCurrentOrders();
+                      // if(!widget.isSenderPay || orderController.showCollectMoney) {
+                      //   Get.offAllNamed(RouteHelper.getInitialRoute());
+                      // }
                     }
-                  }
-                });
+                  });
+                } else{
+                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
+                    if(success) {
+                      Get.find<AuthController>().getProfile();
+                      Get.find<OrderController>().getCurrentOrders();
+                      if(!widget.isSenderPay) {
+                        Get.offAllNamed(RouteHelper.getInitialRoute());
+                      }
+                    }
+                  });
+                }
+
               },
             ) : const Center(child: CircularProgressIndicator()),
 
-            widget.verify! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            widget.verify! && !orderController.showCollectMoney ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(
                 'did_not_receive_user_notification'.tr,
                 style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),

@@ -41,6 +41,7 @@ class OrderController extends GetxController implements GetxService {
   bool _showDeliveryImageField = false;
   List<XFile> _pickedPrescriptions = [];
   bool _hideNotificationButton = false;
+  bool _showCollectMoney = false;
 
   List<OrderModel>? get allOrderList => _allOrderList;
   List<OrderModel>? get currentOrderList => _currentOrderList;
@@ -62,6 +63,12 @@ class OrderController extends GetxController implements GetxService {
   bool get showDeliveryImageField => _showDeliveryImageField;
   List<XFile> get pickedPrescriptions => _pickedPrescriptions;
   bool get hideNotificationButton => _hideNotificationButton;
+  bool get showCollectMoney => _showCollectMoney;
+
+  void changeCollectMoneyViewStatus(){
+    _showCollectMoney = !_showCollectMoney;
+    update();
+  }
 
   Future<bool> sendDeliveredNotification(int? orderID) async {
     _hideNotificationButton = true;
@@ -249,7 +256,12 @@ class OrderController extends GetxController implements GetxService {
       reason: reason,
     );
     Response response = await orderRepo.updateOrderStatus(updateStatusBody, multiParts);
-    Get.back();
+    if(status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp)){
+      print('----not back the bottom sheet');
+    }else {
+      print('----frdsehysrethytr76777777777777 back the bottom sheet');
+      Get.back();
+    }
     bool isSuccess;
     if(response.statusCode == 200) {
       if(back) {

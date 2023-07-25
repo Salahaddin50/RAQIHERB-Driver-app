@@ -429,7 +429,7 @@ class Payments {
   Payments.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     orderId = json['order_id'];
-    amount = json['amount'];
+    amount = json['amount']?.toDouble();
     paymentStatus = json['payment_status'];
     paymentMethod = json['payment_method'];
     createdAt = json['created_at'];

@@ -28,4 +28,5 @@ class Images {
   static const String image = 'assets/image/image.png';
   static const String send = 'assets/image/send.png';
   static const String notificationPlaceholder = 'assets/image/notification_placeholder.jpg';
+  static const String deliveredSuccess = 'assets/image/delivered_success.gif';
 }

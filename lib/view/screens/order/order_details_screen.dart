@@ -187,7 +187,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       const Divider(height: Dimensions.paddingSizeLarge),
 
                       Row(children: [
-                        Text('${'${controllerOrderModel.payments![1].paymentMethod}'.tr}: ', style: robotoRegular),
+                        Text(controllerOrderModel.payments![1].paymentMethod!.replaceAll('_', ' ').toString(), style: robotoRegular),
                         const Expanded(child: SizedBox()),
 
                         Text(
@@ -480,6 +480,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                       cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
                     ), isScrollControlled: true);
+
                   },
                 ) : showBottomView ? ((accepted! && !parcel && (!cod || restConfModel || selfDelivery))
                  || processing! || confirmed!) ? Container(
@@ -533,6 +534,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]) : SliderButton(
                   action: () {
 
+                    print('----check--> (${Get.find<SplashController>().configModel!.orderDeliveryVerification!} || $cod) && ${!parcel!}');
                     if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
 
                       if(orderController.isLoading){
