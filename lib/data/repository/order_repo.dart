@@ -83,4 +83,8 @@ class OrderRepo extends GetxService {
     return await apiClient.getData('${AppConstants.orderCancellationUri}?offset=1&limit=30&type=deliveryman');
   }
 
+  Future<Response> sendDeliveredNotification(int? orderID) {
+    return apiClient.postData(AppConstants.deliveredOrderNotificationUri, {"_method": "put", 'token': getUserToken(), 'order_id': orderID});
+  }
+
 }

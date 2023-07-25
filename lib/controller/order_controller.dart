@@ -40,6 +40,7 @@ class OrderController extends GetxController implements GetxService {
   List<CancellationData>? _orderCancelReasons;
   bool _showDeliveryImageField = false;
   List<XFile> _pickedPrescriptions = [];
+  bool _hideNotificationButton = false;
 
   List<OrderModel>? get allOrderList => _allOrderList;
   List<OrderModel>? get currentOrderList => _currentOrderList;
@@ -60,6 +61,23 @@ class OrderController extends GetxController implements GetxService {
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
   bool get showDeliveryImageField => _showDeliveryImageField;
   List<XFile> get pickedPrescriptions => _pickedPrescriptions;
+  bool get hideNotificationButton => _hideNotificationButton;
+
+  Future<bool> sendDeliveredNotification(int? orderID) async {
+    _hideNotificationButton = true;
+    update();
+    Response response = await orderRepo.sendDeliveredNotification(orderID);
+    bool isSuccess;
+    if(response.statusCode == 200) {
+      isSuccess = true;
+    }else {
+      ApiChecker.checkApi(response);
+      isSuccess = false;
+    }
+    _hideNotificationButton = false;
+    update();
+    return isSuccess;
+  }
 
   void changeDeliveryImageStatus({bool isUpdate = true}){
     _showDeliveryImageField = !_showDeliveryImageField;

@@ -5,8 +5,8 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 2.2;
 
-  static const String baseUrl = 'http://192.168.68.169/6amMart-Backend';
-  // static const String baseUrl = 'https://6ammart.sixamtech.com/dev';
+  // static const String baseUrl = 'http://192.168.68.169/6amMart-Backend';
+  static const String baseUrl = 'https://6ammart.sixamtech.com/dev';
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
   static const String verifyTokenUri = '/api/v1/auth/delivery-man/verify-token';
@@ -35,6 +35,7 @@ class AppConstants {
   static const String currentOrderUri = '/api/v1/delivery-man/order?token=';
   static const String vehiclesUri = '/api/v1/get-vehicles';
   static const String orderCancellationUri = '/api/v1/customer/order/cancellation-reasons';
+  static const String deliveredOrderNotificationUri = '/api/v1/delivery-man/send-order-otp';
 
   //chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';
@@ -81,5 +82,6 @@ class AppConstants {
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
+    LanguageModel(imageUrl: Images.arabic, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
   ];
 }

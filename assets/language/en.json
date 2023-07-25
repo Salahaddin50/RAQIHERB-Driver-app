@@ -116,7 +116,7 @@
   "make_yourself_online_first": "Make yourself online first",
   "order_details": "Order Details",
   "total_amount": "Total Amount",
-  "collect_otp_from_customer": "Collect otp from customer and verify your delivery",
+  "collect_otp_from_customer": "Collect the OTP from customer",
   "ignore": "Ignore",
   "order_ignored": "Order ignored",
   "confirm": "Confirm",
@@ -281,5 +281,8 @@
   "take_a_picture": "Take a Picture",
   "order_proof": "Order Proof",
   "partially_pay": "Partially Pay",
-  "wallet_pay": "Wallet Pay"
+  "wallet_pay": "Wallet Pay",
+  "did_not_receive_user_notification": "Didn’t receive user notification ?",
+  "resend_it": "Resend it",
+  "enter_otp_number": "Enter OTP Number"
 }

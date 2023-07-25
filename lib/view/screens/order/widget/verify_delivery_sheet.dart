@@ -43,9 +43,19 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
 
+            Container(
+              height: 5, width: 50,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                color: Theme.of(context).disabledColor,
+              ),
+            ),
+
             widget.cod! ? Column(children: [
-              Image.asset(Images.money, height: 100, width: 100),
               const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Image.asset(Images.money, height: 50, width: 50),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(
                 'collect_money_from_customer'.tr, textAlign: TextAlign.center,
@@ -68,41 +78,50 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
             ]) : const SizedBox(),
 
             widget.verify! ? Column(children: [
-              const SizedBox(height: Dimensions.paddingSizeLarge),
-              Text('collect_otp_from_customer'.tr, style: robotoRegular, textAlign: TextAlign.center),
-              const SizedBox(height: 40),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              PinCodeTextField(
-                length: 4,
-                appContext: context,
-                keyboardType: TextInputType.number,
-                animationType: AnimationType.slide,
-                pinTheme: PinTheme(
-                  shape: PinCodeFieldShape.box,
-                  fieldHeight: 60,
-                  fieldWidth: 60,
-                  borderWidth: 1,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
-                  selectedFillColor: Colors.white,
-                  inactiveFillColor: Theme.of(context).disabledColor.withOpacity(0.2),
-                  inactiveColor: Theme.of(context).primaryColor.withOpacity(0.2),
-                  activeColor: Theme.of(context).primaryColor.withOpacity(0.4),
-                  activeFillColor: Theme.of(context).disabledColor.withOpacity(0.2),
+              Text('enter_otp_number'.tr, style: robotoRegular, textAlign: TextAlign.center),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              SizedBox(
+                width: 200,
+                child: PinCodeTextField(
+                  length: 4,
+                  appContext: context,
+                  keyboardType: TextInputType.number,
+                  animationType: AnimationType.slide,
+                  pinTheme: PinTheme(
+                    shape: PinCodeFieldShape.underline,
+                    fieldHeight: 30,
+                    fieldWidth: 30,
+                    borderWidth: 2,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    selectedColor: Theme.of(context).primaryColor,
+                    selectedFillColor: Colors.white,
+                    inactiveFillColor: Theme.of(context).cardColor,
+                    inactiveColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                    activeColor: Theme.of(context).primaryColor.withOpacity(0.7),
+                    activeFillColor: Theme.of(context).cardColor,
+                  ),
+                  animationDuration: const Duration(milliseconds: 300),
+                  backgroundColor: Colors.transparent,
+                  enableActiveFill: true,
+                  onChanged: (String text) => orderController.setOtp(text),
+                  beforeTextPaste: (text) => true,
                 ),
-                animationDuration: const Duration(milliseconds: 300),
-                backgroundColor: Colors.transparent,
-                enableActiveFill: true,
-                onChanged: (String text) => orderController.setOtp(text),
-                beforeTextPaste: (text) => true,
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              Text('collect_otp_from_customer'.tr, style: robotoRegular, textAlign: TextAlign.center),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
             ]) : const SizedBox(),
 
-            (widget.verify! && orderController.otp.length != 4) ? const SizedBox() : !orderController.isLoading ? CustomButton(
-              buttonText: widget.verify! ? 'verify'.tr : 'ok'.tr,
-              margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
-              onPressed: () {
+           !orderController.isLoading ? CustomButton(
+              buttonText: widget.verify! ? 'submit'.tr : 'ok'.tr,
+              radius: Dimensions.radiusDefault,
+              margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+              onPressed: (widget.verify! && orderController.otp.length != 4) ? null : () {
                 Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                   if(success) {
                     Get.find<AuthController>().getProfile();
@@ -115,6 +134,21 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               },
             ) : const Center(child: CircularProgressIndicator()),
 
+            widget.verify! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(
+                'did_not_receive_user_notification'.tr,
+                style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+              ),
+
+              orderController.hideNotificationButton ? const SizedBox() : InkWell(
+                onTap: () => orderController.sendDeliveredNotification(widget.currentOrderModel.id),
+                child: Text(
+                  'resend_it'.tr,
+                  style: robotoMedium.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+                ),
+              )
+            ]) : const SizedBox(),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
           ]),
         );
       }),

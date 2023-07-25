@@ -448,16 +448,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                     File(file.path), width: 60, height: 60, fit: BoxFit.cover,
                                   ),
                                 ),
-                                Positioned(
-                                  right: 0, top: 0,
-                                  child: InkWell(
-                                    onTap: () => orderController.removePrescriptionImage(index),
-                                    child: const Padding(
-                                      padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                      child: Icon(Icons.delete_forever, color: Colors.red),
-                                    ),
-                                  ),
-                                ),
+                                // Positioned(
+                                //   right: 0, top: 0,
+                                //   child: InkWell(
+                                //     onTap: () => orderController.removePrescriptionImage(index),
+                                //     child: const Padding(
+                                //       padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                //       child: Icon(Icons.delete_forever, color: Colors.red),
+                                //     ),
+                                //   ),
+                                // ),
                               ]),
                             ) : const SizedBox();
                           },
@@ -471,6 +471,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 showDeliveryConfirmImage ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
+                    if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
+                      orderController.sendDeliveredNotification(controllerOrderModel.id);
+                    }
+
                     Get.bottomSheet(VerifyDeliverySheet(
                       currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                       orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,

@@ -116,7 +116,7 @@
   "make_yourself_online_first": "Hazte en línea primero",
   "order_details": "Detalles del pedido",
   "total_amount": "Cantidad total",
-  "collect_otp_from_customer": "Recopile OTP del cliente y verifique su entrega",
+  "collect_otp_from_customer": "Recopile OTP del cliente",
   "ignore": "Pasar por alto",
   "order_ignored": "Orden ignorado",
   "confirm": "Confirmar",
@@ -275,5 +275,8 @@
   "take_a_picture": "Toma una foto",
   "order_proof": "Prueba de pedido",
   "partially_pay": "Pagar parcialmente",
-  "wallet_pay": "Wallet Pay"
+  "wallet_pay": "Wallet Pay",
+  "did_not_receive_user_notification": "Didn’t receive user notification ?",
+  "resend_it": "Resend it",
+  "enter_otp_number": "Enter OTP Number"
 }
