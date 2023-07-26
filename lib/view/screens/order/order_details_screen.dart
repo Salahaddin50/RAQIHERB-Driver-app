@@ -24,6 +24,7 @@ import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/camera_button_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/cancellation_dialogue.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/dialogue_image.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
@@ -473,13 +474,28 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   onPressed: () {
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
                       orderController.sendDeliveredNotification(controllerOrderModel.id);
-                    }
 
-                    Get.bottomSheet(VerifyDeliverySheet(
-                      currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                      orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
-                      cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                    ), isScrollControlled: true);
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                        orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
+                        cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
+                      ), isScrollControlled: true).then((value) {
+
+                        if(cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery')){
+                          Get.bottomSheet(CollectMoneyDeliverySheet(
+                            currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                            orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
+                            cod: cod || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
+                          ), isScrollControlled: true);
+                        }
+                      });
+                    } else{
+                      Get.bottomSheet(CollectMoneyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                        orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
+                        cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
+                      ), isScrollControlled: true);
+                    }
 
                   },
                 ) : showBottomView ? ((accepted! && !parcel && (!cod || restConfModel || selfDelivery))
@@ -534,7 +550,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]) : SliderButton(
                   action: () {
 
-                    print('----check--> (${Get.find<SplashController>().configModel!.orderDeliveryVerification!} || $cod) && ${!parcel!}');
                     if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
 
                       if(orderController.isLoading){
@@ -560,10 +575,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       }
                       else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
                         Get.dialog(const DialogImage(), barrierDismissible: false);
-                        // Get.bottomSheet(VerifyDeliverySheet(
-                        //   currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                        //   orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        // ), isScrollControlled: true);
                       }
                       else if(!cod && parcel && controllerOrderModel.chargePayer == 'sender'){
                         Get.bottomSheet(VerifyDeliverySheet(

@@ -256,12 +256,7 @@ class OrderController extends GetxController implements GetxService {
       reason: reason,
     );
     Response response = await orderRepo.updateOrderStatus(updateStatusBody, multiParts);
-    if(status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp)){
-      print('----not back the bottom sheet');
-    }else {
-      print('----frdsehysrethytr76777777777777 back the bottom sheet');
-      Get.back();
-    }
+    Get.back();
     bool isSuccess;
     if(response.statusCode == 200) {
       if(back) {

@@ -10,6 +10,7 @@ import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet.dart';
 
 class VerifyDeliverySheet extends StatefulWidget {
   final OrderModel currentOrderModel;
@@ -51,33 +52,7 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               ),
             ),
 
-            widget.cod! /*&& (orderController.showCollectMoney && !widget.verify!) */? Column(children: [
-              const SizedBox(height: Dimensions.paddingSizeLarge),
-
-              Image.asset(Images.deliveredSuccess, height: 100, width: 100),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              Text(
-                'collect_money_from_customer'.tr, textAlign: TextAlign.center,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-              ),
-              const SizedBox(height: Dimensions.paddingSizeLarge),
-
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(
-                  '${'order_amount'.tr}:', textAlign: TextAlign.center,
-                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Text(
-                  PriceConverter.convertPrice(widget.orderAmount), textAlign: TextAlign.center,
-                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                ),
-              ]),
-              SizedBox(height: widget.verify! ? 20 : 40),
-            ]) : const SizedBox(),
-
-            widget.verify! /*&& !orderController.showCollectMoney*/ ? Column(children: [
+            widget.verify! ? Column(children: [
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Text('otp_verification'.tr, style: robotoBold, textAlign: TextAlign.center),
@@ -126,19 +101,15 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
               onPressed: (widget.verify! && orderController.otp.length != 4) && !orderController.showCollectMoney ? null : () {
 
-                if(orderController.showCollectMoney){
-                  Get.back();
-                }else if(widget.verify! && !orderController.showCollectMoney){
-                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel, back: false).then((success) {
+                 if(widget.cod!){
+                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel, back: true).then((success) {
                     if(success) {
                       if(!orderController.showCollectMoney){
                         orderController.changeCollectMoneyViewStatus();
                       }
                       Get.find<AuthController>().getProfile();
                       Get.find<OrderController>().getCurrentOrders();
-                      // if(!widget.isSenderPay || orderController.showCollectMoney) {
-                      //   Get.offAllNamed(RouteHelper.getInitialRoute());
-                      // }
+                      Get.back();
                     }
                   });
                 } else{
