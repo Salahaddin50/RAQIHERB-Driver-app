@@ -1,16 +1,13 @@
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet.dart';
 
 class VerifyDeliverySheet extends StatefulWidget {
   final OrderModel currentOrderModel;
@@ -96,20 +93,16 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
             ]) : const SizedBox(),
 
            !orderController.isLoading ? CustomButton(
-              buttonText: widget.verify! && !orderController.showCollectMoney ? 'submit'.tr : 'ok'.tr,
+              buttonText: widget.verify! ? 'submit'.tr : 'ok'.tr,
               radius: Dimensions.radiusDefault,
               margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-              onPressed: (widget.verify! && orderController.otp.length != 4) && !orderController.showCollectMoney ? null : () {
+              onPressed: (widget.verify! && orderController.otp.length != 4) ? null : () {
 
                  if(widget.cod!){
-                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel, back: true).then((success) {
+                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                     if(success) {
-                      if(!orderController.showCollectMoney){
-                        orderController.changeCollectMoneyViewStatus();
-                      }
                       Get.find<AuthController>().getProfile();
                       Get.find<OrderController>().getCurrentOrders();
-                      Get.back();
                     }
                   });
                 } else{
@@ -127,7 +120,7 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               },
             ) : const Center(child: CircularProgressIndicator()),
 
-            widget.verify! && !orderController.showCollectMoney ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            widget.verify! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(
                 'did_not_receive_user_notification'.tr,
                 style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),

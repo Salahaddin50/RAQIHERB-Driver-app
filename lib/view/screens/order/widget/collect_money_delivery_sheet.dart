@@ -9,7 +9,6 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CollectMoneyDeliverySheet extends StatelessWidget {
   final OrderModel currentOrderModel;
@@ -73,7 +72,7 @@ class CollectMoneyDeliverySheet extends StatelessWidget {
               onPressed: () {
 
                 if(verify!){
-                  Get.back();
+                  Get.offAllNamed(RouteHelper.getInitialRoute());
                 } else{
                   Get.find<OrderController>().updateOrderStatus(currentOrderModel, isSenderPay ? 'picked_up' : 'delivered', parcel: isParcel).then((success) {
                     if(success) {

@@ -404,7 +404,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       const SizedBox(height: Dimensions.paddingSizeLarge),
                     ]) : const SizedBox(),
 
-                    showDeliveryConfirmImage ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('completed_after_delivery_picture'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -469,7 +469,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]),
                 )),
 
-                showDeliveryConfirmImage ? CustomButton(
+                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
@@ -479,14 +479,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                         cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                      ), isScrollControlled: true).then((value) {
+                      ), isScrollControlled: true).then((isSuccess) {
 
-                        if(cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery')){
+                        if(isSuccess && (cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'))){
                           Get.bottomSheet(CollectMoneyDeliverySheet(
                             currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                             orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                             cod: cod || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                          ), isScrollControlled: true);
+                          ), isScrollControlled: true, isDismissible: false);
                         }
                       });
                     } else{
