@@ -281,5 +281,15 @@
   "wallet_pay": "মানিব্যাগ বেতন",
   "did_not_receive_user_notification": "ব্যবহারকারী বিজ্ঞপ্তি পান না?",
   "resend_it": "Resend it",
-  "enter_otp_number": "Enter OTP Number"
+  "enter_otp_number": "Enter OTP Number",
+  "item_price": "Item Price",
+  "subtotal": "Subtotal",
+  "tax_included": "tax included",
+  "discount": "Discount",
+  "coupon_discount": "Coupon Discount",
+  "vat_tax": "Vat-tax",
+  "delivery_man_tips": "Deliveryman Tips",
+  "delivery_fee": "Delivery Fee",
+  "paid_by_wallet": "Paid by Wallet",
+  "due_amount": "Due Amount"
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
+import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
@@ -115,6 +117,43 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               late bool showBottomView;
               late bool showSlider;
               bool showDeliveryConfirmImage = orderController.showDeliveryImageField && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
+
+              double? deliveryCharge = 0;
+              double itemsPrice = 0;
+              double? discount = 0;
+              double? couponDiscount = 0;
+              double? tax = 0;
+              double addOns = 0;
+              double? dmTips = 0;
+              double additionalCharge = 0;
+              bool? isPrescriptionOrder = false;
+              bool? taxIncluded = false;
+              OrderModel? order = controllerOrderModel;
+              if(order != null && orderController.orderDetailsModel != null) {
+                if(order.orderType == 'delivery') {
+                  deliveryCharge = order.deliveryCharge;
+                  dmTips = order.dmTips;
+                  isPrescriptionOrder = order.prescriptionOrder;
+                }
+                discount = order.storeDiscountAmount;
+                tax = order.totalTaxAmount;
+                taxIncluded = order.taxStatus;
+                additionalCharge = order.additionalCharge!;
+                couponDiscount = order.couponDiscountAmount;
+                if(isPrescriptionOrder!){
+                  double orderAmount = order.orderAmount ?? 0;
+                  itemsPrice = (orderAmount + discount!) - ((taxIncluded! ? 0 : tax!) + deliveryCharge!) - dmTips!;
+                }else {
+                  for (OrderDetailsModel orderDetails in orderController.orderDetailsModel!) {
+                    for (AddOn addOn in orderDetails.addOns!) {
+                      addOns = addOns + (addOn.price! * addOn.quantity!);
+                    }
+                    itemsPrice = itemsPrice + (orderDetails.price! * orderDetails.quantity!);
+                  }
+                }
+              }
+              double subTotal = itemsPrice + addOns;
+              double total = itemsPrice + addOns - discount! + (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips! + additionalCharge;
 
               if(controllerOrderModel != null){
                    parcel = controllerOrderModel.orderType == 'parcel';
@@ -402,6 +441,146 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           }),
 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
+                    ]) : const SizedBox(),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('item_price'.tr, style: robotoRegular),
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        // order.prescriptionOrder ? IconButton(
+                        //   constraints: const BoxConstraints(maxHeight: 36),
+                        //   onPressed: () =>  Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: true, amount: itemsPrice), barrierDismissible: true),
+                        //   icon: const Icon(Icons.edit, size: 16),
+                        // ) : const SizedBox(),
+                        Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular),
+                      ]),
+                    ]),
+                    const SizedBox(height: 10),
+
+                    Get.find<SplashController>().getModuleConfig(order!.moduleType).addOn! ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('addons'.tr, style: robotoRegular),
+                        Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular),
+                      ],
+                    ) : const SizedBox(),
+
+                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Divider(
+                      thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
+                    ) : const SizedBox(),
+
+                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('${'subtotal'.tr} ${taxIncluded ? '(${'tax_included'.tr})' : ''}', style: robotoMedium),
+                        Text(PriceConverter.convertPrice(subTotal), style: robotoMedium),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('discount'.tr, style: robotoRegular),
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        // order.prescriptionOrder! ? IconButton(
+                        //   constraints: const BoxConstraints(maxHeight: 36),
+                        //   onPressed: () => Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: false, amount: discount), barrierDismissible: true),
+                        //   icon: const Icon(Icons.edit, size: 16),
+                        // ) : const SizedBox(),
+                        Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular),
+                      ]),
+                    ]),
+                    const SizedBox(height: 10),
+
+                    couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('coupon_discount'.tr, style: robotoRegular),
+                      Text(
+                        '(-) ${PriceConverter.convertPrice(couponDiscount)}',
+                        style: robotoRegular,
+                      ),
+                    ]) : const SizedBox(),
+                    SizedBox(height: couponDiscount > 0 ? 10 : 0),
+
+                    !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('vat_tax'.tr, style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular),
+                    ]) : const SizedBox(),
+                    SizedBox(height: taxIncluded ? 0 : 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('delivery_man_tips'.tr, style: robotoRegular),
+                        Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+
+                    (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    ]) : const SizedBox(),
+                    (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('delivery_fee'.tr, style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular),
+                    ]),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                      child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
+                    ),
+
+                    order.paymentMethod == 'partial_payment' ? DottedBorder(
+                      color: Theme.of(context).primaryColor,
+                      strokeWidth: 1,
+                      strokeCap: StrokeCap.butt,
+                      dashPattern: const [8, 5],
+                      padding: const EdgeInsets.all(0),
+                      borderType: BorderType.RRect,
+                      radius: const Radius.circular(Dimensions.radiusDefault),
+                      child: Ink(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        color: Theme.of(context).primaryColor.withOpacity(0.05),
+                        child: Column(children: [
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('total_amount'.tr, style: robotoMedium.copyWith(
+                              fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
+                            )),
+                            Text(
+                              PriceConverter.convertPrice(total),
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            ),
+                          ]),
+                          const SizedBox(height: 10),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('paid_by_wallet'.tr, style: robotoMedium),
+                            Text(
+                              PriceConverter.convertPrice(order.payments![0].amount),
+                              style: robotoMedium,
+                            ),
+                          ]),
+                          const SizedBox(height: 10),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: robotoMedium),
+                            Text(
+                              PriceConverter.convertPrice(order.payments![1].amount),
+                              style: robotoMedium,
+                            ),
+                          ]),
+                        ]),
+                      ),
+                    ) : const SizedBox(),
+
+                    order.paymentMethod != 'partial_payment' ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('total_amount'.tr, style: robotoMedium.copyWith(
+                        fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
+                      )),
+                      Text(
+                        PriceConverter.convertPrice(total),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                      ),
                     ]) : const SizedBox(),
 
                     showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

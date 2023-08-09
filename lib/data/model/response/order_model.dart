@@ -75,6 +75,9 @@ class OrderModel {
   String? deliveryInstruction;
   List<String>? orderProof;
   List<Payments>? payments;
+  double? storeDiscountAmount;
+  bool? taxStatus;
+  double? additionalCharge;
 
   OrderModel(
       {this.id,
@@ -118,6 +121,9 @@ class OrderModel {
         this.deliveryInstruction,
         this.orderProof,
         this.payments,
+        this.storeDiscountAmount,
+        this.taxStatus,
+        this.additionalCharge,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -193,6 +199,9 @@ class OrderModel {
         payments!.add(Payments.fromJson(v));
       });
     }
+    storeDiscountAmount = json['store_discount_amount'].toDouble();
+    taxStatus = json['tax_status'] == 'included' ? true : false;
+    additionalCharge = json['additional_charge']?.toDouble() ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -248,6 +257,8 @@ class OrderModel {
     if (payments != null) {
       data['payments'] = payments!.map((v) => v.toJson()).toList();
     }
+    data['store_discount_amount'] = storeDiscountAmount;
+    data['additional_charge'] = additionalCharge;
     return data;
   }
 }

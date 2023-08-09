@@ -21,6 +21,16 @@ class SplashController extends GetxController implements GetxService {
   String? get storeType => _storeType;
   String? get htmlText => _htmlText;
 
+  Module getModuleConfig(String? moduleType) {
+    Module module = Module.fromJson(_data!['module_config'][moduleType]);
+    if(moduleType == 'food') {
+      module.newVariation = true;
+    }else {
+      module.newVariation = false;
+    }
+    return module;
+  }
+
   Future<bool> getConfigData() async {
     Response response = await splashRepo.getConfigData();
     bool isSuccess = false;
