@@ -212,31 +212,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ),
                     ]),
 
-                    partialPay! ? Column(children: [
-                      const Divider(height: Dimensions.paddingSizeLarge),
-
-                      Row(children: [
-                        Text('${'wallet_pay'.tr}: ', style: robotoRegular),
-                        const Expanded(child: SizedBox()),
-
-                        Text(
-                          PriceConverter.convertPrice(controllerOrderModel.payments![0].amount),
-                          style: robotoRegular,
-                        ),
-                      ]),
-                      const Divider(height: Dimensions.paddingSizeLarge),
-
-                      Row(children: [
-                        Text(controllerOrderModel.payments![1].paymentMethod!.replaceAll('_', ' ').toString(), style: robotoRegular),
-                        const Expanded(child: SizedBox()),
-
-                        Text(
-                          PriceConverter.convertPrice(controllerOrderModel.payments![1].amount),
-                          style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
-                        ),
-                      ]),
-                    ]) : const SizedBox(),
-
                     orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
                     ? Column(children: [
                       const Divider(height: Dimensions.paddingSizeLarge),
@@ -529,7 +504,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
                     ),
 
-                    order.paymentMethod == 'partial_payment' ? DottedBorder(
+                    partialPay! ? DottedBorder(
                       color: Theme.of(context).primaryColor,
                       strokeWidth: 1,
                       strokeCap: StrokeCap.butt,
@@ -539,7 +514,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       radius: const Radius.circular(Dimensions.radiusDefault),
                       child: Ink(
                         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                        color: Theme.of(context).primaryColor.withOpacity(0.05),
+                        color: !restConfModel ? Theme.of(context).primaryColor.withOpacity(0.05) : Colors.transparent,
                         child: Column(children: [
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -554,26 +529,27 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           const SizedBox(height: 10),
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('paid_by_wallet'.tr, style: robotoMedium),
+                            Text('paid_by_wallet'.tr, style: !restConfModel ? robotoMedium : robotoRegular),
                             Text(
                               PriceConverter.convertPrice(order.payments![0].amount),
-                              style: robotoMedium,
+                              style: !restConfModel ? robotoMedium : robotoRegular,
                             ),
                           ]),
                           const SizedBox(height: 10),
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: robotoMedium),
+                            Text('${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: !restConfModel ? robotoMedium : robotoRegular),
                             Text(
                               PriceConverter.convertPrice(order.payments![1].amount),
-                              style: robotoMedium,
+                              style: !restConfModel ? robotoMedium : robotoRegular,
                             ),
                           ]),
                         ]),
                       ),
                     ) : const SizedBox(),
+                    SizedBox(height: partialPay ? 20 : 0),
 
-                    order.paymentMethod != 'partial_payment' ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !partialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('total_amount'.tr, style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
                       )),

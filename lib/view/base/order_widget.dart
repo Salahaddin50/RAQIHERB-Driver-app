@@ -44,7 +44,7 @@ class OrderWidget extends StatelessWidget {
           )),
           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
           Text(
-            orderModel.paymentMethod == 'cash_on_delivery' ? 'cod'.tr : 'digitally_paid'.tr,
+            orderModel.paymentMethod == 'cash_on_delivery' ? 'cod'.tr : orderModel.paymentMethod == 'partial_payment' ? 'partially_pay'.tr : 'digitally_paid'.tr,
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
           ),
         ]),
