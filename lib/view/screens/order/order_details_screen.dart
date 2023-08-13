@@ -130,11 +130,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               bool? taxIncluded = false;
               OrderModel? order = controllerOrderModel;
               if(order != null && orderController.orderDetailsModel != null) {
-                if(order.orderType == 'delivery') {
-                  deliveryCharge = order.deliveryCharge;
-                  dmTips = order.dmTips;
-                  isPrescriptionOrder = order.prescriptionOrder;
-                }
+                deliveryCharge = order.deliveryCharge;
+                dmTips = order.dmTips;
+                isPrescriptionOrder = order.prescriptionOrder;
                 discount = order.storeDiscountAmount;
                 tax = order.totalTaxAmount;
                 taxIncluded = order.taxStatus;
