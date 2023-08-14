@@ -415,8 +415,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
                     ]) : const SizedBox(),
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('item_price'.tr, style: robotoRegular),
                       Row(mainAxisSize: MainAxisSize.min, children: [
                         // order.prescriptionOrder ? IconButton(
@@ -426,8 +427,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         // ) : const SizedBox(),
                         Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular),
                       ]),
-                    ]),
-                    const SizedBox(height: 10),
+                    ]) : const SizedBox(),
+                    SizedBox(height: !parcel ? 10 : 0),
 
                     Get.find<SplashController>().getModuleConfig(order!.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -450,7 +451,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : const SizedBox(),
                     SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('discount'.tr, style: robotoRegular),
                       Row(mainAxisSize: MainAxisSize.min, children: [
                         // order.prescriptionOrder! ? IconButton(
@@ -460,8 +461,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         // ) : const SizedBox(),
                         Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular),
                       ]),
-                    ]),
-                    const SizedBox(height: 10),
+                    ]) : const SizedBox(),
+                    SizedBox(height: !parcel ? 10 : 0),
 
                     couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('coupon_discount'.tr, style: robotoRegular),
@@ -472,11 +473,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ]) : const SizedBox(),
                     SizedBox(height: couponDiscount > 0 ? 10 : 0),
 
-                    !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !taxIncluded && !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular),
                     ]) : const SizedBox(),
                     SizedBox(height: taxIncluded ? 0 : 10),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -692,9 +694,31 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                         description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                         onYesPressed: () {
-                          orderController.updateOrderStatus(
-                            controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: true,
-                          );
+                          if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod!) && !parcel!) {
+                            orderController.updateOrderStatus(
+                              controllerOrderModel, parcel ? AppConstants.handover : AppConstants.confirmed, back: true,
+                            );
+                          }
+                          else if(parcel! && cod! && controllerOrderModel.chargePayer != 'sender') {
+                            if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
+                              Get.bottomSheet(VerifyDeliverySheet(
+                                currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                                orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                              ), isScrollControlled: true);
+                            } else {
+                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.delivered);
+                            }
+                          }
+                          else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod!) {
+                            if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
+                              Get.bottomSheet(VerifyDeliverySheet(
+                                currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                                orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                              ), isScrollControlled: true);
+                            } else {
+                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
+                            }
+                          }
                         },
                       ), barrierDismissible: false);
                     },
@@ -721,10 +745,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     else if(pickedUp!) {
                       if(parcel && cod && controllerOrderModel.chargePayer != 'sender') {
-                        Get.bottomSheet(VerifyDeliverySheet(
-                          currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
+                        Get.dialog(const DialogImage(), barrierDismissible: false);
                       }
                       else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
                         Get.dialog(const DialogImage(), barrierDismissible: false);
@@ -741,10 +762,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     }
 
                     else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                      Get.bottomSheet(VerifyDeliverySheet(
-                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                        orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                      ), isScrollControlled: true);
+                      Get.dialog(const DialogImage(), barrierDismissible: false);
                     }
 
                     else if(handover!) {
