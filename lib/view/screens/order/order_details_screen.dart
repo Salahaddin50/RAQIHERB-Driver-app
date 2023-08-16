@@ -27,7 +27,6 @@ import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/camera_button_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/cancellation_dialogue.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/dialogue_image.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/info_card.dart';
@@ -46,12 +45,12 @@ class OrderDetailsScreen extends StatefulWidget {
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
 }
 
-class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBindingObserver {
   Timer? _timer;
 
   void _startApiCalling(){
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
-      Get.find<OrderController>().getOrderWithId(Get.find<OrderController>().orderModel!.id);
+      Get.find<OrderController>().getOrderWithId(widget.orderId!);
     });
   }
 
@@ -68,12 +67,22 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   void initState() {
     super.initState();
 
+    WidgetsBinding.instance.addObserver(this);
     _loadData();
     _startApiCalling();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if(state == AppLifecycleState.paused) {
+      _timer?.cancel();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
     _timer?.cancel();
   }
@@ -116,7 +125,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
               late bool showBottomView;
               late bool showSlider;
-              bool showDeliveryConfirmImage = orderController.showDeliveryImageField && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
+              bool showDeliveryConfirmImage = false;
 
               double? deliveryCharge = 0;
               double itemsPrice = 0;
@@ -164,6 +173,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                    wallet = controllerOrderModel.paymentMethod == 'wallet';
                    partialPay = controllerOrderModel.paymentMethod == 'partial_payment';
 
+                   showDeliveryConfirmImage = pickedUp && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
                 bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
                 showBottomView = (parcel && accepted) || accepted || confirmed || processing || handover
                     || pickedUp || (widget.isRunningOrder ?? true);
@@ -559,70 +569,73 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ),
                     ]) : const SizedBox(),
 
-                    showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('completed_after_delivery_picture'.tr, style: robotoRegular),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                      Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor.withOpacity(0.05),
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: orderController.pickedPrescriptions.length+1,
-                          itemBuilder: (context, index) {
-                            XFile? file = index == orderController.pickedPrescriptions.length ? null : orderController.pickedPrescriptions[index];
-                            if(index < 5 && index == orderController.pickedPrescriptions.length) {
-                              return InkWell(
-                                onTap: () {
-                                  Get.bottomSheet(const CameraButtonSheet());
-                                },
-                                child: Container(
-                                  height: 60, width: 60, alignment: Alignment.center, decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                ),
-                                  child:  Icon(Icons.camera_alt_sharp, color: Theme.of(context).primaryColor, size: 32),
-                                ),
-                              );
-                            }
-                            return file != null ? Container(
-                              margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              ),
-                              child: Stack(children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  child: GetPlatform.isWeb ? Image.network(
-                                    file.path, width: 60, height: 60, fit: BoxFit.cover,
-                                  ) : Image.file(
-                                    File(file.path), width: 60, height: 60, fit: BoxFit.cover,
-                                  ),
-                                ),
-                                // Positioned(
-                                //   right: 0, top: 0,
-                                //   child: InkWell(
-                                //     onTap: () => orderController.removePrescriptionImage(index),
-                                //     child: const Padding(
-                                //       padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                //       child: Icon(Icons.delete_forever, color: Colors.red),
-                                //     ),
-                                //   ),
-                                // ),
-                              ]),
-                            ) : const SizedBox();
-                          },
-                        ),
-                      ),
-                    ]) : const SizedBox(),
-
                   ]),
                 )),
+
+                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Container(
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor.withOpacity(0.05),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusDefault)),
+                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('completed_after_delivery_picture'.tr, style: robotoRegular),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    Container(
+                      height: 80,
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: orderController.pickedPrescriptions.length+1,
+                        itemBuilder: (context, index) {
+                          XFile? file = index == orderController.pickedPrescriptions.length ? null : orderController.pickedPrescriptions[index];
+                          if(index < 5 && index == orderController.pickedPrescriptions.length) {
+                            return InkWell(
+                              onTap: () {
+                                Get.bottomSheet(const CameraButtonSheet());
+                              },
+                              child: Container(
+                                height: 60, width: 60, alignment: Alignment.center, decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                              ),
+                                child:  Icon(Icons.camera_alt_sharp, color: Theme.of(context).primaryColor, size: 32),
+                              ),
+                            );
+                          }
+                          return file != null ? Container(
+                            margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            ),
+                            child: Stack(children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                child: GetPlatform.isWeb ? Image.network(
+                                  file.path, width: 60, height: 60, fit: BoxFit.cover,
+                                ) : Image.file(
+                                  File(file.path), width: 60, height: 60, fit: BoxFit.cover,
+                                ),
+                              ),
+                              // Positioned(
+                              //   right: 0, top: 0,
+                              //   child: InkWell(
+                              //     onTap: () => orderController.removePrescriptionImage(index),
+                              //     child: const Padding(
+                              //       padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              //       child: Icon(Icons.delete_forever, color: Colors.red),
+                              //     ),
+                              //   ),
+                              // ),
+                            ]),
+                          ) : const SizedBox();
+                        },
+                      ),
+                    ),
+                  ]),
+                ) : const SizedBox(),
 
                 showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
@@ -729,7 +742,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
 
-                      if(orderController.isLoading){
+                      if(orderController.isLoading) {
                         orderController.initLoading();
                       }
                       Get.dialog(ConfirmationDialog(
@@ -743,35 +756,44 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ), barrierDismissible: false);
                     }
 
-                    else if(pickedUp!) {
-                      if(parcel && cod && controllerOrderModel.chargePayer != 'sender') {
-                        Get.dialog(const DialogImage(), barrierDismissible: false);
-                      }
-                      else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
-                        Get.dialog(const DialogImage(), barrierDismissible: false);
-                      }
-                      else if(!cod && parcel && controllerOrderModel.chargePayer == 'sender'){
-                        Get.bottomSheet(VerifyDeliverySheet(
-                          currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      }
-                      else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered);
-                      }
+                  else if(pickedUp!) {
+                    if(parcel && cod && controllerOrderModel.chargePayer != 'sender') {
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                        orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                      ), isScrollControlled: true);
                     }
+                    else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                        orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                      ), isScrollControlled: true);
+                    }
+                    else if(!cod && parcel && controllerOrderModel.chargePayer == 'sender'){
+                      Get.bottomSheet(VerifyDeliverySheet(
+                        currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                        orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                      ), isScrollControlled: true);
+                    }
+                    else {
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered);
+                    }
+                  }
 
-                    else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                      Get.dialog(const DialogImage(), barrierDismissible: false);
-                    }
+                  else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
+                    Get.bottomSheet(VerifyDeliverySheet(
+                      currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                      orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                    ), isScrollControlled: true);
+                  }
 
-                    else if(handover!) {
-                      if(Get.find<AuthController>().profileModel!.active == 1) {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
-                      }else {
-                        showCustomSnackBar('make_yourself_online_first'.tr);
-                      }
+                  else if(handover!) {
+                    if(Get.find<AuthController>().profileModel!.active == 1) {
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
+                    }else {
+                      showCustomSnackBar('make_yourself_online_first'.tr);
                     }
+                  }
 
                   },
                   label: Text(
