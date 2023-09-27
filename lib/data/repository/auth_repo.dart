@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
@@ -10,6 +11,8 @@ import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:web_socket_channel/status.dart' as status;
 
 class AuthRepo {
   final ApiClient apiClient;
@@ -27,6 +30,16 @@ class AuthRepo {
   Future<Response> recordLocation(RecordLocationBody recordLocationBody) {
     recordLocationBody.token = getUserToken();
     return apiClient.postData(AppConstants.recordLocationUri, recordLocationBody.toJson());
+  }
+
+  Future<void> recordWebSocketLocation(RecordLocationBody recordLocationBody) async {
+    recordLocationBody.token = getUserToken();
+    final wsUrl = Uri.parse('ws://192.168.50.221:6001/delivery-man/live-location?appKey=testKey');
+    var channel = WebSocketChannel.connect(wsUrl);
+
+    channel.sink.add(jsonEncode(recordLocationBody));
+    channel.sink.close(status.goingAway);
+
   }
 
   Future<Response> updateProfile(ProfileModel userInfoModel, XFile? data, String token) async {

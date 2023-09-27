@@ -118,7 +118,7 @@ class AuthController extends GetxController implements GetxService {
     if(pass.contains(RegExp(r'[A-Z]'))){
       _uppercaseCheck = true;
     }
-    if(pass.contains(RegExp(r'[ .!@#$&*~&^%]'))){
+    if(pass.contains(RegExp(r'[ .!@#$&*~^%]'))){
       _spatialCheck = true;
     }
     if(pass.contains(RegExp(r'[\d+]'))){
@@ -316,7 +316,8 @@ class AuthController extends GetxController implements GetxService {
       location: address, latitude: locationResult.latitude, longitude: locationResult.longitude,
     );
 
-    await authRepo.recordLocation(recordLocation);
+    // await authRepo.recordLocation(recordLocation);
+    await authRepo.recordWebSocketLocation(recordLocation);
   }
 
   Future<ResponseModel> forgetPassword(String? email) async {

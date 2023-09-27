@@ -43,6 +43,7 @@ dependencies:
   intl: ^0.18.0
   dotted_border: ^2.0.0+1
   photo_view: ^0.14.0
+  web_socket_channel: ^2.4.0
 
 dependency_overrides:
   modal_bottom_sheet: ^3.0.0-pre
