@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 
@@ -34,7 +35,9 @@ class AuthRepo {
 
   Future<void> recordWebSocketLocation(RecordLocationBody recordLocationBody) async {
     recordLocationBody.token = getUserToken();
-    final wsUrl = Uri.parse('ws://192.168.50.221:6001/delivery-man/live-location?appKey=testKey');
+    String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
+    print('======live location uri : $uri');
+    final wsUrl = Uri.parse(uri);
     var channel = WebSocketChannel.connect(wsUrl);
 
     channel.sink.add(jsonEncode(recordLocationBody));

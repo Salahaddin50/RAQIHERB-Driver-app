@@ -38,6 +38,9 @@ class ConfigModel {
   ModuleConfig? moduleConfig;
   bool? dmPictureUploadStatus;
   String? additionalChargeName;
+  String? webSocketUri;
+  int? webSocketPort;
+  String? webSocketKey;
 
   ConfigModel(
       {this.businessName,
@@ -79,6 +82,9 @@ class ConfigModel {
         this.parcelMinimumShippingCharge,
         this.dmPictureUploadStatus,
         this.additionalChargeName,
+        this.webSocketUri,
+        this.webSocketPort,
+        this.webSocketKey,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -132,6 +138,9 @@ class ConfigModel {
     parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
     dmPictureUploadStatus = json['dm_picture_upload_status'] == 1 ? true : false;
     additionalChargeName = json['additional_charge_name'];
+    webSocketUri = json['websocket_url'];
+    webSocketPort = json['websocket_port'];
+    webSocketKey = json['websocket_key'];
   }
 
   Map<String, dynamic> toJson() {
@@ -183,6 +192,9 @@ class ConfigModel {
     data['parcel_minimum_shipping_charge'] = parcelMinimumShippingCharge;
     data['dm_picture_upload_status'] = dmPictureUploadStatus;
     data['additional_charge_name'] = additionalChargeName;
+    data['websocket_url'] = webSocketUri;
+    data['websocket_port'] = webSocketPort;
+    data['websocket_key'] = webSocketKey;
     return data;
   }
 }
