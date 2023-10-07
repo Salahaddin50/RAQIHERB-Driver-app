@@ -316,8 +316,11 @@ class AuthController extends GetxController implements GetxService {
       location: address, latitude: locationResult.latitude, longitude: locationResult.longitude,
     );
 
-    // await authRepo.recordLocation(recordLocation);
-    await authRepo.recordWebSocketLocation(recordLocation);
+    if(Get.find<SplashController>().configModel!.webSocketUri != null && Get.find<SplashController>().configModel!.webSocketUri!.isEmpty) {
+      await authRepo.recordLocation(recordLocation);
+    } else {
+      await authRepo.recordWebSocketLocation(recordLocation);
+    }
   }
 
   Future<ResponseModel> forgetPassword(String? email) async {
