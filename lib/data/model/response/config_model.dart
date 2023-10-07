@@ -38,6 +38,7 @@ class ConfigModel {
   ModuleConfig? moduleConfig;
   bool? dmPictureUploadStatus;
   String? additionalChargeName;
+  bool? webSocketStatus;
   String? webSocketUri;
   int? webSocketPort;
   String? webSocketKey;
@@ -85,6 +86,7 @@ class ConfigModel {
         this.webSocketUri,
         this.webSocketPort,
         this.webSocketKey,
+        this.webSocketStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -141,6 +143,7 @@ class ConfigModel {
     webSocketUri = json['websocket_url'];
     webSocketPort = json['websocket_port'];
     webSocketKey = json['websocket_key'];
+    webSocketStatus = json['websocket_status'] == 1;
   }
 
   Map<String, dynamic> toJson() {
@@ -195,6 +198,7 @@ class ConfigModel {
     data['websocket_url'] = webSocketUri;
     data['websocket_port'] = webSocketPort;
     data['websocket_key'] = webSocketKey;
+    data['websocket_status'] = webSocketStatus;
     return data;
   }
 }
