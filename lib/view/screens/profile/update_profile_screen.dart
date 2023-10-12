@@ -160,11 +160,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               ]))),
             ))),
 
-            !authController.isLoading ? CustomButton(
-              onPressed: () => _updateProfile(authController),
-              margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              buttonText: 'update'.tr,
-            ) : const Center(child: CircularProgressIndicator()),
+            SafeArea(
+              child: !authController.isLoading ? CustomButton(
+                onPressed: () => _updateProfile(authController),
+                margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                buttonText: 'update'.tr,
+              ) : const Center(child: CircularProgressIndicator()),
+            ),
 
           ]),
         ) : const Center(child: CircularProgressIndicator());

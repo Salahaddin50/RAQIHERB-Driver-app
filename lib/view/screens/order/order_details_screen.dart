@@ -121,7 +121,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
               bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
 
-              bool? parcel, processing, accepted, confirmed, handover, pickedUp, cod, wallet, partialPay;
+              bool? parcel, processing, accepted, confirmed, handover, pickedUp, cod, wallet, partialPay, offlinePay;
 
               late bool showBottomView;
               late bool showSlider;
@@ -172,6 +172,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                    cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
                    wallet = controllerOrderModel.paymentMethod == 'wallet';
                    partialPay = controllerOrderModel.paymentMethod == 'partial_payment';
+                   offlinePay = controllerOrderModel.paymentMethod == 'offline_payment';
 
                    showDeliveryConfirmImage = pickedUp && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
                 bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
@@ -214,7 +215,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(5)),
                         child: Text(
-                          cod! ? 'cod'.tr : wallet! ? 'wallet'.tr : partialPay! ? 'partially_pay'.tr : 'digitally_paid'.tr,
+                          cod! ? 'cod'.tr : wallet! ? 'wallet'.tr : partialPay! ? 'partially_pay'.tr : offlinePay! ? 'offline_payment'.tr : 'digitally_paid'.tr,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                         ),
                       ),
@@ -548,7 +549,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           const SizedBox(height: 10),
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: !restConfModel ? robotoMedium : robotoRegular),
+                            Text('${order.payments?[1].paymentStatus == 'paid' ? 'paid_by'.tr : 'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: !restConfModel ? robotoMedium : robotoRegular),
                             Text(
                               PriceConverter.convertPrice(order.payments![1].amount),
                               style: !restConfModel ? robotoMedium : robotoRegular,
