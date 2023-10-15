@@ -18,8 +18,9 @@ class InfoCard extends StatelessWidget {
   final bool showButton;
   final bool isStore;
   final Function? messageOnTap;
+  final OrderModel order;
   const InfoCard({Key? key, required this.title, required this.image, required this.name, required this.address, required this.phone,
-    required this.latitude, required this.longitude, required this.showButton, this.messageOnTap, this.isStore = false}) : super(key: key);
+    required this.latitude, required this.longitude, required this.showButton, this.messageOnTap, this.isStore = false, required this.order}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +85,7 @@ class InfoCard extends StatelessWidget {
                 ),
               ),
 
-              isStore ? TextButton.icon(
+              isStore ? order.isGuest! ? const SizedBox() : TextButton.icon(
                 onPressed: messageOnTap as void Function()?,
                 icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
                 label: Text(

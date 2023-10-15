@@ -78,6 +78,9 @@ class OrderModel {
   double? storeDiscountAmount;
   bool? taxStatus;
   double? additionalCharge;
+  bool? isGuest;
+  double? flashAdminDiscountAmount;
+  double? flashStoreDiscountAmount;
 
   OrderModel(
       {this.id,
@@ -124,6 +127,9 @@ class OrderModel {
         this.storeDiscountAmount,
         this.taxStatus,
         this.additionalCharge,
+        this.isGuest,
+        this.flashAdminDiscountAmount,
+        this.flashStoreDiscountAmount
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -202,6 +208,9 @@ class OrderModel {
     storeDiscountAmount = json['store_discount_amount'].toDouble();
     taxStatus = json['tax_status'] == 'included' ? true : false;
     additionalCharge = json['additional_charge']?.toDouble() ?? 0;
+    isGuest = json['is_guest'];
+    flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble() ?? 0;
+    flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble() ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -259,6 +268,9 @@ class OrderModel {
     }
     data['store_discount_amount'] = storeDiscountAmount;
     data['additional_charge'] = additionalCharge;
+    data['is_guest'] = isGuest;
+    data['flash_admin_discount_amount'] = flashAdminDiscountAmount;
+    data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     return data;
   }
 }

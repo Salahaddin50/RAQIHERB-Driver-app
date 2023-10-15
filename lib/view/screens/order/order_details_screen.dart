@@ -142,14 +142,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 deliveryCharge = order.deliveryCharge;
                 dmTips = order.dmTips;
                 isPrescriptionOrder = order.prescriptionOrder;
-                discount = order.storeDiscountAmount;
+                discount = order.storeDiscountAmount! + order.flashAdminDiscountAmount! + order.flashStoreDiscountAmount!;
                 tax = order.totalTaxAmount;
                 taxIncluded = order.taxStatus;
                 additionalCharge = order.additionalCharge!;
                 couponDiscount = order.couponDiscountAmount;
                 if(isPrescriptionOrder!){
                   double orderAmount = order.orderAmount ?? 0;
-                  itemsPrice = (orderAmount + discount!) - ((taxIncluded! ? 0 : tax!) + deliveryCharge!) - dmTips!;
+                  itemsPrice = (orderAmount + discount) - ((taxIncluded! ? 0 : tax!) + deliveryCharge!) - dmTips!;
                 }else {
                   for (OrderDetailsModel orderDetails in orderController.orderDetailsModel!) {
                     for (AddOn addOn in orderDetails.addOns!) {
@@ -160,21 +160,21 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 }
               }
               double subTotal = itemsPrice + addOns;
-              double total = itemsPrice + addOns - discount! + (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips! + additionalCharge;
+              double total = itemsPrice + addOns - discount+ (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips! + additionalCharge;
 
               if(controllerOrderModel != null){
-                   parcel = controllerOrderModel.orderType == 'parcel';
-                   processing = controllerOrderModel.orderStatus == AppConstants.processing;
-                   accepted = controllerOrderModel.orderStatus == AppConstants.accepted;
-                   confirmed = controllerOrderModel.orderStatus == AppConstants.confirmed;
-                   handover = controllerOrderModel.orderStatus == AppConstants.handover;
-                   pickedUp = controllerOrderModel.orderStatus == AppConstants.pickedUp;
-                   cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
-                   wallet = controllerOrderModel.paymentMethod == 'wallet';
-                   partialPay = controllerOrderModel.paymentMethod == 'partial_payment';
-                   offlinePay = controllerOrderModel.paymentMethod == 'offline_payment';
+                parcel = controllerOrderModel.orderType == 'parcel';
+                processing = controllerOrderModel.orderStatus == AppConstants.processing;
+                accepted = controllerOrderModel.orderStatus == AppConstants.accepted;
+                confirmed = controllerOrderModel.orderStatus == AppConstants.confirmed;
+                handover = controllerOrderModel.orderStatus == AppConstants.handover;
+                pickedUp = controllerOrderModel.orderStatus == AppConstants.pickedUp;
+                cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
+                wallet = controllerOrderModel.paymentMethod == 'wallet';
+                partialPay = controllerOrderModel.paymentMethod == 'partial_payment';
+                offlinePay = controllerOrderModel.paymentMethod == 'offline_payment';
 
-                   showDeliveryConfirmImage = pickedUp && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
+                showDeliveryConfirmImage = pickedUp && Get.find<SplashController>().configModel!.dmPictureUploadStatus!;
                 bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
                 showBottomView = (parcel && accepted) || accepted || confirmed || processing || handover
                     || pickedUp || (widget.isRunningOrder ?? true);
@@ -288,6 +288,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           image: controllerOrderModel.storeLogo,
                         ),
                       )),
+                      order: order!,
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -311,6 +312,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           lName: controllerOrderModel.customer!.lName, image: controllerOrderModel.customer!.image,
                         ),
                       )),
+                      order: order!,
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
