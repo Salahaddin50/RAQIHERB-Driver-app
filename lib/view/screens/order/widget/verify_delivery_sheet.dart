@@ -1,8 +1,10 @@
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
+import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:flutter/material.dart';
@@ -90,7 +92,31 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               Text('collect_otp_from_customer'.tr, style: robotoRegular, textAlign: TextAlign.center),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            ]) : const SizedBox(),
+            ]) : Column(children: [
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Image.asset(Images.deliveredSuccess, height: 100, width: 100),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              Text(
+                'want_to_complete_the_order'.tr, textAlign: TextAlign.center,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text(
+                  '${'order_amount'.tr}:', textAlign: TextAlign.center,
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                Text(
+                  PriceConverter.convertPrice(widget.orderAmount), textAlign: TextAlign.center,
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                ),
+              ]),
+
+              const SizedBox(height: 40),
+            ]),
 
            !orderController.isLoading ? CustomButton(
               buttonText: widget.verify! ? 'submit'.tr : 'ok'.tr,

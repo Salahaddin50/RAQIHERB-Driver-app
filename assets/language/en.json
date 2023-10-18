@@ -293,5 +293,6 @@
   "paid_by_wallet": "Paid by Wallet",
   "due_amount": "Due Amount",
   "offline_payment": "Offline Payment",
-  "paid_by" : "Paid by"
+  "paid_by" : "Paid by",
+  "want_to_complete_the_order" : "Want to complete the order?"
 }
