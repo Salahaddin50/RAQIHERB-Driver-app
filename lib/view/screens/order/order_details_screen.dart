@@ -312,7 +312,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           lName: controllerOrderModel.customer!.lName, image: controllerOrderModel.customer!.image,
                         ),
                       )),
-                      order: order!,
+                      order: order,
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -443,7 +443,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ]) : const SizedBox(),
                     SizedBox(height: !parcel ? 10 : 0),
 
-                    Get.find<SplashController>().getModuleConfig(order!.moduleType).addOn! ? Row(
+                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('addons'.tr, style: robotoRegular),
@@ -643,6 +643,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
+                    print('==jjjj=== : ${Get.find<SplashController>().configModel!.orderDeliveryVerification!}');
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
                       orderController.sendDeliveredNotification(controllerOrderModel.id);
 

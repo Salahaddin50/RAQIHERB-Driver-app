@@ -293,5 +293,6 @@
   "paid_by_wallet": "Pagado con billetera",
   "due_amount": "Monto adeudado",
   "offline_payment": "Pago sin conexión",
-  "paid_by" : "Pagado por"
+  "paid_by" : "Pagado por",
+  "want_to_complete_the_order" : "¿Quieres completar el pedido?"
 }

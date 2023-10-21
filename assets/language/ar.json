@@ -293,5 +293,6 @@
   "paid_by_wallet": "مدفوع عن طريق المحفظة",
   "due_amount": "المبلغ المستحق",
   "offline_payment": "الدفع دون اتصال بالإنترنت",
-  "paid_by" : "تدفع بواسطة"
+  "paid_by" : "تدفع بواسطة",
+  "want_to_complete_the_order" : "هل تريد إكمال الطلب؟"
 }

@@ -21,12 +21,14 @@ class CollectMoneyDeliverySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('----vvvvv---: $cod');
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: GetBuilder<OrderController>(builder: (orderController) {
+
         return Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -63,7 +65,19 @@ class CollectMoneyDeliverySheet extends StatelessWidget {
                 ),
               ]),
               SizedBox(height: verify! ? 20 : 40),
-            ]) : const SizedBox(),
+            ]) : Column(children: [
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Image.asset(Images.deliveredSuccess, height: 100, width: 100),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              Text(
+                'want_to_complete_the_order'.tr, textAlign: TextAlign.center,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+              SizedBox(height: verify! ? 20 : 40),
+            ]),
 
            !orderController.isLoading ? CustomButton(
               buttonText: 'ok'.tr,
