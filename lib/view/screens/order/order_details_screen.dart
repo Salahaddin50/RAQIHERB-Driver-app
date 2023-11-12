@@ -149,7 +149,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 couponDiscount = order.couponDiscountAmount;
                 if(isPrescriptionOrder!){
                   double orderAmount = order.orderAmount ?? 0;
-                  itemsPrice = (orderAmount + discount) - ((taxIncluded! ? 0 : tax!) + deliveryCharge!) - dmTips!;
+                  itemsPrice = (orderAmount + discount) - ((taxIncluded! ? 0 : tax!) + deliveryCharge!) - dmTips! - additionalCharge;
                 }else {
                   for (OrderDetailsModel orderDetails in orderController.orderDetailsModel!) {
                     for (AddOn addOn in orderDetails.addOns!) {
