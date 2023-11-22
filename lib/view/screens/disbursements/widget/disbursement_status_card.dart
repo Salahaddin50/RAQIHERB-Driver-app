@@ -4,6 +4,7 @@ import 'package:sixam_mart_delivery/helper/price_converter.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 
 class DisbursementStatusCard extends StatelessWidget {
   final double amount;
@@ -11,7 +12,11 @@ class DisbursementStatusCard extends StatelessWidget {
   final bool isPending;
   final bool isCompleted;
   final bool isCanceled;
-  const DisbursementStatusCard({Key? key, required this.amount, this.isPending = false, this.isCompleted = false, this.isCanceled = false, required this.text}) : super(key: key);
+  final JustTheController? pendingToolTip;
+  final JustTheController? completeToolTip;
+  final JustTheController? canceledToolTip;
+  const DisbursementStatusCard({Key? key, required this.amount, this.isPending = false, this.isCompleted = false, this.isCanceled = false, required this.text,
+    this.pendingToolTip, this.completeToolTip, this.canceledToolTip}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +31,7 @@ class DisbursementStatusCard extends StatelessWidget {
       ),
       child: Column(children: [
 
-        Align(alignment: Alignment.topRight, child: Container(
+        /*Align(alignment: Alignment.topRight, child: Container(
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, shape: BoxShape.circle),
           child: Container(
@@ -34,7 +39,43 @@ class DisbursementStatusCard extends StatelessWidget {
             decoration: BoxDecoration(color: Theme.of(context).cardColor, shape: BoxShape.circle),
             child: Icon(Icons.info, color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, size: 15,),
           ),
-        )),
+        )),*/
+
+        Align(alignment: Alignment.topRight,
+            child: JustTheTooltip(
+              backgroundColor: Colors.black87,
+              controller: isPending ? pendingToolTip : isCompleted ? completeToolTip : canceledToolTip,
+              preferredDirection: AxisDirection.right,
+              tailLength: 14,
+              tailBaseWidth: 20,
+              content: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  isPending ? 'pending_message'.tr : isCompleted ? 'completed_message'.tr : 'cancellation_message'.tr,
+                  style: robotoRegular.copyWith(color: Colors.white),
+                ),
+              ),
+              child: InkWell(
+                onTap: () {
+                  if(isPending) {
+                    pendingToolTip!.showTooltip();
+                  } else if(isCompleted) {
+                    completeToolTip!.showTooltip();
+                  } else {
+                    canceledToolTip!.showTooltip();
+                  }
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, shape: BoxShape.circle),
+                  child: Container(
+                    padding: const EdgeInsets.all(1),
+                    decoration: BoxDecoration(color: Theme.of(context).cardColor, shape: BoxShape.circle),
+                    child: Icon(Icons.info, color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, size: 15,),
+                  ),
+                ),
+              ),
+            )),
 
         Expanded(
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [

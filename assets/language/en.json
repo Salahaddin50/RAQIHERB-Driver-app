@@ -354,7 +354,8 @@
   "order_location": "Order Location",
   "your_distance_from_restaurant": "Your Distance from Restaurant",
   "from_customer_to_restaurant_distance": "From Customer to Restaurant Distance",
-  "km_aprox": "Km Aprox"
-
-
+  "km_aprox": "Km Aprox",
+  "pending_message": "All the pending disbursement requests that require admin’s action (complete/cancel).",
+  "completed_message": "The amount of disbursement is completed.",
+  "cancellation_message": "See all the canceled disbursement amounts here."
 }

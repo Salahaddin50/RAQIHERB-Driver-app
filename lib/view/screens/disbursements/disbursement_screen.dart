@@ -12,6 +12,7 @@ import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 import 'package:sixam_mart_delivery/view/screens/disbursements/widget/disbursement_status_card.dart';
 import 'package:sixam_mart_delivery/view/screens/disbursements/widget/payment_information_dialog.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 
 class DisbursementScreen extends StatefulWidget {
   const DisbursementScreen({Key? key}) : super(key: key);
@@ -22,12 +23,14 @@ class DisbursementScreen extends StatefulWidget {
 
 class _DisbursementScreenState extends State<DisbursementScreen> {
 
+  final JustTheController pendingToolTip = JustTheController();
+  final JustTheController completedToolTip = JustTheController();
+  final JustTheController cancelToolTip = JustTheController();
+
   @override
   void initState() {
     super.initState();
-
     Get.find<DisbursementController>().getDisbursementReport(1);
-
   }
 
   @override
@@ -75,16 +78,19 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
                     amount: disbursementController.disbursementReportModel!.pending!,
                     text: 'pending_disbursements'.tr,
                     isPending: true,
+                    pendingToolTip: pendingToolTip,
                   ),
                   DisbursementStatusCard(
                     amount: disbursementController.disbursementReportModel!.completed!,
                     text: 'completed_disbursements'.tr,
                     isCompleted: true,
+                    completeToolTip: completedToolTip,
                   ),
                   DisbursementStatusCard(
                     amount: disbursementController.disbursementReportModel!.canceled!,
                     text: 'canceled_transactions'.tr,
                     isCanceled: true,
+                    canceledToolTip: cancelToolTip,
                   ),
                 ]),
               ),
