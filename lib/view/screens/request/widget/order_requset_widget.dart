@@ -216,8 +216,8 @@ class OrderRequestWidget extends StatelessWidget {
                     style: TextButton.styleFrom(
                       minimumSize: const Size(1170, 40), padding: EdgeInsets.zero,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        side: BorderSide(width: 1, color: Theme.of(context).textTheme.bodyLarge!.color!),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        side: BorderSide(width: 1, color: Theme.of(context).disabledColor),
                       ),
                     ),
                     child: Text('ignore'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
@@ -229,6 +229,7 @@ class OrderRequestWidget extends StatelessWidget {
 
                   Expanded(child: CustomButton(
                     height: 40,
+                    radius: Dimensions.radiusDefault,
                     buttonText: 'accept'.tr,
                     onPressed: () => Get.dialog(ConfirmationDialog(
                       icon: Images.warning, title: 'are_you_sure_to_accept'.tr,
