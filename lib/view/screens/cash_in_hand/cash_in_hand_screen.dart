@@ -118,10 +118,13 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                             child: Row(children: [
 
                                               Expanded(
-                                                child: CustomButton(
-                                                  onPressed: () => Get.back(),
-                                                  backgroundColor: Theme.of(context).disabledColor.withOpacity(0.5),
-                                                  buttonText: 'cancel'.tr,
+                                                child: SizedBox(
+                                                  height: 45,
+                                                  child: CustomButton(
+                                                    onPressed: () => Get.back(),
+                                                    backgroundColor: Theme.of(context).disabledColor.withOpacity(0.5),
+                                                    buttonText: 'cancel'.tr,
+                                                  ),
                                                 ),
                                               ),
                                               const SizedBox(width: Dimensions.paddingSizeExtraLarge),
