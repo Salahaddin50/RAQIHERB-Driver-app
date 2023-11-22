@@ -35,4 +35,7 @@ class Images {
   static const String attentionWarningIcon = 'assets/image/attention_warning_icon.png';
   static const String walletIcon = 'assets/image/wallet_icon.png';
   static const String cashInHandBg = 'assets/image/cash_in_hand_bg.png';
+  static const String customerMarker = 'assets/image/customer_marker.png';
+  static const String yourMarker = 'assets/image/your_marker.png';
+  static const String dmAvatar = 'assets/image/dm_avatar.png';
 }

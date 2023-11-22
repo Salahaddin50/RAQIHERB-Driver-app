@@ -66,6 +66,7 @@ class AuthController extends GetxController implements GetxService {
   int _paymentIndex = 0;
   String? _digitalPaymentName;
   List<Transactions>? _transactions;
+  RecordLocationBody? _recordLocation;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -101,6 +102,7 @@ class AuthController extends GetxController implements GetxService {
   int get paymentIndex => _paymentIndex;
   String? get digitalPaymentName => _digitalPaymentName;
   List<Transactions>? get transactions => _transactions;
+  RecordLocationBody? get recordLocationBody => _recordLocation;
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
@@ -319,15 +321,25 @@ class AuthController extends GetxController implements GetxService {
     }catch(e) {
       address = 'Unknown Location Found';
     }
-    RecordLocationBody recordLocation = RecordLocationBody(
+    _recordLocation = RecordLocationBody(
       location: address, latitude: locationResult.latitude, longitude: locationResult.longitude,
     );
 
     if(Get.find<SplashController>().configModel!.webSocketStatus!) {
-      await authRepo.recordWebSocketLocation(recordLocation);
+      await authRepo.recordWebSocketLocation(_recordLocation!);
     } else {
-      await authRepo.recordLocation(recordLocation);
+      await authRepo.recordLocation(_recordLocation!);
     }
+  }
+
+  double getRestaurantDistance(LatLng storeLatLng, {LatLng? customerLatLng}) {
+    double distance = 0;
+    distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
+        customerLatLng?.latitude ?? _recordLocation?.latitude ?? 0,
+        customerLatLng?.longitude ?? _recordLocation?.longitude??0
+    ) / 1000;
+
+    return distance;
   }
 
   Future<ResponseModel> forgetPassword(String? email) async {
