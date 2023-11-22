@@ -39,28 +39,19 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
       appBar: CustomAppBar(
         title: 'disbursement'.tr,
         isBackButtonExist: true,
-        actionWidget: Container(
-          height: 35, width: 35,
-          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Theme.of(context).primaryColor,
-            ),
-          child: GetBuilder<AuthController>(builder: (authController) {
-            return Container(
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 2, color: Theme.of(context).cardColor)),
-              margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(200),
-                child: CustomImage(
-                  image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
-                      '/${(authController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? authController.profileModel!.image ?? '' : ''}',
-                  width: 35, height: 35, fit: BoxFit.cover,
-                ),
+        actionWidget: GetBuilder<AuthController>(builder: (authController) {
+          return Container(
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(200),
+              child: CustomImage(
+                image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
+                    '/${(authController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? authController.profileModel!.image ?? '' : ''}',
+                width: 35, height: 35, fit: BoxFit.cover,
               ),
-            );
-          }),
-        ),
+            ),
+          );
+        }),
       ),
 
       body: GetBuilder<DisbursementController>(builder: (disbursementController) {
