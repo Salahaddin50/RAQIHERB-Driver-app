@@ -85,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && authController.profileModel!.type! == 'store_wise' && authController.profileModel!.earnings != 0)
+              if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && (authController.profileModel!.type! == 'store_wise' || authController.profileModel!.type! == 'zone_wise') && authController.profileModel!.earnings != 0)
                 Column(children: [
                   Padding(
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
