@@ -11,6 +11,7 @@ import 'package:sixam_mart_delivery/data/model/response/address_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart_delivery/data/model/response/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/zone_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
@@ -27,7 +28,7 @@ import 'package:geocoding/geocoding.dart' as geo_coding;
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
   AuthController({required this.authRepo}) {
-   _notification = authRepo.isNotificationActive();
+    _notification = authRepo.isNotificationActive();
   }
 
   bool _isLoading = false;
@@ -62,6 +63,9 @@ class AuthController extends GetxController implements GetxService {
   bool _spatialCheck = false;
   bool _showPassView = false;
   bool _acceptTerms = true;
+  int _paymentIndex = 0;
+  String? _digitalPaymentName;
+  List<Transactions>? _transactions;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -94,6 +98,9 @@ class AuthController extends GetxController implements GetxService {
   bool get spatialCheck => _spatialCheck;
   bool get showPassView => _showPassView;
   bool get acceptTerms => _acceptTerms;
+  int get paymentIndex => _paymentIndex;
+  String? get digitalPaymentName => _digitalPaymentName;
+  List<Transactions>? get transactions => _transactions;
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
@@ -631,6 +638,71 @@ class AuthController extends GetxController implements GetxService {
       Get.offAllNamed(RouteHelper.getSignInRoute());
       showCustomSnackBar('delivery_man_registration_successful'.tr, isError: false);
     } else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  void setPaymentIndex(int index){
+    _paymentIndex = index;
+    update();
+  }
+
+  void changeDigitalPaymentName(String? name, {bool canUpdate = true}){
+    _digitalPaymentName = name;
+    if(canUpdate) {
+      update();
+    }
+  }
+
+  Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
+    _isLoading = true;
+    update();
+    Response response = await authRepo.makeCollectCashPayment(amount, paymentGatewayName);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+
+      String redirectUrl = response.body['redirect_link'];
+      Get.back();
+      if(GetPlatform.isWeb) {
+
+        // html.window.open(redirectUrl,"_self");
+      } else{
+        Get.toNamed(RouteHelper.getPaymentRoute(redirectUrl));
+      }
+      responseModel = ResponseModel(true, response.body.toString());
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<void> getWalletPaymentList() async {
+    _transactions = null;
+    Response response = await authRepo.getWalletPaymentList();
+    if(response.statusCode == 200) {
+      _transactions = [];
+      WalletPaymentModel walletPaymentModel = WalletPaymentModel.fromJson(response.body);
+      _transactions!.addAll(walletPaymentModel.transactions!);
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> makeWalletAdjustment() async {
+    _isLoading = true;
+    update();
+    Response response = await authRepo.makeWalletAdjustment();
+    if(response.statusCode == 200) {
+      Get.find<AuthController>().getProfile();
+      Get.back();
+      showCustomSnackBar('wallet_adjustment_successfully'.tr, isError: false);
+    }else {
+      Get.back();
       ApiChecker.checkApi(response);
     }
     _isLoading = false;

@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
@@ -217,6 +219,23 @@ class AuthRepo {
 
   Future<Response> getVehicleList() async {
     return await apiClient.getData(AppConstants.vehiclesUri);
+  }
+
+  Future<Response> makeCollectCashPayment(double amount, String paymentGatewayName) async {
+    return await apiClient.postData(AppConstants.makeCollectedCashPaymentUri, {
+      "amount": amount,
+      "payment_gateway": paymentGatewayName,
+      "callback": RouteHelper.success,
+      "token": Get.find<AuthController>().getUserToken(),
+    });
+  }
+
+  Future<Response> getWalletPaymentList() async {
+    return await apiClient.getData('${AppConstants.walletPaymentListUri}?token=${Get.find<AuthController>().getUserToken()}');
+  }
+
+  Future<Response> makeWalletAdjustment() async {
+    return await apiClient.postData(AppConstants.makeWalletAdjustmentUri, {'token': Get.find<AuthController>().getUserToken()});
   }
 
 }

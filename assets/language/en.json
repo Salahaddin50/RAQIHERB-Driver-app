@@ -322,5 +322,31 @@
   "no_history_available" : "No history available",
   "default_method" : "Default Method",
   "make_default" : "Make Default",
-  "no_method_found" : "No method found"
+  "no_method_found" : "No method found",
+  "wallet_adjustment_successfully" : "Wallet adjustment successfully",
+  "do_you_want_to_cancel_this_payment" : "Do you want to cancel this payment ?",
+  "cancel_payment" : "Cancel Payment",
+  "pay_via_online" : "Pay via Online",
+  "faster_and_secure_way_to_pay_bill" : "Faster and secure way to pay bill",
+  "payment" : "Payment",
+  "your_payment_is_successfully_completed" : "Your payment is successfully completed",
+  "your_payment_is_not_done" : "Your payment is not done",
+  "okay" : "Okay",
+  "over_flow_block_warning_message" : "Your limit to hold cash is exceeded. Your account will be suspended until you pay the due. You will not receive any new order request from now.",
+  "pay_the_due" : "Pay the due",
+  "over_flow_warning_message" : "Looks like your limit to hold cash will be exceed soon. Please pay the due amount or other wise your account will be suspended if the amount acceed",
+  "my_account" : "My Account",
+  "payable_amount" : "Payable Amount",
+  "cash_adjustment" : "Cash Adjustment",
+  "cash_adjustment_description" : "To adjust your Cash in Hand balance and Withdrawable Amount please click 'OK' to confirm the adjustments",
+  "adjust_payments" : "Adjust Payments",
+  "pay_now" : "Pay Now",
+  "cash_in_hand" : "Cash in Hand",
+  "withdrawal_amount" : "Withdrawal Amount",
+  "transaction_history" : "Transaction History",
+  "paid_via" : "Paid Via",
+  "no_transaction_found" : "No transaction found",
+  "view_details" : "View Details"
+
+
 }

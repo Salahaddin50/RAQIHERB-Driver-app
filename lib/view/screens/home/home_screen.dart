@@ -1,4 +1,5 @@
 import 'package:disable_battery_optimization/disable_battery_optimization.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
@@ -10,6 +11,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/base/order_shimmer.dart';
 import 'package:sixam_mart_delivery/view/base/order_widget.dart';
@@ -215,11 +217,46 @@ class HomeScreen extends StatelessWidget {
                 value: authController.profileModel != null ? authController.profileModel!.orderCount.toString() : null,
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              CountCard(
+              
+              /*CountCard(
                 title: 'cash_in_your_hand'.tr, backgroundColor: Colors.green, height: 140,
                 value: authController.profileModel != null
                     ? PriceConverter.convertPrice(authController.profileModel!.cashInHands) : null,
-              ),
+              ),*/
+
+              authController.profileModel != null ? Container(
+                height: 120, width: MediaQuery.of(context).size.width,
+                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  color: Theme.of(context).primaryColor.withOpacity(0.05),
+                  border: Border.all(width: 2, color: Theme.of(context).primaryColor.withOpacity(0.1)),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                  children: [
+
+                    Row(mainAxisAlignment: authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
+
+                      Text(PriceConverter.convertPrice(authController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      (authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1) ? CustomButton(
+                        width: 110, height: 40,
+                        buttonText: 'view_details'.tr,
+                        backgroundColor: Theme.of(context).primaryColor,
+                        onPressed: () => Get.toNamed(RouteHelper.getCashInHandRoute()),
+                      ) : const SizedBox(),
+
+                    ]),
+
+                    Text('cash_in_your_hand'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                  ],
+                ),
+              ) : const CashInHandCardShimmer(),
+              
 
               /*TitleWidget(title: 'ratings'.tr),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
@@ -282,5 +319,39 @@ class HomeScreen extends StatelessWidget {
     }else {
       callback();
     }
+  }
+}
+
+class CashInHandCardShimmer extends StatelessWidget {
+  const CashInHandCardShimmer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Container(
+        height: 120, width: MediaQuery.of(context).size.width,
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          color: Colors.grey[300],
+        ),
+        child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Container(height: 20, width: 150, color: Colors.white),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+    
+            Container(height: 40, width: 100, color: Colors.white),
+          ]),
+    
+          Row(children: [
+            Container(height: 15, width: 200, color: Colors.white),
+          ]),
+    
+        ]),
+      ),
+    );
   }
 }

@@ -26,6 +26,12 @@ class ProfileModel {
   double? thisMonthEarning;
   String? createdAt;
   String? updatedAt;
+  double? payableBalance;
+  bool? adjustable;
+  bool? overFlowWarning;
+  bool? overFlowBlockWarning;
+  double? withDrawableBalance;
+  double? totalWithdrawn;
 
   ProfileModel(
       {this.id,
@@ -54,7 +60,14 @@ class ProfileModel {
         this.balance,
         this.todaysEarning,
         this.thisWeekEarning,
-        this.thisMonthEarning});
+        this.thisMonthEarning,
+        this.payableBalance,
+        this.adjustable,
+        this.overFlowWarning,
+        this.overFlowBlockWarning,
+        this.withDrawableBalance,
+        this.totalWithdrawn,
+      });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -69,21 +82,27 @@ class ProfileModel {
     fcmToken = json['fcm_token'];
     zoneId = json['zone_id'];
     active = json['active'];
-    avgRating = json['avg_rating'].toDouble();
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     memberSinceDays = json['member_since_days'];
     orderCount = json['order_count'];
     todaysOrderCount = json['todays_order_count'];
     thisWeekOrderCount = json['this_week_order_count'];
-    cashInHands = json['cash_in_hands'].toDouble();
+    cashInHands = json['cash_in_hands']?.toDouble();
     earnings = json['earning'];
     type = json['type'];
-    balance = json['balance'].toDouble();
-    todaysEarning = json['todays_earning'].toDouble();
-    thisWeekEarning = json['this_week_earning'].toDouble();
-    thisMonthEarning = json['this_month_earning'].toDouble();
+    balance = json['balance']?.toDouble();
+    todaysEarning = json['todays_earning']?.toDouble();
+    thisWeekEarning = json['this_week_earning']?.toDouble();
+    thisMonthEarning = json['this_month_earning']?.toDouble();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    payableBalance = json['Payable_Balance']?.toDouble();
+    adjustable = json['adjust_able'];
+    overFlowWarning = json['over_flow_warning'];
+    overFlowBlockWarning = json['over_flow_block_warning'];
+    withDrawableBalance = json['withdraw_able_balance']?.toDouble();
+    totalWithdrawn = json['total_withdrawn']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -115,6 +134,12 @@ class ProfileModel {
     data['this_month_earning'] = thisMonthEarning;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    data['Payable_Balance'] = payableBalance;
+    data['adjust_able'] = adjustable;
+    data['over_flow_warning'] = overFlowWarning;
+    data['over_flow_block_warning'] = overFlowBlockWarning;
+    data['withdraw_able_balance'] = withDrawableBalance;
+    data['total_withdrawn'] = totalWithdrawn;
     return data;
   }
 }

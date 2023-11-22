@@ -4,6 +4,10 @@ import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/delivery_man_registration_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/cash_in_hand_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/transaction_history.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_successful_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';
@@ -45,6 +49,10 @@ class RouteHelper {
   static const String disbursement = '/disbursement';
   static const String withdrawMethod = '/withdraw-method';
   static const String addWithdrawMethod = '/add-withdraw-method';
+  static const String success = '/success';
+  static const String payment = '/payment';
+  static const String transactionHistory = '/transaction-history';
+  static const String cashInHand = '/cash-in-hand';
 
   static String getInitialRoute() => initial;
   static String getSplashRoute(NotificationBody? body) {
@@ -86,6 +94,13 @@ class RouteHelper {
   static String getDisbursementRoute() => disbursement;
   static String getWithdrawMethodRoute({bool isFromDashBoard = false}) => '$withdrawMethod?is_from_dashboard=${isFromDashBoard.toString()}';
   static String getAddWithdrawMethodRoute() => addWithdrawMethod;
+  static String getSuccessRoute(String status) => '$success?status=$status';
+  static String getPaymentRoute(String? redirectUrl) {
+    return '$payment?redirect-url=$redirectUrl';
+  }
+  static String getTransactionHistoryRoute() => transactionHistory;
+  static String getCashInHandRoute() => cashInHand;
+
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => const DashboardScreen(pageIndex: 0)),
@@ -140,5 +155,12 @@ class RouteHelper {
     GetPage(name: disbursement, page: () => const DisbursementScreen()),
     GetPage(name: withdrawMethod, page: () => WithdrawMethodScreen(isFromDashboard: Get.parameters['is_from_dashboard'] == 'true')),
     GetPage(name: addWithdrawMethod, page: () => const AddWithDrawMethodScreen()),
+    GetPage(name: success, page: () => PaymentSuccessfulScreen(success: Get.parameters['status'] == 'success')),
+    GetPage(name: payment, page: () {
+      String walletPayment = Get.parameters['redirect-url']!;
+      return PaymentScreen(redirectUrl: walletPayment);
+    }),
+    GetPage(name: transactionHistory, page: () => const TransactionHistoryScreen()),
+    GetPage(name: cashInHand, page: () => const CashInHandScreen()),
   ];
 }

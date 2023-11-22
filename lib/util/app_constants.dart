@@ -42,6 +42,9 @@ class AppConstants {
   static const String deleteDisbursementMethodUri = '/api/v1/delivery-man/withdraw-method/delete';
   static const String getDisbursementReportUri = '/api/v1/delivery-man/get-disbursement-report';
   static const String withdrawRequestMethodUri = '/api/v1/delivery-man/get-withdraw-method-list';
+  static const String makeCollectedCashPaymentUri = '/api/v1/delivery-man/make-collected-cash-payment';
+  static const String walletPaymentListUri = '/api/v1/delivery-man/wallet-payment-list';
+  static const String makeWalletAdjustmentUri = '/api/v1/delivery-man/make-wallet-adjustment';
 
   //chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

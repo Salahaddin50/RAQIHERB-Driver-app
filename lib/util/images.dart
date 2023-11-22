@@ -33,4 +33,6 @@ class Images {
   static const String transactionReportIcon = 'assets/image/transaction_report_icon.png';
   static const String onHoldTransactionIcon = 'assets/image/on_hold_transaction_icon.png';
   static const String attentionWarningIcon = 'assets/image/attention_warning_icon.png';
+  static const String walletIcon = 'assets/image/wallet_icon.png';
+  static const String cashInHandBg = 'assets/image/cash_in_hand_bg.png';
 }

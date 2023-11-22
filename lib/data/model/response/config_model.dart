@@ -43,6 +43,7 @@ class ConfigModel {
   int? webSocketPort;
   String? webSocketKey;
   String? disbursementType;
+  List<PaymentBody>? activePaymentMethodList;
 
   ConfigModel(
       {this.businessName,
@@ -89,6 +90,7 @@ class ConfigModel {
         this.webSocketKey,
         this.webSocketStatus,
         this.disbursementType,
+        this.activePaymentMethodList,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -147,6 +149,12 @@ class ConfigModel {
     webSocketKey = json['websocket_key'];
     webSocketStatus = json['websocket_status'] == 1;
     disbursementType = json['disbursement_type'];
+    if (json['active_payment_method_list'] != null) {
+      activePaymentMethodList = <PaymentBody>[];
+      json['active_payment_method_list'].forEach((v) {
+        activePaymentMethodList!.add(PaymentBody.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -203,6 +211,9 @@ class ConfigModel {
     data['websocket_key'] = webSocketKey;
     data['websocket_status'] = webSocketStatus;
     data['disbursement_type'] = disbursementType;
+    if (activePaymentMethodList != null) {
+      data['active_payment_method_list'] = activePaymentMethodList!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -223,6 +234,7 @@ class BaseUrls {
   String? moduleImageUrl;
   String? orderAttachmentUrl;
   String? parcelCategoryImageUrl;
+  String? gatewayImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -240,6 +252,7 @@ class BaseUrls {
         this.moduleImageUrl,
         this.orderAttachmentUrl,
         this.parcelCategoryImageUrl,
+        this.gatewayImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -258,6 +271,7 @@ class BaseUrls {
     moduleImageUrl = json['module_image_url'];
     orderAttachmentUrl = json['order_attachment_url'];
     parcelCategoryImageUrl = json['parcel_category_image_url'];
+    gatewayImageUrl = json['gateway_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -277,6 +291,7 @@ class BaseUrls {
     data['module_image_url'] = moduleImageUrl;
     data['order_attachment_url'] = orderAttachmentUrl;
     data['parcel_category_image_url'] = parcelCategoryImageUrl;
+    data['gateway_image_url'] = gatewayImageUrl;
     return data;
   }
 }
@@ -411,6 +426,28 @@ class OrderStatus {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['accepted'] = accepted;
+    return data;
+  }
+}
+
+class PaymentBody {
+  String? getWay;
+  String? getWayTitle;
+  String? getWayImage;
+
+  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage});
+
+  PaymentBody.fromJson(Map<String, dynamic> json) {
+    getWay = json['gateway'];
+    getWayTitle = json['gateway_title'];
+    getWayImage = json['gateway_image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['gateway'] = getWay;
+    data['gateway_title'] = getWayTitle;
+    data['gateway_image'] = getWayImage;
     return data;
   }
 }
