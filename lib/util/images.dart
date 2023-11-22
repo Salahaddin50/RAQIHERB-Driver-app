@@ -30,4 +30,7 @@ class Images {
   static const String send = 'assets/image/send.png';
   static const String notificationPlaceholder = 'assets/image/notification_placeholder.jpg';
   static const String deliveredSuccess = 'assets/image/delivered_success.gif';
+  static const String transactionReportIcon = 'assets/image/transaction_report_icon.png';
+  static const String onHoldTransactionIcon = 'assets/image/on_hold_transaction_icon.png';
+  static const String attentionWarningIcon = 'assets/image/attention_warning_icon.png';
 }

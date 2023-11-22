@@ -42,6 +42,7 @@ class ConfigModel {
   String? webSocketUri;
   int? webSocketPort;
   String? webSocketKey;
+  String? disbursementType;
 
   ConfigModel(
       {this.businessName,
@@ -87,6 +88,7 @@ class ConfigModel {
         this.webSocketPort,
         this.webSocketKey,
         this.webSocketStatus,
+        this.disbursementType,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -144,6 +146,7 @@ class ConfigModel {
     webSocketPort = json['websocket_port'];
     webSocketKey = json['websocket_key'];
     webSocketStatus = json['websocket_status'] == 1;
+    disbursementType = json['disbursement_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -199,6 +202,7 @@ class ConfigModel {
     data['websocket_port'] = webSocketPort;
     data['websocket_key'] = webSocketKey;
     data['websocket_status'] = webSocketStatus;
+    data['disbursement_type'] = disbursementType;
     return data;
   }
 }

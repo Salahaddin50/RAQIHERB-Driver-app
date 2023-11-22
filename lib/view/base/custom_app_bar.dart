@@ -8,7 +8,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool isBackButtonExist;
   final Function? onBackPressed;
-  const CustomAppBar({Key? key, required this.title, this.isBackButtonExist = true, this.onBackPressed}) : super(key: key);
+  final Widget? actionWidget;
+  const CustomAppBar({Key? key, required this.title, this.isBackButtonExist = true, this.onBackPressed, this.actionWidget}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,17 +20,23 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         icon: const Icon(Icons.arrow_back_ios),
         color: Theme.of(context).textTheme.bodyLarge!.color,
         onPressed: (){
-         if(onBackPressed != null){
-           onBackPressed!();
-         }else if(Get.previousRoute.isNotEmpty){
-           Get.back();
-         }else{
-           Get.offAllNamed(RouteHelper.getInitialRoute());
-         }
+          if(onBackPressed != null){
+            onBackPressed!();
+          }else if(Get.previousRoute.isNotEmpty){
+            Get.back();
+          }else{
+            Get.offAllNamed(RouteHelper.getInitialRoute());
+          }
         } ,
       ) : const SizedBox(),
       backgroundColor: Theme.of(context).cardColor,
       elevation: 0,
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+          child: actionWidget ?? const SizedBox(),
+        ),
+      ],
     );
   }
 

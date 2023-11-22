@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/controller/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -10,6 +11,7 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/widget/bottom_nav_item.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/widget/new_request_dialog.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/withdraw_method_attention_dialog.dart';
 import 'package:sixam_mart_delivery/view/screens/home/home_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/request/order_request_screen.dart';
@@ -50,6 +52,8 @@ class DashboardScreenState extends State<DashboardScreen> {
       const OrderScreen(),
       const ProfileScreen(),
     ];
+
+    showDisbursementWarningMessage();
 
     if (kDebugMode) {
       print('dashboard call');
@@ -98,6 +102,23 @@ class DashboardScreenState extends State<DashboardScreen> {
     //   }
     // });
 
+  }
+
+  showDisbursementWarningMessage() async{
+
+    bool warningMessage = await Get.find<DisbursementController>().disbursementWarningMessage();
+
+    if(warningMessage){
+      Get.dialog(
+        Dialog(
+          alignment: Alignment.bottomCenter,
+          backgroundColor: const Color(0xfffff1f1),
+          insetPadding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
+          child: const WithdrawMethodAttentionDialog(isFromDashboard: true),
+        ),
+      );
+    }
   }
 
   // @override

@@ -5,7 +5,8 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 2.4;
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  //static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'http://192.168.50.139/mart';
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
   static const String verifyTokenUri = '/api/v1/auth/delivery-man/verify-token';
@@ -35,6 +36,12 @@ class AppConstants {
   static const String vehiclesUri = '/api/v1/get-vehicles';
   static const String orderCancellationUri = '/api/v1/customer/order/cancellation-reasons';
   static const String deliveredOrderNotificationUri = '/api/v1/delivery-man/send-order-otp';
+  static const String addWithdrawMethodUri = '/api/v1/delivery-man/withdraw-method/store';
+  static const String disbursementMethodListUri = '/api/v1/delivery-man/withdraw-method/list';
+  static const String makeDefaultDisbursementMethodUri = '/api/v1/delivery-man/withdraw-method/make-default';
+  static const String deleteDisbursementMethodUri = '/api/v1/delivery-man/withdraw-method/delete';
+  static const String getDisbursementReportUri = '/api/v1/delivery-man/get-disbursement-report';
+  static const String withdrawRequestMethodUri = '/api/v1/delivery-man/get-withdraw-method-list';
 
   //chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

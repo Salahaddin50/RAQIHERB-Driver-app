@@ -85,6 +85,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
+              if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && authController.profileModel!.type! == 'restaurant_wise' && authController.profileModel!.earnings != 0)
+                Column(children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                    child: ProfileButton(icon: Icons.payments, title: 'disbursement'.tr, onTap: () {
+                      Get.toNamed(RouteHelper.getDisbursementRoute());
+                    }),
+                  ),
+
+                  ProfileButton(icon: Icons.money, title: 'withdraw_methods'.tr, onTap: () {
+                    Get.toNamed(RouteHelper.getWithdrawMethodRoute());
+                  }),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                ]),
+
               ProfileButton(icon: Icons.language, title: 'Language'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getLanguageRoute());
               }),

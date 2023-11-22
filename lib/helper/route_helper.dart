@@ -7,6 +7,9 @@ import 'package:sixam_mart_delivery/view/screens/auth/delivery_man_registration_
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/add_withdraw_method_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/disbursement_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/withdraw_method_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/forget_pass_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/new_pass_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/forget/verification_screen.dart';
@@ -39,6 +42,9 @@ class RouteHelper {
   static const String chatScreen = '/chat-screen';
   static const String conversationListScreen = '/conversation-list-screen';
   static const String deliveryManRegistration = '/delivery-man-registration';
+  static const String disbursement = '/disbursement';
+  static const String withdrawMethod = '/withdraw-method';
+  static const String addWithdrawMethod = '/add-withdraw-method';
 
   static String getInitialRoute() => initial;
   static String getSplashRoute(NotificationBody? body) {
@@ -77,6 +83,9 @@ class RouteHelper {
   }
   static String getConversationListRoute() => conversationListScreen;
   static String getDeliverymanRegistrationRoute() => deliveryManRegistration;
+  static String getDisbursementRoute() => disbursement;
+  static String getWithdrawMethodRoute({bool isFromDashBoard = false}) => '$withdrawMethod?is_from_dashboard=${isFromDashBoard.toString()}';
+  static String getAddWithdrawMethodRoute() => addWithdrawMethod;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => const DashboardScreen(pageIndex: 0)),
@@ -128,5 +137,8 @@ class RouteHelper {
     }),
     GetPage(name: conversationListScreen, page: () => const ConversationScreen()),
     GetPage(name: deliveryManRegistration, page: () => const DeliveryManRegistrationScreen()),
+    GetPage(name: disbursement, page: () => const DisbursementScreen()),
+    GetPage(name: withdrawMethod, page: () => WithdrawMethodScreen(isFromDashboard: Get.parameters['is_from_dashboard'] == 'true')),
+    GetPage(name: addWithdrawMethod, page: () => const AddWithDrawMethodScreen()),
   ];
 }
