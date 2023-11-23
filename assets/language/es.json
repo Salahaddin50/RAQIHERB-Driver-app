@@ -297,7 +297,7 @@
   "want_to_complete_the_order" : "¿Quieres completar el pedido?",
 
   "disbursement": "Desembolso",
-  "withdraw_methods": "Métodos de Retiro",
+  "disbursement_methods" : "Métodos de desembolso",
   "add_successfully": "Añadido Exitosamente",
   "set_default_method_successful": "Método Predeterminado Configurado Exitosamente",
   "method_delete_successfully": "Método Eliminado Exitosamente",

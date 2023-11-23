@@ -297,7 +297,7 @@
   "want_to_complete_the_order" : "هل تريد إكمال الطلب؟",
 
   "disbursement": "الصرف",
-  "withdraw_methods": "طرق السحب",
+  "disbursement_methods": "طريقة الصرف",
   "add_successfully": "تمت الإضافة بنجاح",
   "set_default_method_successful": "تم تعيين الطريقة الافتراضية بنجاح",
   "method_delete_successfully": "تم حذف الطريقة بنجاح",

@@ -94,7 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }),
                   ),
 
-                  ProfileButton(icon: Icons.money, title: 'withdraw_methods'.tr, onTap: () {
+                  ProfileButton(icon: Icons.money, title: 'disbursement_methods'.tr, onTap: () {
                     Get.toNamed(RouteHelper.getWithdrawMethodRoute());
                   }),
                   const SizedBox(height: Dimensions.paddingSizeSmall),

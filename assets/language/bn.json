@@ -297,7 +297,7 @@
   "want_to_complete_the_order" : "অর্ডার সম্পূর্ণ করতে চান?",
 
   "disbursement": "বিতরণ",
-  "withdraw_methods": "উত্তোলন পদ্ধতি",
+  "disbursement_methods": "বিতরণ পদ্ধতি",
   "add_successfully": "সফলভাবে যোগ করা হয়েছে",
   "set_default_method_successful": "ডিফল্ট পদ্ধতি সফলভাবে সেট করা হয়েছে",
   "method_delete_successfully": "পদ্ধতি সফলভাবে মোছা হয়েছে",

@@ -297,7 +297,7 @@
   "want_to_complete_the_order" : "Want to complete the order?",
 
   "disbursement" : "Disbursement",
-  "withdraw_methods" : "Withdraw Methods",
+  "disbursement_methods" : "Disbursement Methods",
   "add_successfully" : "Add Successfully",
   "set_default_method_successful" : "Set Default Method Successful",
   "method_delete_successfully" : "Method Delete Successfully",
