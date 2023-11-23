@@ -47,7 +47,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'withdraw_methods'.tr),
+      appBar: CustomAppBar(title: 'disbursement_methods'.tr),
 
       floatingActionButton: FloatingActionButton(
         onPressed: () => Get.toNamed(RouteHelper.getAddWithdrawMethodRoute()),

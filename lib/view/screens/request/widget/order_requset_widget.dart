@@ -88,17 +88,17 @@ class OrderRequestWidget extends StatelessWidget {
 
                   Text(
                     '${DateConverter.timeDistanceInMin(orderModel.createdAt!)} ${'mins_ago'.tr}',
-                    style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                    style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Container(
-                    width: 125,
+                    width: 110,
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                     child: Text(
                       '${distance > 1000 ? '1000+' : distance.toStringAsFixed(2)} ${'km_away_from_you'.tr}',
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
@@ -136,7 +136,7 @@ class OrderRequestWidget extends StatelessWidget {
 
                   Text(
                     'deliver_to'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                    style:  robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 

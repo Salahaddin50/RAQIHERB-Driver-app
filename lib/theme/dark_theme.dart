@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 ThemeData dark = ThemeData(
+  useMaterial3: false,
   fontFamily: 'Roboto',
   primaryColor: const Color(0xFF54b46b),
   secondaryHeaderColor: const Color(0xFF009f67),
