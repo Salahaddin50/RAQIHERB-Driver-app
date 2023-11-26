@@ -33,7 +33,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       actions: [
         Padding(
-          padding: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
           child: actionWidget ?? const SizedBox(),
         ),
       ],

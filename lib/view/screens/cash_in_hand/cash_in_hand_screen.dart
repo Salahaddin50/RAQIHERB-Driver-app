@@ -44,6 +44,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
         isBackButtonExist: true,
         actionWidget: GetBuilder<AuthController>(builder: (authController) {
           return Container(
+            margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(200),
