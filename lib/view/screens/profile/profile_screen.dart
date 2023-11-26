@@ -85,6 +85,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
+              (authController.profileModel != null && authController.profileModel!.earnings == 1) ? Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: ProfileButton(icon: Icons.account_balance, title: 'my_account'.tr, onTap: () {
+                  Get.toNamed(RouteHelper.getCashInHandRoute());
+                }),
+              ) : const SizedBox(),
+
               if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && (authController.profileModel!.type! == 'store_wise' || authController.profileModel!.type! == 'zone_wise') && authController.profileModel!.earnings != 0)
                 Column(children: [
                   Padding(

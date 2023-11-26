@@ -356,5 +356,6 @@
   "km_aprox": "Km Aprox",
   "pending_message": "Todas las solicitudes de desembolso pendientes que requieren acción del administrador (completar/cancelar).",
   "completed_message": "El monto del desembolso se ha completado.",
-  "cancellation_message": "Ver todos los montos de desembolso cancelados aquí."
+  "cancellation_message": "Ver todos los montos de desembolso cancelados aquí.",
+  "total_withdrawn": "Total Retirado"
 }
