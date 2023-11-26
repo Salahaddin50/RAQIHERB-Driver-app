@@ -29,19 +29,22 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    bool parcel = widget.orderModel.orderType == 'parcel';
+
     return Scaffold(
       appBar: CustomAppBar(title: 'order_location'.tr),
       body: Stack(children: [
         GoogleMap(
           initialCameraPosition: CameraPosition(target: LatLng(
-            double.parse(widget.orderModel.deliveryAddress?.latitude??'0'), double.parse(widget.orderModel.deliveryAddress?.longitude??'0'),
+            double.parse(widget.orderModel.deliveryAddress?.latitude ?? '0'), double.parse(widget.orderModel.deliveryAddress?.longitude ?? '0'),
           ), zoom: 16),
           minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
           zoomControlsEnabled: false,
           markers: _markers,
           onMapCreated: (GoogleMapController controller) {
             _controller = controller;
-            setMarker(widget.orderModel);
+            setMarker(widget.orderModel, parcel);
           },
         ),
 
@@ -58,13 +61,14 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
     );
   }
 
-  void setMarker(OrderModel orderModel) async {
+  void setMarker(OrderModel orderModel, bool parcel) async {
     try {
-      Uint8List restaurantImageData = await convertAssetToUnit8List(Images.restaurantMarker, width: 100);
+      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker
+          : orderModel.orderType == 'take_away' ? Images.restaurantMarker : Images.markerStore, width: 100);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.yourMarker, width: 100);
       Uint8List destinationImageData = await convertAssetToUnit8List(Images.customerMarker, width: 100);
 
-      // Animate to coordinate
+      /// Animate to coordinate
       LatLngBounds? bounds;
       double rotation = 0;
       if(_controller != null) {
@@ -90,23 +94,24 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       _controller!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: centerBounds, zoom: GetPlatform.isWeb ? 10 : 17)));
       zoomToFit(_controller, bounds, centerBounds, padding: 1.5);
 
-      // Marker
+      /// user for normal order , but sender for parcel order
       _markers = HashSet<Marker>();
       orderModel.deliveryAddress != null ? _markers.add(Marker(
         markerId: const MarkerId('destination'),
-        position: LatLng(double.parse(orderModel.deliveryAddress?.latitude??'0'), double.parse(orderModel.deliveryAddress?.longitude??'0')),
+        position: LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), double.parse(orderModel.deliveryAddress?.longitude ?? '0')),
         infoWindow: InfoWindow(
-          title: 'Destination',
+          title: parcel ? 'Sender' : 'Destination',
           snippet: orderModel.deliveryAddress?.address,
         ),
         icon: BitmapDescriptor.fromBytes(destinationImageData),
       )) : const SizedBox();
 
+      ///store for normal order , but receiver for parcel order
       orderModel.storeLat != null ? _markers.add(Marker(
         markerId: const MarkerId('restaurant'),
-        position: LatLng(double.parse(orderModel.storeLat??'0'), double.parse(orderModel.storeLng??'0')),
+        position: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
         infoWindow: InfoWindow(
-          title: orderModel.storeName,
+          title: parcel ? 'Receiver' : orderModel.storeName,
           snippet: orderModel.storeAddress,
         ),
         icon: BitmapDescriptor.fromBytes(restaurantImageData),

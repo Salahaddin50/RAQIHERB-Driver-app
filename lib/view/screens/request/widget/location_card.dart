@@ -25,12 +25,13 @@ class LocationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool parcel = orderModel.orderType == 'parcel';
     double restaurantDistance = Get.find<AuthController>().getRestaurantDistance(
-      LatLng(double.parse(orderModel.storeLat!), double.parse(orderModel.storeLng!)),
+      LatLng(double.parse(parcel ? orderModel.deliveryAddress?.latitude ?? '0' : orderModel.storeLat ?? '0'), double.parse(parcel ? orderModel.deliveryAddress?.longitude ?? '0' : orderModel.storeLng ?? '0')),
     );
     double restaurantToCustomerDistance = Get.find<AuthController>().getRestaurantDistance(
-      LatLng(double.parse(orderModel.storeLat!), double.parse(orderModel.storeLng!)),
-      customerLatLng: LatLng(double.parse(orderModel.deliveryAddress?.latitude??'0'), double.parse(orderModel.deliveryAddress?.longitude??'0')),
+      LatLng(double.parse(parcel ? orderModel.deliveryAddress?.latitude ?? '0' : orderModel.storeLat ?? '0'), double.parse(parcel ? orderModel.deliveryAddress?.longitude ?? '0' : orderModel.storeLng ?? '0')),
+      customerLatLng: LatLng(double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.deliveryAddress?.latitude ?? '0'), double.parse(parcel ? orderModel.receiverDetails?.longitude ?? '0' : orderModel.deliveryAddress?.longitude ?? '0')),
     );
     return Container(
       decoration: BoxDecoration(
@@ -121,7 +122,7 @@ class LocationCard extends StatelessWidget {
               ]),
             ),
 
-            Expanded(
+            /*Expanded(
               child: Row(children: [
                 Expanded(
                   child: TextButton(
@@ -175,6 +176,64 @@ class LocationCard extends StatelessWidget {
                       ), barrierDismissible: false),
                     )
                 ),
+              ]),
+            ),*/
+
+            Expanded(
+              child: Row(children: [
+                Expanded(child: TextButton(
+                  onPressed: () => Get.dialog(ConfirmationDialog(
+                    icon: Images.warning, title: 'are_you_sure_to_ignore'.tr,
+                    description: parcel ? 'you_want_to_ignore_this_delivery'.tr : 'you_want_to_ignore_this_order'.tr,
+                    onYesPressed: ()  {
+                      if(Get.isSnackbarOpen){
+                        Get.back();
+                      }
+                      orderController.ignoreOrder(index);
+                      Get.back();
+                      showCustomSnackBar('order_ignored'.tr, isError: false);
+                    },
+                  ), barrierDismissible: false),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(1170, 40), padding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      side: BorderSide(width: 1, color: Theme.of(context).disabledColor),
+                    ),
+                  ),
+                  child: Text('ignore'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
+                    color: Theme.of(context).textTheme.bodyLarge!.color,
+                    fontSize: Dimensions.fontSizeLarge,
+                  )),
+                )),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                Expanded(child: CustomButton(
+                  height: 40,
+                  radius: Dimensions.radiusDefault,
+                  buttonText: 'accept'.tr,
+                  onPressed: () => Get.dialog(ConfirmationDialog(
+                    icon: Images.warning, title: 'are_you_sure_to_accept'.tr,
+                    description: parcel ? 'you_want_to_accept_this_delivery'.tr : 'you_want_to_accept_this_order'.tr,
+                    onYesPressed: () {
+                      orderController.acceptOrder(orderModel.id, index, orderModel).then((isSuccess) {
+                        if(isSuccess) {
+                          onTap();
+                          orderModel.orderStatus = (orderModel.orderStatus == 'pending' || orderModel.orderStatus == 'confirmed')
+                              ? 'accepted' : orderModel.orderStatus;
+                          Get.toNamed(
+                            RouteHelper.getOrderDetailsRoute(orderModel.id),
+                            arguments: OrderDetailsScreen(
+                              orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList!.length-1,
+                            ),
+                          );
+                        }else {
+                          Get.find<OrderController>().getLatestOrders();
+                        }
+                      });
+                    },
+                  ), barrierDismissible: false),
+                )),
               ]),
             ),
 

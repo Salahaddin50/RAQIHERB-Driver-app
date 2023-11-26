@@ -29,8 +29,17 @@ class OrderRequestWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     bool parcel = orderModel.orderType == 'parcel';
     double distance = Get.find<AuthController>().getRestaurantDistance(
-      LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+      LatLng(double.parse(parcel ? orderModel.deliveryAddress?.latitude ?? '0' : orderModel.storeLat ?? '0'), double.parse(parcel ? orderModel.deliveryAddress?.longitude ?? '0' : orderModel.storeLng ?? '0')),
     );
+
+
+    print('sender lat ${orderModel.deliveryAddress?.latitude}');
+    print('sender Lng ${orderModel.deliveryAddress?.longitude}');
+    print('sender Lng ${orderModel.deliveryAddress?.contactPersonName}');
+
+    print('receiver lat ${orderModel.receiverDetails?.latitude}');
+    print('receiver Lng ${orderModel.receiverDetails?.longitude}');
+    print('receiver Lng ${orderModel.receiverDetails?.contactPersonName}');
 
     return Container(
       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -141,7 +150,7 @@ class OrderRequestWidget extends StatelessWidget {
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   Text(
-                    orderModel.deliveryAddress?.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    parcel ? orderModel.receiverDetails?.address ?? '' : orderModel.deliveryAddress?.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ])),

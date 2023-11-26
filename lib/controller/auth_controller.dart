@@ -336,7 +336,7 @@ class AuthController extends GetxController implements GetxService {
     double distance = 0;
     distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
         customerLatLng?.latitude ?? _recordLocation?.latitude ?? 0,
-        customerLatLng?.longitude ?? _recordLocation?.longitude??0
+        customerLatLng?.longitude ?? _recordLocation?.longitude?? 0
     ) / 1000;
 
     return distance;
