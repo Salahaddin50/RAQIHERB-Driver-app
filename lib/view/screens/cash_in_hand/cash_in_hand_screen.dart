@@ -244,7 +244,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             ),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            Text('withdrawal_amount'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                            Text('total_withdrawn'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
 
                           ]),
                         ),
