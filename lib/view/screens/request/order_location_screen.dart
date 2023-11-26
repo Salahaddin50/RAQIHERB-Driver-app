@@ -63,8 +63,7 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
 
   void setMarker(OrderModel orderModel, bool parcel) async {
     try {
-      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker
-          : orderModel.orderType == 'take_away' ? Images.restaurantMarker : Images.markerStore, width: 100);
+      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker : Images.restaurantMarker, width: parcel ? 70 : 100);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.yourMarker, width: 100);
       Uint8List destinationImageData = await convertAssetToUnit8List(Images.customerMarker, width: 100);
 
@@ -72,15 +71,21 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       LatLngBounds? bounds;
       double rotation = 0;
       if(_controller != null) {
-        if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(orderModel.storeLat ?? '0')) {
+        if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0')) {
           bounds = LatLngBounds(
             southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
-            northeast: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+            northeast: LatLng(
+              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
+              double.parse(parcel ? orderModel.receiverDetails?.longitude ?? '0' : orderModel.storeLng ?? '0'),
+            ),
           );
           rotation = 0;
         }else {
           bounds = LatLngBounds(
-            southwest: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+            southwest: LatLng(
+              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
+              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLng ?? '0'),
+            ),
             northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
           );
           rotation = 180;
@@ -107,12 +112,15 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       )) : const SizedBox();
 
       ///store for normal order , but receiver for parcel order
-      orderModel.storeLat != null ? _markers.add(Marker(
+      orderModel.storeLat != null || orderModel.receiverDetails != null ? _markers.add(Marker(
         markerId: const MarkerId('restaurant'),
-        position: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+        position: LatLng(
+          double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
+          double.parse(parcel ? orderModel.receiverDetails?.longitude ?? '0' : orderModel.storeLng ?? '0'),
+        ),
         infoWindow: InfoWindow(
           title: parcel ? 'Receiver' : orderModel.storeName,
-          snippet: orderModel.storeAddress,
+          snippet: parcel ? orderModel.receiverDetails?.address : orderModel.storeAddress,
         ),
         icon: BitmapDescriptor.fromBytes(restaurantImageData),
       )) : const SizedBox();

@@ -101,7 +101,7 @@ class OrderRequestWidget extends StatelessWidget {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Container(
+                  orderModel.deliveryAddress != null ? Container(
                     width: 110,
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor.withOpacity(0.15),
@@ -112,6 +112,9 @@ class OrderRequestWidget extends StatelessWidget {
                       '${distance > 1000 ? '1000+' : distance.toStringAsFixed(2)} ${'km_away_from_you'.tr}',
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
                     ),
+                  ) : Container(
+                    height: 20, width: 30,
+                    color: Colors.green,
                   ),
                 ]),
               ]),
@@ -240,6 +243,7 @@ class OrderRequestWidget extends StatelessWidget {
                     height: 40,
                     radius: Dimensions.radiusDefault,
                     buttonText: 'accept'.tr,
+                    fontSize: Dimensions.fontSizeDefault,
                     onPressed: () => Get.dialog(ConfirmationDialog(
                       icon: Images.warning, title: 'are_you_sure_to_accept'.tr,
                       description: parcel ? 'you_want_to_accept_this_delivery'.tr : 'you_want_to_accept_this_order'.tr,

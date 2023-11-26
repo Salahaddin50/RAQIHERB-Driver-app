@@ -58,7 +58,7 @@ class LocationCard extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(
-                'your_distance_from_restaurant'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
+                parcel ? 'your_distance_from_sender'.tr : 'your_distance_from_restaurant'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
               ),
             ]),
@@ -89,7 +89,7 @@ class LocationCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text(
-              'from_customer_to_restaurant_distance'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
+              parcel ? 'from_sender_to_receiver_distance'.tr : 'from_customer_to_restaurant_distance'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
             ),
           ]),
