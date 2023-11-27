@@ -45,6 +45,8 @@ class AppConstants {
   static const String makeCollectedCashPaymentUri = '/api/v1/delivery-man/make-collected-cash-payment';
   static const String walletPaymentListUri = '/api/v1/delivery-man/wallet-payment-list';
   static const String makeWalletAdjustmentUri = '/api/v1/delivery-man/make-wallet-adjustment';
+  static const String walletProvidedEarningListUri = '/api/v1/delivery-man/wallet-provided-earning-list';
+
 
   //chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

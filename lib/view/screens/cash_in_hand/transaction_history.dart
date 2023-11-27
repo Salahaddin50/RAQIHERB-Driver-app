@@ -24,7 +24,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'transaction_history'.tr),
+      appBar: CustomAppBar(title: 'payment_history'.tr),
 
       body: GetBuilder<AuthController>(builder: (authController) {
         return authController.transactions != null ? authController.transactions!.isNotEmpty ? ListView.builder(

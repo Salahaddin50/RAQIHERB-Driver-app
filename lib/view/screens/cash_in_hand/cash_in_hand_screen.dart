@@ -28,6 +28,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
   void initState() {
     Get.find<AuthController>().getProfile();
     Get.find<AuthController>().getWalletPaymentList();
+    Get.find<AuthController>().getWalletProvidedEarningList();
     super.initState();
   }
 
@@ -63,6 +64,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
           onRefresh: () async {
             authController.getProfile();
             Get.find<AuthController>().getWalletPaymentList();
+            Get.find<AuthController>().getWalletProvidedEarningList();
             return await Future.delayed(const Duration(seconds: 1));
           },
           child: Padding(
@@ -252,21 +254,93 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                       ),
 
                     ]),
-                    const SizedBox(height:Dimensions.paddingSizeSmall),
+
+                    Padding(
+                      padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+                      child: Row(children: [
+
+                        InkWell(
+                          onTap: () {
+                            if(authController.selectedIndex != 0) {
+                              authController.setIndex(0);
+                            }
+                          },
+                          hoverColor: Colors.transparent,
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                            Text('payment_history'.tr, style: robotoMedium.copyWith(
+                              color: authController.selectedIndex == 0 ? Colors.blue : Theme.of(context).disabledColor,
+                            )),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Container(
+                              height: 3, width: 110,
+                              margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                color: authController.selectedIndex == 0 ? Colors.blue : null,
+                              ),
+                            ),
+
+                          ]),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        InkWell(
+                          onTap: () {
+                            if(authController.selectedIndex != 1) {
+                              authController.setIndex(1);
+                            }
+                          },
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                            Text('wallet_provided_earning'.tr, style: robotoMedium.copyWith(
+                              color: authController.selectedIndex == 1 ? Colors.blue : Theme.of(context).disabledColor,
+                            )),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Container(
+                              height: 3, width: 150,
+                              margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                color: authController.selectedIndex == 1 ? Colors.blue : null,
+                              ),
+                            ),
+
+                          ]),
+                        ),
+                      ]),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('transaction_history'.tr, style: robotoMedium),
+
+                      Text("transaction_history".tr, style: robotoMedium),
+
                       InkWell(
-                        onTap: () => Get.toNamed(RouteHelper.getTransactionHistoryRoute()),
+                        onTap: () {
+                          if(authController.selectedIndex == 0) {
+                            Get.toNamed(RouteHelper.getTransactionHistoryRoute());
+                          }
+                          if(authController.selectedIndex == 1) {
+                            Get.toNamed(RouteHelper.getWalletProvidedEarningRoute());
+                          }
+
+                        },
                         child: Padding(
-                          padding:  const EdgeInsets.fromLTRB(10, 10, 0, 10),
-                          child: Text('view_all'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor,decoration: TextDecoration.underline),
-                          ),
+                          padding: const EdgeInsets.fromLTRB(10, 10, 0, 10),
+                          child: Text('view_all'.tr, style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor,
+                          )),
                         ),
                       ),
-                    ]),
 
-                    authController.transactions!.isNotEmpty ? ListView.builder(
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    if(authController.selectedIndex == 0)
+                    authController.transactions != null ? authController.transactions!.isNotEmpty ? ListView.builder(
                       itemCount: authController.transactions!.length > 25 ? 25 : authController.transactions!.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -295,7 +369,50 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                           const Divider(height: 1),
                         ]);
                       },
-                    ) : Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)),
+                    ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
+                        : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
+
+                    if(authController.selectedIndex == 1)
+                      authController.walletProvidedTransactions != null ? authController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+                        itemCount: authController.walletProvidedTransactions!.length > 25 ? 25 : authController.walletProvidedTransactions!.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return Column(children: [
+
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                              child: Row(children: [
+                                Expanded(
+                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                    Text(PriceConverter.convertPrice(authController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                    Text('${'wallet'.tr} ${authController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                      fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                                    )),
+                                  ]),
+                                ),
+                                Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                  Text(authController.walletProvidedTransactions![index].paymentTime.toString(),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                  ),
+                                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                  Text(authController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                                    fontSize: Dimensions.fontSizeSmall,
+                                    color: authController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : authController.walletProvidedTransactions![index].status == 'denied'
+                                        ? Theme.of(context).colorScheme.error : Colors.blue,
+                                  )),
+                                ]),
+                              ]),
+                            ),
+
+                            const Divider(height: 1),
+                          ]);
+                        },
+                      ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
+                          : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
 
                   ]),
 

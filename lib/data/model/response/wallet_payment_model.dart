@@ -67,8 +67,8 @@ class Transactions {
     id = json['id'];
     fromType = json['from_type'];
     fromId = json['from_id'];
-    currentBalance = json['current_balance'].toDouble();
-    amount = json['amount'].toDouble();
+    currentBalance = json['current_balance']?.toDouble();
+    amount = json['amount']?.toDouble();
     method = json['method'];
     ref = json['ref'];
     createdAt = json['created_at'];

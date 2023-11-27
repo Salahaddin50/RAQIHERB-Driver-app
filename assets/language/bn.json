@@ -357,5 +357,8 @@
   "pending_message": "সমস্ত মুলতুবি বিতরণ অনুরোধ যা অ্যাডমিনের ক্রিয়ার প্রয়োজন (সম্পূর্ণ / বাতিল)।",
   "completed_message": "বিতরণের পরিমাণ সম্পন্ন হয়েছে।",
   "cancellation_message": "এখানে সমস্ত বাতিল বিতরণ পরিমাণ দেখুন।",
-  "total_withdrawn": "মোট উত্তোলিত"
+  "total_withdrawn": "মোট উত্তোলিত",
+  "payment_history": "পেমেন্ট ইতিহাস",
+  "wallet_provided_earning": "ওয়ালেট প্রদত্ত আয়",
+  "wallet_provided_earning_history": "ওয়ালেট প্রদত্ত আয় ইতিহাস"
 }

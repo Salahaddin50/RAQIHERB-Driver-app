@@ -67,6 +67,8 @@ class AuthController extends GetxController implements GetxService {
   String? _digitalPaymentName;
   List<Transactions>? _transactions;
   RecordLocationBody? _recordLocation;
+  int _selectedIndex = 0;
+  List<Transactions>? _walletProvidedTransactions;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -103,12 +105,19 @@ class AuthController extends GetxController implements GetxService {
   String? get digitalPaymentName => _digitalPaymentName;
   List<Transactions>? get transactions => _transactions;
   RecordLocationBody? get recordLocationBody => _recordLocation;
+  int get selectedIndex => _selectedIndex;
+  List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
     if(isUpdate) {
       update();
     }
+  }
+
+  void setIndex(int index) {
+    _selectedIndex = index;
+    update();
   }
 
   void validPassCheck(String pass, {bool isUpdate = true}){
@@ -699,6 +708,19 @@ class AuthController extends GetxController implements GetxService {
       _transactions = [];
       WalletPaymentModel walletPaymentModel = WalletPaymentModel.fromJson(response.body);
       _transactions!.addAll(walletPaymentModel.transactions!);
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getWalletProvidedEarningList() async {
+    _walletProvidedTransactions = null;
+    Response response = await authRepo.getWalletProvidedEarningList();
+    if(response.statusCode == 200) {
+      _walletProvidedTransactions = [];
+      WalletPaymentModel walletPaymentModel = WalletPaymentModel.fromJson(response.body);
+      _walletProvidedTransactions!.addAll(walletPaymentModel.transactions!);
     }else {
       ApiChecker.checkApi(response);
     }

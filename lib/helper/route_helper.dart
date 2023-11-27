@@ -6,6 +6,7 @@ import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/delivery_man_registration_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/cash_in_hand_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/transaction_history.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/wallet_provided_earning_history.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_successful_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
@@ -53,6 +54,7 @@ class RouteHelper {
   static const String payment = '/payment';
   static const String transactionHistory = '/transaction-history';
   static const String cashInHand = '/cash-in-hand';
+  static const String walletProvidedEarning = '/wallet-provided-earning';
 
   static String getInitialRoute() => initial;
   static String getSplashRoute(NotificationBody? body) {
@@ -100,6 +102,7 @@ class RouteHelper {
   }
   static String getTransactionHistoryRoute() => transactionHistory;
   static String getCashInHandRoute() => cashInHand;
+  static String getWalletProvidedEarningRoute() => walletProvidedEarning;
 
 
   static List<GetPage> routes = [
@@ -162,5 +165,6 @@ class RouteHelper {
     }),
     GetPage(name: transactionHistory, page: () => const TransactionHistoryScreen()),
     GetPage(name: cashInHand, page: () => const CashInHandScreen()),
+    GetPage(name: walletProvidedEarning, page: () => const WalletProvidedHistoryScreen()),
   ];
 }

@@ -357,5 +357,8 @@
   "pending_message": "جميع طلبات الصرف المعلقة التي تتطلب إجراء المسؤول (استكمال/إلغاء).",
   "completed_message": "تم استكمال مبلغ الصرف.",
   "cancellation_message": "راجع جميع المبالغ الملغاة للصرف هنا.",
-  "total_withdrawn": "مجموع المسحوبات"
+  "total_withdrawn": "مجموع المسحوبات",
+  "payment_history": "سجل الدفع",
+  "wallet_provided_earning": "المحفظة المقدمة الربح",
+  "wallet_provided_earning_history": "سجل الأرباح المقدمة من المحفظة"
 }

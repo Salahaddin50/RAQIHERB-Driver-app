@@ -357,5 +357,8 @@
   "pending_message": "Todas las solicitudes de desembolso pendientes que requieren acción del administrador (completar/cancelar).",
   "completed_message": "El monto del desembolso se ha completado.",
   "cancellation_message": "Ver todos los montos de desembolso cancelados aquí.",
-  "total_withdrawn": "Total Retirado"
+  "total_withdrawn": "Total Retirado",
+  "payment_history": "Historial de Pagos",
+  "wallet_provided_earning": "Ganancias Proporcionadas por la Billetera",
+  "wallet_provided_earning_history": "Historial de Ganancias Proporcionadas por la Billetera"
 }

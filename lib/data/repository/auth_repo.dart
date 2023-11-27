@@ -234,6 +234,10 @@ class AuthRepo {
     return await apiClient.getData('${AppConstants.walletPaymentListUri}?token=${Get.find<AuthController>().getUserToken()}');
   }
 
+  Future<Response> getWalletProvidedEarningList() async {
+    return await apiClient.getData('${AppConstants.walletProvidedEarningListUri}?token=${Get.find<AuthController>().getUserToken()}');
+  }
+
   Future<Response> makeWalletAdjustment() async {
     return await apiClient.postData(AppConstants.makeWalletAdjustmentUri, {'token': Get.find<AuthController>().getUserToken()});
   }
