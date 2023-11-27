@@ -79,7 +79,7 @@ class Disbursements {
     disbursementId = json['disbursement_id'];
     restaurantId = json['restaurant_id'];
     deliveryManId = json['delivery_man_id'];
-    disbursementAmount = json['disbursement_amount'];
+    disbursementAmount = json['disbursement_amount']?.toDouble();
     paymentMethod = json['payment_method'];
     status = json['status'];
     createdAt = json['created_at'];
