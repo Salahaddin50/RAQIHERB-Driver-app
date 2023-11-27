@@ -32,15 +32,6 @@ class OrderRequestWidget extends StatelessWidget {
       LatLng(double.parse(parcel ? orderModel.deliveryAddress?.latitude ?? '0' : orderModel.storeLat ?? '0'), double.parse(parcel ? orderModel.deliveryAddress?.longitude ?? '0' : orderModel.storeLng ?? '0')),
     );
 
-
-    print('sender lat ${orderModel.deliveryAddress?.latitude}');
-    print('sender Lng ${orderModel.deliveryAddress?.longitude}');
-    print('sender Lng ${orderModel.deliveryAddress?.contactPersonName}');
-
-    print('receiver lat ${orderModel.receiverDetails?.latitude}');
-    print('receiver Lng ${orderModel.receiverDetails?.longitude}');
-    print('receiver Lng ${orderModel.receiverDetails?.contactPersonName}');
-
     return Container(
       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
@@ -140,7 +131,7 @@ class OrderRequestWidget extends StatelessWidget {
               Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(50),
-                  child: Image.asset(Images.dmAvatar, height: 45, width: 45, fit: BoxFit.cover),
+                  child: Image.asset(Images.dmAvatar, height: 45, width: 45, fit: BoxFit.contain),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 

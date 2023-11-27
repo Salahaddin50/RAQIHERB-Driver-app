@@ -73,7 +73,7 @@ class PaymentInformationDialog extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('disbursement_id'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
-                  Text(disbursement.id.toString(), style: robotoBold),
+                  Text(disbursement.disbursementId.toString(), style: robotoBold),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
