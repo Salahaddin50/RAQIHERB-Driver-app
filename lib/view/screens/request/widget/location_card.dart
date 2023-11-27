@@ -191,6 +191,7 @@ class LocationCard extends StatelessWidget {
                       }
                       orderController.ignoreOrder(index);
                       Get.back();
+                      Get.back();
                       showCustomSnackBar('order_ignored'.tr, isError: false);
                     },
                   ), barrierDismissible: false),
