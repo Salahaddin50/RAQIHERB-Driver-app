@@ -642,7 +642,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   ]),
                 ) : const SizedBox(),
 
-                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? CustomButton(
+                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' && !parcel ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
@@ -718,14 +718,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                             );
                           }
                           else if(parcel! && cod! && controllerOrderModel.chargePayer != 'sender') {
-                            if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
-                              Get.bottomSheet(VerifyDeliverySheet(
-                                currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                                orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                              ), isScrollControlled: true);
-                            } else {
-                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.delivered);
-                            }
+                            orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
                           }
                           else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod!) {
                             if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
