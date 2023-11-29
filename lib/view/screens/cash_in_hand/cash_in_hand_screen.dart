@@ -173,7 +173,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             SizedBox(height: authController.profileModel!.adjustable! ? Dimensions.paddingSizeLarge : 0),
 
                             InkWell(
-                              onTap: authController.profileModel!.cashInHands! > 0 ? () {
+                              onTap: authController.profileModel!.showPayNowButton! ? () {
                                 showModalBottomSheet(
                                   isScrollControlled: true, useRootNavigator: true, context: context,
                                   backgroundColor: Colors.white,

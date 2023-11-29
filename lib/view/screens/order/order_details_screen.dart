@@ -727,7 +727,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                                 orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
                               ), isScrollControlled: true);
                             } else {
-                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
+                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
                             }
                           }
                         },
@@ -755,7 +755,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     }
 
                   else if(pickedUp!) {
-                    if(parcel && cod && controllerOrderModel.chargePayer != 'sender') {
+                    if(parcel && controllerOrderModel.chargePayer != 'sender') {
                       Get.bottomSheet(VerifyDeliverySheet(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: cod,
