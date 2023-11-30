@@ -18,7 +18,8 @@ class VerifyDeliverySheet extends StatefulWidget {
   final double? orderAmount;
   final bool isSenderPay;
   final bool? isParcel;
-  const VerifyDeliverySheet({Key? key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false}) : super(key: key);
+  final bool? isSetOtp;
+  const VerifyDeliverySheet({Key? key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false, this.isSetOtp = true}) : super(key: key);
 
   @override
   State<VerifyDeliverySheet> createState() => _VerifyDeliverySheetState();
@@ -28,7 +29,9 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
   @override
   void initState() {
     super.initState();
-    Get.find<OrderController>().setOtp('');
+    if(widget.isSetOtp!) {
+      Get.find<OrderController>().setOtp('');
+    }
   }
 
   @override
@@ -99,7 +102,7 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(
-                'want_to_complete_the_order'.tr, textAlign: TextAlign.center,
+                widget.isSenderPay ? 'want_to_collect_order_amount'.tr : 'want_to_complete_the_order'.tr, textAlign: TextAlign.center,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -125,12 +128,17 @@ class _VerifyDeliverySheetState extends State<VerifyDeliverySheet> {
               onPressed: (widget.verify! && orderController.otp.length != 4) ? null : () {
 
                  if(widget.cod!){
-                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
-                    if(success) {
-                      Get.find<AuthController>().getProfile();
-                      Get.find<OrderController>().getCurrentOrders();
-                    }
-                  });
+                   if(widget.verify! && widget.isParcel!) {
+                     Get.back(result: 'show_price_view');
+                   } else {
+                     Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
+                       if(success) {
+                         Get.find<OrderController>().getOrderWithId(widget.currentOrderModel.id);
+                         Get.find<AuthController>().getProfile();
+                         Get.find<OrderController>().getCurrentOrders();
+                       }
+                     });
+                   }
                 } else{
                   Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                     if(success) {

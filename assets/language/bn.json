@@ -360,5 +360,7 @@
   "total_withdrawn": "মোট উত্তোলিত",
   "payment_history": "পেমেন্ট ইতিহাস",
   "wallet_provided_earning": "ওয়ালেট প্রদত্ত আয়",
-  "wallet_provided_earning_history": "ওয়ালেট প্রদত্ত আয় ইতিহাস"
+  "wallet_provided_earning_history": "ওয়ালেট প্রদত্ত আয় ইতিহাস",
+  "you_do_not_have_sufficient_balance_to_pay": "আপনার কাছে অর্থ প্রদানের জন্য পর্যাপ্ত ব্যালেন্স নেই",
+  "want_to_collect_order_amount": "অর্ডারের পরিমাণ সংগ্রহ করতে চান"
 }

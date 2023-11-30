@@ -360,5 +360,7 @@
   "total_withdrawn": "Total Retirado",
   "payment_history": "Historial de Pagos",
   "wallet_provided_earning": "Ganancias Proporcionadas por la Billetera",
-  "wallet_provided_earning_history": "Historial de Ganancias Proporcionadas por la Billetera"
+  "wallet_provided_earning_history": "Historial de Ganancias Proporcionadas por la Billetera",
+  "you_do_not_have_sufficient_balance_to_pay": "No tienes saldo suficiente para pagar",
+  "want_to_collect_order_amount": "Quiere cobrar el importe del pedido"
 }

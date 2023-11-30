@@ -10,6 +10,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_method_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/wallet_attention_alert.dart';
 
@@ -173,27 +174,31 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             SizedBox(height: authController.profileModel!.adjustable! ? Dimensions.paddingSizeLarge : 0),
 
                             InkWell(
-                              onTap: authController.profileModel!.showPayNowButton! ? () {
-                                showModalBottomSheet(
-                                  isScrollControlled: true, useRootNavigator: true, context: context,
-                                  backgroundColor: Colors.white,
-                                  shape: const RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                                  ),
-                                  builder: (context) {
-                                    return ConstrainedBox(
-                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
-                                      child: const PaymentMethodBottomSheet(),
-                                    );
-                                  },
-                                );
-                              } : null,
+                              onTap: () {
+                                if(authController.profileModel!.showPayNowButton!) {
+                                  showModalBottomSheet(
+                                    isScrollControlled: true, useRootNavigator: true, context: context,
+                                    backgroundColor: Colors.white,
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+                                    ),
+                                    builder: (context) {
+                                      return ConstrainedBox(
+                                        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+                                        child: const PaymentMethodBottomSheet(),
+                                      );
+                                    },
+                                  );
+                                } else {
+                                  showCustomSnackBar('you_do_not_have_sufficient_balance_to_pay'.tr);
+                                }
+                              },
                               child: Container(
                                 width: authController.profileModel!.adjustable! ? 115 : null,
                                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  color: authController.profileModel!.cashInHands! > 0 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.8),
+                                  color: authController.profileModel!.showPayNowButton! ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.8),
                                 ),
                                 child: Text('pay_now'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
                               ),
