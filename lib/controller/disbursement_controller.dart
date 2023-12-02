@@ -168,7 +168,7 @@ class DisbursementController extends GetxController implements GetxService {
     return _widthDrawMethods;
   }
 
-  Future<bool> disbursementWarningMessage() async{
+  Future<bool> disbursementWarningMessage() async {
 
     bool showWarning = false;
 
@@ -176,7 +176,7 @@ class DisbursementController extends GetxController implements GetxService {
         ? showWarning = true : showWarning = false;
 
     if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && Get.find<AuthController>().profileModel!.type! != 'restaurant_wise' && Get.find<AuthController>().profileModel!.earnings != 0){
-      getDisbursementMethodList().then((success) {
+      await getDisbursementMethodList().then((success) {
         if(success){
           for (var method in disbursementMethodBody!.methods!) {
             if(method.isDefault == 1){
