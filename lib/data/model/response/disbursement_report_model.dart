@@ -53,7 +53,7 @@ class DisbursementReportModel {
 class Disbursements {
   int? id;
   int? disbursementId;
-  int? restaurantId;
+  int? storeId;
   int? deliveryManId;
   double? disbursementAmount;
   int? paymentMethod;
@@ -65,7 +65,7 @@ class Disbursements {
   Disbursements(
       {this.id,
         this.disbursementId,
-        this.restaurantId,
+        this.storeId,
         this.deliveryManId,
         this.disbursementAmount,
         this.paymentMethod,
@@ -77,7 +77,7 @@ class Disbursements {
   Disbursements.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     disbursementId = json['disbursement_id'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     deliveryManId = json['delivery_man_id'];
     disbursementAmount = json['disbursement_amount']?.toDouble();
     paymentMethod = json['payment_method'];
@@ -93,7 +93,7 @@ class Disbursements {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['disbursement_id'] = disbursementId;
-    data['restaurant_id'] = restaurantId;
+    data['store_id'] = storeId;
     data['delivery_man_id'] = deliveryManId;
     data['disbursement_amount'] = disbursementAmount;
     data['payment_method'] = paymentMethod;
@@ -109,7 +109,7 @@ class Disbursements {
 
 class WithdrawMethod {
   int? id;
-  int? restaurantId;
+  int? storeId;
   int? deliveryManId;
   int? withdrawalMethodId;
   String? methodName;
@@ -120,7 +120,7 @@ class WithdrawMethod {
 
   WithdrawMethod(
       {this.id,
-        this.restaurantId,
+        this.storeId,
         this.deliveryManId,
         this.withdrawalMethodId,
         this.methodName,
@@ -131,7 +131,7 @@ class WithdrawMethod {
 
   WithdrawMethod.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     deliveryManId = json['delivery_man_id'];
     withdrawalMethodId = json['withdrawal_method_id'];
     methodName = json['method_name'];
@@ -146,7 +146,7 @@ class WithdrawMethod {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['restaurant_id'] = restaurantId;
+    data['store_id'] = storeId;
     data['delivery_man_id'] = deliveryManId;
     data['withdrawal_method_id'] = withdrawalMethodId;
     data['method_name'] = methodName;

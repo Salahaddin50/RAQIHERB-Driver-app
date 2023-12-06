@@ -32,7 +32,7 @@ class DisbursementMethodBody {
 
 class Methods {
   int? id;
-  int? restaurantId;
+  int? storeId;
   int? deliveryManId;
   int? withdrawalMethodId;
   String? methodName;
@@ -43,7 +43,7 @@ class Methods {
 
   Methods(
       {this.id,
-        this.restaurantId,
+        this.storeId,
         this.deliveryManId,
         this.withdrawalMethodId,
         this.methodName,
@@ -54,7 +54,7 @@ class Methods {
 
   Methods.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     deliveryManId = json['delivery_man_id'];
     withdrawalMethodId = json['withdrawal_method_id'];
     methodName = json['method_name'];
@@ -72,7 +72,7 @@ class Methods {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['restaurant_id'] = restaurantId;
+    data['store_id'] = storeId;
     data['delivery_man_id'] = deliveryManId;
     data['withdrawal_method_id'] = withdrawalMethodId;
     data['method_name'] = methodName;
