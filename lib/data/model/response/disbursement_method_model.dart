@@ -37,7 +37,7 @@ class Methods {
   int? withdrawalMethodId;
   String? methodName;
   List<MethodFields>? methodFields;
-  int? isDefault;
+  bool? isDefault;
   String? createdAt;
   String? updatedAt;
 
