@@ -84,7 +84,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                       ),
                     ),
 
-                    method.isDefault == 1 ?  Container(
+                    method.isDefault == true ?  Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).primaryColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
