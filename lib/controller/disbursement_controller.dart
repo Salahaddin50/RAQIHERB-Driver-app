@@ -1,15 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/response/withdraw_method_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/disbursement_method_model.dart' as d;
 import 'package:sixam_mart_delivery/data/model/response/disbursement_report_model.dart' as r;
 import 'package:sixam_mart_delivery/data/repository/disbursement_repo.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/view/base/custom_dropdown.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/withdraw_method_attention_dialog.dart';
 
 class DisbursementController extends GetxController implements GetxService {
   final DisbursementRepo disbursementRepo;
@@ -168,30 +169,43 @@ class DisbursementController extends GetxController implements GetxService {
     return _widthDrawMethods;
   }
 
-  Future<bool> disbursementWarningMessage() async{
+
+  Future<bool> enableDisbursementWarningMessage(bool fromDashboard, {bool canShowDialog = true}) async {
 
     bool showWarning = false;
 
-    Get.find<SplashController>().configModel!.disbursementType == 'automated' && (Get.find<AuthController>().profileModel!.type! != 'restaurant_wise' && Get.find<AuthController>().profileModel!.earnings != 0)
-        ? showWarning = true : showWarning = false;
-
-    if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && Get.find<AuthController>().profileModel!.type! != 'restaurant_wise' && Get.find<AuthController>().profileModel!.earnings != 0){
-      getDisbursementMethodList().then((success) {
+    if(Get.find<SplashController>().configModel!.disbursementType == 'automated'){
+      await getDisbursementMethodList().then((success) {
         if(success){
-          for (var method in disbursementMethodBody!.methods!) {
-            if(method.isDefault == 1){
-              showWarning = false;
-              break;
-            } else {
-              showWarning = true;
+          if(disbursementMethodBody!.methods!.isNotEmpty) {
+            for (var method in disbursementMethodBody!.methods!) {
+              if (method.isDefault == true) {
+                showWarning = false;
+                break;
+              } else {
+                showWarning = true;
+              }
             }
+          } else {
+            showWarning = true;
           }
         }
       });
     } else {
       showWarning = false;
     }
-    update();
+
+    if(showWarning && canShowDialog) {
+      Get.dialog(
+        Dialog(
+          alignment: Alignment.bottomCenter,
+          backgroundColor: const Color(0xfffff1f1),
+          insetPadding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
+          child: WithdrawMethodAttentionDialog(isFromDashboard: fromDashboard),
+        ),
+      );
+    }
     return showWarning;
   }
 

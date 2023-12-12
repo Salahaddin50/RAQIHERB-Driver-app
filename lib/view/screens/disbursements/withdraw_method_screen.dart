@@ -8,7 +8,6 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 import 'package:sixam_mart_delivery/view/screens/disbursements/widget/confirm_dialog.dart';
-import 'package:sixam_mart_delivery/view/screens/disbursements/widget/withdraw_method_attention_dialog.dart';
 
 class WithdrawMethodScreen extends StatefulWidget {
   final bool isFromDashboard;
@@ -27,21 +26,9 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
   }
 
   initCall() async {
-    Get.find<DisbursementController>().getWithdrawMethodList();
 
-    bool warningMessage = widget.isFromDashboard ? false : await Get.find<DisbursementController>().disbursementWarningMessage();
-    if (warningMessage) {
-      Get.dialog(
-        Dialog(
-          alignment: Alignment.bottomCenter,
-          backgroundColor: const Color(0xfffff1f1),
-          insetPadding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
-          //this right here
-          child: const WithdrawMethodAttentionDialog(isFromDashboard: false),
-        ),
-      );
-    }
+    Get.find<DisbursementController>().getWithdrawMethodList();
+    Get.find<DisbursementController>().enableDisbursementWarningMessage(false, canShowDialog: !widget.isFromDashboard);
   }
 
   @override
