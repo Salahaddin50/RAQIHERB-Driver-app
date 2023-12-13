@@ -360,5 +360,7 @@
   "total_withdrawn": "مجموع المسحوبات",
   "payment_history": "سجل الدفع",
   "wallet_provided_earning": "المحفظة المقدمة الربح",
-  "wallet_provided_earning_history": "سجل الأرباح المقدمة من المحفظة"
+  "wallet_provided_earning_history": "سجل الأرباح المقدمة من المحفظة",
+  "you_do_not_have_sufficient_balance_to_pay": "ليس لديك رصيد كافي للدفع",
+  "want_to_collect_order_amount": "تريد جمع مبلغ الطلب"
 }

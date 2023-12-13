@@ -32,6 +32,7 @@ class ProfileModel {
   bool? overFlowBlockWarning;
   double? withDrawableBalance;
   double? totalWithdrawn;
+  bool? showPayNowButton;
 
   ProfileModel(
       {this.id,
@@ -67,6 +68,7 @@ class ProfileModel {
         this.overFlowBlockWarning,
         this.withDrawableBalance,
         this.totalWithdrawn,
+        this.showPayNowButton,
       });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -103,6 +105,7 @@ class ProfileModel {
     overFlowBlockWarning = json['over_flow_block_warning'];
     withDrawableBalance = json['withdraw_able_balance']?.toDouble();
     totalWithdrawn = json['total_withdrawn']?.toDouble();
+    showPayNowButton = json['show_pay_now_button'];
   }
 
   Map<String, dynamic> toJson() {
@@ -140,6 +143,7 @@ class ProfileModel {
     data['over_flow_block_warning'] = overFlowBlockWarning;
     data['withdraw_able_balance'] = withDrawableBalance;
     data['total_withdrawn'] = totalWithdrawn;
+    data['show_pay_now_button'] = showPayNowButton;
     return data;
   }
 }

@@ -253,9 +253,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ],
                     ) : const SizedBox(),
 
-                    controllerOrderModel.deliveryInstruction != null ? Column(children: [
+                    controllerOrderModel.deliveryInstruction != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const Divider(height: Dimensions.paddingSizeLarge),
                       RichText(
+                        textAlign: TextAlign.start,
                         text: TextSpan(
                             text: '${'delivery_instruction'.tr}: ',
                             style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
@@ -401,6 +402,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                     (controllerOrderModel.orderStatus == 'delivered' && controllerOrderModel.orderProof != null
                     && controllerOrderModel.orderProof!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
                       Text('order_proof'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -644,7 +646,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   ]),
                 ) : const SizedBox(),
 
-                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? CustomButton(
+                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' && !parcel ? CustomButton(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
@@ -721,24 +723,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                             );
                           }
                           else if(parcel! && cod! && controllerOrderModel.chargePayer != 'sender') {
-                            if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
-                              Get.bottomSheet(VerifyDeliverySheet(
-                                currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                                orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                              ), isScrollControlled: true);
-                            } else {
-                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.delivered);
-                            }
+                            orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
                           }
                           else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod!) {
-                            if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
-                              Get.bottomSheet(VerifyDeliverySheet(
-                                currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                                orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                              ), isScrollControlled: true);
-                            } else {
-                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
-                            }
+                            // if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
+                            //   Get.bottomSheet(VerifyDeliverySheet(
+                            //     currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
+                            //     orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                            //   ), isScrollControlled: true);
+                            // } else {
+                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
+                            // }
                           }
                         },
                       ), barrierDismissible: false);
@@ -765,11 +760,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     }
 
                   else if(pickedUp!) {
-                    if(parcel && cod && controllerOrderModel.chargePayer != 'sender') {
+                    if(parcel && controllerOrderModel.chargePayer != 'sender') {
                       Get.bottomSheet(VerifyDeliverySheet(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                        orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                      ), isScrollControlled: true);
+                        orderAmount: controllerOrderModel.orderAmount, cod: true, isParcel: parcel,
+                      ), isScrollControlled: true).then((value) {
+                        if(value == 'show_price_view') {
+                          Get.bottomSheet(VerifyDeliverySheet(
+                            currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
+                            orderAmount: controllerOrderModel.orderAmount, cod: true, isSenderPay: false, isParcel: parcel,
+                          ), isScrollControlled: true);
+                        }
+                      });
                     }
                     else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
                       Get.bottomSheet(VerifyDeliverySheet(
@@ -792,7 +794,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     Get.bottomSheet(VerifyDeliverySheet(
                       currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                       orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                    ), isScrollControlled: true);
+                    ), isScrollControlled: true).then((value) {
+                      if(value == 'show_price_view') {
+                        Get.bottomSheet(VerifyDeliverySheet(
+                          currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
+                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                        ), isScrollControlled: true);
+                      }
+                    });
                   }
 
                   else if(handover!) {

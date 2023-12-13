@@ -20,7 +20,7 @@ class EarningWidget extends StatelessWidget {
       amount != null ? Text(
         PriceConverter.convertPrice(amount),
         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
-        maxLines: 1, overflow: TextOverflow.ellipsis,
+        maxLines: 2, overflow: TextOverflow.ellipsis,
       ) : Shimmer(
         duration: const Duration(seconds: 2),
         enabled: amount == null,
