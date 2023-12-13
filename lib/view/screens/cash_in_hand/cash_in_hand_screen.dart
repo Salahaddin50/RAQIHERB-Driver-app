@@ -187,7 +187,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                     );
                                   },
                                 );
-                              } : null,
+                               } : null,
                               child: Container(
                                 width: authController.profileModel!.adjustable! ? 115 : null,
                                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),

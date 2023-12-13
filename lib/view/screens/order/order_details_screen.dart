@@ -39,7 +39,9 @@ class OrderDetailsScreen extends StatefulWidget {
   final bool? isRunningOrder;
   final int? orderIndex;
   final bool fromNotification;
-  const OrderDetailsScreen({Key? key, required this.orderId, required this.isRunningOrder, required this.orderIndex, this.fromNotification = false}) : super(key: key);
+  final bool fromLocationScreen;
+  const OrderDetailsScreen({Key? key, required this.orderId, required this.isRunningOrder, required this.orderIndex,
+    this.fromNotification = false, this.fromLocationScreen = false}) : super(key: key);
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -714,7 +716,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         onYesPressed: () {
                           if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod!) && !parcel!) {
                             orderController.updateOrderStatus(
-                              controllerOrderModel, parcel ? AppConstants.handover : AppConstants.confirmed, back: true,
+                              controllerOrderModel, parcel ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
+                              gotoDashboard: widget.fromLocationScreen? true: false,
                             );
                           }
                           else if(parcel! && cod! && controllerOrderModel.chargePayer != 'sender') {

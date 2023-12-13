@@ -22,7 +22,8 @@ import 'package:get/get.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
-  const DashboardScreen({Key? key, required this.pageIndex}) : super(key: key);
+  final bool fromOrderDetails;
+  const DashboardScreen({Key? key, required this.pageIndex, this.fromOrderDetails = false}) : super(key: key);
 
   @override
   DashboardScreenState createState() => DashboardScreenState();
@@ -104,7 +105,9 @@ class DashboardScreenState extends State<DashboardScreen> {
   }
 
   showDisbursementWarningMessage() async{
-    Get.find<DisbursementController>().enableDisbursementWarningMessage(true);
+    if(!widget.fromOrderDetails){
+      Get.find<DisbursementController>().enableDisbursementWarningMessage(true);
+    }
   }
 
   // @override

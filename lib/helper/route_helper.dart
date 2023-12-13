@@ -56,7 +56,7 @@ class RouteHelper {
   static const String cashInHand = '/cash-in-hand';
   static const String walletProvidedEarning = '/wallet-provided-earning';
 
-  static String getInitialRoute() => initial;
+  static String getInitialRoute({bool? fromOrderDetails}) => '$initial?from_order_details=${fromOrderDetails.toString()}';
   static String getSplashRoute(NotificationBody? body) {
     String data = 'null';
     if(body != null) {
@@ -70,7 +70,7 @@ class RouteHelper {
   static String getMainRoute(String page) => '$main?page=$page';
   static String getForgotPassRoute() => forgotPassword;
   static String getResetPasswordRoute(String? phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
-  static String getOrderDetailsRoute(int? id, {bool? fromNotification}) => '$orderDetails?id=$id&from=${fromNotification.toString()}';
+  static String getOrderDetailsRoute(int? id, {bool? fromNotification, bool? fromLocationScreen}) => '$orderDetails?id=$id&from=${fromNotification.toString()}&from_location_screen=${fromLocationScreen.toString()}';
   static String getUpdateProfileRoute() => updateProfile;
   static String getNotificationRoute({bool? fromNotification}) => '$notification?from=${fromNotification.toString()}';
   static String getRunningOrderRoute() => runningOrder;
@@ -106,7 +106,7 @@ class RouteHelper {
 
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => const DashboardScreen(pageIndex: 0)),
+    GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0, fromOrderDetails: Get.parameters['from_order_details'] == 'true')),
     GetPage(name: splash, page: () {
       NotificationBody? data;
       if(Get.parameters['data'] != 'null') {
@@ -128,8 +128,9 @@ class RouteHelper {
     GetPage(name: orderDetails, page: () {
       OrderDetailsScreen? orderDetails = Get.arguments;
       return orderDetails ?? OrderDetailsScreen(
-        fromNotification: Get.parameters['from'] == 'true', isRunningOrder: null, orderIndex: null, orderId: int.parse(Get.parameters['id']!
-      ));
+        fromNotification: Get.parameters['from'] == 'true', isRunningOrder: null, orderIndex: null, orderId: int.parse(Get.parameters['id']!),
+        fromLocationScreen: Get.parameters['from_location_screen'] == 'true',
+      );
     }),
     GetPage(name: updateProfile, page: () => const UpdateProfileScreen()),
     GetPage(name: notification, page: () => NotificationScreen(fromNotification: Get.parameters['from'] == 'true')),

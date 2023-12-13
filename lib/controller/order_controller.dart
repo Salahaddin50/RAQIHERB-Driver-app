@@ -10,6 +10,7 @@ import 'package:sixam_mart_delivery/data/model/response/order_cancellation_body.
 import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
+import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:geocoding/geocoding.dart';
@@ -237,7 +238,7 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false}) async {
+  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false, bool gotoDashboard = false}) async {
     _isLoading = true;
     update();
     List<MultipartBody> multiParts = [];
@@ -255,6 +256,9 @@ class OrderController extends GetxController implements GetxService {
     if(response.statusCode == 200) {
       if(back) {
         Get.back();
+      }
+      if(gotoDashboard) {
+        Get.offAllNamed(RouteHelper.getInitialRoute(fromOrderDetails: true));
       }
       Get.find<AuthController>().getProfile();
       getCurrentOrders();

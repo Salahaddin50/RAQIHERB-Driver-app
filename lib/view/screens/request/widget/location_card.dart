@@ -122,63 +122,6 @@ class LocationCard extends StatelessWidget {
               ]),
             ),
 
-            /*Expanded(
-              child: Row(children: [
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Get.dialog(ConfirmationDialog(
-                      icon: Images.warning, title: 'are_you_sure_to_ignore'.tr, description: 'you_want_to_ignore_this_order'.tr, onYesPressed: () {
-                      orderController.ignoreOrder(index);
-                      Get.back();
-                      Get.back();
-                      showCustomSnackBar('order_ignored'.tr, isError: false);
-                    },
-                    ), barrierDismissible: false),
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(1170, 50), padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        side: BorderSide(width: 1, color: Theme.of(context).disabledColor),
-                      ),
-                    ),
-                    child: Text('ignore'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
-                      color: Theme.of(context).textTheme.bodyLarge!.color,
-                      fontSize: Dimensions.fontSizeLarge,
-                    )),
-                  ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Expanded(
-                    child: CustomButton(
-                      height: 50,
-                      radius: Dimensions.radiusDefault,
-                      buttonText: 'accept'.tr,
-                      onPressed: () => Get.dialog(ConfirmationDialog(
-                        icon: Images.warning, title: 'are_you_sure_to_accept'.tr, description: 'you_want_to_accept_this_order'.tr, onYesPressed: () {
-                        orderController.acceptOrder(orderModel.id, index, orderModel).then((isSuccess) {
-                          if(isSuccess) {
-                            onTap();
-                            orderModel.orderStatus = (orderModel.orderStatus == 'pending' || orderModel.orderStatus == 'confirmed')
-                                ? 'accepted' : orderModel.orderStatus;
-                            Get.back();
-                            Get.toNamed(
-                              RouteHelper.getOrderDetailsRoute(orderModel.id),
-                              arguments: OrderDetailsScreen(
-                                orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList!.length-1,
-                              ),
-                            );
-                          }else {
-                            orderController.getLatestOrders();
-                          }
-                        });
-                      },
-                      ), barrierDismissible: false),
-                    )
-                ),
-              ]),
-            ),*/
-
             Expanded(
               child: Row(children: [
                 Expanded(child: TextButton(
@@ -225,7 +168,7 @@ class LocationCard extends StatelessWidget {
                           Get.toNamed(
                             RouteHelper.getOrderDetailsRoute(orderModel.id),
                             arguments: OrderDetailsScreen(
-                              orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList!.length-1,
+                              orderId: orderModel.id, isRunningOrder: true, orderIndex: orderController.currentOrderList!.length-1, fromLocationScreen: true,
                             ),
                           );
                         }else {
