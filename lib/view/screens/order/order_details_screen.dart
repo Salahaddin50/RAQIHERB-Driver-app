@@ -97,7 +97,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
     return WillPopScope(
       onWillPop: () async{
-        if(widget.fromNotification) {
+        if(widget.fromNotification || widget.fromLocationScreen) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
           return true;
         } else {
@@ -108,7 +108,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
       child: Scaffold(
         backgroundColor: Theme.of(context).cardColor,
         appBar: CustomAppBar(title: 'order_details'.tr, onBackPressed: (){
-          if(widget.fromNotification) {
+        if(widget.fromNotification || widget.fromLocationScreen) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           } else {
             Get.back();
@@ -753,7 +753,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                         onYesPressed: () {
                           orderController.updateOrderStatus(
-                            controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: true,
+                            controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
+                            gotoDashboard: widget.fromLocationScreen? true: false
                           );
                         },
                       ), barrierDismissible: false);
@@ -786,7 +787,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ), isScrollControlled: true);
                     }
                     else {
-                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered);
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
+                        gotoDashboard: widget.fromLocationScreen? true: false);
                     }
                   }
 
@@ -806,7 +808,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                   else if(handover!) {
                     if(Get.find<AuthController>().profileModel!.active == 1) {
-                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp);
+                      Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
+                        gotoDashboard: widget.fromLocationScreen? true: false);
                     }else {
                       showCustomSnackBar('make_yourself_online_first'.tr);
                     }
