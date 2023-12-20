@@ -173,25 +173,21 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             ) : const SizedBox(),
                             SizedBox(height: authController.profileModel!.adjustable! ? Dimensions.paddingSizeLarge : 0),
 
-                            InkWell(
+                            authController.profileModel!.showPayNowButton! ? InkWell(
                               onTap: () {
-                                if(authController.profileModel!.showPayNowButton!) {
-                                  showModalBottomSheet(
-                                    isScrollControlled: true, useRootNavigator: true, context: context,
-                                    backgroundColor: Colors.white,
-                                    shape: const RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                                    ),
-                                    builder: (context) {
-                                      return ConstrainedBox(
-                                        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
-                                        child: const PaymentMethodBottomSheet(),
-                                      );
-                                    },
-                                  );
-                                } else {
-                                  showCustomSnackBar('you_do_not_have_sufficient_balance_to_pay'.tr);
-                                }
+                                showModalBottomSheet(
+                                  isScrollControlled: true, useRootNavigator: true, context: context,
+                                  backgroundColor: Colors.white,
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+                                  ),
+                                  builder: (context) {
+                                    return ConstrainedBox(
+                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+                                      child: const PaymentMethodBottomSheet(),
+                                    );
+                                  },
+                                );
                               },
                               child: Container(
                                 width: authController.profileModel!.adjustable! ? 115 : null,
@@ -202,7 +198,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                 ),
                                 child: Text('pay_now'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
                               ),
-                            ),
+                            ) : const SizedBox(),
 
                           ]),
                         ]),
