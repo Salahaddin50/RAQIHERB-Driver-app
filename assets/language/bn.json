@@ -362,5 +362,7 @@
   "wallet_provided_earning": "ওয়ালেট প্রদত্ত আয়",
   "wallet_provided_earning_history": "ওয়ালেট প্রদত্ত আয় ইতিহাস",
   "you_do_not_have_sufficient_balance_to_pay": "আপনার কাছে অর্থ প্রদানের জন্য পর্যাপ্ত ব্যালেন্স নেই",
-  "want_to_collect_order_amount": "অর্ডারের পরিমাণ সংগ্রহ করতে চান"
+  "want_to_collect_order_amount": "অর্ডারের পরিমাণ সংগ্রহ করতে চান",
+  "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "বর্তমানে কোন পেমেন্ট অপশন উপলব্ধ নেই। পেমেন্ট প্রক্রিয়া বা কোন প্রশ্নের সম্পর্কে অ্যাডমিনের সাথে যোগাযোগ করুন",
+  "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "আপনার পরিশোধ করার জন্য যথেষ্ট ব্যালেন্স নেই। পরিশোধ করার নূন্যতম পরিশোধযোগ্য ব্যালেন্স"
 }

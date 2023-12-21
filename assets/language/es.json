@@ -362,5 +362,7 @@
   "wallet_provided_earning": "Ganancias Proporcionadas por la Billetera",
   "wallet_provided_earning_history": "Historial de Ganancias Proporcionadas por la Billetera",
   "you_do_not_have_sufficient_balance_to_pay": "No tienes saldo suficiente para pagar",
-  "want_to_collect_order_amount": "Quiere cobrar el importe del pedido"
+  "want_to_collect_order_amount": "Quiere cobrar el importe del pedido",
+  "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "Actualmente no hay opciones de pago disponibles. Póngase en contacto con el administrador con respecto a cualquier proceso de pago o consultas.",
+  "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "No tiene saldo suficiente para pagar. El saldo mínimo a pagar es"
 }

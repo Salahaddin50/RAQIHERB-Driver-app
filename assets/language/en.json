@@ -364,5 +364,7 @@
   "wallet_provided_earning": "Wallet Provided Earning",
   "wallet_provided_earning_history": "Wallet Provided Earning History",
   "you_do_not_have_sufficient_balance_to_pay": "You don't have sufficient balance to pay",
-  "want_to_collect_order_amount": "Want to collect order amount"
+  "want_to_collect_order_amount": "Want to collect order amount",
+  "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "Currently, there are no payment options available. Please contact admin regarding any payment process or queries.",
+  "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "You don't have sufficient balance to pay. The minimum payable balance is"
 }

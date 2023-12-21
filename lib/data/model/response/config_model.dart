@@ -44,6 +44,7 @@ class ConfigModel {
   String? webSocketKey;
   String? disbursementType;
   List<PaymentBody>? activePaymentMethodList;
+  double? minAmountToPayDm;
 
   ConfigModel(
       {this.businessName,
@@ -91,6 +92,7 @@ class ConfigModel {
         this.webSocketStatus,
         this.disbursementType,
         this.activePaymentMethodList,
+        this.minAmountToPayDm,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -155,6 +157,7 @@ class ConfigModel {
         activePaymentMethodList!.add(PaymentBody.fromJson(v));
       });
     }
+    minAmountToPayDm = json['min_amount_to_pay_dm']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -214,6 +217,7 @@ class ConfigModel {
     if (activePaymentMethodList != null) {
       data['active_payment_method_list'] = activePaymentMethodList!.map((v) => v.toJson()).toList();
     }
+    data['min_amount_to_pay_dm'] = minAmountToPayDm;
     return data;
   }
 }

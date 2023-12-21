@@ -362,5 +362,7 @@
   "wallet_provided_earning": "المحفظة المقدمة الربح",
   "wallet_provided_earning_history": "سجل الأرباح المقدمة من المحفظة",
   "you_do_not_have_sufficient_balance_to_pay": "ليس لديك رصيد كافي للدفع",
-  "want_to_collect_order_amount": "تريد جمع مبلغ الطلب"
+  "want_to_collect_order_amount": "تريد جمع مبلغ الطلب",
+  "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "حاليًا لا توجد خيارات دفع متاحة. يرجى الاتصال بالمسؤول بخصوص أي عملية دفع أو استفسارات.",
+  "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "ليس لديك رصيد كافٍ لدفع. الحد الأدنى المستحق هو"
 }
