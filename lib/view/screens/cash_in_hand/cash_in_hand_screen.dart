@@ -190,7 +190,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                     },
                                   );
                                 } else {
-                                  if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty && !Get.find<SplashController>().configModel!.digitalPayment!){
+                                  if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
                                     showCustomSnackBar('currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries'.tr);
                                   }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > authController.profileModel!.payableBalance!){
                                     showCustomSnackBar('${'you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is'.tr} ${PriceConverter.convertPrice(Get.find<SplashController>().configModel!.minAmountToPayDm)}');
