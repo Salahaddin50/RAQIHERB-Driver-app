@@ -73,7 +73,8 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       if(_controller != null) {
         if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0')) {
           bounds = LatLngBounds(
-            southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
+            southwest: (parcel && orderModel.deliveryManId == null) ? LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), double.parse(orderModel.deliveryAddress?.longitude ?? '0'))
+                : LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
             northeast: LatLng(
               double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
               double.parse(parcel ? orderModel.receiverDetails?.longitude ?? '0' : orderModel.storeLng ?? '0'),
@@ -86,7 +87,8 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
               double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
               double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLng ?? '0'),
             ),
-            northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+            northeast: (parcel && orderModel.deliveryManId == null) ? LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), double.parse(orderModel.deliveryAddress?.longitude ?? '0'))
+                : LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
           );
           rotation = 180;
         }
