@@ -69,26 +69,50 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
 
       /// Animate to coordinate
       LatLngBounds? bounds;
-      double rotation = 0;
       if(_controller != null) {
-        if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0')) {
-          bounds = LatLngBounds(
-            southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
-            northeast: LatLng(
-              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
-              double.parse(parcel ? orderModel.receiverDetails?.longitude ?? '0' : orderModel.storeLng ?? '0'),
-            ),
-          );
-          rotation = 0;
-        }else {
-          bounds = LatLngBounds(
-            southwest: LatLng(
-              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLat ?? '0'),
-              double.parse(parcel ? orderModel.receiverDetails?.latitude ?? '0' : orderModel.storeLng ?? '0'),
-            ),
-            northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
-          );
-          rotation = 180;
+        if(parcel) {
+          if (((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0'))
+           && ((Get.find<AuthController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0'))) {
+            bounds = LatLngBounds(
+              southwest: LatLng(
+              double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
+              double.parse(orderModel.deliveryAddress?.longitude ?? '0'),
+              ),
+              northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
+            );
+          } else if ((Get.find<AuthController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0')) {
+            bounds = LatLngBounds(
+              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, double.parse(orderModel.deliveryAddress?.longitude ?? '0')),
+              northeast: LatLng(
+                double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
+                Get.find<AuthController>().recordLocationBody?.latitude ?? 0,
+              ),
+            );
+          } else if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0')) {
+            bounds = LatLngBounds(
+                southwest: LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), (Get.find<AuthController>().recordLocationBody?.longitude ?? 0)),
+                northeast: LatLng((Get.find<AuthController>().recordLocationBody?.latitude ?? 0), double.parse(orderModel.deliveryAddress?.longitude ?? '0')));
+          } else {
+            bounds = LatLngBounds(
+              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+              northeast: LatLng(
+                double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
+                double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
+              ),
+            );
+          }
+        } else {
+          if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(orderModel.storeLat ?? '0')) {
+            bounds = LatLngBounds(
+              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
+              northeast: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+            );
+          } else {
+            bounds = LatLngBounds(
+              southwest: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
+              northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+            );
+          }
         }
       }
       LatLng centerBounds = LatLng(
@@ -97,7 +121,7 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       );
 
       _controller!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: centerBounds, zoom: GetPlatform.isWeb ? 10 : 17)));
-      zoomToFit(_controller, bounds, centerBounds, padding: 1.5);
+      await zoomToFit(_controller, bounds, centerBounds, padding: 1.5);
 
       /// user for normal order , but sender for parcel order
       _markers = HashSet<Marker>();
