@@ -107,7 +107,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: Dimensions.paddingSizeSmall),
                 ]),
 
-              ProfileButton(icon: Icons.language, title: 'Language'.tr, onTap: () {
+              ProfileButton(icon: Icons.language, title: 'language'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getLanguageRoute());
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
