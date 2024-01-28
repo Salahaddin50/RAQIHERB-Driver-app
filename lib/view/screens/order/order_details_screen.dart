@@ -40,8 +40,8 @@ class OrderDetailsScreen extends StatefulWidget {
   final int? orderIndex;
   final bool fromNotification;
   final bool fromLocationScreen;
-  const OrderDetailsScreen({Key? key, required this.orderId, required this.isRunningOrder, required this.orderIndex,
-    this.fromNotification = false, this.fromLocationScreen = false}) : super(key: key);
+  const OrderDetailsScreen({super.key, required this.orderId, required this.isRunningOrder, required this.orderIndex,
+    this.fromNotification = false, this.fromLocationScreen = false});
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -95,14 +95,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
     bool? cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman;
     bool selfDelivery = Get.find<AuthController>().profileModel!.type != 'zone_wise';
 
-    return WillPopScope(
-      onWillPop: () async{
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async{
         if(widget.fromNotification || widget.fromLocationScreen) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
-          return true;
         } else {
-          Get.back();
-          return true;
+          return;
         }
       },
       child: Scaffold(

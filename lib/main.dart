@@ -48,7 +48,7 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>>? languages;
   final NotificationBody? body;
-  const MyApp({Key? key, required this.languages, this.body}) : super(key: key);
+  const MyApp({super.key, required this.languages, this.body});
 
   void _route() {
     Get.find<SplashController>().getConfigData().then((bool isSuccess) async {

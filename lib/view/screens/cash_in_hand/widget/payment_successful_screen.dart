@@ -9,7 +9,7 @@ import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 
 class PaymentSuccessfulScreen extends StatelessWidget {
   final bool success;
-  const PaymentSuccessfulScreen({Key? key, required this.success}) : super(key: key);
+  const PaymentSuccessfulScreen({super.key, required this.success});
 
   @override
   Widget build(BuildContext context) {

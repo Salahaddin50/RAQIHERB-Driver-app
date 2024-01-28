@@ -17,7 +17,7 @@ class OrderLocationScreen extends StatefulWidget {
   final OrderController orderController;
   final int index;
   final Function onTap;
-  const OrderLocationScreen({Key? key, required this.orderModel, required this.orderController, required this.index, required this.onTap}) : super(key: key);
+  const OrderLocationScreen({super.key, required this.orderModel, required this.orderController, required this.index, required this.onTap});
 
   @override
   State<OrderLocationScreen> createState() => _OrderLocationScreenState();

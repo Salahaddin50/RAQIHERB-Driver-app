@@ -22,7 +22,7 @@ class CustomDropdown<T> extends StatefulWidget {
   /// if true the dropdown icon will as a leading icon, default to false
   final bool leadingIcon;
   const CustomDropdown({
-    Key? key,
+    super.key,
     this.hideIcon = false,
     required this.child,
     required this.items,
@@ -31,7 +31,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.icon,
     this.leadingIcon = false,
     this.onChange,
-  }) : super(key: key);
+  });
 
   @override
   CustomDropdownState<T> createState() => CustomDropdownState<T>();
@@ -191,7 +191,7 @@ class DropdownItem<T> extends StatelessWidget {
   final T? value;
   final Widget? child;
 
-  const DropdownItem({Key? key, this.value, this.child}) : super(key: key);
+  const DropdownItem({super.key, this.value, this.child});
   @override
   Widget build(BuildContext context) {
     return child!;

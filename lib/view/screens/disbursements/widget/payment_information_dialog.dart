@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 
 class PaymentInformationDialog extends StatelessWidget {
   final Disbursements disbursement;
-  const PaymentInformationDialog({Key? key, required this.disbursement,}) : super(key: key);
+  const PaymentInformationDialog({super.key, required this.disbursement,});
 
   @override
   Widget build(BuildContext context) {

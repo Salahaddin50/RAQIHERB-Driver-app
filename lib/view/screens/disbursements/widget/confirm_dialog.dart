@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 
 class ConfirmDialog extends StatelessWidget {
   final int id;
-  const ConfirmDialog({Key? key, required this.id, }) : super(key: key);
+  const ConfirmDialog({super.key, required this.id, });
 
   @override
   Widget build(BuildContext context) {

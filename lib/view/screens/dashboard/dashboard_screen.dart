@@ -23,7 +23,7 @@ import 'package:get/get.dart';
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
   final bool fromOrderDetails;
-  const DashboardScreen({Key? key, required this.pageIndex, this.fromOrderDetails = false}) : super(key: key);
+  const DashboardScreen({super.key, required this.pageIndex, this.fromOrderDetails = false});
 
   @override
   DashboardScreenState createState() => DashboardScreenState();
@@ -139,17 +139,16 @@ class DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
         if(_pageIndex != 0) {
           _setPage(0);
-          return false;
         }else {
           if (GetPlatform.isAndroid && Get.find<AuthController>().profileModel!.active == 1) {
             _channel.invokeMethod('sendToBackground');
-            return false;
           } else {
-            return true;
+            return;
           }
         }
       },

@@ -15,8 +15,8 @@ class DisbursementStatusCard extends StatelessWidget {
   final JustTheController? pendingToolTip;
   final JustTheController? completeToolTip;
   final JustTheController? canceledToolTip;
-  const DisbursementStatusCard({Key? key, required this.amount, this.isPending = false, this.isCompleted = false, this.isCanceled = false, required this.text,
-    this.pendingToolTip, this.completeToolTip, this.canceledToolTip}) : super(key: key);
+  const DisbursementStatusCard({super.key, required this.amount, this.isPending = false, this.isCompleted = false, this.isCanceled = false, required this.text,
+    this.pendingToolTip, this.completeToolTip, this.canceledToolTip});
 
   @override
   Widget build(BuildContext context) {

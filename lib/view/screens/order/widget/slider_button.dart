@@ -45,7 +45,8 @@ class SliderButton extends StatefulWidget {
 
   final bool disable;
   final bool isLtr;
-  const SliderButton({Key? key, 
+  const SliderButton({
+    super.key,
     required this.action,
     this.radius = 100,
     this.boxShadow = const BoxShadow(
@@ -74,7 +75,7 @@ class SliderButton extends StatefulWidget {
     this.dismissible = true,
     this.dismissThresholds = 1.0,
     this.disable = false,
-  }) : assert(buttonSize <= height), super(key: key);
+  }) : assert(buttonSize <= height);
 
   @override
   SliderButtonState createState() => SliderButtonState();

@@ -8,7 +8,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 class ConditionCheckBox extends StatelessWidget {
   final AuthController authController;
   final bool fromSignUp;
-  const ConditionCheckBox({Key? key, required this.authController, this.fromSignUp = false}) : super(key: key);
+  const ConditionCheckBox({super.key, required this.authController, this.fromSignUp = false});
 
   @override
   Widget build(BuildContext context) {

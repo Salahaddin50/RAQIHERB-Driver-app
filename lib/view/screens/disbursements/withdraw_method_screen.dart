@@ -11,7 +11,7 @@ import 'package:sixam_mart_delivery/view/screens/disbursements/widget/confirm_di
 
 class WithdrawMethodScreen extends StatefulWidget {
   final bool isFromDashboard;
-  const WithdrawMethodScreen({Key? key, required this.isFromDashboard}) : super(key: key);
+  const WithdrawMethodScreen({super.key, required this.isFromDashboard});
 
   @override
   State<WithdrawMethodScreen> createState() => _WithdrawMethodScreenState();

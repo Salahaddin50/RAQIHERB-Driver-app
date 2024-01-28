@@ -8,7 +8,7 @@ import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_met
 
 class WalletAttentionAlert extends StatelessWidget {
   final bool isOverFlowBlockWarning;
-  const WalletAttentionAlert({Key? key, required this.isOverFlowBlockWarning}) : super(key: key);
+  const WalletAttentionAlert({super.key, required this.isOverFlowBlockWarning});
 
   @override
   Widget build(BuildContext context) {

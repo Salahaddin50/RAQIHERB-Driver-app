@@ -19,7 +19,7 @@ class VerifyDeliverySheet extends StatefulWidget {
   final bool isSenderPay;
   final bool? isParcel;
   final bool? isSetOtp;
-  const VerifyDeliverySheet({Key? key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false, this.isSetOtp = true}) : super(key: key);
+  const VerifyDeliverySheet({super.key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false, this.isSetOtp = true});
 
   @override
   State<VerifyDeliverySheet> createState() => _VerifyDeliverySheetState();

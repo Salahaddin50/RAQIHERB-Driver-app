@@ -1,11 +1,10 @@
 import 'dart:io';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:phone_number/phone_number.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
@@ -21,7 +20,7 @@ import 'package:sixam_mart_delivery/view/screens/auth/widget/condition_check_box
 import 'package:sixam_mart_delivery/view/screens/auth/widget/pass_view.dart';
 
 class DeliveryManRegistrationScreen extends StatefulWidget {
-  const DeliveryManRegistrationScreen({Key? key}) : super(key: key);
+  const DeliveryManRegistrationScreen({super.key});
 
   @override
   State<DeliveryManRegistrationScreen> createState() => _DeliveryManRegistrationScreenState();
@@ -506,12 +505,13 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 String password = _passwordController.text.trim();
                 String numberWithCountryCode = _countryDialCode!+phone;
                 bool isValid = GetPlatform.isAndroid ? false : true;
-                if(GetPlatform.isAndroid) {
-                  try {
-                    PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-                    numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-                    isValid = true;
-                  } catch (_) {}
+
+                try {
+                  PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
+                  numberWithCountryCode = phoneNumber.international;
+                  isValid = true;
+                } catch (e) {
+                  debugPrint('Number is not valid ${e.toString()}');
                 }
 
                 if(fName.isEmpty) {
@@ -555,12 +555,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
 
     String numberWithCountryCode = _countryDialCode!+phone;
-    if(GetPlatform.isAndroid) {
-      try {
-        PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-        numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-      } catch (_) {}
+
+    try {
+      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
+      numberWithCountryCode = phoneNumber.international;
+    } catch (e) {
+      debugPrint('Number is not valid ${e.toString()}');
     }
+
     if(identityNumber.isEmpty) {
       showCustomSnackBar('enter_delivery_man_identity_number'.tr);
     }else if(authController.pickedImage == null) {

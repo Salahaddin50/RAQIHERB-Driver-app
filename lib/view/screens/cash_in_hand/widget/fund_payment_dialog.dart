@@ -5,7 +5,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class FundPaymentDialog extends StatelessWidget {
-  const FundPaymentDialog({Key? key}) : super(key: key);
+  const FundPaymentDialog({super.key});
 
   @override
   Widget build(BuildContext context) {

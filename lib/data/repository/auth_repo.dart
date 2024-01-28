@@ -38,7 +38,9 @@ class AuthRepo {
   Future<void> recordWebSocketLocation(RecordLocationBody recordLocationBody) async {
     recordLocationBody.token = getUserToken();
     String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
-    print('======live location socket uri : $uri');
+    if (kDebugMode) {
+      print('======live location socket uri : $uri');
+    }
     final wsUrl = Uri.parse(uri);
     var channel = WebSocketChannel.connect(wsUrl);
 

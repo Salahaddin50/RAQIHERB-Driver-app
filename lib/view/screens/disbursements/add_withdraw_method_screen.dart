@@ -11,7 +11,7 @@ import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/base/my_text_field.dart';
 
 class AddWithDrawMethodScreen extends StatefulWidget {
-  const AddWithDrawMethodScreen({Key? key}) : super(key: key);
+  const AddWithDrawMethodScreen({super.key});
 
   @override
   State<AddWithDrawMethodScreen> createState() => _AddWithDrawMethodScreenState();

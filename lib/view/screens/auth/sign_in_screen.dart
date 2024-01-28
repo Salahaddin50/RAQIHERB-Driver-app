@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
@@ -11,7 +12,6 @@ import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:phone_number/phone_number.dart';
 
 class SignInScreen extends StatelessWidget {
   final FocusNode _phoneFocus = FocusNode();
@@ -19,7 +19,7 @@ class SignInScreen extends StatelessWidget {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  SignInScreen({Key? key}) : super(key: key);
+  SignInScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -174,12 +174,13 @@ class SignInScreen extends StatelessWidget {
 
     String numberWithCountryCode = countryCode+phone;
     bool isValid = GetPlatform.isAndroid ? false : true;
-    if(GetPlatform.isAndroid) {
-      try {
-        PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-        numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-        isValid = true;
-      }catch(_) {}
+
+    try {
+      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
+      numberWithCountryCode = phoneNumber.international;
+      isValid = true;
+    }catch(e) {
+      debugPrint('Number is not valid ${e.toString()}');
     }
 
     if (phone.isEmpty) {
@@ -205,18 +206,5 @@ class SignInScreen extends StatelessWidget {
         }
       });
     }
-
-    /*print('------------1');
-    final _imageData = await Http.get(Uri.parse('https://cdn.dribbble.com/users/1622791/screenshots/11174104/flutter_intro.png'));
-    print('------------2');
-    String _stringImage = base64Encode(_imageData.bodyBytes);
-    print('------------3 {$_stringImage}');
-    SharedPreferences _sp = await SharedPreferences.getInstance();
-    _sp.setString('image', _stringImage);
-    print('------------4');
-    Uint8List _uintImage = base64Decode(_sp.getString('image'));
-    authController.setImage(_uintImage);
-    //await _thetaImage.writeAsBytes(_imageData.bodyBytes);
-    print('------------5');*/
   }
 }

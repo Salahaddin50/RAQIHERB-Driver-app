@@ -15,7 +15,7 @@ import 'package:sixam_mart_delivery/view/screens/disbursements/widget/payment_in
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 
 class DisbursementScreen extends StatefulWidget {
-  const DisbursementScreen({Key? key}) : super(key: key);
+  const DisbursementScreen({super.key});
 
   @override
   State<DisbursementScreen> createState() => _DisbursementScreenState();

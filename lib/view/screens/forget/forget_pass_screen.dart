@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -11,10 +12,9 @@ import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
 import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:phone_number/phone_number.dart';
 
 class ForgetPassScreen extends StatefulWidget {
-  const ForgetPassScreen({Key? key}) : super(key: key);
+  const ForgetPassScreen({super.key});
 
   @override
   State<ForgetPassScreen> createState() => _ForgetPassScreenState();
@@ -87,11 +87,14 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
     String numberWithCountryCode = countryCode+phone;
     bool isValid = false;
+
     try {
-      PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-      numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
+      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
+      numberWithCountryCode = phoneNumber.international;
       isValid = true;
-    }catch(_) {}
+    }catch(e) {
+      debugPrint('Number is not valid ${e.toString()}');
+    }
 
     if (phone.isEmpty) {
       showCustomSnackBar('enter_phone_number'.tr);

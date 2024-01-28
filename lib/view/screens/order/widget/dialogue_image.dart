@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/camera_button_sheet.dart';
 
 class DialogImage extends StatelessWidget {
-  const DialogImage({Key? key}) : super(key: key);
+  const DialogImage({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -21,7 +21,7 @@ class LocationCard extends StatelessWidget {
   final OrderController orderController;
   final int index;
   final Function onTap;
-  const LocationCard({Key? key, required this.orderModel, required this.orderController, required this.index, required this.onTap}) : super(key: key);
+  const LocationCard({super.key, required this.orderModel, required this.orderController, required this.index, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

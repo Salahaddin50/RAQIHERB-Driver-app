@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
 
 class WalletProvidedHistoryScreen extends StatefulWidget {
-  const WalletProvidedHistoryScreen({Key? key}) : super(key: key);
+  const WalletProvidedHistoryScreen({super.key});
 
   @override
   State<WalletProvidedHistoryScreen> createState() => _WalletProvidedHistoryScreenState();

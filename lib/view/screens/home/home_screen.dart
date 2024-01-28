@@ -25,7 +25,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
 
   Future<void> _loadData() async {
@@ -323,7 +323,7 @@ class HomeScreen extends StatelessWidget {
 }
 
 class CashInHandCardShimmer extends StatelessWidget {
-  const CashInHandCardShimmer({Key? key}) : super(key: key);
+  const CashInHandCardShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

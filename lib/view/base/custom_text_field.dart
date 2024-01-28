@@ -1,4 +1,4 @@
-import 'package:country_code_picker/country_code.dart';
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -29,30 +29,31 @@ class CustomTextField extends StatefulWidget {
   final Function(CountryCode countryCode)? onCountryChanged;
   final bool border;
 
-  const CustomTextField(
-      {Key? key, this.hintText = 'Write something...',
-      this.controller,
-      this.focusNode,
-      this.nextFocus,
-      this.isEnabled = true,
-      this.inputType = TextInputType.text,
-      this.inputAction = TextInputAction.next,
-      this.maxLines = 1,
-      this.onSubmit,
-      this.onChanged,
-      this.prefixIcon,
-      this.capitalization = TextCapitalization.none,
-      this.isPassword = false,
-      this.divider = false,
-      this.showTitle = false,
-      this.prefixImage,
-      this.prefixSize = Dimensions.paddingSizeSmall,
-      this.iconSize = 18,
-      this.isPhone = false,
-      this.countryDialCode,
-      this.onCountryChanged,
-      this.border = true,
-      }) : super(key: key);
+  const CustomTextField({
+    super.key,
+    this.hintText = 'Write something...',
+    this.controller,
+    this.focusNode,
+    this.nextFocus,
+    this.isEnabled = true,
+    this.inputType = TextInputType.text,
+    this.inputAction = TextInputAction.next,
+    this.maxLines = 1,
+    this.onSubmit,
+    this.onChanged,
+    this.prefixIcon,
+    this.capitalization = TextCapitalization.none,
+    this.isPassword = false,
+    this.divider = false,
+    this.showTitle = false,
+    this.prefixImage,
+    this.prefixSize = Dimensions.paddingSizeSmall,
+    this.iconSize = 18,
+    this.isPhone = false,
+    this.countryDialCode,
+    this.onCountryChanged,
+    this.border = true,
+  });
 
   @override
   CustomTextFieldState createState() => CustomTextFieldState();

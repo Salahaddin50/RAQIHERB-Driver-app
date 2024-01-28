@@ -9,7 +9,7 @@ import 'package:sixam_mart_delivery/view/base/custom_button.dart';
 import 'package:sixam_mart_delivery/view/base/custom_image.dart';
 
 class PaymentMethodBottomSheet extends StatefulWidget {
-  const PaymentMethodBottomSheet({Key? key}) : super(key: key);
+  const PaymentMethodBottomSheet({super.key});
 
   @override
   State<PaymentMethodBottomSheet> createState() => _PaymentMethodBottomSheetState();

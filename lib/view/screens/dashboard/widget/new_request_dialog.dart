@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -13,7 +12,7 @@ class NewRequestDialog extends StatefulWidget {
   final bool isRequest;
   final Function onTap;
   final int orderId;
-  const NewRequestDialog({Key? key, required this.isRequest, required this.onTap, required this.orderId}) : super(key: key);
+  const NewRequestDialog({super.key, required this.isRequest, required this.onTap, required this.orderId});
 
   @override
   State<NewRequestDialog> createState() => _NewRequestDialogState();
@@ -38,10 +37,10 @@ class _NewRequestDialogState extends State<NewRequestDialog> {
   }
 
   void _startAlarm() {
-    AudioCache audio = AudioCache();
-    audio.play('notification.mp3');
+    AudioPlayer audio = AudioPlayer();
+    audio.play(AssetSource('notification.mp3'));
     _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
-      audio.play('notification.mp3');
+      audio.play(AssetSource('notification.mp3'));
     });
   }
 
@@ -49,7 +48,6 @@ class _NewRequestDialogState extends State<NewRequestDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-      //insetPadding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
       child: Padding(
         padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
         child: GetBuilder<OrderController>(

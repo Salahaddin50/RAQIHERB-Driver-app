@@ -5,7 +5,7 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class CameraButtonSheet extends StatelessWidget {
-  const CameraButtonSheet({Key? key}) : super(key: key);
+  const CameraButtonSheet({super.key});
 
   @override
   Widget build(BuildContext context) {

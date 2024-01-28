@@ -8,7 +8,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 
 class WithdrawMethodAttentionDialog extends StatelessWidget {
   final bool isFromDashboard;
-  const WithdrawMethodAttentionDialog({Key? key, required this.isFromDashboard}) : super(key: key);
+  const WithdrawMethodAttentionDialog({super.key, required this.isFromDashboard});
 
   @override
   Widget build(BuildContext context) {

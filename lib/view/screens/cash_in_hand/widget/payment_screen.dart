@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-import 'dart:collection';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +11,7 @@ import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/fund_paymen
 
 class PaymentScreen extends StatefulWidget {
   final String? redirectUrl;
-  const PaymentScreen({Key? key, this.redirectUrl}) : super(key: key);
+  const PaymentScreen({super.key, this.redirectUrl});
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -38,15 +36,15 @@ class PaymentScreenState extends State<PaymentScreen> {
 
     browser = MyInAppBrowser(redirectUrl: widget.redirectUrl);
 
-    if (Platform.isAndroid) {
-      await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
+    //if (Platform.isAndroid) {
+      await InAppWebViewController.setWebContentsDebuggingEnabled(true);
 
-      bool swAvailable = await AndroidWebViewFeature.isFeatureSupported(AndroidWebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-      bool swInterceptAvailable = await AndroidWebViewFeature.isFeatureSupported(AndroidWebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
+      bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
+      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
 
       if (swAvailable && swInterceptAvailable) {
-        AndroidServiceWorkerController serviceWorkerController = AndroidServiceWorkerController.instance();
-        await serviceWorkerController.setServiceWorkerClient(AndroidServiceWorkerClient(
+        ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
+        await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
           shouldInterceptRequest: (request) async {
             if (kDebugMode) {
               print(request);
@@ -55,38 +53,25 @@ class PaymentScreenState extends State<PaymentScreen> {
           },
         ));
       }
-    }
+    //}
 
-    pullToRefreshController = PullToRefreshController(
-      options: PullToRefreshOptions(
-        color: Colors.black,
-      ),
-      onRefresh: () async {
-        if (Platform.isAndroid) {
-          browser.webViewController.reload();
-        } else if (Platform.isIOS) {
-          browser.webViewController.loadUrl(urlRequest: URLRequest(url: await browser.webViewController.getUrl()));
-        }
-      },
-    );
-    browser.pullToRefreshController = pullToRefreshController;
-
-    if (kDebugMode) {
-      print('------$browser');
-    }
+    debugPrint('------$browser');
     await browser.openUrlRequest(
-      urlRequest: URLRequest(url: Uri.parse(selectedUrl)),
-      options: InAppBrowserClassOptions(
-        inAppWebViewGroupOptions: InAppWebViewGroupOptions(crossPlatform: InAppWebViewOptions(useShouldOverrideUrlLoading: true, useOnLoadResource: true)),
-        crossPlatform: InAppBrowserOptions(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
+      urlRequest: URLRequest(url: WebUri(selectedUrl)),
+      settings: InAppBrowserClassSettings(
+        webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true),
+        browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: (() => _exitApp().then((value) => value!)),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        _exitApp().then((value) => value!);
+      },
       child: Scaffold(
         backgroundColor: Theme.of(context).primaryColor,
         appBar: CustomAppBar(title: 'payment'.tr, onBackPressed: () => _exitApp()),
@@ -114,8 +99,7 @@ class PaymentScreenState extends State<PaymentScreen> {
 
 class MyInAppBrowser extends InAppBrowser {
   final String? redirectUrl;
-  MyInAppBrowser({int? windowId, UnmodifiableListView<UserScript>? initialUserScripts, this.redirectUrl})
-      : super(windowId: windowId, initialUserScripts: initialUserScripts);
+  MyInAppBrowser({super.windowId, super.initialUserScripts, this.redirectUrl});
 
   bool _canRedirect = true;
 

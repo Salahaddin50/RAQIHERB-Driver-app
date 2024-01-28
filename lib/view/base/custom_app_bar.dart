@@ -9,7 +9,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isBackButtonExist;
   final Function? onBackPressed;
   final Widget? actionWidget;
-  const CustomAppBar({Key? key, required this.title, this.isBackButtonExist = true, this.onBackPressed, this.actionWidget}) : super(key: key);
+  const CustomAppBar({super.key, required this.title, this.isBackButtonExist = true, this.onBackPressed, this.actionWidget});
 
   @override
   Widget build(BuildContext context) {

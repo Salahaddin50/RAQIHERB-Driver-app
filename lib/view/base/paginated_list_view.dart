@@ -11,10 +11,8 @@ class PaginatedListView extends StatefulWidget {
   final int? offset;
   final Widget productView;
   final bool enabledPagination;
-  const PaginatedListView({
-    Key? key, required this.scrollController, required this.onPaginate, required this.totalSize,
-    required this.offset, required this.productView, this.enabledPagination = true,
-  }) : super(key: key);
+  const PaginatedListView({super.key, required this.scrollController, required this.onPaginate, required this.totalSize,
+    required this.offset, required this.productView, this.enabledPagination = true});
 
   @override
   State<PaginatedListView> createState() => _PaginatedListViewState();

@@ -15,7 +15,7 @@ import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_met
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/wallet_attention_alert.dart';
 
 class CashInHandScreen extends StatefulWidget {
-  const CashInHandScreen({Key? key}) : super(key: key);
+  const CashInHandScreen({super.key});
 
   @override
   State<CashInHandScreen> createState() => _CashInHandScreenState();

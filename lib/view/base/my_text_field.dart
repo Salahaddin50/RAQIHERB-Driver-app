@@ -23,25 +23,26 @@ class MyTextField extends StatefulWidget {
   final bool title;
   final bool isRequired;
 
-  const MyTextField(
-      {Key? key, this.hintText = '',
-        this.controller,
-        this.focusNode,
-        this.nextFocus,
-        this.isEnabled = true,
-        this.inputType = TextInputType.text,
-        this.inputAction = TextInputAction.next,
-        this.maxLines = 1,
-        this.onSubmit,
-        this.onChanged,
-        this.capitalization = TextCapitalization.none,
-        this.onTap,
-        this.fillColor,
-        this.isPassword = false,
-        this.titleName,
-        this.title = true,
-        this.isRequired = false,
-      }) : super(key: key);
+  const MyTextField({
+    super.key,
+    this.hintText = '',
+    this.controller,
+    this.focusNode,
+    this.nextFocus,
+    this.isEnabled = true,
+    this.inputType = TextInputType.text,
+    this.inputAction = TextInputAction.next,
+    this.maxLines = 1,
+    this.onSubmit,
+    this.onChanged,
+    this.capitalization = TextCapitalization.none,
+    this.onTap,
+    this.fillColor,
+    this.isPassword = false,
+    this.titleName,
+    this.title = true,
+    this.isRequired = false,
+  });
 
   @override
   MyTextFieldState createState() => MyTextFieldState();

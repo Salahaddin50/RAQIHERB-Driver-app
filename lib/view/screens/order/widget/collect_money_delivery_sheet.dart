@@ -17,11 +17,10 @@ class CollectMoneyDeliverySheet extends StatelessWidget {
   final double? orderAmount;
   final bool isSenderPay;
   final bool? isParcel;
-  const CollectMoneyDeliverySheet({Key? key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false}) : super(key: key);
+  const CollectMoneyDeliverySheet({super.key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false});
 
   @override
   Widget build(BuildContext context) {
-    print('----vvvvv---: $cod');
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,

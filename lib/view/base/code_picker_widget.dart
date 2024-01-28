@@ -1,8 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:country_code_picker/country_codes.dart';
-import 'package:country_code_picker/selection_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 class CodePickerWidget extends StatefulWidget {
   final ValueChanged<CountryCode>? onChanged;
   final ValueChanged<CountryCode>? onInit;
@@ -71,8 +70,8 @@ class CodePickerWidget extends StatefulWidget {
     this.dialogBackgroundColor,
     this.closeIcon = const Icon(Icons.close),
     this.countryList = codes,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   @override
   State<CodePickerWidget> createState() => _CodePickerWidgetState();
 }
