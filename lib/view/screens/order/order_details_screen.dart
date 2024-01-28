@@ -8,29 +8,29 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/camera_button_sheet.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/cancellation_dialogue.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/camera_button_sheet_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/cancellation_dialogue_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/collect_money_delivery_sheet_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/widget/order_item_widget.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/info_card.dart';
-import 'package:sixam_mart_delivery/view/screens/order/widget/slider_button.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/verify_delivery_sheet_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/info_card_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/order/widget/slider_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -106,7 +106,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
       },
       child: Scaffold(
         backgroundColor: Theme.of(context).cardColor,
-        appBar: CustomAppBar(title: 'order_details'.tr, onBackPressed: (){
+        appBar: CustomAppBarWidget(title: 'order_details'.tr, onBackPressed: (){
         if(widget.fromNotification || widget.fromLocationScreen) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           } else {
@@ -272,7 +272,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     const Divider(height: Dimensions.paddingSizeLarge),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    InfoCard(
+                    InfoCardWidget(
                       title: parcel ? 'sender_details'.tr : 'store_details'.tr,
                       address: parcel ? controllerOrderModel.deliveryAddress : DeliveryAddress(address: controllerOrderModel.storeAddress),
                       image: parcel ? '' : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${controllerOrderModel.storeLogo}',
@@ -284,7 +284,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           && controllerOrderModel.orderStatus != 'canceled' && controllerOrderModel.orderStatus != 'refunded'),
                       isStore: true,
                       messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
-                        notificationBody: NotificationBody(
+                        notificationBody: NotificationBodyModel(
                           orderId: controllerOrderModel.id, vendorId: controllerOrderModel.storeId,
                         ),
                         user: User(
@@ -296,7 +296,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    InfoCard(
+                    InfoCardWidget(
                       title: parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
                       address: parcel ? controllerOrderModel.receiverDetails : controllerOrderModel.deliveryAddress,
                       image: parcel ? '' : controllerOrderModel.customer != null ? '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${controllerOrderModel.customer!.image}' : '',
@@ -308,7 +308,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           && controllerOrderModel.orderStatus != 'canceled' && controllerOrderModel.orderStatus != 'refunded',
                       isStore: parcel ? false : true,
                       messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
-                        notificationBody: NotificationBody(
+                        notificationBody: NotificationBodyModel(
                           orderId: controllerOrderModel.id, customerId: controllerOrderModel.customer!.id,
                         ),
                         user: User(
@@ -331,7 +331,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         Text('parcel_category'.tr, style: robotoRegular),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                         Row(children: [
-                          ClipOval(child: CustomImage(
+                          ClipOval(child: CustomImageWidget(
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${controllerOrderModel.parcelCategory!.image}',
                             height: 35, width: 35, fit: BoxFit.cover,
                           )),
@@ -389,7 +389,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         const SizedBox(height: Dimensions.paddingSizeSmall),
                         Center(child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          child: CustomImage(
+                          child: CustomImageWidget(
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderAttachment}',
                             width: 200,
                           ),
@@ -422,7 +422,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                                 onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}'),
                                 child: Center(child: ClipRRect(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  child: CustomImage(
+                                  child: CustomImageWidget(
                                     image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}',
                                     width: 100, height: 100,
                                   ),
@@ -443,7 +443,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         //   onPressed: () =>  Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: true, amount: itemsPrice), barrierDismissible: true),
                         //   icon: const Icon(Icons.edit, size: 16),
                         // ) : const SizedBox(),
-                        Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular),
+                        Text(PriceConverterHelper.convertPrice(itemsPrice), style: robotoRegular),
                       ]),
                     ]) : const SizedBox(),
                     SizedBox(height: !parcel ? 10 : 0),
@@ -452,7 +452,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('addons'.tr, style: robotoRegular),
-                        Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular),
+                        Text('(+) ${PriceConverterHelper.convertPrice(addOns)}', style: robotoRegular),
                       ],
                     ) : const SizedBox(),
 
@@ -464,7 +464,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('${'subtotal'.tr} ${taxIncluded ? '(${'tax_included'.tr})' : ''}', style: robotoMedium),
-                        Text(PriceConverter.convertPrice(subTotal), style: robotoMedium),
+                        Text(PriceConverterHelper.convertPrice(subTotal), style: robotoMedium),
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
@@ -477,7 +477,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         //   onPressed: () => Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: false, amount: discount), barrierDismissible: true),
                         //   icon: const Icon(Icons.edit, size: 16),
                         // ) : const SizedBox(),
-                        Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular),
+                        Text('(-) ${PriceConverterHelper.convertPrice(discount)}', style: robotoRegular),
                       ]),
                     ]) : const SizedBox(),
                     SizedBox(height: !parcel ? 10 : 0),
@@ -485,7 +485,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('coupon_discount'.tr, style: robotoRegular),
                       Text(
-                        '(-) ${PriceConverter.convertPrice(couponDiscount)}',
+                        '(-) ${PriceConverterHelper.convertPrice(couponDiscount)}',
                         style: robotoRegular,
                       ),
                     ]) : const SizedBox(),
@@ -493,7 +493,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                     !taxIncluded && !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular),
+                      Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
                     ]) : const SizedBox(),
                     SizedBox(height: taxIncluded ? 0 : 10),
 
@@ -501,20 +501,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('delivery_man_tips'.tr, style: robotoRegular),
-                        Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular),
+                        Text('(+) ${PriceConverterHelper.convertPrice(dmTips)}', style: robotoRegular),
                       ],
                     ),
                     const SizedBox(height: 10),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
-                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                      Text('(+) ${PriceConverterHelper.convertPrice(order.additionalCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('delivery_fee'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular),
+                      Text('(+) ${PriceConverterHelper.convertPrice(deliveryCharge)}', style: robotoRegular),
                     ]),
 
                     Padding(
@@ -540,7 +540,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                               fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
                             )),
                             Text(
-                              PriceConverter.convertPrice(total),
+                              PriceConverterHelper.convertPrice(total),
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
                           ]),
@@ -549,7 +549,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('paid_by_wallet'.tr, style: !restConfModel ? robotoMedium : robotoRegular),
                             Text(
-                              PriceConverter.convertPrice(order.payments![0].amount),
+                              PriceConverterHelper.convertPrice(order.payments![0].amount),
                               style: !restConfModel ? robotoMedium : robotoRegular,
                             ),
                           ]),
@@ -558,7 +558,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('${order.payments?[1].paymentStatus == 'paid' ? 'paid_by'.tr : 'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})', style: !restConfModel ? robotoMedium : robotoRegular),
                             Text(
-                              PriceConverter.convertPrice(order.payments![1].amount),
+                              PriceConverterHelper.convertPrice(order.payments![1].amount),
                               style: !restConfModel ? robotoMedium : robotoRegular,
                             ),
                           ]),
@@ -572,7 +572,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
                       )),
                       Text(
-                        PriceConverter.convertPrice(total),
+                        PriceConverterHelper.convertPrice(total),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                       ),
                     ]) : const SizedBox(),
@@ -602,7 +602,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           if(index < 5 && index == orderController.pickedPrescriptions.length) {
                             return InkWell(
                               onTap: () {
-                                Get.bottomSheet(const CameraButtonSheet());
+                                Get.bottomSheet(const CameraButtonSheetWidget());
                               },
                               child: Container(
                                 height: 60, width: 60, alignment: Alignment.center, decoration: BoxDecoration(
@@ -645,20 +645,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   ]),
                 ) : const SizedBox(),
 
-                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' && !parcel ? CustomButton(
+                showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' && !parcel ? CustomButtonWidget(
                   buttonText: 'complete_delivery'.tr,
                   onPressed: () {
                     if(Get.find<SplashController>().configModel!.orderDeliveryVerification!){
                       orderController.sendDeliveredNotification(controllerOrderModel.id);
 
-                      Get.bottomSheet(VerifyDeliverySheet(
+                      Get.bottomSheet(VerifyDeliverySheetWidget(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                         cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
                       ), isScrollControlled: true).then((isSuccess) {
 
                         if(isSuccess && (cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'))){
-                          Get.bottomSheet(CollectMoneyDeliverySheet(
+                          Get.bottomSheet(CollectMoneyDeliverySheetWidget(
                             currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                             orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                             cod: cod || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
@@ -666,7 +666,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         }
                       });
                     } else{
-                      Get.bottomSheet(CollectMoneyDeliverySheet(
+                      Get.bottomSheet(CollectMoneyDeliverySheetWidget(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
                         cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
@@ -693,7 +693,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   Expanded(child: TextButton(
                     onPressed: () {
                       orderController.setOrderCancelReason('');
-                      Get.dialog(CancellationDialogue(orderId: widget.orderId));
+                      Get.dialog(CancellationDialogueWidget(orderId: widget.orderId));
                     },
                     style: TextButton.styleFrom(
                       minimumSize: const Size(1170, 40), padding: EdgeInsets.zero,
@@ -708,10 +708,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     )),
                   )),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
-                  Expanded(child: CustomButton(
+                  Expanded(child: CustomButtonWidget(
                     buttonText: 'confirm'.tr, height: 40,
                     onPressed: () {
-                      Get.dialog(ConfirmationDialog(
+                      Get.dialog(ConfirmationDialogWidget(
                         icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                         description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                         onYesPressed: () {
@@ -747,7 +747,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       if(orderController.isLoading) {
                         orderController.initLoading();
                       }
-                      Get.dialog(ConfirmationDialog(
+                      Get.dialog(ConfirmationDialogWidget(
                         icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
                         description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
                         onYesPressed: () {
@@ -761,12 +761,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                   else if(pickedUp!) {
                     if(parcel && controllerOrderModel.chargePayer != 'sender') {
-                      Get.bottomSheet(VerifyDeliverySheet(
+                      Get.bottomSheet(VerifyDeliverySheetWidget(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: true, isParcel: parcel,
                       ), isScrollControlled: true).then((value) {
                         if(value == 'show_price_view') {
-                          Get.bottomSheet(VerifyDeliverySheet(
+                          Get.bottomSheet(VerifyDeliverySheetWidget(
                             currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
                             orderAmount: controllerOrderModel.orderAmount, cod: true, isSenderPay: false, isParcel: parcel,
                           ), isScrollControlled: true);
@@ -774,13 +774,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       });
                     }
                     else if((Get.find<SplashController>().configModel!.orderDeliveryVerification! || cod) && !parcel){
-                      Get.bottomSheet(VerifyDeliverySheet(
+                      Get.bottomSheet(VerifyDeliverySheetWidget(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: cod,
                       ), isScrollControlled: true);
                     }
                     else if(!cod && parcel && controllerOrderModel.chargePayer == 'sender'){
-                      Get.bottomSheet(VerifyDeliverySheet(
+                      Get.bottomSheet(VerifyDeliverySheetWidget(
                         currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                         orderAmount: controllerOrderModel.orderAmount, cod: cod,
                       ), isScrollControlled: true);
@@ -792,12 +792,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   }
 
                   else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                    Get.bottomSheet(VerifyDeliverySheet(
+                    Get.bottomSheet(VerifyDeliverySheetWidget(
                       currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
                       orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
                     ), isScrollControlled: true).then((value) {
                       if(value == 'show_price_view') {
-                        Get.bottomSheet(VerifyDeliverySheet(
+                        Get.bottomSheet(VerifyDeliverySheetWidget(
                           currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
                           orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
                         ), isScrollControlled: true);

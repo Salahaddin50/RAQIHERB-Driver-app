@@ -4,10 +4,10 @@ import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +30,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: widget.fromPasswordChange ? 'change_password'.tr : 'reset_password'.tr),
+      appBar: CustomAppBarWidget(title: widget.fromPasswordChange ? 'change_password'.tr : 'reset_password'.tr),
       body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -47,7 +47,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
             ),
             child: Column(children: [
 
-              CustomTextField(
+              CustomTextFieldWidget(
                 hintText: 'new_password'.tr,
                 controller: _newPasswordController,
                 focusNode: _newPasswordFocus,
@@ -58,7 +58,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                 divider: true,
               ),
 
-              CustomTextField(
+              CustomTextFieldWidget(
                 hintText: 'confirm_password'.tr,
                 controller: _confirmPasswordController,
                 focusNode: _confirmPasswordFocus,
@@ -74,7 +74,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
           const SizedBox(height: 30),
 
           GetBuilder<AuthController>(builder: (authController) {
-            return !authController.isLoading ? CustomButton(
+            return !authController.isLoading ? CustomButtonWidget(
               buttonText: 'done'.tr,
               onPressed: () => _resetPassword(),
             ) : const Center(child: CircularProgressIndicator());

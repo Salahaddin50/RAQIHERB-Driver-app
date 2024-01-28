@@ -1,7 +1,7 @@
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/model/response/notification_model.dart';
 import 'package:sixam_mart_delivery/data/repository/notification_repo.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:get/get.dart';
 
 class NotificationController extends GetxController implements GetxService {
@@ -26,7 +26,7 @@ class NotificationController extends GetxController implements GetxService {
         _notificationList!.add(notify);
       });
       _notificationList!.sort((a, b) {
-        return DateConverter.isoStringToLocalDate(a.updatedAt!).compareTo(DateConverter.isoStringToLocalDate(b.updatedAt!));
+        return DateConverterHelper.isoStringToLocalDate(a.updatedAt!).compareTo(DateConverterHelper.isoStringToLocalDate(b.updatedAt!));
       });
       Iterable iterable = _notificationList!.reversed;
       _notificationList = iterable.toList() as List<NotificationModel>?;

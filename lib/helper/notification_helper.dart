@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/chat_controller.dart';
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:get/get.dart';
@@ -26,7 +26,7 @@ class NotificationHelper {
       try{
         if(load.payload!.isNotEmpty){
 
-          NotificationBody payload = NotificationBody.fromJson(jsonDecode(load.payload!));
+          NotificationBodyModel payload = NotificationBodyModel.fromJson(jsonDecode(load.payload!));
 
           if(payload.notificationType == NotificationType.order){
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(payload.orderId, fromNotification: true));
@@ -56,7 +56,7 @@ class NotificationHelper {
           Get.find<ChatController>().getConversationList(1);
           if(Get.find<ChatController>().messageModel!.conversation!.id.toString() == message.data['conversation_id'].toString()) {
             Get.find<ChatController>().getMessages(
-              1, NotificationBody(
+              1, NotificationBodyModel(
               notificationType: NotificationType.message,
               customerId: message.data['sender_type'] == AppConstants.user ? 0 : null,
               vendorId: message.data['sender_type'] == AppConstants.vendor ? 0 : null,
@@ -92,7 +92,7 @@ class NotificationHelper {
       try{
         if(/*message.data != null || */message.data.isNotEmpty){
 
-          NotificationBody notificationBody = convertNotification(message.data)!;
+          NotificationBodyModel notificationBody = convertNotification(message.data)!;
 
           if(notificationBody.notificationType == NotificationType.order){
             Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id'])));
@@ -116,7 +116,7 @@ class NotificationHelper {
       String? title;
       String? body;
       String? image;
-      NotificationBody? notificationBody;
+      NotificationBodyModel? notificationBody;
 
       title = message.notification!.title;
       body = message.notification!.body;
@@ -144,7 +144,7 @@ class NotificationHelper {
     }
   }
 
-  static Future<void> showTextNotification(String title, String body, NotificationBody notificationBody, FlutterLocalNotificationsPlugin fln) async {
+  static Future<void> showTextNotification(String title, String body, NotificationBodyModel notificationBody, FlutterLocalNotificationsPlugin fln) async {
     const AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
       '6ammart', '6ammart', playSound: true,
       importance: Importance.max, priority: Priority.max, sound: RawResourceAndroidNotificationSound('notification'),
@@ -153,7 +153,7 @@ class NotificationHelper {
     await fln.show(0, title, body, platformChannelSpecifics, payload: jsonEncode(notificationBody.toJson()));
   }
 
-  static Future<void> showBigTextNotification(String? title, String body, NotificationBody? notificationBody, FlutterLocalNotificationsPlugin fln) async {
+  static Future<void> showBigTextNotification(String? title, String body, NotificationBodyModel? notificationBody, FlutterLocalNotificationsPlugin fln) async {
     BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
       body, htmlFormatBigText: true,
       contentTitle: title, htmlFormatContentTitle: true,
@@ -167,7 +167,7 @@ class NotificationHelper {
     await fln.show(0, title, body, platformChannelSpecifics, payload: notificationBody != null ? jsonEncode(notificationBody.toJson()) : null);
   }
 
-  static Future<void> showBigPictureNotificationHiddenLargeIcon(String? title, String? body, NotificationBody? notificationBody, String image, FlutterLocalNotificationsPlugin fln) async {
+  static Future<void> showBigPictureNotificationHiddenLargeIcon(String? title, String? body, NotificationBodyModel? notificationBody, String image, FlutterLocalNotificationsPlugin fln) async {
     final String largeIconPath = await _downloadAndSaveFile(image, 'largeIcon');
     final String bigPicturePath = await _downloadAndSaveFile(image, 'bigPicture');
     final BigPictureStyleInformation bigPictureStyleInformation = BigPictureStyleInformation(
@@ -194,18 +194,18 @@ class NotificationHelper {
     return filePath;
   }
 
-  static NotificationBody? convertNotification(Map<String, dynamic> data){
+  static NotificationBodyModel? convertNotification(Map<String, dynamic> data){
     if(data['type'] == 'general'){
-      return NotificationBody(notificationType: NotificationType.general) ;
+      return NotificationBodyModel(notificationType: NotificationType.general) ;
     }
     else if(  data['type'] == 'order_status'){
-      return NotificationBody(orderId: int.parse(data['order_id']), notificationType: NotificationType.order);
+      return NotificationBodyModel(orderId: int.parse(data['order_id']), notificationType: NotificationType.order);
     }
     else if(  data['type'] == 'order_request'){
-      return NotificationBody(orderId: int.parse(data['order_id']), notificationType: NotificationType.order_request);
+      return NotificationBodyModel(orderId: int.parse(data['order_id']), notificationType: NotificationType.order_request);
     }
     else if(data['type'] == 'message'){
-      return NotificationBody(
+      return NotificationBodyModel(
         conversationId: (data['conversation_id'] != null && data['conversation_id'].isNotEmpty) ? int.parse(data['conversation_id']) : null,
         notificationType: NotificationType.message,
         type: data['sender_type'] == AppConstants.user ? AppConstants.user : AppConstants.vendor,

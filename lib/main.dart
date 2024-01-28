@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/controller/theme_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/theme/dark_theme.dart';
@@ -30,7 +30,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   Map<String, Map<String, String>> languages = await di.init();
 
-  NotificationBody? body;
+  NotificationBodyModel? body;
   try {
     if (GetPlatform.isMobile) {
       final RemoteMessage? remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
@@ -47,7 +47,7 @@ Future<void> main() async {
 
 class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>>? languages;
-  final NotificationBody? body;
+  final NotificationBodyModel? body;
   const MyApp({super.key, required this.languages, this.body});
 
   void _route() {

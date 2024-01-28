@@ -2,8 +2,8 @@ import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -41,7 +41,7 @@ class UpdateScreen extends StatelessWidget {
             ),
             SizedBox(height: isUpdate ? MediaQuery.of(context).size.height*0.04 : 0),
 
-            isUpdate ? CustomButton(buttonText: 'update_now'.tr, onPressed: () async {
+            isUpdate ? CustomButtonWidget(buttonText: 'update_now'.tr, onPressed: () async {
               String? appUrl = 'https://google.com';
 
               if(GetPlatform.isAndroid) {

@@ -1,12 +1,12 @@
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/screens/notification/widget/notification_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/notification/widget/notification_dialog_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,7 +39,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(title: 'notification'.tr, onBackPressed: (){
+        appBar: CustomAppBarWidget(title: 'notification'.tr, onBackPressed: (){
           if(widget.fromNotification){
             Get.offAllNamed(RouteHelper.getInitialRoute());
           }else{
@@ -61,7 +61,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
               itemBuilder: (context, index) {
-                DateTime originalDateTime = DateConverter.dateTimeStringToDate(notificationController.notificationList![index].createdAt!);
+                DateTime originalDateTime = DateConverterHelper.dateTimeStringToDate(notificationController.notificationList![index].createdAt!);
                 DateTime convertedDate = DateTime(originalDateTime.year, originalDateTime.month, originalDateTime.day);
                 bool addTitle = false;
                 if(!dateTimeList.contains(convertedDate)) {
@@ -72,16 +72,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                   addTitle ? Padding(
                     padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-                    child: Text(DateConverter.dateTimeStringToDateOnly(notificationController.notificationList![index].createdAt!)),
+                    child: Text(DateConverterHelper.dateTimeStringToDateOnly(notificationController.notificationList![index].createdAt!)),
                   ) : const SizedBox(),
 
                   ListTile(
                     onTap: () {
                       showDialog(context: context, builder: (BuildContext context) {
-                        return NotificationDialog(notificationModel: notificationController.notificationList![index]);
+                        return NotificationDialogWidget(notificationModel: notificationController.notificationList![index]);
                       });
                     },
-                    leading: ClipOval(child: CustomImage(
+                    leading: ClipOval(child: CustomImageWidget(
                       isNotification: true,
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}'
                           '/${notificationController.notificationList![index].image}',

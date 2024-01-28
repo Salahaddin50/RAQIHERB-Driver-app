@@ -3,7 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/message_model.dart';
 import 'package:sixam_mart_delivery/data/repository/chat_repo.dart';
@@ -78,7 +78,7 @@ class ChatController extends GetxController implements GetxService{
     update();
   }
 
-  Future<void> getMessages(int offset, NotificationBody notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
+  Future<void> getMessages(int offset, NotificationBodyModel notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
     Response? response;
     if(firstLoad) {
       _messageModel = null;
@@ -160,7 +160,7 @@ class ChatController extends GetxController implements GetxService{
     update();
   }
 
-  Future<Response?> sendMessage({required String message, required NotificationBody? notificationBody, required int? conversationId}) async {
+  Future<Response?> sendMessage({required String message, required NotificationBodyModel? notificationBody, required int? conversationId}) async {
     Response? response;
     _isLoading = true;
     update();

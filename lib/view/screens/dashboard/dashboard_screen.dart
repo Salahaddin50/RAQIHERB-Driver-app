@@ -8,9 +8,9 @@ import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/main.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
-import 'package:sixam_mart_delivery/view/screens/dashboard/widget/bottom_nav_item.dart';
-import 'package:sixam_mart_delivery/view/screens/dashboard/widget/new_request_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_alert_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/dashboard/widget/bottom_nav_item_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/dashboard/widget/new_request_dialog_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/home/home_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/request/order_request_screen.dart';
@@ -77,11 +77,11 @@ class DashboardScreenState extends State<DashboardScreen> {
         //_orderCount = _orderCount + 1;
         Get.find<OrderController>().getCurrentOrders();
         Get.find<OrderController>().getLatestOrders();
-        Get.dialog(NewRequestDialog(isRequest: true, onTap: () => _navigateRequestPage(), orderId: int.parse(message.data['order_id'].toString())));
+        Get.dialog(NewRequestDialogWidget(isRequest: true, onTap: () => _navigateRequestPage(), orderId: int.parse(message.data['order_id'].toString())));
       }else if(type == 'assign' && orderID != null && orderID.isNotEmpty) {
         Get.find<OrderController>().getCurrentOrders();
         Get.find<OrderController>().getLatestOrders();
-        Get.dialog(NewRequestDialog(isRequest: false, orderId: int.parse(message.data['order_id'].toString()), onTap: () {
+        Get.dialog(NewRequestDialogWidget(isRequest: false, orderId: int.parse(message.data['order_id'].toString()), onTap: () {
           // _setPage(0);
           Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderID), fromNotification: true));
         }));
@@ -122,7 +122,7 @@ class DashboardScreenState extends State<DashboardScreen> {
       _setPage(1);
     }else {
       if(Get.find<AuthController>().profileModel == null || Get.find<AuthController>().profileModel!.active == 0) {
-        Get.dialog(CustomAlertDialog(description: 'you_are_offline_now'.tr, onOkPressed: () => Get.back()));
+        Get.dialog(CustomAlertDialogWidget(description: 'you_are_offline_now'.tr, onOkPressed: () => Get.back()));
       }else {
         //Get.dialog(CustomAlertDialog(description: 'you_have_running_order'.tr, onOkPressed: () => Get.back()));
         _setPage(1);
@@ -161,12 +161,12 @@ class DashboardScreenState extends State<DashboardScreen> {
           child: Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             child: Row(children: [
-              BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-              BottomNavItem(iconData: Icons.list_alt_rounded, isSelected: _pageIndex == 1, onTap: () {
+              BottomNavItemvWidget(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+              BottomNavItemvWidget(iconData: Icons.list_alt_rounded, isSelected: _pageIndex == 1, onTap: () {
                 _navigateRequestPage();
               }),
-              BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 2, onTap: () => _setPage(2)),
-              BottomNavItem(iconData: Icons.person, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+              BottomNavItemvWidget(iconData: Icons.shopping_bag, isSelected: _pageIndex == 2, onTap: () => _setPage(2)),
+              BottomNavItemvWidget(iconData: Icons.person, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
             ]),
           ),
         ),

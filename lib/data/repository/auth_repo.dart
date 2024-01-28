@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/delivery_man_body_model.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
@@ -30,12 +30,12 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.profileUri + getUserToken());
   }
 
-  Future<Response> recordLocation(RecordLocationBody recordLocationBody) {
+  Future<Response> recordLocation(RecordLocationBodyModel recordLocationBody) {
     recordLocationBody.token = getUserToken();
     return apiClient.postData(AppConstants.recordLocationUri, recordLocationBody.toJson());
   }
 
-  Future<void> recordWebSocketLocation(RecordLocationBody recordLocationBody) async {
+  Future<void> recordWebSocketLocation(RecordLocationBodyModel recordLocationBody) async {
     recordLocationBody.token = getUserToken();
     String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
     if (kDebugMode) {
@@ -215,7 +215,7 @@ class AuthRepo {
     return sharedPreferences.getString(AppConstants.userAddress);
   }
 
-  Future<Response> registerDeliveryMan(DeliveryManBody deliveryManBody, List<MultipartBody> multiParts) async {
+  Future<Response> registerDeliveryMan(DeliveryManBodyModel deliveryManBody, List<MultipartBody> multiParts) async {
     return apiClient.postMultipartData(AppConstants.dmRegisterUri, deliveryManBody.toJson(), multiParts);
   }
 

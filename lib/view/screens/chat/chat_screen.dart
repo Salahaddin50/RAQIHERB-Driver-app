@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/chat_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -13,13 +13,13 @@ import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/paginated_list_view.dart';
-import 'package:sixam_mart_delivery/view/screens/chat/widget/message_bubble.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/paginated_list_view_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/chat/widget/message_bubble_widget.dart';
 
 class ChatScreen extends StatefulWidget {
-  final NotificationBody? notificationBody;
+  final NotificationBodyModel? notificationBody;
   final User? user;
   final int? conversationId;
   final bool fromNotification;
@@ -86,7 +86,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       border: Border.all(width: 2,color: Theme.of(context).cardColor),
                       color: Theme.of(context).cardColor,
                     ),
-                    child: ClipOval(child: CustomImage(
+                    child: ClipOval(child: CustomImageWidget(
                       image:'$baseUrl'
                           '/${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
                       fit: BoxFit.cover, height: 40, width: 40,
@@ -104,7 +104,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   Expanded(child: chatController.messageModel != null ? chatController.messageModel!.messages!.isNotEmpty ? SingleChildScrollView(
                     controller: _scrollController,
                     reverse: true,
-                    child: PaginatedListView(
+                    child: PaginatedListViewWidget(
                       scrollController: _scrollController,
                       totalSize: chatController.messageModel?.totalSize,
                       offset: chatController.messageModel?.offset,
@@ -117,7 +117,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         reverse: true,
                         itemCount: chatController.messageModel!.messages!.length,
                         itemBuilder: (context, index) {
-                          return MessageBubble(
+                          return MessageBubbleWidget(
                             message: chatController.messageModel!.messages![index],
                             user: chatController.messageModel!.conversation!.receiver,
                             sender: chatController.messageModel!.conversation!.sender,

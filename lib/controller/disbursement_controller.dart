@@ -9,9 +9,9 @@ import 'package:sixam_mart_delivery/data/model/response/disbursement_method_mode
 import 'package:sixam_mart_delivery/data/model/response/disbursement_report_model.dart' as r;
 import 'package:sixam_mart_delivery/data/repository/disbursement_repo.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/view/base/custom_dropdown.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/screens/disbursements/widget/withdraw_method_attention_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_dropdown_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/withdraw_method_attention_dialog_widget.dart';
 
 class DisbursementController extends GetxController implements GetxService {
   final DisbursementRepo disbursementRepo;
@@ -206,7 +206,7 @@ class DisbursementController extends GetxController implements GetxService {
           backgroundColor: const Color(0xfffff1f1),
           insetPadding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
-          child: WithdrawMethodAttentionDialog(isFromDashboard: fromDashboard),
+          child: WithdrawMethodAttentionDialogWidget(isFromDashboard: fromDashboard),
         ),
       );
     }

@@ -1,12 +1,12 @@
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
 
 class OrderItemWidget extends StatelessWidget {
   final OrderModel order;
@@ -46,7 +46,7 @@ class OrderItemWidget extends StatelessWidget {
       Row(children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          child: CustomImage(
+          child: CustomImageWidget(
             height: 50, width: 50, fit: BoxFit.cover,
             image: '${order.itemCampaignId != null ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
                 : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${orderDetails.itemDetails!.image}',
@@ -70,12 +70,12 @@ class OrderItemWidget extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
             Row(children: [
               Text(
-                PriceConverter.convertPrice(orderDetails.price! - orderDetails.discountOnItem!),
+                PriceConverterHelper.convertPrice(orderDetails.price! - orderDetails.discountOnItem!),
                 style: robotoMedium,
               ),
               const SizedBox(width: 5),
               orderDetails.discountOnItem! > 0 ? Expanded(child: Text(
-                PriceConverter.convertPrice(orderDetails.price),
+                PriceConverterHelper.convertPrice(orderDetails.price),
                 style: robotoMedium.copyWith(
                   decoration: TextDecoration.lineThrough,
                   fontSize: Dimensions.fontSizeSmall,

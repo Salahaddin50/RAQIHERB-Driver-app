@@ -3,20 +3,20 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/order_shimmer.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_alert_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/order_shimmer_widget.dart';
 import 'package:sixam_mart_delivery/view/base/order_widget.dart';
 import 'package:sixam_mart_delivery/view/base/title_widget.dart';
-import 'package:sixam_mart_delivery/view/screens/home/widget/count_card.dart';
+import 'package:sixam_mart_delivery/view/screens/home/widget/count_card_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/home/widget/earning_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/running_order_screen.dart';
 import 'package:flutter/material.dart';
@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
                     showCustomSnackBar('you_can_not_go_offline_now'.tr);
                   }else {
                     if(!isActive) {
-                      Get.dialog(ConfirmationDialog(
+                      Get.dialog(ConfirmationDialogWidget(
                         icon: Images.warning, description: 'are_you_sure_to_offline'.tr,
                         onYesPressed: () {
                           Get.back();
@@ -93,7 +93,7 @@ class HomeScreen extends StatelessWidget {
                       if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
                           || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
                         if(GetPlatform.isAndroid) {
-                          Get.dialog(ConfirmationDialog(
+                          Get.dialog(ConfirmationDialogWidget(
                             icon: Images.locationPermission,
                             iconSize: 200,
                             hasCancel: false,
@@ -140,7 +140,7 @@ class HomeScreen extends StatelessWidget {
                     } : null,
                   ) : const SizedBox(),
                   SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeExtraSmall : 0),
-                  orderController.currentOrderList == null ? OrderShimmer(
+                  orderController.currentOrderList == null ? OrderShimmerWidget(
                     isEnabled: orderController.currentOrderList == null,
                   ) : orderController.currentOrderList!.isNotEmpty ? OrderWidget(
                     orderModel: orderController.currentOrderList![0], isRunningOrder: true, orderIndex: 0,
@@ -170,7 +170,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
                         authController.profileModel != null ? Text(
-                          PriceConverter.convertPrice(authController.profileModel!.balance),
+                          PriceConverterHelper.convertPrice(authController.profileModel!.balance),
                           style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ) : Container(height: 30, width: 60, color: Colors.white),
@@ -201,18 +201,18 @@ class HomeScreen extends StatelessWidget {
               TitleWidget(title: 'orders'.tr),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
               Row(children: [
-                Expanded(child: CountCard(
+                Expanded(child: CountCardWidget(
                   title: 'todays_orders'.tr, backgroundColor: Theme.of(context).secondaryHeaderColor, height: 180,
                   value: authController.profileModel?.todaysOrderCount.toString(),
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
-                Expanded(child: CountCard(
+                Expanded(child: CountCardWidget(
                   title: 'this_week_orders'.tr, backgroundColor: Theme.of(context).colorScheme.error, height: 180,
                   value: authController.profileModel?.thisWeekOrderCount.toString(),
                 )),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              CountCard(
+              CountCardWidget(
                 title: 'total_orders'.tr, backgroundColor: Theme.of(context).primaryColor, height: 140,
                 value: authController.profileModel!.orderCount.toString(),
               ),
@@ -239,10 +239,10 @@ class HomeScreen extends StatelessWidget {
 
                     Row(mainAxisAlignment: authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
 
-                      Text(PriceConverter.convertPrice(authController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
+                      Text(PriceConverterHelper.convertPrice(authController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                      (authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1) ? CustomButton(
+                      (authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1) ? CustomButtonWidget(
                         width: 110, height: 40,
                         buttonText: 'view_details'.tr,
                         backgroundColor: Theme.of(context).primaryColor,
@@ -305,13 +305,13 @@ class HomeScreen extends StatelessWidget {
     permission = await Geolocator.checkPermission();
     if(permission == LocationPermission.denied
         || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialog(description: 'you_denied'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.requestPermission();
         _checkPermission(callback);
       }), barrierDismissible: false);
     }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(CustomAlertDialog(description: 'you_denied_forever'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description: 'you_denied_forever'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
         _checkPermission(callback);

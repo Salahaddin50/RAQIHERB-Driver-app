@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/chat_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_ink_well.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/paginated_list_view.dart';
-import 'package:sixam_mart_delivery/view/screens/chat/widget/search_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_ink_well_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/paginated_list_view_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/chat/widget/search_field_widget.dart';
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({super.key});
 
@@ -37,7 +37,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'conversation_list'.tr),
+      appBar: CustomAppBarWidget(title: 'conversation_list'.tr),
       body: GetBuilder<ChatController>(builder: (chatController) {
 
         ConversationsModel? conversation0;
@@ -51,7 +51,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [
 
-            (conversation0 != null && conversation0.conversations != null) ? SearchField(
+            (conversation0 != null && conversation0.conversations != null) ? SearchFieldWidget(
               controller: _searchController,
               hint: 'search'.tr,
               suffixIcon: chatController.searchConversationModel != null ? Icons.close : Icons.search,
@@ -87,7 +87,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     },
                     child: Scrollbar(child: SingleChildScrollView(controller: _scrollController,
                         child: Center(child: SizedBox(width: 1170,
-                        child:  PaginatedListView(
+                        child:  PaginatedListViewWidget(
                           scrollController: _scrollController,
                           onPaginate: (int? offset) => chatController.getConversationList(offset!),
                           totalSize: conversation0.totalSize,
@@ -125,11 +125,11 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                                 ),
-                                child: CustomInkWell(
+                                child: CustomInkWellWidget(
                                   onTap: (){
                                     if(user != null){
                                       Get.toNamed(RouteHelper.getChatRoute(
-                                        notificationBody: NotificationBody(
+                                        notificationBody: NotificationBodyModel(
                                           type: conversation.senderType, notificationType: NotificationType.message,
                                           customerId: type == AppConstants.customer ? user.userId : null,
                                           vendorId: type == AppConstants.vendor ? user.vendorId : null,
@@ -147,7 +147,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                                       child: Row(children: [
                                         ClipOval(
-                                          child: CustomImage(
+                                          child: CustomImageWidget(
                                             height: 50, width: 50,fit: BoxFit.cover,
                                             image: '$baseUrl/${user != null ? user.image : ''}',
                                           ),
@@ -170,7 +170,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                                     Positioned( right: 5,bottom: 5,
                                       child: Text(
-                                        DateConverter.localDateToIsoStringAMPM(DateConverter.dateTimeStringToDate(conversation.lastMessageTime!)),
+                                        DateConverterHelper.localDateToIsoStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
                                         style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
                                       ),
                                     ),

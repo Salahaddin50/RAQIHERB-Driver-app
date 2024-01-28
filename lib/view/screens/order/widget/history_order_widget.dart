@@ -1,10 +1,10 @@
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -42,7 +42,7 @@ class HistoryOrderWidget extends StatelessWidget {
             ) : null,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              child: CustomImage(
+              child: CustomImageWidget(
                 image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${orderModel.parcelCategory != null
                     ? orderModel.parcelCategory!.image : ''}'
                     : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${orderModel.storeLogo ?? ''}',
@@ -88,7 +88,7 @@ class HistoryOrderWidget extends StatelessWidget {
                 const Icon(Icons.access_time, size: 15),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text(
-                  DateConverter.dateTimeStringToDateTime(orderModel.createdAt!),
+                  DateConverterHelper.dateTimeStringToDateTime(orderModel.createdAt!),
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                 ),
               ]),

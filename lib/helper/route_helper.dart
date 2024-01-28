@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:sixam_mart_delivery/data/model/body/notification_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/notification_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/auth/delivery_man_registration_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/cash_in_hand/cash_in_hand_screen.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/transaction_history.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/wallet_provided_earning_history.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_screen.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_successful_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/transaction_history_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/wallet_provided_earning_history_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/payment_screen.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_successful_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart_delivery/view/screens/dashboard/dashboard_screen.dart';
@@ -57,7 +57,7 @@ class RouteHelper {
   static const String walletProvidedEarning = '/wallet-provided-earning';
 
   static String getInitialRoute({bool? fromOrderDetails}) => '$initial?from_order_details=${fromOrderDetails.toString()}';
-  static String getSplashRoute(NotificationBody? body) {
+  static String getSplashRoute(NotificationBodyModel? body) {
     String data = 'null';
     if(body != null) {
       List<int> encoded = utf8.encode(jsonEncode(body.toJson()));
@@ -78,7 +78,7 @@ class RouteHelper {
   static String getPrivacyRoute() => privacy;
   static String getLanguageRoute() => language;
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
-  static String getChatRoute({required NotificationBody? notificationBody, User? user, int? conversationId, bool? fromNotification}) {
+  static String getChatRoute({required NotificationBodyModel? notificationBody, User? user, int? conversationId, bool? fromNotification}) {
 
     String notificationBody0 = 'null';
     String user0 = 'null';
@@ -108,10 +108,10 @@ class RouteHelper {
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0, fromOrderDetails: Get.parameters['from_order_details'] == 'true')),
     GetPage(name: splash, page: () {
-      NotificationBody? data;
+      NotificationBodyModel? data;
       if(Get.parameters['data'] != 'null') {
         List<int> decode = base64Decode(Get.parameters['data']!.replaceAll(' ', '+'));
-        data = NotificationBody.fromJson(jsonDecode(utf8.decode(decode)));
+        data = NotificationBodyModel.fromJson(jsonDecode(utf8.decode(decode)));
       }
       return SplashScreen(body: data);
     }),
@@ -141,9 +141,9 @@ class RouteHelper {
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),
     GetPage(name: chatScreen, page: () {
 
-      NotificationBody? notificationBody;
+      NotificationBodyModel? notificationBody;
       if(Get.parameters['notification_body'] != 'null') {
-        notificationBody = NotificationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification_body']!.replaceAll(' ', '+')))));
+        notificationBody = NotificationBodyModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification_body']!.replaceAll(' ', '+')))));
       }
       User? user;
       if(Get.parameters['user'] != 'null') {
@@ -159,7 +159,7 @@ class RouteHelper {
     GetPage(name: disbursement, page: () => const DisbursementScreen()),
     GetPage(name: withdrawMethod, page: () => WithdrawMethodScreen(isFromDashboard: Get.parameters['is_from_dashboard'] == 'true')),
     GetPage(name: addWithdrawMethod, page: () => const AddWithDrawMethodScreen()),
-    GetPage(name: success, page: () => PaymentSuccessfulScreen(success: Get.parameters['status'] == 'success')),
+    GetPage(name: success, page: () => PaymentSuccessfulWidget(success: Get.parameters['status'] == 'success')),
     GetPage(name: payment, page: () {
       String walletPayment = Get.parameters['redirect-url']!;
       return PaymentScreen(redirectUrl: walletPayment);

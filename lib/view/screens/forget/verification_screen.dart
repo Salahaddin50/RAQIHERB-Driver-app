@@ -5,9 +5,9 @@ import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -55,7 +55,7 @@ class VerificationScreenState extends State<VerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'otp_verification'.tr),
+      appBar: CustomAppBarWidget(title: 'otp_verification'.tr),
       body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -116,7 +116,7 @@ class VerificationScreenState extends State<VerificationScreen> {
               ),
             ]),
 
-            authController.verificationCode.length == 4 ? !authController.isLoading ? CustomButton(
+            authController.verificationCode.length == 4 ? !authController.isLoading ? CustomButtonWidget(
               buttonText: 'verify'.tr,
               onPressed: () {
                 authController.verifyToken(_number).then((value) {

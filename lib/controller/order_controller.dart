@@ -3,8 +3,8 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
-import 'package:sixam_mart_delivery/data/model/body/update_status_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
+import 'package:sixam_mart_delivery/data/model/body/update_status_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/ignore_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_cancellation_body.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_details_model.dart';
@@ -12,7 +12,7 @@ import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -229,7 +229,7 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> recordLocation(RecordLocationBody recordLocationBody) async {
+  Future<void> recordLocation(RecordLocationBodyModel recordLocationBody) async {
     Response response = await orderRepo.recordLocation(recordLocationBody);
     if(response.statusCode == 200) {
 
@@ -245,7 +245,7 @@ class OrderController extends GetxController implements GetxService {
     for(XFile file in _pickedPrescriptions) {
       multiParts.add(MultipartBody('order_proof[]', file));
     }
-    UpdateStatusBody updateStatusBody = UpdateStatusBody(
+    UpdateStatusBodyModel updateStatusBody = UpdateStatusBodyModel(
       orderId: currentOrder.id, status: status,
       otp: status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp) ? _otp : null,
       reason: reason,
@@ -277,7 +277,7 @@ class OrderController extends GetxController implements GetxService {
   Future<void> updatePaymentStatus(int index, String status) async {
     _isLoading = true;
     update();
-    UpdateStatusBody updateStatusBody = UpdateStatusBody(orderId: _currentOrderList![index].id, status: status);
+    UpdateStatusBodyModel updateStatusBody = UpdateStatusBodyModel(orderId: _currentOrderList![index].id, status: status);
     Response response = await orderRepo.updatePaymentStatus(updateStatusBody);
     if(response.statusCode == 200) {
       _currentOrderList![index].paymentStatus = status;

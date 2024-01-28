@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/disbursement_controller.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_dropdown.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/my_text_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_dropdown_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/text_field_widget.dart';
 
 class AddWithDrawMethodScreen extends StatefulWidget {
   const AddWithDrawMethodScreen({super.key});
@@ -32,7 +32,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
     return  GetBuilder<DisbursementController>(builder: (disbursementController) {
 
       return Scaffold(
-        appBar: CustomAppBar(title: 'add_withdraw_method'.tr),
+        appBar: CustomAppBarWidget(title: 'add_withdraw_method'.tr),
 
         body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -92,7 +92,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                         Row(
                           children: [
                             Expanded(
-                              child: MyTextField(
+                              child: TextFieldWidget(
                                 titleName: disbursementController.methodFields[index].inputName.toString().replaceAll('_', ' '),
                                 hintText: disbursementController.methodFields[index].placeholder,
                                 controller: disbursementController.textControllerList[index],
@@ -115,7 +115,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                                   lastDate: DateTime(2100),
                                 );
                                 if (pickedDate != null) {
-                                  String formattedDate = DateConverter.dateTimeForCoupon(pickedDate);
+                                  String formattedDate = DateConverterHelper.dateTimeForCoupon(pickedDate);
                                   setState(() {
                                     disbursementController.textControllerList[index].text = formattedDate;
                                   });
@@ -144,7 +144,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
             child: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeSmall),
-                child: !disbursementController.isLoading ? CustomButton(
+                child: !disbursementController.isLoading ? CustomButtonWidget(
                   buttonText: 'add_method'.tr,
                   onPressed: () {
                     bool fieldEmpty = false;

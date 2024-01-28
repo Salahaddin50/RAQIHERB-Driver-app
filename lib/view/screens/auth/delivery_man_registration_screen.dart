@@ -8,16 +8,16 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/delivery_man_body_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_dropdown.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
-import 'package:sixam_mart_delivery/view/screens/auth/widget/condition_check_box.dart';
-import 'package:sixam_mart_delivery/view/screens/auth/widget/pass_view.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_dropdown_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_text_field_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/auth/widget/condition_check_box_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/auth/widget/pass_view_widget.dart';
 
 class DeliveryManRegistrationScreen extends StatefulWidget {
   const DeliveryManRegistrationScreen({super.key});
@@ -61,7 +61,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'delivery_man_registration'.tr, onBackPressed: (){
+      appBar: CustomAppBarWidget(title: 'delivery_man_registration'.tr, onBackPressed: (){
         if(Get.find<AuthController>().dmStatus != 0.4){
           Get.find<AuthController>().dmStatusChange(0.4);
         }else{
@@ -211,7 +211,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                   Row(children: [
-                    Expanded(child: CustomTextField(
+                    Expanded(child: CustomTextFieldWidget(
                       hintText: 'first_name'.tr,
                       controller: _fNameController,
                       capitalization: TextCapitalization.words,
@@ -222,7 +222,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     )),
                     const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                    Expanded(child: CustomTextField(
+                    Expanded(child: CustomTextFieldWidget(
                       hintText: 'last_name'.tr,
                       controller: _lNameController,
                       capitalization: TextCapitalization.words,
@@ -234,7 +234,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  CustomTextField(
+                  CustomTextFieldWidget(
                     hintText: 'phone'.tr,
                     controller: _phoneController,
                     focusNode: _phoneNode,
@@ -249,7 +249,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  CustomTextField(
+                  CustomTextFieldWidget(
                     hintText: 'email'.tr,
                     controller: _emailController,
                     focusNode: _emailNode,
@@ -259,7 +259,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  CustomTextField(
+                  CustomTextFieldWidget(
                     hintText: 'password'.tr,
                     controller: _passwordController,
                     focusNode: _passwordNode,
@@ -282,7 +282,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     },
                   ),
 
-                  authController.showPassView ? const PassView() : const SizedBox(),
+                  authController.showPassView ? const PassViewWidget() : const SizedBox(),
 
                 ]),
               ),
@@ -411,7 +411,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  CustomTextField(
+                  CustomTextFieldWidget(
                     hintText: authController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
                         : authController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
                     controller: _identityNumberController,
@@ -484,7 +484,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  ConditionCheckBox(authController: authController, fromSignUp: true),
+                  ConditionCheckBoxWidget(authController: authController, fromSignUp: true),
 
                 ]),
               ),
@@ -492,7 +492,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
             ]),
           )),
 
-          !authController.isLoading ? CustomButton(
+          !authController.isLoading ? CustomButtonWidget(
             buttonText: authController.dmStatus == 0.4 ? 'next'.tr : 'submit'.tr,
             margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             height: 50,
@@ -570,7 +570,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     }else if(authController.vehicleIndex!-1 == -1) {
       showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
     }else {
-      authController.registerDeliveryMan(DeliveryManBody(
+      authController.registerDeliveryMan(DeliveryManBodyModel(
         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
         identityNumber: identityNumber, identityType: authController.identityTypeList[authController.identityTypeIndex],
         earning: authController.dmTypeIndex == 0 ? '1' : '0', zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),

@@ -5,8 +5,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/api/api_checker.dart';
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/body/delivery_man_body.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/delivery_man_body_model.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/address_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/response_model.dart';
@@ -17,9 +17,9 @@ import 'package:sixam_mart_delivery/data/model/response/zone_response_model.dart
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
-import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_alert_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_alert_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -66,7 +66,7 @@ class AuthController extends GetxController implements GetxService {
   int _paymentIndex = 0;
   String? _digitalPaymentName;
   List<Transactions>? _transactions;
-  RecordLocationBody? _recordLocation;
+  RecordLocationBodyModel? _recordLocation;
   int _selectedIndex = 0;
   List<Transactions>? _walletProvidedTransactions;
 
@@ -104,7 +104,7 @@ class AuthController extends GetxController implements GetxService {
   int get paymentIndex => _paymentIndex;
   String? get digitalPaymentName => _digitalPaymentName;
   List<Transactions>? get transactions => _transactions;
-  RecordLocationBody? get recordLocationBody => _recordLocation;
+  RecordLocationBodyModel? get recordLocationBody => _recordLocation;
   int get selectedIndex => _selectedIndex;
   List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
 
@@ -184,7 +184,7 @@ class AuthController extends GetxController implements GetxService {
         LocationPermission permission = await Geolocator.checkPermission();
         if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
             || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-          Get.dialog(ConfirmationDialog(
+          Get.dialog(ConfirmationDialogWidget(
             icon: Images.locationPermission,
             iconSize: 200,
             hasCancel: false,
@@ -280,7 +280,7 @@ class AuthController extends GetxController implements GetxService {
         LocationPermission permission = await Geolocator.checkPermission();
         if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
             || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-          Get.dialog(ConfirmationDialog(
+          Get.dialog(ConfirmationDialogWidget(
             icon: Images.locationPermission,
             iconSize: 200,
             hasCancel: false,
@@ -330,7 +330,7 @@ class AuthController extends GetxController implements GetxService {
     }catch(e) {
       address = 'Unknown Location Found';
     }
-    _recordLocation = RecordLocationBody(
+    _recordLocation = RecordLocationBodyModel(
       location: address, latitude: locationResult.latitude, longitude: locationResult.longitude,
     );
 
@@ -468,13 +468,13 @@ class AuthController extends GetxController implements GetxService {
     permission = await Geolocator.checkPermission();
     if(permission == LocationPermission.denied
         || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialog(description: 'you_denied'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.requestPermission();
         _checkPermission(callback);
       }), barrierDismissible: false);
     }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(CustomAlertDialog(description: 'you_denied_forever'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description: 'you_denied_forever'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
         _checkPermission(callback);
@@ -646,7 +646,7 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> registerDeliveryMan(DeliveryManBody deliveryManBody) async {
+  Future<void> registerDeliveryMan(DeliveryManBodyModel deliveryManBody) async {
     _isLoading = true;
     update();
     List<MultipartBody> multiParts = [];

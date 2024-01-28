@@ -9,8 +9,8 @@ import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/screens/request/widget/location_card.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/request/widget/location_card_widget.dart';
 
 class OrderLocationScreen extends StatefulWidget {
   final OrderModel orderModel;
@@ -33,7 +33,7 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
     bool parcel = widget.orderModel.orderType == 'parcel';
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'order_location'.tr),
+      appBar: CustomAppBarWidget(title: 'order_location'.tr),
       body: Stack(children: [
         GoogleMap(
           initialCameraPosition: CameraPosition(target: LatLng(
@@ -50,7 +50,7 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
 
         Positioned(
           bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
-          child: LocationCard(
+          child: LocationCardWidget(
             orderModel: widget.orderModel, orderController: widget.orderController,
             onTap: widget.onTap, index: widget.index,
           ),

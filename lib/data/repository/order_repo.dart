@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body.dart';
-import 'package:sixam_mart_delivery/data/model/body/update_status_body.dart';
+import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
+import 'package:sixam_mart_delivery/data/model/body/update_status_body_model.dart';
 import 'package:sixam_mart_delivery/data/model/response/ignore_model.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -30,18 +30,18 @@ class OrderRepo extends GetxService {
     return apiClient.getData(AppConstants.latestOrdersUri + getUserToken());
   }
 
-  Future<Response> recordLocation(RecordLocationBody recordLocationBody) {
+  Future<Response> recordLocation(RecordLocationBodyModel recordLocationBody) {
     recordLocationBody.token = getUserToken();
     return apiClient.postData(AppConstants.recordLocationUri, recordLocationBody.toJson());
   }
 
-  Future<Response> updateOrderStatus(UpdateStatusBody updateStatusBody, List<MultipartBody> proofAttachment) {
+  Future<Response> updateOrderStatus(UpdateStatusBodyModel updateStatusBody, List<MultipartBody> proofAttachment) {
     updateStatusBody.token = getUserToken();
     // return apiClient.postData(AppConstants.updateOrderStatusUri, updateStatusBody.toJson());
     return apiClient.postMultipartData(AppConstants.updateOrderStatusUri, updateStatusBody.toJson(), proofAttachment);
   }
 
-  Future<Response> updatePaymentStatus(UpdateStatusBody updateStatusBody) {
+  Future<Response> updatePaymentStatus(UpdateStatusBodyModel updateStatusBody) {
     updateStatusBody.token = getUserToken();
     return apiClient.postData(AppConstants.updatePaymentStatusUri, updateStatusBody.toJson());
   }

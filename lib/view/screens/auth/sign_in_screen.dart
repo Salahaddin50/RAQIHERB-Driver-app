@@ -7,9 +7,9 @@ import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -83,7 +83,7 @@ class SignInScreen extends StatelessWidget {
                         //   )),
                         // ]),
 
-                        CustomTextField(
+                        CustomTextFieldWidget(
                           hintText: 'phone'.tr,
                           controller: _phoneController,
                           focusNode: _phoneFocus,
@@ -99,7 +99,7 @@ class SignInScreen extends StatelessWidget {
                               : Get.find<LocalizationController>().locale.countryCode,
                         ),
 
-                        CustomTextField(
+                        CustomTextFieldWidget(
                           hintText: 'password'.tr,
                           controller: _passwordController,
                           focusNode: _passwordFocus,
@@ -139,7 +139,7 @@ class SignInScreen extends StatelessWidget {
                     ]),
                     const SizedBox(height: 50),
 
-                    !authController.isLoading ? CustomButton(
+                    !authController.isLoading ? CustomButtonWidget(
                       buttonText: 'sign_in'.tr,
                       onPressed: () => _login(authController, _phoneController, _passwordController, countryDialCode!, context),
                     ) : const Center(child: CircularProgressIndicator()),

@@ -6,10 +6,10 @@ import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_text_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -27,7 +27,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'forgot_password'.tr),
+      appBar: CustomAppBarWidget(title: 'forgot_password'.tr),
       body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -59,7 +59,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                   fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
                 ),
               ),
-              Expanded(child: CustomTextField(
+              Expanded(child: CustomTextFieldWidget(
                 controller: _numberController,
                 inputType: TextInputType.phone,
                 inputAction: TextInputAction.done,
@@ -71,7 +71,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           GetBuilder<AuthController>(builder: (authController) {
-            return !authController.isLoading ? CustomButton(
+            return !authController.isLoading ? CustomButtonWidget(
               buttonText: 'next'.tr,
               onPressed: () => _forgetPass(_countryDialCode!),
             ) : const Center(child: CircularProgressIndicator());

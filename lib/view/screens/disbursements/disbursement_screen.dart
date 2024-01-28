@@ -4,14 +4,14 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/disbursement_report_model.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/screens/disbursements/widget/disbursement_status_card.dart';
-import 'package:sixam_mart_delivery/view/screens/disbursements/widget/payment_information_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/disbursement_status_card_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/payment_information_dialog_widget.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 
 class DisbursementScreen extends StatefulWidget {
@@ -36,7 +36,7 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: CustomAppBarWidget(
         title: 'disbursement'.tr,
         isBackButtonExist: true,
         actionWidget: GetBuilder<AuthController>(builder: (authController) {
@@ -45,7 +45,7 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(200),
-              child: CustomImage(
+              child: CustomImageWidget(
                 image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
                     '/${(authController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? authController.profileModel!.image ?? '' : ''}',
                 width: 35, height: 35, fit: BoxFit.cover,
@@ -66,19 +66,19 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
                 physics: const BouncingScrollPhysics(),
                 scrollDirection: Axis.horizontal,
                 child: Row(children: [
-                  DisbursementStatusCard(
+                  DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.pending!,
                     text: 'pending_disbursements'.tr,
                     isPending: true,
                     pendingToolTip: pendingToolTip,
                   ),
-                  DisbursementStatusCard(
+                  DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.completed!,
                     text: 'completed_disbursements'.tr,
                     isCompleted: true,
                     completeToolTip: completedToolTip,
                   ),
-                  DisbursementStatusCard(
+                  DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.canceled!,
                     text: 'canceled_transactions'.tr,
                     isCanceled: true,
@@ -115,19 +115,19 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
                             return Dialog(
                               insetPadding: EdgeInsets.zero,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
-                              child: PaymentInformationDialog(disbursement: disbursement),
+                              child: PaymentInformationDialogWidget(disbursement: disbursement),
                             );
                           }
                       );
                     },
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(PriceConverter.convertPrice(disbursement.disbursementAmount), style: robotoMedium),
+                      title: Text(PriceConverterHelper.convertPrice(disbursement.disbursementAmount), style: robotoMedium),
                       subtitle: Text('${"payment_method".tr} : ${disbursement.withdrawMethod!.methodName!}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                       trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         Text(
-                          DateConverter.dateTimeStringForDisbursement(disbursement.createdAt!),
+                          DateConverterHelper.dateTimeStringForDisbursement(disbursement.createdAt!),
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),

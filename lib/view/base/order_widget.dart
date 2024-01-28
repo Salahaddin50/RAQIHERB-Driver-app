@@ -3,8 +3,8 @@ import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -96,7 +96,7 @@ class OrderWidget extends StatelessWidget {
             )),
           )),
           const SizedBox(width: Dimensions.paddingSizeSmall),
-          Expanded(child: CustomButton(
+          Expanded(child: CustomButtonWidget(
             height: 45,
             onPressed: () async {
               String url;

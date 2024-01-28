@@ -6,8 +6,8 @@ import 'package:sixam_mart_delivery/data/model/response/disbursement_method_mode
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/screens/disbursements/widget/confirm_dialog.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/disbursements/widget/confirm_dialog_widget.dart';
 
 class WithdrawMethodScreen extends StatefulWidget {
   final bool isFromDashboard;
@@ -34,7 +34,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'disbursement_methods'.tr),
+      appBar: CustomAppBarWidget(title: 'disbursement_methods'.tr),
 
       floatingActionButton: FloatingActionButton(
         onPressed: () => Get.toNamed(RouteHelper.getAddWithdrawMethodRoute()),
@@ -132,7 +132,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
                     InkWell(
                       onTap: () {
-                        Get.dialog(ConfirmDialog(id: method.id!));
+                        Get.dialog(ConfirmDialogWidget(id: method.id!));
                       },
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),

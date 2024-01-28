@@ -6,10 +6,10 @@ import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/base/my_text_field.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/text_field_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/profile/widget/profile_bg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -61,7 +61,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               authController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover,
             ) : Image.file(
               File(authController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover,
-            ) : CustomImage(
+            ) : CustomImageWidget(
               image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${authController.profileModel!.image}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
@@ -99,7 +99,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                MyTextField(
+                TextFieldWidget(
                   hintText: 'first_name'.tr,
                   controller: _firstNameController,
                   focusNode: _firstNameFocus,
@@ -114,7 +114,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                MyTextField(
+                TextFieldWidget(
                   hintText: 'last_name'.tr,
                   controller: _lastNameController,
                   focusNode: _lastNameFocus,
@@ -129,7 +129,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                MyTextField(
+                TextFieldWidget(
                   hintText: 'email'.tr,
                   controller: _emailController,
                   focusNode: _emailFocus,
@@ -149,7 +149,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   )),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                MyTextField(
+                TextFieldWidget(
                   hintText: 'phone'.tr,
                   controller: _phoneController,
                   focusNode: _phoneFocus,
@@ -161,7 +161,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             ))),
 
             SafeArea(
-              child: !authController.isLoading ? CustomButton(
+              child: !authController.isLoading ? CustomButtonWidget(
                 onPressed: () => _updateProfile(authController),
                 margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 buttonText: 'update'.tr,

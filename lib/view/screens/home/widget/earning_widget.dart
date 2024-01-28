@@ -1,4 +1,4 @@
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +18,7 @@ class EarningWidget extends StatelessWidget {
       ),
       const SizedBox(height: Dimensions.paddingSizeSmall),
       amount != null ? Text(
-        PriceConverter.convertPrice(amount),
+        PriceConverterHelper.convertPrice(amount),
         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
         maxLines: 2, overflow: TextOverflow.ellipsis,
       ) : Shimmer(

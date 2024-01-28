@@ -1,13 +1,13 @@
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/language/widget/language_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:get/get.dart';
 
 class ChooseLanguageScreen extends StatelessWidget {
@@ -16,7 +16,7 @@ class ChooseLanguageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'language'.tr),
+      appBar: CustomAppBarWidget(title: 'language'.tr),
       body: SafeArea(
         child: GetBuilder<LocalizationController>(builder: (localizationController) {
           return Column(children: [
@@ -66,7 +66,7 @@ class ChooseLanguageScreen extends StatelessWidget {
               ),
             )),
 
-            CustomButton(
+            CustomButtonWidget(
               buttonText: 'save'.tr,
               margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               onPressed: () {

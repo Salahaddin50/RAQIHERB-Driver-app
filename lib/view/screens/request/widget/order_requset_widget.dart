@@ -3,16 +3,16 @@ import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/data/model/response/order_model.dart';
-import 'package:sixam_mart_delivery/helper/date_converter.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
+import 'package:sixam_mart_delivery/view/base/confirmation_dialog_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/view/screens/order/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -54,7 +54,7 @@ class OrderRequestWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Theme.of(context).primaryColor.withOpacity(0.2),
                   ) : null,
-                  child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), child: CustomImage(
+                  child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), child: CustomImageWidget(
                     image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${orderModel.parcelCategory != null
                         ? orderModel.parcelCategory!.image : ''}' : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${orderModel.storeLogo ?? ''}',
                     height: parcel ? 30 : 45, width: parcel ? 30 : 45, fit: BoxFit.cover,
@@ -87,7 +87,7 @@ class OrderRequestWidget extends StatelessWidget {
                     children: [
 
                   Text(
-                    '${DateConverter.timeDistanceInMin(orderModel.createdAt!)} ${'mins_ago'.tr}',
+                    '${DateConverterHelper.timeDistanceInMin(orderModel.createdAt!)} ${'mins_ago'.tr}',
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -182,7 +182,7 @@ class OrderRequestWidget extends StatelessWidget {
 
                   (Get.find<SplashController>().configModel!.showDmEarning! && Get.find<AuthController>().profileModel != null
                       && Get.find<AuthController>().profileModel!.earnings == 1) ? Text(
-                    PriceConverter.convertPrice(orderModel.originalDeliveryCharge! + orderModel.dmTips!),
+                    PriceConverterHelper.convertPrice(orderModel.originalDeliveryCharge! + orderModel.dmTips!),
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                   ) : const SizedBox(),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -204,7 +204,7 @@ class OrderRequestWidget extends StatelessWidget {
               Expanded(
                 child: Row(children: [
                   Expanded(child: TextButton(
-                    onPressed: () => Get.dialog(ConfirmationDialog(
+                    onPressed: () => Get.dialog(ConfirmationDialogWidget(
                       icon: Images.warning, title: 'are_you_sure_to_ignore'.tr,
                       description: parcel ? 'you_want_to_ignore_this_delivery'.tr : 'you_want_to_ignore_this_order'.tr,
                       onYesPressed: ()  {
@@ -230,12 +230,12 @@ class OrderRequestWidget extends StatelessWidget {
                   )),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Expanded(child: CustomButton(
+                  Expanded(child: CustomButtonWidget(
                     height: 40,
                     radius: Dimensions.radiusDefault,
                     buttonText: 'accept'.tr,
                     fontSize: Dimensions.fontSizeDefault,
-                    onPressed: () => Get.dialog(ConfirmationDialog(
+                    onPressed: () => Get.dialog(ConfirmationDialogWidget(
                       icon: Images.warning, title: 'are_you_sure_to_accept'.tr,
                       description: parcel ? 'you_want_to_accept_this_delivery'.tr : 'you_want_to_accept_this_order'.tr,
                       onYesPressed: () {

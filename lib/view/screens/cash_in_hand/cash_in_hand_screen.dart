@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/helper/price_converter.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
-import 'package:sixam_mart_delivery/view/base/custom_button.dart';
-import 'package:sixam_mart_delivery/view/base/custom_image.dart';
-import 'package:sixam_mart_delivery/view/base/custom_snackbar.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_method_bottom_sheet.dart';
-import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/wallet_attention_alert.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_image_widget.dart';
+import 'package:sixam_mart_delivery/view/base/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/payment_method_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/view/screens/cash_in_hand/widget/wallet_attention_alert_widget.dart';
 
 class CashInHandScreen extends StatefulWidget {
   const CashInHandScreen({super.key});
@@ -41,7 +41,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
     }
 
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: CustomAppBarWidget(
         title: 'my_account'.tr,
         isBackButtonExist: true,
         actionWidget: GetBuilder<AuthController>(builder: (authController) {
@@ -50,7 +50,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(200),
-              child: CustomImage(
+              child: CustomImageWidget(
                 image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
                     '/${(authController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? authController.profileModel!.image ?? '' : ''}',
                 width: 35, height: 35, fit: BoxFit.cover,
@@ -100,7 +100,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                               ),
                               const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                              Text(PriceConverter.convertPrice(authController.profileModel!.payableBalance), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor)),
+                              Text(PriceConverterHelper.convertPrice(authController.profileModel!.payableBalance), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor)),
                             ]),
                           ),
 
@@ -124,7 +124,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                               Expanded(
                                                 child: SizedBox(
                                                   height: 45,
-                                                  child: CustomButton(
+                                                  child: CustomButtonWidget(
                                                     onPressed: () => Get.back(),
                                                     backgroundColor: Theme.of(context).disabledColor.withOpacity(0.5),
                                                     buttonText: 'cancel'.tr,
@@ -185,7 +185,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                     builder: (context) {
                                       return ConstrainedBox(
                                         constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
-                                        child: const PaymentMethodBottomSheet(),
+                                        child: const PaymentMethodBottomSheetWidget(),
                                       );
                                     },
                                   );
@@ -193,7 +193,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                   if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
                                     showCustomSnackBar('currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries'.tr);
                                   }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > authController.profileModel!.payableBalance!){
-                                    showCustomSnackBar('${'you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is'.tr} ${PriceConverter.convertPrice(Get.find<SplashController>().configModel!.minAmountToPayDm)}');
+                                    showCustomSnackBar('${'you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is'.tr} ${PriceConverterHelper.convertPrice(Get.find<SplashController>().configModel!.minAmountToPayDm)}');
                                   }
                                 }
                               },
@@ -228,7 +228,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                             Text(
-                              PriceConverter.convertPrice(authController.profileModel!.cashInHands),
+                              PriceConverterHelper.convertPrice(authController.profileModel!.cashInHands),
                               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -251,7 +251,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                             Text(
-                              PriceConverter.convertPrice(authController.profileModel!.totalWithdrawn),
+                              PriceConverterHelper.convertPrice(authController.profileModel!.totalWithdrawn),
                               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -361,7 +361,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             child: Row(children: [
                               Expanded(
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text(PriceConverter.convertPrice(authController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                  Text(PriceConverterHelper.convertPrice(authController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                   Text('${'paid_via'.tr} ${authController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
@@ -394,7 +394,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                               child: Row(children: [
                                 Expanded(
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text(PriceConverter.convertPrice(authController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                    Text(PriceConverterHelper.convertPrice(authController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                     Text('${'wallet'.tr} ${authController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
@@ -429,7 +429,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
               ),
 
               (authController.profileModel!.overFlowWarning! || authController.profileModel!.overFlowBlockWarning!)
-                ? WalletAttentionAlert(isOverFlowBlockWarning: authController.profileModel!.overFlowBlockWarning!) : const SizedBox(),
+                ? WalletAttentionAlertWidget(isOverFlowBlockWarning: authController.profileModel!.overFlowBlockWarning!) : const SizedBox(),
 
             ]),
           ),

@@ -2,7 +2,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/view/base/custom_app_bar.dart';
+import 'package:sixam_mart_delivery/view/base/custom_app_bar_widget.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -27,7 +27,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: widget.isPrivacyPolicy ? 'privacy_policy'.tr : 'terms_condition'.tr),
+      appBar: CustomAppBarWidget(title: widget.isPrivacyPolicy ? 'privacy_policy'.tr : 'terms_condition'.tr),
       body: GetBuilder<SplashController>(builder: (splashController) {
         return Container(
           height: MediaQuery.of(context).size.height,
