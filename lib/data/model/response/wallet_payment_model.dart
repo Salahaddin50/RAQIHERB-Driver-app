@@ -4,8 +4,7 @@ class WalletPaymentModel {
   int? offset;
   List<Transactions>? transactions;
 
-  WalletPaymentModel(
-      {this.totalSize, this.limit, this.offset, this.transactions});
+  WalletPaymentModel({this.totalSize, this.limit, this.offset, this.transactions});
 
   WalletPaymentModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
@@ -47,21 +46,22 @@ class Transactions {
   String? status;
   String? paymentTime;
 
-  Transactions(
-      {this.id,
-        this.fromType,
-        this.fromId,
-        this.currentBalance,
-        this.amount,
-        this.method,
-        this.ref,
-        this.createdAt,
-        this.updatedAt,
-        this.type,
-        this.createdBy,
-        this.paymentMethod,
-        this.status,
-        this.paymentTime});
+  Transactions({
+    this.id,
+    this.fromType,
+    this.fromId,
+    this.currentBalance,
+    this.amount,
+    this.method,
+    this.ref,
+    this.createdAt,
+    this.updatedAt,
+    this.type,
+    this.createdBy,
+    this.paymentMethod,
+    this.status,
+    this.paymentTime,
+  });
 
   Transactions.fromJson(Map<String, dynamic> json) {
     id = json['id'];

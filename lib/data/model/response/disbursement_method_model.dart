@@ -41,16 +41,17 @@ class Methods {
   String? createdAt;
   String? updatedAt;
 
-  Methods(
-      {this.id,
-        this.storeId,
-        this.deliveryManId,
-        this.withdrawalMethodId,
-        this.methodName,
-        this.methodFields,
-        this.isDefault,
-        this.createdAt,
-        this.updatedAt});
+  Methods({
+    this.id,
+    this.storeId,
+    this.deliveryManId,
+    this.withdrawalMethodId,
+    this.methodName,
+    this.methodFields,
+    this.isDefault,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Methods.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -8,8 +8,8 @@ class RecordLocationBody {
 
   RecordLocationBody.fromJson(Map<String, dynamic> json) {
     token = json['token'];
-    longitude = json['longitude'].toDouble();
-    latitude = json['latitude'].toDouble();
+    longitude = json['longitude']?.toDouble();
+    latitude = json['latitude']?.toDouble();
     location = json['location'];
   }
 

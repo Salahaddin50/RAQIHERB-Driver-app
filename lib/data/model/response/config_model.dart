@@ -46,54 +46,54 @@ class ConfigModel {
   List<PaymentBody>? activePaymentMethodList;
   double? minAmountToPayDm;
 
-  ConfigModel(
-      {this.businessName,
-        this.logo,
-        this.address,
-        this.phone,
-        this.email,
-        this.baseUrls,
-        this.country,
-        this.defaultLocation,
-        this.currencySymbol,
-        this.currencySymbolDirection,
-        this.appMinimumVersionAndroid,
-        this.appUrlAndroid,
-        this.appMinimumVersionIos,
-        this.appUrlIos,
-        this.customerVerification,
-        this.scheduleOrder,
-        this.orderDeliveryVerification,
-        this.cashOnDelivery,
-        this.digitalPayment,
-        this.perKmShippingCharge,
-        this.minimumShippingCharge,
-        this.freeDeliveryOver,
-        this.demo,
-        this.maintenanceMode,
-        this.orderConfirmationModel,
-        this.showDmEarning,
-        this.canceledByDeliveryman,
-        this.timeformat,
-        this.language,
-        this.toggleVegNonVeg,
-        this.toggleDmRegistration,
-        this.toggleStoreRegistration,
-        this.scheduleOrderSlotDuration,
-        this.digitAfterDecimalPoint,
-        this.moduleConfig,
-        this.parcelPerKmShippingCharge,
-        this.parcelMinimumShippingCharge,
-        this.dmPictureUploadStatus,
-        this.additionalChargeName,
-        this.webSocketUri,
-        this.webSocketPort,
-        this.webSocketKey,
-        this.webSocketStatus,
-        this.disbursementType,
-        this.activePaymentMethodList,
-        this.minAmountToPayDm,
-      });
+  ConfigModel({
+    this.businessName,
+    this.logo,
+    this.address,
+    this.phone,
+    this.email,
+    this.baseUrls,
+    this.country,
+    this.defaultLocation,
+    this.currencySymbol,
+    this.currencySymbolDirection,
+    this.appMinimumVersionAndroid,
+    this.appUrlAndroid,
+    this.appMinimumVersionIos,
+    this.appUrlIos,
+    this.customerVerification,
+    this.scheduleOrder,
+    this.orderDeliveryVerification,
+    this.cashOnDelivery,
+    this.digitalPayment,
+    this.perKmShippingCharge,
+    this.minimumShippingCharge,
+    this.freeDeliveryOver,
+    this.demo,
+    this.maintenanceMode,
+    this.orderConfirmationModel,
+    this.showDmEarning,
+    this.canceledByDeliveryman,
+    this.timeformat,
+    this.language,
+    this.toggleVegNonVeg,
+    this.toggleDmRegistration,
+    this.toggleStoreRegistration,
+    this.scheduleOrderSlotDuration,
+    this.digitAfterDecimalPoint,
+    this.moduleConfig,
+    this.parcelPerKmShippingCharge,
+    this.parcelMinimumShippingCharge,
+    this.dmPictureUploadStatus,
+    this.additionalChargeName,
+    this.webSocketUri,
+    this.webSocketPort,
+    this.webSocketKey,
+    this.webSocketStatus,
+    this.disbursementType,
+    this.activePaymentMethodList,
+    this.minAmountToPayDm,
+  });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
     businessName = json['business_name'];
@@ -101,27 +101,23 @@ class ConfigModel {
     address = json['address'];
     phone = json['phone'];
     email = json['email'];
-    baseUrls = json['base_urls'] != null
-        ? BaseUrls.fromJson(json['base_urls'])
-        : null;
+    baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
     country = json['country'];
-    defaultLocation = json['default_location'] != null
-        ? DefaultLocation.fromJson(json['default_location'])
-        : null;
+    defaultLocation = json['default_location'] != null ? DefaultLocation.fromJson(json['default_location']) : null;
     currencySymbol = json['currency_symbol'];
     currencySymbolDirection = json['currency_symbol_direction'];
-    appMinimumVersionAndroid = json['app_minimum_version_android_deliveryman'] != null ? json['app_minimum_version_android_deliveryman'].toDouble() : 0.0;
+    appMinimumVersionAndroid = json['app_minimum_version_android_deliveryman'] != null ? json['app_minimum_version_android_deliveryman']?.toDouble() : 0.0;
     appUrlAndroid = json['app_url_android_deliveryman'];
-    appMinimumVersionIos = json['app_minimum_version_ios_deliveryman'] != null ? json['app_minimum_version_ios_deliveryman'].toDouble() : 0.0;
+    appMinimumVersionIos = json['app_minimum_version_ios_deliveryman'] != null ? json['app_minimum_version_ios_deliveryman']?.toDouble() : 0.0;
     appUrlIos = json['app_url_ios_deliveryman'];
     customerVerification = json['customer_verification'];
     scheduleOrder = json['schedule_order'];
     orderDeliveryVerification = json['order_delivery_verification'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    perKmShippingCharge = json['per_km_shipping_charge'].toDouble();
-    minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
-    freeDeliveryOver = json['free_delivery_over'] != null ? json['free_delivery_over'].toDouble() : 0.0;
+    perKmShippingCharge = json['per_km_shipping_charge']?.toDouble();
+    minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
+    freeDeliveryOver = json['free_delivery_over'] != null ? json['free_delivery_over']?.toDouble() : 0.0;
     demo = json['demo'];
     maintenanceMode = json['maintenance_mode'];
     orderConfirmationModel = json['order_confirmation_model'];
@@ -139,11 +135,9 @@ class ConfigModel {
     toggleStoreRegistration = json['toggle_store_registration'];
     scheduleOrderSlotDuration = json['schedule_order_slot_duration'] == 0 ? 30 : json['schedule_order_slot_duration'];
     digitAfterDecimalPoint = json['digit_after_decimal_point'];
-    moduleConfig = json['module_config'] != null
-        ? ModuleConfig.fromJson(json['module_config'])
-        : null;
-    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'].toDouble();
-    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
+    moduleConfig = json['module_config'] != null ? ModuleConfig.fromJson(json['module_config']) : null;
+    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge']?.toDouble();
+    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge']?.toDouble();
     dmPictureUploadStatus = json['dm_picture_upload_status'] == 1 ? true : false;
     additionalChargeName = json['additional_charge_name'];
     webSocketUri = json['websocket_url'];
@@ -240,24 +234,24 @@ class BaseUrls {
   String? parcelCategoryImageUrl;
   String? gatewayImageUrl;
 
-  BaseUrls(
-      {this.itemImageUrl,
-        this.customerImageUrl,
-        this.bannerImageUrl,
-        this.categoryImageUrl,
-        this.reviewImageUrl,
-        this.notificationImageUrl,
-        this.vendorImageUrl,
-        this.storeImageUrl,
-        this.storeCoverPhotoUrl,
-        this.deliveryManImageUrl,
-        this.chatImageUrl,
-        this.campaignImageUrl,
-        this.moduleImageUrl,
-        this.orderAttachmentUrl,
-        this.parcelCategoryImageUrl,
-        this.gatewayImageUrl,
-      });
+  BaseUrls({
+    this.itemImageUrl,
+    this.customerImageUrl,
+    this.bannerImageUrl,
+    this.categoryImageUrl,
+    this.reviewImageUrl,
+    this.notificationImageUrl,
+    this.vendorImageUrl,
+    this.storeImageUrl,
+    this.storeCoverPhotoUrl,
+    this.deliveryManImageUrl,
+    this.chatImageUrl,
+    this.campaignImageUrl,
+    this.moduleImageUrl,
+    this.orderAttachmentUrl,
+    this.parcelCategoryImageUrl,
+    this.gatewayImageUrl,
+  });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
     itemImageUrl = json['item_image_url'];
@@ -371,23 +365,21 @@ class Module {
   bool? isParcel;
   bool? newVariation;
 
-  Module(
-      {this.orderStatus,
-        this.orderPlaceToScheduleInterval,
-        this.addOn,
-        this.stock,
-        this.vegNonVeg,
-        this.unit,
-        this.orderAttachment,
-        this.showRestaurantText,
-        this.isParcel,
-        this.newVariation,
-      });
+  Module({
+    this.orderStatus,
+    this.orderPlaceToScheduleInterval,
+    this.addOn,
+    this.stock,
+    this.vegNonVeg,
+    this.unit,
+    this.orderAttachment,
+    this.showRestaurantText,
+    this.isParcel,
+    this.newVariation,
+  });
 
   Module.fromJson(Map<String, dynamic> json) {
-    orderStatus = json['order_status'] != null
-        ? OrderStatus.fromJson(json['order_status'])
-        : null;
+    orderStatus = json['order_status'] != null ? OrderStatus.fromJson(json['order_status']) : null;
     orderPlaceToScheduleInterval = json['order_place_to_schedule_interval'];
     addOn = json['add_on'];
     stock = json['stock'];
@@ -404,8 +396,7 @@ class Module {
     if (orderStatus != null) {
       data['order_status'] = orderStatus!.toJson();
     }
-    data['order_place_to_schedule_interval'] =
-        orderPlaceToScheduleInterval;
+    data['order_place_to_schedule_interval'] = orderPlaceToScheduleInterval;
     data['add_on'] = addOn;
     data['stock'] = stock;
     data['veg_non_veg'] = vegNonVeg;

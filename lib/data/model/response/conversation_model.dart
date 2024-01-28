@@ -28,7 +28,6 @@ class ConversationsModel {
     }
     return data;
   }
-
 }
 
 class Conversation {
@@ -45,7 +44,6 @@ class Conversation {
   User? sender;
   User? receiver;
   LastMessage? lastMessage;
-
 
   Conversation({
     this.id,
@@ -98,7 +96,6 @@ class Conversation {
       data['receiver'] = receiver!.toJson();
     }
     data['last_message'] = lastMessage;
-
     return data;
   }
 }
@@ -116,18 +113,19 @@ class User {
   String? createdAt;
   String? updatedAt;
 
-  User(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.image,
-        this.userId,
-        this.vendorId,
-        this.deliveryManId,
-        this.createdAt,
-        this.updatedAt});
+  User({
+    this.id,
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email,
+    this.image,
+    this.userId,
+    this.vendorId,
+    this.deliveryManId,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -1,4 +1,3 @@
-
 import 'package:sixam_mart_delivery/data/model/response/zone_response_model.dart';
 
 class AddressModel {
@@ -17,22 +16,22 @@ class AddressModel {
   String? floor;
   List<ZoneData>? zoneData;
 
-  AddressModel(
-      {this.id,
-      this.addressType,
-      this.contactPersonNumber,
-      this.address,
-      this.latitude,
-      this.longitude,
-      this.zoneId,
-      this.zoneIds,
-      this.method,
-      this.contactPersonName,
-      this.road,
-      this.house,
-      this.floor,
-        this.zoneData,
-      });
+  AddressModel({
+    this.id,
+    this.addressType,
+    this.contactPersonNumber,
+    this.address,
+    this.latitude,
+    this.longitude,
+    this.zoneId,
+    this.zoneIds,
+    this.method,
+    this.contactPersonName,
+    this.road,
+    this.house,
+    this.floor,
+    this.zoneData,
+  });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

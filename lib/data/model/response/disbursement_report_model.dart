@@ -8,15 +8,16 @@ class DisbursementReportModel {
   int? completeDay;
   List<Disbursements>? disbursements;
 
-  DisbursementReportModel(
-      {this.totalSize,
-        this.limit,
-        this.offset,
-        this.pending,
-        this.completed,
-        this.canceled,
-        this.completeDay,
-        this.disbursements});
+  DisbursementReportModel({
+    this.totalSize,
+    this.limit,
+    this.offset,
+    this.pending,
+    this.completed,
+    this.canceled,
+    this.completeDay,
+    this.disbursements,
+  });
 
   DisbursementReportModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
@@ -62,17 +63,18 @@ class Disbursements {
   String? updatedAt;
   WithdrawMethod? withdrawMethod;
 
-  Disbursements(
-      {this.id,
-        this.disbursementId,
-        this.storeId,
-        this.deliveryManId,
-        this.disbursementAmount,
-        this.paymentMethod,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.withdrawMethod});
+  Disbursements({
+    this.id,
+    this.disbursementId,
+    this.storeId,
+    this.deliveryManId,
+    this.disbursementAmount,
+    this.paymentMethod,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.withdrawMethod,
+  });
 
   Disbursements.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -84,9 +86,7 @@ class Disbursements {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    withdrawMethod = json['withdraw_method'] != null
-        ? WithdrawMethod.fromJson(json['withdraw_method'])
-        : null;
+    withdrawMethod = json['withdraw_method'] != null ? WithdrawMethod.fromJson(json['withdraw_method']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -118,16 +118,17 @@ class WithdrawMethod {
   String? createdAt;
   String? updatedAt;
 
-  WithdrawMethod(
-      {this.id,
-        this.storeId,
-        this.deliveryManId,
-        this.withdrawalMethodId,
-        this.methodName,
-        this.methodFields,
-        this.isDefault,
-        this.createdAt,
-        this.updatedAt});
+  WithdrawMethod({
+    this.id,
+    this.storeId,
+    this.deliveryManId,
+    this.withdrawalMethodId,
+    this.methodName,
+    this.methodFields,
+    this.isDefault,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   WithdrawMethod.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -135,9 +136,7 @@ class WithdrawMethod {
     deliveryManId = json['delivery_man_id'];
     withdrawalMethodId = json['withdrawal_method_id'];
     methodName = json['method_name'];
-    methodFields = json['method_fields'] != null
-        ? MethodFields.fromJson(json['method_fields'])
-        : null;
+    methodFields = json['method_fields'] != null ? MethodFields.fromJson(json['method_fields']) : null;
     isDefault = json['is_default'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

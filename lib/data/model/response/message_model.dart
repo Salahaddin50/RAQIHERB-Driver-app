@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:sixam_mart_delivery/data/model/response/conversation_model.dart';
 
 class MessageModel {

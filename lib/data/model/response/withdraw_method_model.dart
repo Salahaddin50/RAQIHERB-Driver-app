@@ -7,14 +7,15 @@ class WidthDrawMethodModel {
   String? createdAt;
   String? updatedAt;
 
-  WidthDrawMethodModel(
-      {this.id,
-        this.methodName,
-        this.methodFields,
-        this.isDefault,
-        this.isActive,
-        this.createdAt,
-        this.updatedAt});
+  WidthDrawMethodModel({
+    this.id,
+    this.methodName,
+    this.methodFields,
+    this.isDefault,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   WidthDrawMethodModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -36,8 +37,7 @@ class WidthDrawMethodModel {
     data['id'] = id;
     data['method_name'] = methodName;
     if (methodFields != null) {
-      data['method_fields'] =
-          methodFields!.map((v) => v.toJson()).toList();
+      data['method_fields'] = methodFields!.map((v) => v.toJson()).toList();
     }
     data['is_default'] = isDefault;
     data['is_active'] = isActive;

@@ -38,13 +38,14 @@ class CancellationData {
   String? createdAt;
   String? updatedAt;
 
-  CancellationData(
-      {this.id,
-        this.reason,
-        this.userType,
-        this.status,
-        this.createdAt,
-        this.updatedAt});
+  CancellationData({
+    this.id,
+    this.reason,
+    this.userType,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   CancellationData.fromJson(Map<String, dynamic> json) {
     id = json['id'];

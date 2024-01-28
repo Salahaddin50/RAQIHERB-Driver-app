@@ -17,17 +17,18 @@ class ZoneData {
   double? minimumShippingCharge;
   double? perKmShippingCharge;
 
-  ZoneData(
-      {this.id,
-        this.status,
-        this.minimumShippingCharge,
-        this.perKmShippingCharge});
+  ZoneData({
+    this.id,
+    this.status,
+    this.minimumShippingCharge,
+    this.perKmShippingCharge,
+  });
 
   ZoneData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     status = json['status'];
-    minimumShippingCharge = json['minimum_shipping_charge'] != null ? json['minimum_shipping_charge'].toDouble() : 0.0;
-    perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0.0;
+    minimumShippingCharge = json['minimum_shipping_charge'] != null ? json['minimum_shipping_charge']?.toDouble() : 0.0;
+    perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge']?.toDouble() : 0.0;
   }
 
   Map<String, dynamic> toJson() {
@@ -39,4 +40,3 @@ class ZoneData {
     return data;
   }
 }
-

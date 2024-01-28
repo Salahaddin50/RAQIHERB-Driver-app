@@ -82,65 +82,65 @@ class OrderModel {
   double? flashAdminDiscountAmount;
   double? flashStoreDiscountAmount;
 
-  OrderModel(
-      {this.id,
-        this.itemCampaignId,
-        this.userId,
-        this.orderAmount,
-        this.couponDiscountAmount,
-        this.paymentStatus,
-        this.orderStatus,
-        this.totalTaxAmount,
-        this.paymentMethod,
-        this.transactionReference,
-        this.deliveryAddressId,
-        this.deliveryManId,
-        this.orderType,
-        this.storeId,
-        this.createdAt,
-        this.updatedAt,
-        this.deliveryCharge,
-        this.originalDeliveryCharge,
-        this.scheduleAt,
-        this.storeName,
-        this.storeAddress,
-        this.storeLat,
-        this.storeLng,
-        this.storeLogo,
-        this.storePhone,
-        this.detailsCount,
-        this.chargePayer,
-        this.prescriptionOrder,
-        this.orderAttachment,
-        this.orderNote,
-        this.moduleType,
-        this.deliveryAddress,
-        this.receiverDetails,
-        this.parcelCategory,
-        this.customer,
-        this.dmTips,
-        this.cutlery,
-        this.unavailableItemNote,
-        this.deliveryInstruction,
-        this.orderProof,
-        this.payments,
-        this.storeDiscountAmount,
-        this.taxStatus,
-        this.additionalCharge,
-        this.isGuest,
-        this.flashAdminDiscountAmount,
-        this.flashStoreDiscountAmount
-      });
+  OrderModel({
+    this.id,
+    this.itemCampaignId,
+    this.userId,
+    this.orderAmount,
+    this.couponDiscountAmount,
+    this.paymentStatus,
+    this.orderStatus,
+    this.totalTaxAmount,
+    this.paymentMethod,
+    this.transactionReference,
+    this.deliveryAddressId,
+    this.deliveryManId,
+    this.orderType,
+    this.storeId,
+    this.createdAt,
+    this.updatedAt,
+    this.deliveryCharge,
+    this.originalDeliveryCharge,
+    this.scheduleAt,
+    this.storeName,
+    this.storeAddress,
+    this.storeLat,
+    this.storeLng,
+    this.storeLogo,
+    this.storePhone,
+    this.detailsCount,
+    this.chargePayer,
+    this.prescriptionOrder,
+    this.orderAttachment,
+    this.orderNote,
+    this.moduleType,
+    this.deliveryAddress,
+    this.receiverDetails,
+    this.parcelCategory,
+    this.customer,
+    this.dmTips,
+    this.cutlery,
+    this.unavailableItemNote,
+    this.deliveryInstruction,
+    this.orderProof,
+    this.payments,
+    this.storeDiscountAmount,
+    this.taxStatus,
+    this.additionalCharge,
+    this.isGuest,
+    this.flashAdminDiscountAmount,
+    this.flashStoreDiscountAmount,
+  });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     itemCampaignId = json['item_campaign_id'];
     userId = json['user_id'];
-    orderAmount = json['order_amount'].toDouble();
-    couponDiscountAmount = json['coupon_discount_amount'].toDouble();
+    orderAmount = json['order_amount']?.toDouble();
+    couponDiscountAmount = json['coupon_discount_amount']?.toDouble();
     paymentStatus = json['payment_status'];
     orderStatus = json['order_status'];
-    totalTaxAmount = json['total_tax_amount'].toDouble();
+    totalTaxAmount = json['total_tax_amount']?.toDouble();
     paymentMethod = json['payment_method'];
     transactionReference = json['transaction_reference'];
     deliveryAddressId = json['delivery_address_id'];
@@ -149,8 +149,8 @@ class OrderModel {
     storeId = json['store_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    deliveryCharge = json['delivery_charge'].toDouble();
-    originalDeliveryCharge = json['original_delivery_charge'].toDouble();
+    deliveryCharge = json['delivery_charge']?.toDouble();
+    originalDeliveryCharge = json['original_delivery_charge']?.toDouble();
     scheduleAt = json['schedule_at'];
     storeName = json['store_name'];
     storeAddress = json['store_address'];
@@ -178,7 +178,7 @@ class OrderModel {
     receiverDetails = json['receiver_details'] != null ? DeliveryAddress.fromJson(json['receiver_details']) : null;
     parcelCategory = json['parcel_category'] != null ? ParcelCategory.fromJson(json['parcel_category']) : null;
     customer = json['customer'] != null ? Customer.fromJson(json['customer']) : null;
-    dmTips = json['dm_tips'].toDouble();
+    dmTips = json['dm_tips']?.toDouble();
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
@@ -205,7 +205,7 @@ class OrderModel {
         payments!.add(Payments.fromJson(v));
       });
     }
-    storeDiscountAmount = json['store_discount_amount'].toDouble();
+    storeDiscountAmount = json['store_discount_amount']?.toDouble();
     taxStatus = json['tax_status'] == 'included' ? true : false;
     additionalCharge = json['additional_charge']?.toDouble() ?? 0;
     isGuest = json['is_guest'];
@@ -291,22 +291,22 @@ class DeliveryAddress {
   String? house;
   String? floor;
 
-
-  DeliveryAddress(
-      {this.id,
-        this.addressType,
-        this.contactPersonNumber,
-        this.address,
-        this.latitude,
-        this.longitude,
-        this.userId,
-        this.contactPersonName,
-        this.createdAt,
-        this.updatedAt,
-        this.zoneId,
-        this.streetNumber,
-        this.house,
-        this.floor});
+  DeliveryAddress({
+    this.id,
+    this.addressType,
+    this.contactPersonNumber,
+    this.address,
+    this.latitude,
+    this.longitude,
+    this.userId,
+    this.contactPersonName,
+    this.createdAt,
+    this.updatedAt,
+    this.zoneId,
+    this.streetNumber,
+    this.house,
+    this.floor,
+  });
 
   DeliveryAddress.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -323,7 +323,6 @@ class DeliveryAddress {
     streetNumber = json['road'];
     house = json['house'];
     floor = json['floor'];
-
   }
 
   Map<String, dynamic> toJson() {
@@ -357,16 +356,17 @@ class Customer {
   String? updatedAt;
   String? cmFirebaseToken;
 
-  Customer(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.image,
-        this.createdAt,
-        this.updatedAt,
-        this.cmFirebaseToken});
+  Customer({
+    this.id,
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email,
+    this.image,
+    this.createdAt,
+    this.updatedAt,
+    this.cmFirebaseToken,
+  });
 
   Customer.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -403,13 +403,14 @@ class ParcelCategory {
   String? createdAt;
   String? updatedAt;
 
-  ParcelCategory(
-      {this.id,
-        this.image,
-        this.name,
-        this.description,
-        this.createdAt,
-        this.updatedAt});
+  ParcelCategory({
+    this.id,
+    this.image,
+    this.name,
+    this.description,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   ParcelCategory.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -441,13 +442,15 @@ class Payments {
   String? createdAt;
   String? updatedAt;
 
-  Payments({this.id,
-        this.orderId,
-        this.amount,
-        this.paymentStatus,
-        this.paymentMethod,
-        this.createdAt,
-        this.updatedAt});
+  Payments({
+    this.id,
+    this.orderId,
+    this.amount,
+    this.paymentStatus,
+    this.paymentMethod,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Payments.fromJson(Map<String, dynamic> json) {
     id = json['id'];
