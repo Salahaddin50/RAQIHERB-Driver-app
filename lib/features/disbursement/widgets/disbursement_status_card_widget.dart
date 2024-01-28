@@ -71,28 +71,28 @@ class DisbursementStatusCardWidget extends StatelessWidget {
 
         Expanded(
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            Stack(
-              children: [
+            Stack(children: [
 
-                Container(
-                  height: 50, width: 50,
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  decoration: BoxDecoration(color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, shape: BoxShape.circle),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(100),
-                    child: Image.asset(Images.transactionReportIcon),
-                  ),
+              Container(
+                height: 50, width: 50,
+                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                decoration: BoxDecoration(color: isPending ? Colors.blue : isCompleted ? Colors.green : Colors.red, shape: BoxShape.circle),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(100),
+                  child: Image.asset(Images.transactionReportIcon),
                 ),
+              ),
 
-                Positioned(
-                  right: 10, top: 10,
-                  child: Image.asset(Images.onHoldTransactionIcon, height: 15, width: 15),
-                ),
-              ],
-            ),
+              Positioned(
+                right: 10, top: 10,
+                child: Image.asset(Images.onHoldTransactionIcon, height: 15, width: 15),
+              ),
+
+            ]),
             const SizedBox(width: Dimensions.paddingSizeDefault),
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+
               Text(
                 PriceConverterHelper.convertPrice(amount),
                 style: robotoBold.copyWith(
@@ -109,6 +109,7 @@ class DisbursementStatusCardWidget extends StatelessWidget {
                   color: Theme.of(context).textTheme.bodyLarge!.color,
                 ),
               ),
+
             ]),
           ]),
         ),

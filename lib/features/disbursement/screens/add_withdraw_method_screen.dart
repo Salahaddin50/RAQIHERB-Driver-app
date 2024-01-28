@@ -89,43 +89,43 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                     itemBuilder: (context, index) {
                       return Column(children: [
 
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextFieldWidget(
-                                titleName: disbursementController.methodFields[index].inputName.toString().replaceAll('_', ' '),
-                                hintText: disbursementController.methodFields[index].placeholder,
-                                controller: disbursementController.textControllerList[index],
-                                capitalization: TextCapitalization.words,
-                                inputType: disbursementController.methodFields[index].inputType == 'phone' ? TextInputType.phone : disbursementController.methodFields[index].inputType == 'number'
-                                  ? TextInputType.number : disbursementController.methodFields[index].inputType == 'email' ? TextInputType.emailAddress : TextInputType.name,
-                                focusNode: disbursementController.focusList[index],
-                                nextFocus: index != disbursementController.methodFields.length-1 ? disbursementController.focusList[index + 1] : null,
-                                isRequired: disbursementController.methodFields[index].isRequired == 1,
-                              ),
+                        Row(children: [
+
+                          Expanded(
+                            child: TextFieldWidget(
+                              titleName: disbursementController.methodFields[index].inputName.toString().replaceAll('_', ' '),
+                              hintText: disbursementController.methodFields[index].placeholder,
+                              controller: disbursementController.textControllerList[index],
+                              capitalization: TextCapitalization.words,
+                              inputType: disbursementController.methodFields[index].inputType == 'phone' ? TextInputType.phone : disbursementController.methodFields[index].inputType == 'number'
+                                ? TextInputType.number : disbursementController.methodFields[index].inputType == 'email' ? TextInputType.emailAddress : TextInputType.name,
+                              focusNode: disbursementController.focusList[index],
+                              nextFocus: index != disbursementController.methodFields.length-1 ? disbursementController.focusList[index + 1] : null,
+                              isRequired: disbursementController.methodFields[index].isRequired == 1,
                             ),
+                          ),
 
-                            disbursementController.methodFields[index].inputType == 'date' ?
-                            IconButton(
-                              onPressed: () async {
-                                DateTime? pickedDate = await showDatePicker(
-                                  context: context,
-                                  initialDate: DateTime.now(),
-                                  firstDate: DateTime.now(),
-                                  lastDate: DateTime(2100),
-                                );
-                                if (pickedDate != null) {
-                                  String formattedDate = DateConverterHelper.dateTimeForCoupon(pickedDate);
-                                  setState(() {
-                                    disbursementController.textControllerList[index].text = formattedDate;
-                                  });
-                                }
+                          disbursementController.methodFields[index].inputType == 'date' ?
+                          IconButton(
+                            onPressed: () async {
+                              DateTime? pickedDate = await showDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime(2100),
+                              );
+                              if (pickedDate != null) {
+                                String formattedDate = DateConverterHelper.dateTimeForCoupon(pickedDate);
+                                setState(() {
+                                  disbursementController.textControllerList[index].text = formattedDate;
+                                });
+                              }
 
-                              },
-                              icon: const Icon(Icons.date_range_sharp),
-                            ) : const SizedBox(),
-                          ],
-                        ),
+                            },
+                            icon: const Icon(Icons.date_range_sharp),
+                          ) : const SizedBox(),
+
+                        ]),
                         SizedBox(height: index != disbursementController.methodFields.length-1 ? Dimensions.paddingSizeLarge : 0),
 
                       ]);

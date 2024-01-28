@@ -85,7 +85,6 @@ class TextFieldWidgetState extends State<TextFieldWidget> {
           textCapitalization: widget.capitalization,
           enabled: widget.isEnabled,
           autofocus: false,
-          //onChanged: widget.isSearch ? widget.languageProvider.searchLanguage : null,
           obscureText: widget.isPassword ? _obscureText : false,
           inputFormatters: widget.inputType == TextInputType.phone ? <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp('[0-9+]'))] : null,
           decoration: InputDecoration(

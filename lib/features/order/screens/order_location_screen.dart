@@ -33,8 +33,11 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
     bool parcel = widget.orderModel.orderType == 'parcel';
 
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: 'order_location'.tr),
+
       body: Stack(children: [
+
         GoogleMap(
           initialCameraPosition: CameraPosition(target: LatLng(
             double.parse(widget.orderModel.deliveryAddress?.latitude ?? '0'), double.parse(widget.orderModel.deliveryAddress?.longitude ?? '0'),

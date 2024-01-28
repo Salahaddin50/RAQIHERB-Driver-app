@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
@@ -21,6 +20,7 @@ class MessageBubbleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     BaseUrls? baseUrl = Get.find<SplashController>().configModel!.baseUrls;
     bool isReply = message.senderId == user!.id;
 
@@ -45,53 +45,53 @@ class MessageBubbleWidget extends StatelessWidget {
           const SizedBox(width: 10),
 
           Flexible(
-            child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+            child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  if(message.message != null)  Flexible(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).secondaryHeaderColor.withOpacity(0.2),
-                        borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(Dimensions.radiusDefault),
-                          topRight: Radius.circular(Dimensions.radiusDefault),
-                          bottomLeft: Radius.circular(Dimensions.radiusDefault),
-                        ),
-                      ),
-                      padding: EdgeInsets.all(message.message != null ? Dimensions.paddingSizeDefault : 0),
-                      child: Text(message.message ?? ''),
+              if(message.message != null)  Flexible(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).secondaryHeaderColor.withOpacity(0.2),
+                    borderRadius: const BorderRadius.only(
+                      bottomRight: Radius.circular(Dimensions.radiusDefault),
+                      topRight: Radius.circular(Dimensions.radiusDefault),
+                      bottomLeft: Radius.circular(Dimensions.radiusDefault),
                     ),
                   ),
-                  const SizedBox(height: 8.0),
+                  padding: EdgeInsets.all(message.message != null ? Dimensions.paddingSizeDefault : 0),
+                  child: Text(message.message ?? ''),
+                ),
+              ),
+              const SizedBox(height: 8.0),
 
-                  message.files != null ? GridView.builder(
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          childAspectRatio: 1,
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 5
+              message.files != null ? GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  childAspectRatio: 1,
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 5,
+                ),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: message.files!.length,
+                itemBuilder: (BuildContext context, index){
+                  return  message.files!.isNotEmpty ? Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: InkWell(
+                      hoverColor: Colors.transparent,
+                      onTap: () => showDialog(context: context, builder: (ctx) => ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}')),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
+                        child: CustomImageWidget(
+                          height: 100, width: 100, fit: BoxFit.cover,
+                          image: '${baseUrl.chatImageUrl}/${message.files![index]}',
+                        ),
                       ),
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: message.files!.length,
-                      itemBuilder: (BuildContext context, index){
-                        return  message.files!.isNotEmpty ? Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: InkWell(
-                            hoverColor: Colors.transparent,
-                            onTap: () => showDialog(context: context, builder: (ctx) => ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}')),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                              child: CustomImageWidget(
-                                height: 100, width: 100, fit: BoxFit.cover,
-                                image: '${baseUrl.chatImageUrl}/${message.files![index]}',
-                              ),
-                            ),
-                          ),
-                        ) : const SizedBox();
+                    ),
+                  ) : const SizedBox();
+                },
+              ) : const SizedBox(),
 
-                      }) : const SizedBox(),
-                ]),
+            ]),
           ),
         ]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -100,9 +100,9 @@ class MessageBubbleWidget extends StatelessWidget {
           DateConverterHelper.localDateToIsoStringAMPM(DateTime.parse(message.createdAt!)),
           style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
         ),
+
       ]),
-    )
-    : Container(
+    ) : Container(
       padding: const EdgeInsets.symmetric(horizontal:Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -138,34 +138,34 @@ class MessageBubbleWidget extends StatelessWidget {
               message.files != null ? Directionality(
                 textDirection: TextDirection.rtl,
                 child: GridView.builder(
-                    reverse: true,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        childAspectRatio: 1,
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 5
-                    ),
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: message.files!.length,
-                    itemBuilder: (BuildContext context, index){
-                      return  message.files!.isNotEmpty ?
-                      InkWell(
-                        onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}' )),
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: Dimensions.paddingSizeSmall , right:  0,
-                            top: (message.message != null && message.message!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0,                                       ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImageWidget(
-                              height: 100, width: 100, fit: BoxFit.cover,
-                              image: '${baseUrl!.chatImageUrl}/${message.files![index]}',
-                            ),
+                  reverse: true,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    childAspectRatio: 1,
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 5,
+                  ),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: message.files!.length,
+                  itemBuilder: (BuildContext context, index){
+                    return  message.files!.isNotEmpty ? InkWell(
+                      onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}' )),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: Dimensions.paddingSizeSmall , right:  0,
+                          top: (message.message != null && message.message!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0,                                       ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          child: CustomImageWidget(
+                            height: 100, width: 100, fit: BoxFit.cover,
+                            image: '${baseUrl!.chatImageUrl}/${message.files![index]}',
                           ),
                         ),
-                      ) : const SizedBox();
-                    }),
+                      ),
+                    ) : const SizedBox();
+                  },
+                ),
               ) : const SizedBox(),
             ]),
           ),

@@ -23,6 +23,7 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     String? countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
         : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     _phoneController.text =  Get.find<AuthController>().getUserNumber();
@@ -30,137 +31,107 @@ class SignInScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(child: Center(
-        child: Scrollbar(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-            child: Center(
-              child: SizedBox(
-                width: 1170,
-                child: GetBuilder<AuthController>(builder: (authController) {
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Center(
+            child: SizedBox(
+              width: 1170,
+              child: GetBuilder<AuthController>(builder: (authController) {
 
-                  return Column(children: [
+                return Column(children: [
 
-                    Image.asset(Images.logo, width: 200),
-                    // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                    //Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE))),
-                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                  Image.asset(Images.logo, width: 200),
+                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    Text('sign_in'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
-                    const SizedBox(height: 50),
+                  Text('sign_in'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
+                  const SizedBox(height: 50),
 
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                      ),
-                      child: Column(children: [
-
-                        // Row(children: [
-                        //   CountryCodePicker(
-                        //     onChanged: (CountryCode countryCode) {
-                        //       countryDialCode = countryCode.dialCode;
-                        //     },
-                        //     initialSelection: countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
-                        //     favorite: [countryDialCode!],
-                        //     showDropDownButton: true,
-                        //     padding: EdgeInsets.zero,
-                        //     showFlagMain: true,
-                        //     dialogBackgroundColor: Theme.of(context).cardColor,
-                        //     flagWidth: 30,
-                        //     textStyle: robotoRegular.copyWith(
-                        //       fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                        //     ),
-                        //   ),
-                        //   Expanded(child: CustomTextField(
-                        //     hintText: 'phone'.tr,
-                        //     controller: _phoneController,
-                        //     focusNode: _phoneFocus,
-                        //     nextFocus: _passwordFocus,
-                        //     inputType: TextInputType.phone,
-                        //     divider: false,
-                        //   )),
-                        // ]),
-
-                        CustomTextFieldWidget(
-                          hintText: 'phone'.tr,
-                          controller: _phoneController,
-                          focusNode: _phoneFocus,
-                          nextFocus: _passwordFocus,
-                          inputType: TextInputType.phone,
-                          divider: true,
-                          isPhone: true,
-                          border: false,
-                          onCountryChanged: (CountryCode countryCode) {
-                            countryDialCode = countryCode.dialCode;
-                          },
-                          countryDialCode: countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                              : Get.find<LocalizationController>().locale.countryCode,
-                        ),
-
-                        CustomTextFieldWidget(
-                          hintText: 'password'.tr,
-                          controller: _passwordController,
-                          focusNode: _passwordFocus,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          prefixIcon: Icons.lock,
-                          isPassword: true,
-                          border: false,
-                          onSubmit: (text) => GetPlatform.isWeb ? _login(
-                            authController, _phoneController, _passwordController, countryDialCode!, context,
-                          ) : null,
-                        ),
-
-                      ]),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      color: Theme.of(context).cardColor,
+                      boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                     ),
-                    const SizedBox(height: 10),
+                    child: Column(children: [
 
-                    Row(children: [
-                      Expanded(
-                        child: ListTile(
-                          onTap: () => authController.toggleRememberMe(),
-                          leading: Checkbox(
-                            activeColor: Theme.of(context).primaryColor,
-                            value: authController.isActiveRememberMe,
-                            onChanged: (bool? isChecked) => authController.toggleRememberMe(),
-                          ),
-                          title: Text('remember_me'.tr),
-                          contentPadding: EdgeInsets.zero,
-                          dense: true,
-                          horizontalTitleGap: 0,
-                        ),
+                      CustomTextFieldWidget(
+                        hintText: 'phone'.tr,
+                        controller: _phoneController,
+                        focusNode: _phoneFocus,
+                        nextFocus: _passwordFocus,
+                        inputType: TextInputType.phone,
+                        divider: true,
+                        isPhone: true,
+                        border: false,
+                        onCountryChanged: (CountryCode countryCode) {
+                          countryDialCode = countryCode.dialCode;
+                        },
+                        countryDialCode: countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                            : Get.find<LocalizationController>().locale.countryCode,
                       ),
-                      TextButton(
-                        onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute()),
-                        child: Text('${'forgot_password'.tr}?'),
+
+                      CustomTextFieldWidget(
+                        hintText: 'password'.tr,
+                        controller: _passwordController,
+                        focusNode: _passwordFocus,
+                        inputAction: TextInputAction.done,
+                        inputType: TextInputType.visiblePassword,
+                        prefixIcon: Icons.lock,
+                        isPassword: true,
+                        border: false,
+                        onSubmit: (text) => GetPlatform.isWeb ? _login(
+                          authController, _phoneController, _passwordController, countryDialCode!, context,
+                        ) : null,
                       ),
+
                     ]),
-                    const SizedBox(height: 50),
+                  ),
+                  const SizedBox(height: 10),
 
-                    !authController.isLoading ? CustomButtonWidget(
-                      buttonText: 'sign_in'.tr,
-                      onPressed: () => _login(authController, _phoneController, _passwordController, countryDialCode!, context),
-                    ) : const Center(child: CircularProgressIndicator()),
-                    SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
-
-                    Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(1, 40),
+                  Row(children: [
+                    Expanded(
+                      child: ListTile(
+                        onTap: () => authController.toggleRememberMe(),
+                        leading: Checkbox(
+                          activeColor: Theme.of(context).primaryColor,
+                          value: authController.isActiveRememberMe,
+                          onChanged: (bool? isChecked) => authController.toggleRememberMe(),
+                        ),
+                        title: Text('remember_me'.tr),
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        horizontalTitleGap: 0,
                       ),
-                      onPressed: () {
-                        Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
-                      },
-                      child: RichText(text: TextSpan(children: [
-                        TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                        TextSpan(text: 'delivery_man'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      ])),
-                    ) : const SizedBox(),
+                    ),
+                    TextButton(
+                      onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute()),
+                      child: Text('${'forgot_password'.tr}?'),
+                    ),
+                  ]),
+                  const SizedBox(height: 50),
 
-                  ]);
-                }),
-              ),
+                  !authController.isLoading ? CustomButtonWidget(
+                    buttonText: 'sign_in'.tr,
+                    onPressed: () => _login(authController, _phoneController, _passwordController, countryDialCode!, context),
+                  ) : const Center(child: CircularProgressIndicator()),
+                  SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
+
+                  Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(1, 40),
+                    ),
+                    onPressed: () {
+                      Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+                    },
+                    child: RichText(text: TextSpan(children: [
+                      TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                      TextSpan(text: 'delivery_man'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
+                    ])),
+                  ) : const SizedBox(),
+
+                ]);
+              }),
             ),
           ),
         ),

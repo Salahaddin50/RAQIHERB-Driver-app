@@ -38,17 +38,22 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
                 child: Row(children: [
+
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
                       Text(PriceConverterHelper.convertPrice(authController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Text('${'wallet'.tr} ${authController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
+
                     ]),
                   ),
+
                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+
                     Text(authController.walletProvidedTransactions![index].paymentTime.toString(),
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
@@ -59,11 +64,12 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
                       color: authController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : authController.walletProvidedTransactions![index].status == 'denied'
                           ? Theme.of(context).colorScheme.error : Colors.blue,
                     )),
+
                   ]),
                 ]),
               ),
-
               const Divider(height: 1),
+
             ]);
           },
         ) : Center(child: Text('no_transaction_found'.tr)) : const Center(child: CircularProgressIndicator());

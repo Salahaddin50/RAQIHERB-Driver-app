@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
@@ -438,11 +437,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('item_price'.tr, style: robotoRegular),
                       Row(mainAxisSize: MainAxisSize.min, children: [
-                        // order.prescriptionOrder ? IconButton(
-                        //   constraints: const BoxConstraints(maxHeight: 36),
-                        //   onPressed: () =>  Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: true, amount: itemsPrice), barrierDismissible: true),
-                        //   icon: const Icon(Icons.edit, size: 16),
-                        // ) : const SizedBox(),
                         Text(PriceConverterHelper.convertPrice(itemsPrice), style: robotoRegular),
                       ]),
                     ]) : const SizedBox(),
@@ -472,11 +466,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('discount'.tr, style: robotoRegular),
                       Row(mainAxisSize: MainAxisSize.min, children: [
-                        // order.prescriptionOrder! ? IconButton(
-                        //   constraints: const BoxConstraints(maxHeight: 36),
-                        //   onPressed: () => Get.dialog(AmountInputDialogue(orderId: widget.orderId, isItemPrice: false, amount: discount), barrierDismissible: true),
-                        //   icon: const Icon(Icons.edit, size: 16),
-                        // ) : const SizedBox(),
                         Text('(-) ${PriceConverterHelper.convertPrice(discount)}', style: robotoRegular),
                       ]),
                     ]) : const SizedBox(),
@@ -627,16 +616,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                                   File(file.path), width: 60, height: 60, fit: BoxFit.cover,
                                 ),
                               ),
-                              // Positioned(
-                              //   right: 0, top: 0,
-                              //   child: InkWell(
-                              //     onTap: () => orderController.removePrescriptionImage(index),
-                              //     child: const Padding(
-                              //       padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                              //       child: Icon(Icons.delete_forever, color: Colors.red),
-                              //     ),
-                              //   ),
-                              // ),
                             ]),
                           ) : const SizedBox();
                         },
@@ -725,14 +704,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                             orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
                           }
                           else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod!) {
-                            // if(Get.find<SplashController>().configModel!.orderDeliveryVerification!) {
-                            //   Get.bottomSheet(VerifyDeliverySheet(
-                            //     currentOrderModel: controllerOrderModel, verify: Get.find<SplashController>().configModel!.orderDeliveryVerification,
-                            //     orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                            //   ), isScrollControlled: true);
-                            // } else {
-                              orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
-                            // }
+                            orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
                           }
                         },
                       ), barrierDismissible: false);

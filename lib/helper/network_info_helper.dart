@@ -1,4 +1,3 @@
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
@@ -39,8 +38,7 @@ class NetworkInfoHelper {
     final Configuration config = Configuration(
       outputType: ImageOutputType.webpThenPng,
       useJpgPngNativeCompressor: false,
-      quality: (input.sizeInBytes/1048576) < 2 ? 90 : (input.sizeInBytes/1048576) < 5
-          ? 50 : (input.sizeInBytes/1048576) < 10 ? 10 : 1,
+      quality: (input.sizeInBytes/1048576) < 2 ? 90 : (input.sizeInBytes/1048576) < 5 ? 50 : (input.sizeInBytes/1048576) < 10 ? 10 : 1,
     );
     final ImageFile output = await compressor.compress(ImageFileConfiguration(input: input, config: config));
     if(kDebugMode) {

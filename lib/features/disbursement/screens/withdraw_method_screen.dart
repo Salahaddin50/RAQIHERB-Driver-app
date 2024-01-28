@@ -102,6 +102,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+
                     Expanded(
                       child: ListView.builder(
                         itemCount: method.methodFields!.length,
@@ -118,9 +119,11 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                               const Text(' :  ', style: robotoRegular),
 
                               Expanded(
-                                child: Text('${method.methodFields![index].userData}',
+                                child: Text(
+                                  '${method.methodFields![index].userData}',
                                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,),
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                ),
                               ),
 
                             ]),

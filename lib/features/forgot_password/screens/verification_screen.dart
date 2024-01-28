@@ -55,8 +55,10 @@ class VerificationScreenState extends State<VerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: 'otp_verification'.tr),
-      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+
+      body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Center(child: SizedBox(width: 1170, child: GetBuilder<AuthController>(builder: (authController) {
@@ -98,10 +100,12 @@ class VerificationScreenState extends State<VerificationScreen> {
             ),
 
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+
               Text(
                 'did_not_receive_the_code'.tr,
                 style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
               ),
+
               TextButton(
                 onPressed: _seconds < 1 ? () {
                   authController.forgetPassword(widget.number).then((value) {
@@ -114,6 +118,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                 } : null,
                 child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
               ),
+
             ]),
 
             authController.verificationCode.length == 4 ? !authController.isLoading ? CustomButtonWidget(
@@ -131,7 +136,7 @@ class VerificationScreenState extends State<VerificationScreen> {
 
           ]);
         }))),
-      )))),
+      ))),
     );
   }
 }

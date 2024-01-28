@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart_delivery/controller/chat_controller.dart';
 
-
 class MessageBubbleShimmerWidget extends StatelessWidget {
   final bool isMe;
   const MessageBubbleShimmerWidget({super.key, required this.isMe});
@@ -11,7 +10,7 @@ class MessageBubbleShimmerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: isMe ?  const EdgeInsets.fromLTRB(50, 5, 10, 5) : const EdgeInsets.fromLTRB(10, 5, 50, 5),
+      padding: isMe ? const EdgeInsets.fromLTRB(50, 5, 10, 5) : const EdgeInsets.fromLTRB(10, 5, 50, 5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,

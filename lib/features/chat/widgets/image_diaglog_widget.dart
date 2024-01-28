@@ -12,32 +12,29 @@ class ImageDialogWidget extends StatelessWidget {
 
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10.0))),
       child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-            Align(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
             ),
+          ),
 
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Theme.of(context).primaryColor.withOpacity(0.20)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-               child: CustomImageWidget(
-                 image: imageUrl, fit: BoxFit.contain,
-               ),
-              ),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Theme.of(context).primaryColor.withOpacity(0.20)),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+             child: CustomImageWidget(
+               image: imageUrl, fit: BoxFit.contain,
+             ),
             ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
-          ],
-        ),
+        ]),
       ),
     );
   }

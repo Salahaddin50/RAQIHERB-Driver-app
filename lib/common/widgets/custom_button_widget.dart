@@ -19,9 +19,10 @@ class CustomButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
       backgroundColor: onPressed == null ? Theme.of(context).disabledColor : transparent
-          ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
+        ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
       minimumSize: Size(width != null ? width! : 1170, height != null ? height! : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),

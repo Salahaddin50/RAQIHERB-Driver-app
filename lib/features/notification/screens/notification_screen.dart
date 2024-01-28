@@ -55,7 +55,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             onRefresh: () async {
               await notificationController.getNotificationList();
             },
-            child: Scrollbar(child: SingleChildScrollView(child: Center(child: SizedBox(width: 1170, child: ListView.builder(
+            child: SingleChildScrollView(child: Center(child: SizedBox(width: 1170, child: ListView.builder(
               itemCount: notificationController.notificationList!.length,
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
@@ -104,7 +104,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                 ]);
               },
-            ))))),
+            )))),
           ) : Center(child: Text('no_notification_found'.tr)) : const Center(child: CircularProgressIndicator());
         }),
       ),

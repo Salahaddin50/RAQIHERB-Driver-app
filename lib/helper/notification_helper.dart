@@ -90,7 +90,7 @@ class NotificationHelper {
         print("onOpenApp message type:${message.data['type']}");
       }
       try{
-        if(/*message.data != null || */message.data.isNotEmpty){
+        if(message.data.isNotEmpty){
 
           NotificationBodyModel notificationBody = convertNotification(message.data)!;
 

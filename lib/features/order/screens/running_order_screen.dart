@@ -18,7 +18,7 @@ class RunningOrderScreen extends StatelessWidget {
           onRefresh: () async {
             await orderController.getCurrentOrders();
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Center(child: SizedBox(
               width: 1170,
@@ -32,7 +32,7 @@ class RunningOrderScreen extends StatelessWidget {
                 },
               ),
             )),
-          )),
+          ),
         ) : Center(child: Text('no_order_found'.tr)) : const Center(child: CircularProgressIndicator());
       }),
     );

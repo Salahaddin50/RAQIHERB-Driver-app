@@ -35,25 +35,22 @@ class PaymentScreenState extends State<PaymentScreen> {
   void _initData() async {
 
     browser = MyInAppBrowser(redirectUrl: widget.redirectUrl);
+    await InAppWebViewController.setWebContentsDebuggingEnabled(true);
 
-    //if (Platform.isAndroid) {
-      await InAppWebViewController.setWebContentsDebuggingEnabled(true);
+    bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
+    bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
 
-      bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
-
-      if (swAvailable && swInterceptAvailable) {
-        ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
-        await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
-          shouldInterceptRequest: (request) async {
-            if (kDebugMode) {
-              print(request);
-            }
-            return null;
-          },
-        ));
-      }
-    //}
+    if (swAvailable && swInterceptAvailable) {
+      ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
+      await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
+        shouldInterceptRequest: (request) async {
+          if (kDebugMode) {
+            print(request);
+          }
+          return null;
+        },
+      ));
+    }
 
     debugPrint('------$browser');
     await browser.openUrlRequest(

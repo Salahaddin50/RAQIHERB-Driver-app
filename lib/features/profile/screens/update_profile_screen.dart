@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
@@ -22,6 +21,7 @@ class UpdateProfileScreen extends StatefulWidget {
 }
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
+
   final FocusNode _firstNameFocus = FocusNode();
   final FocusNode _lastNameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
@@ -46,6 +46,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<AuthController>(builder: (authController) {
+
         if(authController.profileModel != null && _firstNameController.text.isEmpty) {
           _firstNameController.text = authController.profileModel!.fName ?? '';
           _lastNameController.text = authController.profileModel!.lName ?? '';
@@ -58,10 +59,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           circularImage: Center(child: Stack(children: [
 
             ClipOval(child: authController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
-              authController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover,
-            ) : Image.file(
-              File(authController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover,
-            ) : CustomImageWidget(
+              authController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
+              File(authController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : CustomImageWidget(
               image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${authController.profileModel!.image}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
@@ -86,10 +85,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
               ),
             ),
+
           ])),
           mainWidget: Column(children: [
 
-            Expanded(child: Scrollbar(child: SingleChildScrollView(
+            Expanded(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Center(child: SizedBox(width: 1170, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -158,7 +158,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
 
               ]))),
-            ))),
+            )),
 
             SafeArea(
               child: !authController.isLoading ? CustomButtonWidget(

@@ -43,7 +43,9 @@ class OrderItemWidget extends StatelessWidget {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
       Row(children: [
+
         ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: CustomImageWidget(
@@ -53,27 +55,36 @@ class OrderItemWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(width: Dimensions.paddingSizeSmall),
+
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
             Row(children: [
+
               Expanded(child: Text(
                 orderDetails.itemDetails!.name!,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               )),
+
               Text('${'quantity'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
               Text(
                 orderDetails.quantity.toString(),
                 style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
               ),
+
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
             Row(children: [
+
               Text(
                 PriceConverterHelper.convertPrice(orderDetails.price! - orderDetails.discountOnItem!),
                 style: robotoMedium,
               ),
               const SizedBox(width: 5),
+
               orderDetails.discountOnItem! > 0 ? Expanded(child: Text(
                 PriceConverterHelper.convertPrice(orderDetails.price),
                 style: robotoMedium.copyWith(
@@ -82,6 +93,7 @@ class OrderItemWidget extends StatelessWidget {
                   color: Theme.of(context).disabledColor,
                 ),
               )) : const Expanded(child: SizedBox()),
+
               ((Get.find<SplashController>().getModule(order.moduleType).unit! && orderDetails.itemDetails!.unitType != null)
               || (Get.find<SplashController>().configModel!.toggleVegNonVeg! && Get.find<SplashController>().getModule(order.moduleType).vegNonVeg!)) ? Container(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
@@ -95,6 +107,7 @@ class OrderItemWidget extends StatelessWidget {
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                 ),
               ) : const SizedBox(),
+
             ]),
 
           ]),
@@ -104,24 +117,29 @@ class OrderItemWidget extends StatelessWidget {
       (Get.find<SplashController>().getModule(order.moduleType).addOn! && addOnText.isNotEmpty) ? Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
         child: Row(children: [
+
           const SizedBox(width: 60),
           Text('${'addons'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
           Flexible(child: Text(
-              addOnText,
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-          ))),
+            addOnText,
+            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+          )),
         ]),
       ) : const SizedBox(),
 
       variationText!.isNotEmpty ? Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
         child: Row(children: [
+
           const SizedBox(width: 60),
           Text('${'variations'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
           Flexible(child: Text(
-              variationText,
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-          ))),
+            variationText,
+            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+          )),
+
         ]),
       ) : const SizedBox(),
 

@@ -46,6 +46,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ChatController>(builder: (chatController) {
+
       String? baseUrl = '';
       if(widget.notificationBody!.customerId != null) {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
@@ -63,37 +64,39 @@ class _ChatScreenState extends State<ChatScreen> {
         },
         child: Scaffold(
           appBar: AppBar(
-              leading: IconButton(onPressed: () {
-                if(widget.fromNotification){
-                  Get.offAllNamed(RouteHelper.getInitialRoute());
-                }else{
-                  Get.back();
-                }
-              },
-                  icon: const Icon(Icons.arrow_back_ios_rounded)),
-              title: Text(
-                chatController.messageModel != null ? '${chatController.messageModel!.conversation!.receiver!.fName ?? ''}'
-                    ' ${chatController.messageModel!.conversation!.receiver!.lName ?? ''}' : 'receiver_name'.tr,
-              ),
-              backgroundColor: Theme.of(context).primaryColor,
-              actions: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    width: 40, height: 40, alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50),
-                      border: Border.all(width: 2,color: Theme.of(context).cardColor),
-                      color: Theme.of(context).cardColor,
-                    ),
-                    child: ClipOval(child: CustomImageWidget(
-                      image:'$baseUrl'
-                          '/${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
-                      fit: BoxFit.cover, height: 40, width: 40,
-                    )),
+            leading: IconButton(onPressed: () {
+              if(widget.fromNotification){
+                Get.offAllNamed(RouteHelper.getInitialRoute());
+              }else{
+                Get.back();
+              }
+            },
+              icon: const Icon(Icons.arrow_back_ios_rounded),
+            ),
+            title: Text(
+              chatController.messageModel != null ? '${chatController.messageModel!.conversation!.receiver!.fName ?? ''}'
+                  ' ${chatController.messageModel!.conversation!.receiver!.lName ?? ''}' : 'receiver_name'.tr,
+            ),
+            backgroundColor: Theme.of(context).primaryColor,
+            actions: <Widget>[
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  width: 40, height: 40, alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(50),
+                    border: Border.all(width: 2,color: Theme.of(context).cardColor),
+                    color: Theme.of(context).cardColor,
                   ),
-                )
-              ]),
+                  child: ClipOval(child: CustomImageWidget(
+                    image:'$baseUrl'
+                        '/${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
+                    fit: BoxFit.cover, height: 40, width: 40,
+                  )),
+                ),
+              )
+            ],
+          ),
 
           body: _isLoggedIn ? SafeArea(
             child: Center(
@@ -134,44 +137,45 @@ class _ChatScreenState extends State<ChatScreen> {
 
                       chatController.chatImage!.isNotEmpty ? SizedBox(height: 100,
                         child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            shrinkWrap: true,
-                            itemCount: chatController.chatImage!.length,
-                            itemBuilder: (BuildContext context, index){
-                              return  chatController.chatImage!.isNotEmpty ? Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Stack(children: [
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: chatController.chatImage!.length,
+                          itemBuilder: (BuildContext context, index){
+                            return  chatController.chatImage!.isNotEmpty ? Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Stack(children: [
 
-                                  Container(width: 100, height: 100,
-                                    decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
-                                    child: ClipRRect(
-                                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
-                                      child: ResponsiveHelper.isWeb() ? Image.network(
-                                        chatController.chatImage![index].path, width: 100, height: 100, fit: BoxFit.cover,
-                                      ) : Image.file(
-                                        File(chatController.chatImage![index].path), width: 100, height: 100, fit: BoxFit.cover,
+                                Container(width: 100, height: 100,
+                                  decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
+                                  child: ClipRRect(
+                                    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
+                                    child: ResponsiveHelper.isWeb() ? Image.network(
+                                      chatController.chatImage![index].path, width: 100, height: 100, fit: BoxFit.cover,
+                                    ) : Image.file(
+                                      File(chatController.chatImage![index].path), width: 100, height: 100, fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+
+                                Positioned(top:0, right:0,
+                                  child: InkWell(
+                                    onTap : () => chatController.removeImage(index),
+                                    child: Container(
+                                      decoration: const BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
+                                      ),
+                                      child: const Padding(
+                                        padding: EdgeInsets.all(4.0),
+                                        child: Icon(Icons.clear, color: Colors.red, size: 15),
                                       ),
                                     ),
                                   ),
-
-                                  Positioned(top:0, right:0,
-                                    child: InkWell(
-                                      onTap : () => chatController.removeImage(index),
-                                      child: Container(
-                                        decoration: const BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
-                                        ),
-                                        child: const Padding(
-                                          padding: EdgeInsets.all(4.0),
-                                          child: Icon(Icons.clear, color: Colors.red, size: 15),
-                                        ),
-                                      ),
-                                    ),
-                                  )],
-                                ),
-                              ) : const SizedBox();
-                            }),
+                                )],
+                              ),
+                            ) : const SizedBox();
+                          },
+                        ),
                       ) : const SizedBox(),
 
                       Row(children: [

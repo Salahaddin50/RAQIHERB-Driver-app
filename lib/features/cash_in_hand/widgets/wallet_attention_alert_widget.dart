@@ -22,10 +22,12 @@ class WalletAttentionAlertWidget extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         Row(children: [
+
           Image.asset(Images.attentionWarningIcon, width: 20, height: 20),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Text('attention_please'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
         ]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 

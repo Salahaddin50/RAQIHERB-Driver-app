@@ -30,8 +30,10 @@ class _NewPassScreenState extends State<NewPassScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: widget.fromPasswordChange ? 'change_password'.tr : 'reset_password'.tr),
-      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+
+      body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Center(child: SizedBox(width: 1170, child: Column(children: [
@@ -81,7 +83,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
           }),
 
         ]))),
-      )))),
+      ))),
     );
   }
 

@@ -14,8 +14,11 @@ class OrderScreen extends StatelessWidget {
     Get.find<OrderController>().getCompletedOrders(1);
 
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: 'my_orders'.tr, isBackButtonExist: false),
+
       body: GetBuilder<OrderController>(builder: (orderController) {
+
         scrollController.addListener(() {
           if (scrollController.position.pixels == scrollController.position.maxScrollExtent
               && orderController.completedOrderList != null
@@ -34,7 +37,7 @@ class OrderScreen extends StatelessWidget {
           onRefresh: () async {
             await orderController.getCompletedOrders(1);
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Center(child: SizedBox(
@@ -55,7 +58,7 @@ class OrderScreen extends StatelessWidget {
                 )) : const SizedBox(),
               ]),
             )),
-          )),
+          ),
         ) : Center(child: Text('no_order_found'.tr)) : const Center(child: CircularProgressIndicator());
       }),
     );

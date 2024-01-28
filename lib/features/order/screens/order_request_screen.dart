@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -43,7 +42,9 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: 'order_request'.tr, isBackButtonExist: false),
+
       body: GetBuilder<OrderController>(builder: (orderController) {
         return orderController.latestOrderList != null ? orderController.latestOrderList!.isNotEmpty ? RefreshIndicator(
           onRefresh: () async {

@@ -27,8 +27,10 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       appBar: CustomAppBarWidget(title: 'forgot_password'.tr),
-      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+
+      body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Center(child: SizedBox(width: 1170, child: Column(children: [
@@ -46,6 +48,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
               color: Theme.of(context).cardColor,
             ),
             child: Row(children: [
+
               CountryCodePicker(
                 onChanged: (CountryCode countryCode) {
                   _countryDialCode = countryCode.dialCode;
@@ -59,6 +62,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                   fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
                 ),
               ),
+
               Expanded(child: CustomTextFieldWidget(
                 controller: _numberController,
                 inputType: TextInputType.phone,
@@ -66,6 +70,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                 hintText: 'phone'.tr,
                 onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
               )),
+
             ]),
           ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -78,7 +83,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
           }),
 
         ]))),
-      )))),
+      ))),
     );
   }
 

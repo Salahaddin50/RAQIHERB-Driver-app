@@ -27,7 +27,6 @@ import 'package:get/get.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-
   Future<void> _loadData() async {
     Get.find<OrderController>().getIgnoreList();
     Get.find<OrderController>().removeFromIgnoreList();
@@ -58,15 +57,17 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: GetBuilder<NotificationController>(builder: (notificationController) {
-
               return Stack(children: [
+
                 Icon(Icons.notifications, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
+
                 notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                   height: 10, width: 10, decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor, shape: BoxShape.circle,
                   border: Border.all(width: 1, color: Theme.of(context).cardColor),
                 ),
                 )) : const SizedBox(),
+
               ]);
             }),
             onPressed: () => Get.toNamed(RouteHelper.getNotificationRoute()),
@@ -150,8 +151,10 @@ class HomeScreen extends StatelessWidget {
               }),
 
               (authController.profileModel != null && authController.profileModel!.earnings == 1) ? Column(children: [
+
                 TitleWidget(title: 'earnings'.tr),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
                 Container(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                   decoration: BoxDecoration(
@@ -159,40 +162,51 @@ class HomeScreen extends StatelessWidget {
                     color: Theme.of(context).primaryColor,
                   ),
                   child: Column(children: [
+
                     Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+
                       const SizedBox(width: Dimensions.paddingSizeSmall),
                       Image.asset(Images.wallet, width: 60, height: 60),
                       const SizedBox(width: Dimensions.paddingSizeLarge),
+
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
                         Text(
                           'balance'.tr,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
+
                         authController.profileModel != null ? Text(
                           PriceConverterHelper.convertPrice(authController.profileModel!.balance),
                           style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ) : Container(height: 30, width: 60, color: Colors.white),
+
                       ]),
                     ]),
                     const SizedBox(height: 30),
                     Row(children: [
+
                       EarningWidget(
                         title: 'today'.tr,
                         amount: authController.profileModel?.todaysEarning,
                       ),
                       Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+
                       EarningWidget(
                         title: 'this_week'.tr,
                         amount: authController.profileModel?.thisWeekEarning,
                       ),
                       Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+
                       EarningWidget(
                         title: 'this_month'.tr,
                         amount: authController.profileModel?.thisMonthEarning,
                       ),
+
                     ]),
+
                   ]),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -200,29 +214,28 @@ class HomeScreen extends StatelessWidget {
 
               TitleWidget(title: 'orders'.tr),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
               Row(children: [
+
                 Expanded(child: CountCardWidget(
                   title: 'todays_orders'.tr, backgroundColor: Theme.of(context).secondaryHeaderColor, height: 180,
                   value: authController.profileModel?.todaysOrderCount.toString(),
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
+
                 Expanded(child: CountCardWidget(
                   title: 'this_week_orders'.tr, backgroundColor: Theme.of(context).colorScheme.error, height: 180,
                   value: authController.profileModel?.thisWeekOrderCount.toString(),
                 )),
+
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
+
               CountCardWidget(
                 title: 'total_orders'.tr, backgroundColor: Theme.of(context).primaryColor, height: 140,
                 value: authController.profileModel!.orderCount.toString(),
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              
-              /*CountCard(
-                title: 'cash_in_your_hand'.tr, backgroundColor: Colors.green, height: 140,
-                value: authController.profileModel != null
-                    ? PriceConverter.convertPrice(authController.profileModel!.cashInHands) : null,
-              ),*/
 
               authController.profileModel != null ? Container(
                 height: 120, width: MediaQuery.of(context).size.width,
@@ -256,42 +269,6 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ) : const CashInHandCardShimmer(),
-              
-
-              /*TitleWidget(title: 'ratings'.tr),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-              Container(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor,
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                ),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(child: Text('my_ratings'.tr, style: robotoMedium.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: Colors.white,
-                  ))),
-                  GetBuilder<AuthController>(builder: (authController) {
-                    return Shimmer(
-                      duration: Duration(seconds: 2),
-                      enabled: authController.profileModel == null,
-                      color: Colors.grey[500],
-                      child: Column(children: [
-                        Row(children: [
-                          authController.profileModel != null ? Text(
-                            authController.profileModel.avgRating.toString(),
-                            style: robotoBold.copyWith(fontSize: 30, color: Colors.white),
-                          ) : Container(height: 25, width: 40, color: Colors.white),
-                          Icon(Icons.star, color: Colors.white, size: 35),
-                        ]),
-                        authController.profileModel != null ? Text(
-                          '${authController.profileModel.ratingCount} ${'reviews'.tr}',
-                          style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_SMALL, color: Colors.white),
-                        ) : Container(height: 10, width: 50, color: Colors.white),
-                      ]),
-                    );
-                  }),
-                ]),
-              ),*/
 
             ]);
           }),

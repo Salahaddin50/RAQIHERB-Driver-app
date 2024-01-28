@@ -16,53 +16,50 @@ class NotificationDialogWidget extends StatelessWidget {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10.0))),
       child:  SizedBox(
         width: 400,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-            Align(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).pop(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+
+          (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Container(
+            width: MediaQuery.of(context).size.width,
+            margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: CustomImageWidget(
+                isNotification: true,
+                image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}/${notificationModel.image}',
+                width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
               ),
             ),
+          ) : const SizedBox(),
+          SizedBox(height: (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
 
-            (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Container(
-              width: MediaQuery.of(context).size.width,
-              margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                child: CustomImageWidget(
-                  isNotification: true,
-                  image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}/${notificationModel.image}',
-                  width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
-                ),
-              ),
-            ) : const SizedBox(),
-            SizedBox(height: (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Text(
-                notificationModel.title!,
-                textAlign: TextAlign.center,
-                style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
-              ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+            child: Text(
+              notificationModel.title!,
+              textAlign: TextAlign.center,
+              style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
             ),
+          ),
 
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
-              child: Text(
-                notificationModel.description!,
-                textAlign: TextAlign.center,
-                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-              ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+            child: Text(
+              notificationModel.description!,
+              textAlign: TextAlign.center,
+              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
             ),
+          ),
 
-          ],
-        ),
+        ]),
       ),
     );
   }

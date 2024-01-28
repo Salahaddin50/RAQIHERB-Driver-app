@@ -13,10 +13,8 @@ class ConfirmationDialogWidget extends StatelessWidget {
   final Function onYesPressed;
   final bool isLogOut;
   final bool hasCancel;
-  const ConfirmationDialogWidget({super.key, 
-    required this.icon, this.iconSize = 50, this.title, required this.description, required this.onYesPressed,
-    this.isLogOut = false, this.hasCancel = true,
-  });
+  const ConfirmationDialogWidget({super.key, required this.icon, this.iconSize = 50, this.title, required this.description, required this.onYesPressed,
+    this.isLogOut = false, this.hasCancel = true});
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +45,7 @@ class ConfirmationDialogWidget extends StatelessWidget {
 
           GetBuilder<OrderController>(builder: (orderController) {
             return !orderController.isLoading ? Row(children: [
+
               hasCancel ? Expanded(child: TextButton(
                 onPressed: () => isLogOut ? onYesPressed() : Get.back(),
                 style: TextButton.styleFrom(
@@ -65,6 +64,7 @@ class ConfirmationDialogWidget extends StatelessWidget {
                 onPressed: () => isLogOut ? Get.back() : onYesPressed(),
                 height: 40,
               )),
+
             ]) : const Center(child: CircularProgressIndicator());
           }),
 

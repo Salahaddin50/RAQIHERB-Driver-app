@@ -17,7 +17,8 @@ class CollectMoneyDeliverySheetWidget extends StatelessWidget {
   final double? orderAmount;
   final bool isSenderPay;
   final bool? isParcel;
-  const CollectMoneyDeliverySheetWidget({super.key, required this.currentOrderModel, required this.verify, required this.orderAmount, required this.cod, this.isSenderPay = false, this.isParcel = false});
+  const CollectMoneyDeliverySheetWidget({super.key, required this.currentOrderModel, required this.verify, required this.orderAmount,
+    required this.cod, this.isSenderPay = false, this.isParcel = false});
 
   @override
   Widget build(BuildContext context) {

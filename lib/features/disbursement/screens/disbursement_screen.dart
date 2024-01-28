@@ -66,24 +66,28 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
                 physics: const BouncingScrollPhysics(),
                 scrollDirection: Axis.horizontal,
                 child: Row(children: [
+
                   DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.pending!,
                     text: 'pending_disbursements'.tr,
                     isPending: true,
                     pendingToolTip: pendingToolTip,
                   ),
+
                   DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.completed!,
                     text: 'completed_disbursements'.tr,
                     isCompleted: true,
                     completeToolTip: completedToolTip,
                   ),
+
                   DisbursementStatusCardWidget(
                     amount: disbursementController.disbursementReportModel!.canceled!,
                     text: 'canceled_transactions'.tr,
                     isCanceled: true,
                     canceledToolTip: cancelToolTip,
                   ),
+
                 ]),
               ),
             ),
@@ -107,17 +111,18 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
               itemBuilder: (context, index) {
                 Disbursements disbursement = disbursementController.disbursementReportModel!.disbursements![index];
                 return Column(children: [
+
                   InkWell(
                     onTap: () {
                       showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return Dialog(
-                              insetPadding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
-                              child: PaymentInformationDialogWidget(disbursement: disbursement),
-                            );
-                          }
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            insetPadding: EdgeInsets.zero,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault)), //this right here
+                            child: PaymentInformationDialogWidget(disbursement: disbursement),
+                          );
+                        }
                       );
                     },
                     child: ListTile(
@@ -157,4 +162,3 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
     );
   }
 }
-

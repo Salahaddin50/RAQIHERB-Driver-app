@@ -34,6 +34,7 @@ class LanguageWidget extends StatelessWidget {
 
           Center(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
+
               Container(
                 height: 65, width: 65,
                 decoration: BoxDecoration(
@@ -48,7 +49,9 @@ class LanguageWidget extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
+
               Text(languageModel.languageName!, style: robotoRegular),
+
             ]),
           ),
 

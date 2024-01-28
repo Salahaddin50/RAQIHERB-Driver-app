@@ -27,6 +27,7 @@ class DeliveryManRegistrationScreen extends StatefulWidget {
 }
 
 class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationScreen> {
+
   final TextEditingController _fNameController = TextEditingController();
   final TextEditingController _lNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
@@ -103,12 +104,6 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           }
         }
         if(authController.vehicles != null){
-          // vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
-          //   child: Padding(
-          //     padding: const EdgeInsets.all(8.0),
-          //     child: Text('select_vehicle_type'.tr),
-          //   ),
-          // )));
           for(int index=0; index<authController.vehicles!.length; index++) {
             vehicleList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
               child: Padding(
@@ -135,7 +130,6 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 backgroundColor: Theme.of(context).disabledColor, minHeight: 2,
                 value: authController.dmStatus,
               ),
-              // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
             ]),
           ),
 
@@ -292,6 +286,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, children: [
 
                   Row(children: [
+
                     Expanded(child: Container(
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -324,9 +319,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                     Expanded(child: authController.zoneList != null ? Container(
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          color: Theme.of(context).cardColor,
-                          border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        color: Theme.of(context).cardColor,
+                        border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
                       ),
                       child: CustomDropdown<int>(
                         onChange: (int? value, int index) {
@@ -355,9 +350,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                   authController.vehicleIds != null ? Container(
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        color: Theme.of(context).cardColor,
-                        border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Theme.of(context).cardColor,
+                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
                     ),
                     child: CustomDropdown<int>(
                       onChange: (int? value, int index) {
@@ -384,9 +379,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                   Container(
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        color: Theme.of(context).cardColor,
-                        border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Theme.of(context).cardColor,
+                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
                     ),
                     child: CustomDropdown<int>(
                       onChange: (int? value, int index) {
@@ -579,4 +574,3 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     }
   }
 }
-

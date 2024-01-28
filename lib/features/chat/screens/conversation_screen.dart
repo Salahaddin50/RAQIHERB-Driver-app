@@ -15,6 +15,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_ink_well_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.dart';
 import 'package:sixam_mart_delivery/features/chat/widgets/search_field_widget.dart';
+
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({super.key});
 
@@ -31,7 +32,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
     super.initState();
 
     Get.find<ChatController>().getConversationList(1);
-
   }
 
   @override
@@ -81,118 +81,119 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
             Expanded(
               child: (conversation0 != null && conversation0.conversations != null)
-                  ? conversation0.conversations!.isNotEmpty ? RefreshIndicator(
-                    onRefresh: () async {
-                      chatController.getConversationList(1);
-                    },
-                    child: Scrollbar(child: SingleChildScrollView(controller: _scrollController,
-                        child: Center(child: SizedBox(width: 1170,
-                        child:  PaginatedListViewWidget(
-                          scrollController: _scrollController,
-                          onPaginate: (int? offset) => chatController.getConversationList(offset!),
-                          totalSize: conversation0.totalSize,
-                          offset: conversation0.offset,
-                          enabledPagination: chatController.searchConversationModel == null,
-                          productView: ListView.builder(
-                            itemCount: conversation0.conversations!.length,
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) {
+              ? conversation0.conversations!.isNotEmpty ? RefreshIndicator(
+                onRefresh: () async {
+                  chatController.getConversationList(1);
+                },
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  child: Center(child: SizedBox(width: 1170, child:  PaginatedListViewWidget(
+                    scrollController: _scrollController,
+                    onPaginate: (int? offset) => chatController.getConversationList(offset!),
+                    totalSize: conversation0.totalSize,
+                    offset: conversation0.offset,
+                    enabledPagination: chatController.searchConversationModel == null,
+                    productView: ListView.builder(
+                      itemCount: conversation0.conversations!.length,
+                      padding: EdgeInsets.zero,
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
 
-                              Conversation conversation = conversation0!.conversations![index];
+                        Conversation conversation = conversation0!.conversations![index];
 
-                              User? user;
-                              String? type;
-                              if(conversation.senderType == AppConstants.deliveryMan) {
-                                user = conversation.receiver;
-                                type = conversation.receiverType;
-                              }else {
-                                user = conversation.sender;
-                                type = conversation.senderType;
-                              }
+                        User? user;
+                        String? type;
+                        if(conversation.senderType == AppConstants.deliveryMan) {
+                          user = conversation.receiver;
+                          type = conversation.receiverType;
+                        }else {
+                          user = conversation.sender;
+                          type = conversation.senderType;
+                        }
 
-                              String? baseUrl = '';
-                              if(type == AppConstants.customer) {
-                                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
-                              }else {
-                                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-                              }
+                        String? baseUrl = '';
+                        if(type == AppConstants.customer) {
+                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
+                        }else {
+                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+                        }
 
-                              return Container(
-                                margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                                ),
-                                child: CustomInkWellWidget(
-                                  onTap: (){
-                                    if(user != null){
-                                      Get.toNamed(RouteHelper.getChatRoute(
-                                        notificationBody: NotificationBodyModel(
-                                          type: conversation.senderType, notificationType: NotificationType.message,
-                                          customerId: type == AppConstants.customer ? user.userId : null,
-                                          vendorId: type == AppConstants.vendor ? user.vendorId : null,
-                                        ),
-                                        conversationId: conversation.id,
-                                      ))!.then((value) => Get.find<ChatController>().getConversationList(1));
-                                    }else{
-                                      showCustomSnackBar('${type!.tr} ${'not_found'.tr}');
-                                    }
-                                  },
-                                  highlightColor: Theme.of(context).colorScheme.background.withOpacity(0.1),
-                                  radius: Dimensions.radiusSmall,
-                                  child: Stack(children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                      child: Row(children: [
-                                        ClipOval(
-                                          child: CustomImageWidget(
-                                            height: 50, width: 50,fit: BoxFit.cover,
-                                            image: '$baseUrl/${user != null ? user.image : ''}',
-                                          ),
-                                        ),
-                                        const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                        Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                                          user != null ? Text('${user.fName} ${user.lName}', style: robotoMedium)
-                                              : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
-                                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                                          Text(
-                                            type!.tr,
-                                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                          ),
-                                        ])),
-                                      ]),
-                                    ),
-
-                                    Positioned( right: 5,bottom: 5,
-                                      child: Text(
-                                        DateConverterHelper.localDateToIsoStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
-                                        style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
-                                      ),
-                                    ),
-
-                                    conversation.unreadMessageCount! > 0 ? Positioned( right: 5,top: 5,
-                                      child: Container(
-                                          padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
-                                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
-                                          child: Text(
-                                            conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user?.id)
-                                                ? conversation.unreadMessageCount.toString() : '' : conversation.unreadMessageCount.toString(),
-                                            style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
-                                          )),
-                                    ) : const SizedBox(),
-
-                                  ]),
-                                ),
-                              );
-                            },
+                        return Container(
+                          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                           ),
-                        ))))),
-                  ) : Center(child: Text('no_conversation_found'.tr, style: robotoMedium)) : const Center(child: CircularProgressIndicator()),
+                          child: CustomInkWellWidget(
+                            onTap: (){
+                              if(user != null){
+                                Get.toNamed(RouteHelper.getChatRoute(
+                                  notificationBody: NotificationBodyModel(
+                                    type: conversation.senderType, notificationType: NotificationType.message,
+                                    customerId: type == AppConstants.customer ? user.userId : null,
+                                    vendorId: type == AppConstants.vendor ? user.vendorId : null,
+                                  ),
+                                  conversationId: conversation.id,
+                                ))!.then((value) => Get.find<ChatController>().getConversationList(1));
+                              }else{
+                                showCustomSnackBar('${type!.tr} ${'not_found'.tr}');
+                              }
+                            },
+                            highlightColor: Theme.of(context).colorScheme.background.withOpacity(0.1),
+                            radius: Dimensions.radiusSmall,
+                            child: Stack(children: [
+                              Padding(
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                child: Row(children: [
+                                  ClipOval(
+                                    child: CustomImageWidget(
+                                      height: 50, width: 50,fit: BoxFit.cover,
+                                      image: '$baseUrl/${user != null ? user.image : ''}',
+                                    ),
+                                  ),
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                  Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                    user != null ? Text('${user.fName} ${user.lName}', style: robotoMedium)
+                                        : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
+                                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                    Text(
+                                      type!.tr,
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                    ),
+                                  ])),
+                                ]),
+                              ),
+
+                              Positioned( right: 5,bottom: 5,
+                                child: Text(
+                                  DateConverterHelper.localDateToIsoStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
+                                  style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
+                                ),
+                              ),
+
+                              conversation.unreadMessageCount! > 0 ? Positioned( right: 5,top: 5,
+                                child: Container(
+                                    padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
+                                    decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                                    child: Text(
+                                      conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user?.id)
+                                          ? conversation.unreadMessageCount.toString() : '' : conversation.unreadMessageCount.toString(),
+                                      style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
+                                    )),
+                              ) : const SizedBox(),
+
+                            ]),
+                          ),
+                        );
+                      },
+                    ),
+                  ))),
+                ),
+              ) : Center(child: Text('no_conversation_found'.tr, style: robotoMedium)) : const Center(child: CircularProgressIndicator()),
             ) ,
           ]),
         );

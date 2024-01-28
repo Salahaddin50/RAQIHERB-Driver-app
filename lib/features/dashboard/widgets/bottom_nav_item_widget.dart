@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class BottomNavItemvWidget extends StatelessWidget {
+class BottomNavItemWidget extends StatelessWidget {
   final IconData iconData;
   final Function? onTap;
   final bool isSelected;
-  const BottomNavItemvWidget({super.key, required this.iconData, this.onTap, this.isSelected = false});
+  const BottomNavItemWidget({super.key, required this.iconData, this.onTap, this.isSelected = false});
 
   @override
   Widget build(BuildContext context) {
