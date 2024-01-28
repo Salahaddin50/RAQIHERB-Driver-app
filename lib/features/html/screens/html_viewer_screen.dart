@@ -1,6 +1,6 @@
 import 'package:flutter_html/flutter_html.dart';
-import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:sixam_mart_delivery/features/html/controllers/html_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:get/get.dart';
@@ -20,7 +20,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
   void initState() {
     super.initState();
 
-    Get.find<SplashController>().getHtmlText(widget.isPrivacyPolicy);
+    Get.find<HtmlController>().getHtmlText(widget.isPrivacyPolicy);
   }
 
   @override
@@ -29,16 +29,16 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
 
       appBar: CustomAppBarWidget(title: widget.isPrivacyPolicy ? 'privacy_policy'.tr : 'terms_condition'.tr),
 
-      body: GetBuilder<SplashController>(builder: (splashController) {
+      body: GetBuilder<HtmlController>(builder: (htmlController) {
         return Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           color: Theme.of(context).cardColor,
-          child: splashController.htmlText != null ? SingleChildScrollView(
+          child: htmlController.htmlText != null ? SingleChildScrollView(
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             physics: const BouncingScrollPhysics(),
             child: Html(
-              data: splashController.htmlText ?? '',
+              data: htmlController.htmlText ?? '',
               key: Key(widget.isPrivacyPolicy ? 'privacy_policy' : 'terms_condition'),
               onLinkTap: (url, attributes, element){
                 if(url!.startsWith('www.')) {

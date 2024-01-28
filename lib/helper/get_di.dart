@@ -18,6 +18,11 @@ import 'package:sixam_mart_delivery/data/repository/notification_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/splash_repo.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
+import 'package:sixam_mart_delivery/features/html/controllers/html_controller.dart';
+import 'package:sixam_mart_delivery/features/html/domain/repositories/html_repository.dart';
+import 'package:sixam_mart_delivery/features/html/domain/repositories/html_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/html/domain/services/html_service.dart';
+import 'package:sixam_mart_delivery/features/html/domain/services/html_service_interface.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/features/language/domain/models/language_model.dart';
 import 'package:flutter/services.dart';
@@ -25,12 +30,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:get/get.dart';
 
 Future<Map<String, Map<String, String>>> init() async {
-  // Core
+  /// Core
   final sharedPreferences = await SharedPreferences.getInstance();
   Get.lazyPut(() => sharedPreferences);
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
 
-  // Repository
+  /// Repository
   Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
@@ -39,7 +44,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => DisbursementRepo(apiClient: Get.find()));
 
-  // Controller
+  /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
@@ -50,7 +55,21 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ChatController(chatRepo: Get.find()));
   Get.lazyPut(() => DisbursementController(disbursementRepo: Get.find()));
 
-  // Retrieving localized data
+  /// Repository Interface
+  HtmlRepositoryInterface htmlRepositoryInterface = HtmlRepository(apiClient: Get.find());
+  Get.lazyPut(() => htmlRepositoryInterface);
+
+  /// Service Interface
+  HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
+  Get.lazyPut(() => htmlServiceInterface);
+
+  /// Service
+  Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
+
+  /// Controller
+  Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
+
+  /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
   for(LanguageModel languageModel in AppConstants.languages) {
     String jsonStringValues =  await rootBundle.loadString('assets/language/${languageModel.languageCode}.json');

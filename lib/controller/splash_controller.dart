@@ -12,14 +12,14 @@ class SplashController extends GetxController implements GetxService {
   int? _storeCategoryID;
   String? _storeType;
   Map<String, dynamic>? _data = {};
-  String? _htmlText;
+  //String? _htmlText;
 
   ConfigModel? get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
   int? get storeCategoryID => _storeCategoryID;
   String? get storeType => _storeType;
-  String? get htmlText => _htmlText;
+  //String? get htmlText => _htmlText;
 
   Module getModuleConfig(String? moduleType) {
     Module module = Module.fromJson(_data!['module_config'][moduleType]);
@@ -60,7 +60,7 @@ class SplashController extends GetxController implements GetxService {
     _firstTimeConnectionCheck = isChecked;
   }
 
-  Future<void> getHtmlText(bool isPrivacyPolicy) async {
+/*  Future<void> getHtmlText(bool isPrivacyPolicy) async {
     _htmlText = null;
     Response response = await splashRepo.getHtmlText(isPrivacyPolicy);
     if (response.statusCode == 200) {
@@ -73,6 +73,6 @@ class SplashController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
-  }
+  }*/
 
 }

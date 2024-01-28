@@ -39,7 +39,7 @@ class SplashRepo {
     return sharedPreferences.clear();
   }
 
-  Future<Response> getHtmlText(bool isPrivacyPolicy) async {
+/*  Future<Response> getHtmlText(bool isPrivacyPolicy) async {
     return await apiClient.getData(
       isPrivacyPolicy ? AppConstants.privacyPolicyUri : AppConstants.tramsAndConditionUri,
       headers: {
@@ -48,6 +48,6 @@ class SplashRepo {
         'moduleId': ''
       },
     );
-  }
+  }*/
 
 }
