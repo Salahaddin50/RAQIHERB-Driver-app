@@ -1,5 +1,5 @@
-import 'package:sixam_mart_delivery/data/api/api_checker.dart';
-import 'package:sixam_mart_delivery/data/model/response/config_model.dart';
+import 'package:sixam_mart_delivery/api/api_checker.dart';
+import 'package:sixam_mart_delivery/common/models/config_model.dart';
 import 'package:sixam_mart_delivery/data/repository/splash_repo.dart';
 import 'package:get/get.dart';
 

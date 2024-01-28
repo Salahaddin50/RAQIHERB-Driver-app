@@ -1,5 +1,5 @@
-import 'package:sixam_mart_delivery/data/api/api_checker.dart';
-import 'package:sixam_mart_delivery/data/model/response/notification_model.dart';
+import 'package:sixam_mart_delivery/api/api_checker.dart';
+import 'package:sixam_mart_delivery/features/notification/domain/models/notification_model.dart';
 import 'package:sixam_mart_delivery/data/repository/notification_repo.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:get/get.dart';

@@ -4,11 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
-import 'package:sixam_mart_delivery/data/model/body/delivery_man_body_model.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
+import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
+import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
 
-import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/response/profile_model.dart';
+import 'package:sixam_mart_delivery/api/api_client.dart';
+import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';

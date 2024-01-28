@@ -1,4 +1,4 @@
-import 'package:sixam_mart_delivery/data/model/response/language_model.dart';
+import 'package:sixam_mart_delivery/features/language/domain/models/language_model.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

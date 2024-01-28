@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:sixam_mart_delivery/data/api/api_client.dart';
-import 'package:sixam_mart_delivery/data/model/body/record_location_body_model.dart';
-import 'package:sixam_mart_delivery/data/model/body/update_status_body_model.dart';
-import 'package:sixam_mart_delivery/data/model/response/ignore_model.dart';
+import 'package:sixam_mart_delivery/api/api_client.dart';
+import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
+import 'package:sixam_mart_delivery/features/order/domain/models/update_status_body_model.dart';
+import 'package:sixam_mart_delivery/features/order/domain/models/ignore_model.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/state_manager.dart';
