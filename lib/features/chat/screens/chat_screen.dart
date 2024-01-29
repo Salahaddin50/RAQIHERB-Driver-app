@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
-import 'package:sixam_mart_delivery/controller/chat_controller.dart';
+import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
@@ -235,9 +235,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                 }else{
                                   chatController.sendMessage(
                                     message: _inputMessageController.text, notificationBody: widget.notificationBody, conversationId: widget.conversationId,
-                                  ).then((value) {
+                                  ).then((success) {
                                     _inputMessageController.clear();
-                                    if(value!.statusCode == 200){
+                                    if(success){
                                       Future.delayed(const Duration(seconds: 2),() {
                                         chatController.getMessages(1, widget.notificationBody!, widget.user, widget.conversationId);
                                       });

@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
-import 'package:sixam_mart_delivery/controller/chat_controller.dart';
 import 'package:sixam_mart_delivery/controller/language_controller.dart';
 import 'package:sixam_mart_delivery/controller/localization_controller.dart';
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
@@ -8,7 +7,6 @@ import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
-import 'package:sixam_mart_delivery/data/repository/chat_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/language_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/notification_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
@@ -19,6 +17,11 @@ import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/ca
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service_interface.dart';
+import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart_delivery/features/chat/domain/repositories/chat_repository.dart';
+import 'package:sixam_mart_delivery/features/chat/domain/repositories/chat_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/chat/domain/services/chat_service.dart';
+import 'package:sixam_mart_delivery/features/chat/domain/services/chat_service_interface.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/repositories/disbursement_repository.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/repositories/disbursement_repository_interface.dart';
@@ -53,7 +56,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+  //Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => DisbursementRepo(apiClient: Get.find()));
 
   /// Controller
@@ -64,7 +67,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
-  Get.lazyPut(() => ChatController(chatRepo: Get.find()));
+  //Get.lazyPut(() => ChatController(chatRepo: Get.find()));
   //Get.lazyPut(() => DisbursementController(disbursementRepo: Get.find()));
 
   /// Repository Interface
@@ -80,6 +83,9 @@ Future<Map<String, Map<String, String>>> init() async {
   ForgotPasswordRepositoryInterface forgotPasswordRepositoryInterface = ForgotPasswordRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => forgotPasswordRepositoryInterface);
 
+  ChatRepositoryInterface chatRepositoryInterface = ChatRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => chatRepositoryInterface);
+
   /// Service Interface
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
@@ -93,11 +99,15 @@ Future<Map<String, Map<String, String>>> init() async {
   ForgotPasswordServiceInterface forgotPasswordServiceInterface = ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find());
   Get.lazyPut(() => forgotPasswordServiceInterface);
 
+  ChatServiceInterface chatServiceInterface = ChatService(chatRepositoryInterface: Get.find());
+  Get.lazyPut(() => chatServiceInterface);
+
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
   Get.lazyPut(() => CashInHandService(cashInHandRepositoryInterface: Get.find()));
   Get.lazyPut(() => ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find()));
+  Get.lazyPut(() => ChatService(chatRepositoryInterface: Get.find()));
 
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
@@ -105,6 +115,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CashInHandController(cashInHandServiceInterface: Get.find()));
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => ForgotPasswordController(forgotPasswordServiceInterface: Get.find()));
+  Get.lazyPut(() => ChatController(chatServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
