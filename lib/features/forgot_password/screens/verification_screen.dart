@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/controllers/forgot_password_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';

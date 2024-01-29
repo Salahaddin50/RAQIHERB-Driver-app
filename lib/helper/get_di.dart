@@ -2,12 +2,10 @@ import 'dart:convert';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
-import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/notification_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
-import 'package:sixam_mart_delivery/data/repository/splash_repo.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository.dart';
@@ -39,6 +37,11 @@ import 'package:sixam_mart_delivery/features/language/domain/repositories/langua
 import 'package:sixam_mart_delivery/features/language/domain/repositories/language_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/language/domain/services/language_service.dart';
 import 'package:sixam_mart_delivery/features/language/domain/services/language_service_interface.dart';
+import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart_delivery/features/splash/domain/repositories/splash_repository.dart';
+import 'package:sixam_mart_delivery/features/splash/domain/repositories/splash_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/splash/domain/services/splash_service.dart';
+import 'package:sixam_mart_delivery/features/splash/domain/services/splash_service_interface.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/features/language/domain/models/language_model.dart';
 import 'package:flutter/services.dart';
@@ -53,7 +56,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
 
   /// Repository
-  Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  //Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   //Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
@@ -63,7 +66,7 @@ Future<Map<String, Map<String, String>>> init() async {
 
   /// Controller
   // Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => SplashController(splashRepo: Get.find()));
+  //Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   //Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
   //Get.lazyPut(() => LanguageController(sharedPreferences: Get.find()));
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
@@ -91,6 +94,9 @@ Future<Map<String, Map<String, String>>> init() async {
   LanguageRepositoryInterface languageRepositoryInterface = LanguageRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => languageRepositoryInterface);
 
+  SplashRepositoryInterface splashRepositoryInterface = SplashRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => splashRepositoryInterface);
+
   /// Service Interface
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
@@ -110,6 +116,9 @@ Future<Map<String, Map<String, String>>> init() async {
   LanguageServiceInterface languageServiceInterface = LanguageService(languageRepositoryInterface: Get.find());
   Get.lazyPut(() => languageServiceInterface);
 
+  SplashServiceInterface splashServiceInterface = SplashService(splashRepositoryInterface: Get.find());
+  Get.lazyPut(() => splashServiceInterface);
+
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
@@ -117,6 +126,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find()));
   Get.lazyPut(() => ChatService(chatRepositoryInterface: Get.find()));
   Get.lazyPut(() => LanguageService(languageRepositoryInterface: Get.find()));
+  Get.lazyPut(() => SplashService(splashRepositoryInterface: Get.find()));
 
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
@@ -126,6 +136,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ForgotPasswordController(forgotPasswordServiceInterface: Get.find()));
   Get.lazyPut(() => ChatController(chatServiceInterface: Get.find()));
   Get.lazyPut(() => LocalizationController(languageServiceInterface: Get.find()));
+  Get.lazyPut(() => SplashController(splashServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
