@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:sixam_mart_delivery/controller/localization_controller.dart';
+import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
