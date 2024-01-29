@@ -1,7 +1,6 @@
 import 'dart:async';
-
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/controllers/forgot_password_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -61,7 +60,7 @@ class VerificationScreenState extends State<VerificationScreen> {
       body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-        child: Center(child: SizedBox(width: 1170, child: GetBuilder<AuthController>(builder: (authController) {
+        child: Center(child: SizedBox(width: 1170, child: GetBuilder<ForgotPasswordController>(builder: (forgotPasswordController) {
           return Column(children: [
 
             Get.find<SplashController>().configModel!.demo! ? Text(
@@ -94,7 +93,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                 animationDuration: const Duration(milliseconds: 300),
                 backgroundColor: Colors.transparent,
                 enableActiveFill: true,
-                onChanged: authController.updateVerificationCode,
+                onChanged: forgotPasswordController.updateVerificationCode,
                 beforeTextPaste: (text) => true,
               ),
             ),
@@ -108,7 +107,7 @@ class VerificationScreenState extends State<VerificationScreen> {
 
               TextButton(
                 onPressed: _seconds < 1 ? () {
-                  authController.forgetPassword(widget.number).then((value) {
+                  forgotPasswordController.forgetPassword(widget.number).then((value) {
                     if (value.isSuccess) {
                       showCustomSnackBar('resend_code_successful'.tr, isError: false);
                     } else {
@@ -121,12 +120,12 @@ class VerificationScreenState extends State<VerificationScreen> {
 
             ]),
 
-            authController.verificationCode.length == 4 ? !authController.isLoading ? CustomButtonWidget(
+            forgotPasswordController.verificationCode.length == 4 ? !forgotPasswordController.isLoading ? CustomButtonWidget(
               buttonText: 'verify'.tr,
               onPressed: () {
-                authController.verifyToken(_number).then((value) {
+                forgotPasswordController.verifyToken(_number).then((value) {
                   if(value.isSuccess) {
-                    Get.toNamed(RouteHelper.getResetPasswordRoute(_number, authController.verificationCode, 'reset-password'));
+                    Get.toNamed(RouteHelper.getResetPasswordRoute(_number, forgotPasswordController.verificationCode, 'reset-password'));
                   }else {
                     showCustomSnackBar(value.message);
                   }

@@ -24,6 +24,11 @@ import 'package:sixam_mart_delivery/features/disbursement/domain/repositories/di
 import 'package:sixam_mart_delivery/features/disbursement/domain/repositories/disbursement_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/services/disbursement_service.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/services/disbursement_service_interface.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/controllers/forgot_password_controller.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/domain/repositories/forgot_password_repository.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/domain/repositories/forgot_password_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/domain/services/forgot_password_service.dart';
+import 'package:sixam_mart_delivery/features/forgot_password/domain/services/forgot_password_service_interface.dart';
 import 'package:sixam_mart_delivery/features/html/controllers/html_controller.dart';
 import 'package:sixam_mart_delivery/features/html/domain/repositories/html_repository.dart';
 import 'package:sixam_mart_delivery/features/html/domain/repositories/html_repository_interface.dart';
@@ -52,7 +57,7 @@ Future<Map<String, Map<String, String>>> init() async {
   //Get.lazyPut(() => DisbursementRepo(apiClient: Get.find()));
 
   /// Controller
-  Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
+  // Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => LanguageController(sharedPreferences: Get.find()));
@@ -72,6 +77,9 @@ Future<Map<String, Map<String, String>>> init() async {
   CashInHandRepositoryInterface cashInHandRepositoryInterface = CashInHandRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => cashInHandRepositoryInterface);
 
+  ForgotPasswordRepositoryInterface forgotPasswordRepositoryInterface = ForgotPasswordRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => forgotPasswordRepositoryInterface);
+
   /// Service Interface
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
@@ -82,15 +90,21 @@ Future<Map<String, Map<String, String>>> init() async {
   CashInHandServiceInterface cashInHandServiceInterface = CashInHandService(cashInHandRepositoryInterface: Get.find());
   Get.lazyPut(() => cashInHandServiceInterface);
 
+  ForgotPasswordServiceInterface forgotPasswordServiceInterface = ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find());
+  Get.lazyPut(() => forgotPasswordServiceInterface);
+
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
   Get.lazyPut(() => CashInHandService(cashInHandRepositoryInterface: Get.find()));
+  Get.lazyPut(() => ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find()));
 
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
   Get.lazyPut(() => DisbursementController(disbursementServiceInterface: Get.find()));
   Get.lazyPut(() => CashInHandController(cashInHandServiceInterface: Get.find()));
+  Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => ForgotPasswordController(forgotPasswordServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};

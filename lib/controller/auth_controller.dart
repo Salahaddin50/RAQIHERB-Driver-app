@@ -11,7 +11,6 @@ import 'package:sixam_mart_delivery/features/address/domain/models/address_model
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/vehicle_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
@@ -251,7 +250,7 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> changePassword(ProfileModel updatedUserModel, String password) async {
+/*  Future<bool> changePassword(ProfileModel updatedUserModel, String password) async {
     _isLoading = true;
     update();
     bool isSuccess;
@@ -267,7 +266,7 @@ class AuthController extends GetxController implements GetxService {
     }
     update();
     return isSuccess;
-  }
+  }*/
 
   Future<bool> updateActiveStatus() async {
     Response response = await authRepo.updateActiveStatus();
@@ -351,7 +350,7 @@ class AuthController extends GetxController implements GetxService {
     return distance;
   }
 
-  Future<ResponseModel> forgetPassword(String? email) async {
+/*  Future<ResponseModel> forgetPassword(String? email) async {
     _isLoading = true;
     update();
     Response response = await authRepo.forgetPassword(email);
@@ -365,13 +364,13 @@ class AuthController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
-  }
+  }*/
 
   Future<void> updateToken() async {
     await authRepo.updateToken();
   }
 
-  Future<ResponseModel> verifyToken(String? number) async {
+/*  Future<ResponseModel> verifyToken(String? number) async {
     _isLoading = true;
     update();
     Response response = await authRepo.verifyToken(number, _verificationCode);
@@ -384,9 +383,9 @@ class AuthController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
-  }
+  }*/
 
-  Future<ResponseModel> resetPassword(String? resetToken, String phone, String password, String confirmPassword) async {
+/*  Future<ResponseModel> resetPassword(String? resetToken, String phone, String password, String confirmPassword) async {
     _isLoading = true;
     update();
     Response response = await authRepo.resetPassword(resetToken, phone, password, confirmPassword);
@@ -399,16 +398,16 @@ class AuthController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
-  }
+  }*/
 
-  String _verificationCode = '';
+/*  String _verificationCode = '';
 
   String get verificationCode => _verificationCode;
 
   void updateVerificationCode(String query) {
     _verificationCode = query;
     update();
-  }
+  }*/
 
 
   bool _isActiveRememberMe = false;
