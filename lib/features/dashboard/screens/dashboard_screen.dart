@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
-import 'package:sixam_mart_delivery/controller/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/disbursement/helper/disbursement_helper.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/main.dart';
@@ -33,6 +33,7 @@ class DashboardScreenState extends State<DashboardScreen> {
   late List<Widget> _screens;
   final _channel = const MethodChannel('com.sixamtech/app_retain');
   late StreamSubscription _stream;
+  DisbursementHelper disbursementHelper = DisbursementHelper();
 
   @override
   void initState() {
@@ -78,7 +79,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
   showDisbursementWarningMessage() async{
     if(!widget.fromOrderDetails){
-      Get.find<DisbursementController>().enableDisbursementWarningMessage(true);
+      disbursementHelper.enableDisbursementWarningMessage(true);
     }
   }
 

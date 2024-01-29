@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/disbursement_controller.dart';
+import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart';
+import 'package:sixam_mart_delivery/features/disbursement/helper/disbursement_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -19,6 +20,8 @@ class WithdrawMethodScreen extends StatefulWidget {
 
 class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
+  DisbursementHelper disbursementHelper = DisbursementHelper();
+
   @override
   void initState() {
     super.initState();
@@ -28,7 +31,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
   initCall() async {
 
     Get.find<DisbursementController>().getWithdrawMethodList();
-    Get.find<DisbursementController>().enableDisbursementWarningMessage(false, canShowDialog: !widget.isFromDashboard);
+    disbursementHelper.enableDisbursementWarningMessage(false, canShowDialog: !widget.isFromDashboard);
   }
 
   @override
