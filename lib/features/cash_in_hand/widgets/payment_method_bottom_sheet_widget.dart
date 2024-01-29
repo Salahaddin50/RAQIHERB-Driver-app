@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/splash_controller.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
@@ -26,7 +27,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
           topRight: Radius.circular(Dimensions.radiusExtraLarge),
         ),
       ),
-      child: GetBuilder<AuthController>(builder: (authController) {
+      child: GetBuilder<CashInHandController>(builder: (cashInHandController) {
         return Column(mainAxisSize: MainAxisSize.min, children: [
 
           Container(
@@ -63,12 +64,12 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index){
 
-                  bool isSelected = authController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == authController.digitalPaymentName;
+                  bool isSelected = cashInHandController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == cashInHandController.digitalPaymentName;
 
                   return InkWell(
                     onTap: (){
-                      authController.setPaymentIndex(1);
-                      authController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
+                      cashInHandController.setPaymentIndex(1);
+                      cashInHandController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
                     },
                     child: Container(
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -116,7 +117,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
                 buttonText: 'select'.tr,
                 onPressed: () {
                   double amount = Get.find<AuthController>().profileModel!.payableBalance!;
-                  Get.find<AuthController>().makeCollectCashPayment(amount, Get.find<AuthController>().digitalPaymentName!);
+                  cashInHandController.makeCollectCashPayment(amount, cashInHandController.digitalPaymentName!);
                 }
               ),
             ),

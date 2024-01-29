@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -17,7 +17,7 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
 
   @override
   void initState() {
-    Get.find<AuthController>().getWalletProvidedEarningList();
+    Get.find<CashInHandController>().getWalletProvidedEarningList();
     super.initState();
   }
 
@@ -26,9 +26,9 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'wallet_provided_earning_history'.tr),
 
-      body: GetBuilder<AuthController>(builder: (authController) {
-        return authController.walletProvidedTransactions != null ? authController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
-          itemCount: authController.walletProvidedTransactions!.length,
+      body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+        return cashInHandController.walletProvidedTransactions != null ? cashInHandController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+          itemCount: cashInHandController.walletProvidedTransactions!.length,
           shrinkWrap: true,
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
           physics: const BouncingScrollPhysics(),
@@ -42,10 +42,10 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      Text(PriceConverterHelper.convertPrice(authController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Text(PriceConverterHelper.convertPrice(cashInHandController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('${'wallet'.tr} ${authController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                      Text('${'wallet'.tr} ${cashInHandController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
 
@@ -54,14 +54,14 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
 
                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                    Text(authController.walletProvidedTransactions![index].paymentTime.toString(),
+                    Text(cashInHandController.walletProvidedTransactions![index].paymentTime.toString(),
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    Text(authController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                    Text(cashInHandController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeSmall,
-                      color: authController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : authController.walletProvidedTransactions![index].status == 'denied'
+                      color: cashInHandController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : cashInHandController.walletProvidedTransactions![index].status == 'denied'
                           ? Theme.of(context).colorScheme.error : Colors.blue,
                     )),
 

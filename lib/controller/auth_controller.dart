@@ -63,12 +63,12 @@ class AuthController extends GetxController implements GetxService {
   bool _spatialCheck = false;
   bool _showPassView = false;
   bool _acceptTerms = true;
-  int _paymentIndex = 0;
-  String? _digitalPaymentName;
-  List<Transactions>? _transactions;
+  //int _paymentIndex = 0;
+ // String? _digitalPaymentName;
+  //List<Transactions>? _transactions;
   RecordLocationBodyModel? _recordLocation;
-  int _selectedIndex = 0;
-  List<Transactions>? _walletProvidedTransactions;
+  //int _selectedIndex = 0;
+  //List<Transactions>? _walletProvidedTransactions;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -101,12 +101,12 @@ class AuthController extends GetxController implements GetxService {
   bool get spatialCheck => _spatialCheck;
   bool get showPassView => _showPassView;
   bool get acceptTerms => _acceptTerms;
-  int get paymentIndex => _paymentIndex;
-  String? get digitalPaymentName => _digitalPaymentName;
-  List<Transactions>? get transactions => _transactions;
+  //int get paymentIndex => _paymentIndex;
+  //String? get digitalPaymentName => _digitalPaymentName;
+  //List<Transactions>? get transactions => _transactions;
   RecordLocationBodyModel? get recordLocationBody => _recordLocation;
-  int get selectedIndex => _selectedIndex;
-  List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
+  //int get selectedIndex => _selectedIndex;
+  //List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
@@ -115,10 +115,10 @@ class AuthController extends GetxController implements GetxService {
     }
   }
 
-  void setIndex(int index) {
+/*  void setIndex(int index) {
     _selectedIndex = index;
     update();
-  }
+  }*/
 
   void validPassCheck(String pass, {bool isUpdate = true}){
     _lengthCheck = false;
@@ -665,7 +665,7 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  void setPaymentIndex(int index){
+/*  void setPaymentIndex(int index){
     _paymentIndex = index;
     update();
   }
@@ -741,6 +741,6 @@ class AuthController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
-  }
+  }*/
 
 }

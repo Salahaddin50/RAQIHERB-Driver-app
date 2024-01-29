@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -17,7 +17,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
 
   @override
   void initState() {
-    Get.find<AuthController>().getWalletPaymentList();
+    Get.find<CashInHandController>().getWalletPaymentList();
     super.initState();
   }
 
@@ -26,9 +26,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'payment_history'.tr),
 
-      body: GetBuilder<AuthController>(builder: (authController) {
-        return authController.transactions != null ? authController.transactions!.isNotEmpty ? ListView.builder(
-          itemCount: authController.transactions!.length,
+      body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+        return cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
+          itemCount: cashInHandController.transactions!.length,
           shrinkWrap: true,
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
           physics: const BouncingScrollPhysics(),
@@ -40,15 +40,15 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(PriceConverterHelper.convertPrice(authController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Text(PriceConverterHelper.convertPrice(cashInHandController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('${'paid_via'.tr} ${authController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                      Text('${'paid_via'.tr} ${cashInHandController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
                     ]),
                   ),
-                  Text(authController.transactions![index].paymentTime.toString(),
+                  Text(cashInHandController.transactions![index].paymentTime.toString(),
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ]),

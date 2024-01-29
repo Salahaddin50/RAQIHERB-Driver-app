@@ -223,16 +223,16 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.vehiclesUri);
   }
 
-  Future<Response> makeCollectCashPayment(double amount, String paymentGatewayName) async {
+/*  Future<Response> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     return await apiClient.postData(AppConstants.makeCollectedCashPaymentUri, {
       "amount": amount,
       "payment_gateway": paymentGatewayName,
       "callback": RouteHelper.success,
       "token": Get.find<AuthController>().getUserToken(),
     });
-  }
+  }*/
 
-  Future<Response> getWalletPaymentList() async {
+/*  Future<Response> getWalletPaymentList() async {
     return await apiClient.getData('${AppConstants.walletPaymentListUri}?token=${Get.find<AuthController>().getUserToken()}');
   }
 
@@ -242,6 +242,6 @@ class AuthRepo {
 
   Future<Response> makeWalletAdjustment() async {
     return await apiClient.postData(AppConstants.makeWalletAdjustmentUri, {'token': Get.find<AuthController>().getUserToken()});
-  }
+  }*/
 
 }
