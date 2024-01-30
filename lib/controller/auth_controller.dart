@@ -1,20 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
-import 'package:sixam_mart_delivery/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/vehicle_model.dart';
-import 'package:sixam_mart_delivery/features/address/domain/models/zone_model.dart';
-import 'package:sixam_mart_delivery/features/address/domain/models/zone_response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -36,7 +28,7 @@ class AuthController extends GetxController implements GetxService {
   int _identityTypeIndex = 0;
   final List<String?> _dmTypeList = ['freelancer', 'salary_based'];
   int _dmTypeIndex = 0;
-  XFile? _pickedLogo;
+/*  XFile? _pickedLogo;
   XFile? _pickedCover;
   List<ZoneModel>? _zoneList;
   int? _selectedZoneIndex = 0;
@@ -44,7 +36,7 @@ class AuthController extends GetxController implements GetxService {
   List<int>? _zoneIds;
   bool _loading = false;
   bool _inZone = false;
-  int _zoneID = 0;
+  int _zoneID = 0;*/
   List<VehicleModel>? _vehicles;
   List<int?>? _vehicleIds;
   int? _vehicleIndex = 0;
@@ -74,7 +66,7 @@ class AuthController extends GetxController implements GetxService {
   int get identityTypeIndex => _identityTypeIndex;
   List<String?> get dmTypeList => _dmTypeList;
   int get dmTypeIndex => _dmTypeIndex;
-  XFile? get pickedLogo => _pickedLogo;
+/*  XFile? get pickedLogo => _pickedLogo;
   XFile? get pickedCover => _pickedCover;
   List<ZoneModel>? get zoneList => _zoneList;
   int? get selectedZoneIndex => _selectedZoneIndex;
@@ -82,7 +74,7 @@ class AuthController extends GetxController implements GetxService {
   List<int>? get zoneIds => _zoneIds;
   bool get loading => _loading;
   bool get inZone => _inZone;
-  int get zoneID => _zoneID;
+  int get zoneID => _zoneID;*/
   List<VehicleModel>? get vehicles => _vehicles;
   List<int?>? get vehicleIds => _vehicleIds;
   int? get vehicleIndex => _vehicleIndex;
@@ -335,7 +327,7 @@ class AuthController extends GetxController implements GetxService {
     }
   }*/
 
-  double getRestaurantDistance(LatLng storeLatLng, {LatLng? customerLatLng}) {
+/*  double getRestaurantDistance(LatLng storeLatLng, {LatLng? customerLatLng}) {
     double distance = 0;
     distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
         customerLatLng?.latitude ?? Get.find<ProfileController>().recordLocationBody?.latitude ?? 0,
@@ -343,7 +335,7 @@ class AuthController extends GetxController implements GetxService {
     ) / 1000;
 
     return distance;
-  }
+  }*/
 
 /*  Future<ResponseModel> forgetPassword(String? email) async {
     _isLoading = true;
@@ -501,7 +493,7 @@ class AuthController extends GetxController implements GetxService {
     }
   }
 
-  void setZoneIndex(int? index) {
+/*  void setZoneIndex(int? index) {
     _selectedZoneIndex = index;
     update();
   }
@@ -597,7 +589,7 @@ class AuthController extends GetxController implements GetxService {
   Future<bool> saveUserAddress(AddressModel address) async {
     String userAddress = jsonEncode(address.toJson());
     return await authRepo.saveUserAddress(userAddress, address.zoneIds);
-  }
+  }*/
 
   void setIdentityTypeIndex(String? identityType, bool notify) {
     int index0 = 0;

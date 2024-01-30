@@ -185,25 +185,25 @@ class AuthRepo {
     return await apiClient.deleteData(AppConstants.driverRemoveUri + getUserToken());
   }*/
 
-  Future<Response> getZoneList() async {
+/*  Future<Response> getZoneList() async {
     return await apiClient.getData(AppConstants.zoneListUri);
-  }
+  }*/
 
-  Future<Response> getZone(String lat, String lng) async {
+/*  Future<Response> getZone(String lat, String lng) async {
     return await apiClient.getData('${AppConstants.zoneUri}?lat=$lat&lng=$lng');
-  }
+  }*/
 
-  Future<bool> saveUserAddress(String address, List<int>? zoneIDs) async {
+/*  Future<bool> saveUserAddress(String address, List<int>? zoneIDs) async {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.token),
       sharedPreferences.getString(AppConstants.languageCode),
     );
     return await sharedPreferences.setString(AppConstants.userAddress, address);
-  }
+  }*/
 
-  String? getUserAddress() {
+/*  String? getUserAddress() {
     return sharedPreferences.getString(AppConstants.userAddress);
-  }
+  }*/
 
   Future<Response> registerDeliveryMan(DeliveryManBodyModel deliveryManBody, List<MultipartBody> multiParts) async {
     return apiClient.postMultipartData(AppConstants.dmRegisterUri, deliveryManBody.toJson(), multiParts);
