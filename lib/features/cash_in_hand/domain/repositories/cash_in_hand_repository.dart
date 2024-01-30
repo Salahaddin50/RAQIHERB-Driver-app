@@ -62,9 +62,15 @@ class CashInHandRepository implements CashInHandRepositoryInterface {
   }
 
   @override
-  Future<bool> makeWalletAdjustment() async {
-    Response response = await apiClient.postData(AppConstants.makeWalletAdjustmentUri, {'token': _getUserToken()});
-    return (response.statusCode == 200);
+  Future<ResponseModel> makeWalletAdjustment() async {
+    ResponseModel responseModel;
+    Response response = await apiClient.postData(AppConstants.makeWalletAdjustmentUri, {'token': _getUserToken()}, handleError: false);
+    if(response.statusCode == 200) {
+      responseModel = ResponseModel(true, 'wallet_adjustment_successfully'.tr);
+    }else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    return responseModel;
   }
 
   String _getUserToken() {

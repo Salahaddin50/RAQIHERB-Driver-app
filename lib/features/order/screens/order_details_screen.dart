@@ -96,7 +96,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
     bool selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
 
     return PopScope(
-      canPop: false,
+      canPop: true,
       onPopInvoked: (didPop) async{
         if(widget.fromNotification || widget.fromLocationScreen) {
           Get.offAllNamed(RouteHelper.getInitialRoute());

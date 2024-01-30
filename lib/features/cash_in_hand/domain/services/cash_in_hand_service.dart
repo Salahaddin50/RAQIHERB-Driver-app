@@ -23,7 +23,7 @@ class CashInHandService implements CashInHandServiceInterface {
   }
 
   @override
-  Future<bool> makeWalletAdjustment() async {
+  Future<ResponseModel> makeWalletAdjustment() async {
     return await cashInHandRepositoryInterface.makeWalletAdjustment();
   }
 

@@ -54,7 +54,7 @@ class _ChatScreenState extends State<ChatScreen> {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
       }
       return PopScope(
-        canPop: false,
+        canPop: true,
         onPopInvoked: (didPop) {
           if(widget.fromNotification) {
             Get.offAllNamed(RouteHelper.getInitialRoute());

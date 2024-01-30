@@ -129,7 +129,8 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(PriceConverterHelper.convertPrice(disbursement.disbursementAmount), style: robotoMedium),
-                      subtitle: Text('${"payment_method".tr} : ${disbursement.withdrawMethod!.methodName!}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                      subtitle: Text(disbursement.withdrawMethod != null ? '${"payment_method".tr} : ${disbursement.withdrawMethod!.methodName}' : 'payment_method_deleted'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                       trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         Text(

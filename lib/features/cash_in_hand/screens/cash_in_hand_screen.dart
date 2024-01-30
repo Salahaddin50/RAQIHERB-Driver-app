@@ -114,7 +114,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                   showDialog(
                                     context: context,
                                     builder: (BuildContext context) {
-                                      return GetBuilder<AuthController>(builder: (controller) {
+                                      return GetBuilder<CashInHandController>(builder: (cashInHandController) {
                                         return AlertDialog(
                                           title: Center(child: Text('cash_adjustment'.tr)),
                                           content: Text('cash_adjustment_description'.tr, textAlign: TextAlign.center),
@@ -149,7 +149,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                                                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                                         color: Theme.of(context).primaryColor,
                                                       ),
-                                                      child: !controller.isLoading ? Text('ok'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeLarge),)
+                                                      child: !cashInHandController.isLoading ? Text('ok'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeLarge),)
                                                         : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white)),
                                                     ),
                                                   ),

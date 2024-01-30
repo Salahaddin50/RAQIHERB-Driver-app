@@ -3,9 +3,7 @@ import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.da
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
-import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
@@ -95,11 +93,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Center(child: SizedBox(width: 1170, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text(
-                  'first_name'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 TextFieldWidget(
                   hintText: 'first_name'.tr,
                   controller: _firstNameController,
@@ -110,11 +103,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  'last_name'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 TextFieldWidget(
                   hintText: 'last_name'.tr,
                   controller: _lastNameController,
@@ -125,11 +113,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  'email'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 TextFieldWidget(
                   hintText: 'email'.tr,
                   controller: _emailController,
@@ -139,17 +122,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Row(children: [
-                  Text(
-                    'phone'.tr,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text('(${'non_changeable'.tr})', style: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).colorScheme.error,
-                  )),
-                ]),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 TextFieldWidget(
                   hintText: 'phone'.tr,
                   controller: _phoneController,
@@ -201,7 +173,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       profileController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken()).then((isSuccess) async {
         if(isSuccess){
           await profileController.getProfile();
-          Get.offAllNamed(RouteHelper.getMainRoute('profile'));
         }
       });
     }

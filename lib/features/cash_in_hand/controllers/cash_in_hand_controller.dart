@@ -60,13 +60,14 @@ class CashInHandController extends GetxController implements GetxService {
   Future<void> makeWalletAdjustment() async {
     _isLoading = true;
     update();
-    bool isSuccess = await cashInHandServiceInterface.makeWalletAdjustment();
-    if(isSuccess) {
+    ResponseModel responseModel = await cashInHandServiceInterface.makeWalletAdjustment();
+    if(responseModel.isSuccess) {
       Get.find<ProfileController>().getProfile();
       Get.back();
-      showCustomSnackBar('wallet_adjustment_successfully'.tr, isError: false);
-    }else {
+      showCustomSnackBar(responseModel.message, isError: false);
+    }else{
       Get.back();
+      showCustomSnackBar(responseModel.message, isError: true);
     }
     _isLoading = false;
     update();
