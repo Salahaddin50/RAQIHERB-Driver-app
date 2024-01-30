@@ -12,6 +12,11 @@ class NotificationService implements NotificationServiceInterface {
   }
 
   @override
+  Future<bool> sendDeliveredNotification(int? orderID) async {
+    return await notificationRepositoryInterface.sendDeliveredNotification(orderID);
+  }
+
+  @override
   void saveSeenNotificationCount(int count) {
     notificationRepositoryInterface.saveSeenNotificationCount(count);
   }

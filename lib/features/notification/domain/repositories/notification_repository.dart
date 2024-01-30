@@ -28,6 +28,12 @@ class NotificationRepository implements NotificationRepositoryInterface {
   }
 
   @override
+  Future<bool> sendDeliveredNotification(int? orderID) async {
+    Response response = await apiClient.postData(AppConstants.deliveredOrderNotificationUri, {"_method": "put", 'token': _getUserToken(), 'order_id': orderID});
+    return (response.statusCode == 200);
+  }
+
+  @override
   void saveSeenNotificationCount(int count) {
     sharedPreferences.setInt(AppConstants.notificationCount, count);
   }

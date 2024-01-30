@@ -1,4 +1,5 @@
-import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
+import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
@@ -161,8 +162,8 @@ class _VerifyDeliverySheetWidgetState extends State<VerifyDeliverySheetWidget> {
                 style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
               ),
 
-              orderController.hideNotificationButton ? const SizedBox() : InkWell(
-                onTap: () => orderController.sendDeliveredNotification(widget.currentOrderModel.id),
+              Get.find<NotificationController>().hideNotificationButton ? const SizedBox() : InkWell(
+                onTap: () => Get.find<NotificationController>().sendDeliveredNotification(widget.currentOrderModel.id),
                 child: Text(
                   'resend_it'.tr,
                   style: robotoMedium.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
