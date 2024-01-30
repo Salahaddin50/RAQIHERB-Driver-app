@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
@@ -51,7 +51,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     if(Get.find<AuthController>().showPassView){
       Get.find<AuthController>().showHidePass();
     }
-    Get.find<AuthController>().pickDmImage(false, true);
+    Get.find<AuthController>().pickDmImageForRegistration(false, true);
     Get.find<AuthController>().dmStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().validPassCheck('', isUpdate: false);
     Get.find<AuthController>().setIdentityTypeIndex(Get.find<AuthController>().identityTypeList[0], false);
@@ -169,7 +169,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         Positioned(
                           bottom: 0, right: 0, top: 0, left: 0,
                           child: InkWell(
-                            onTap: () => authController.pickDmImage(true, false),
+                            onTap: () => authController.pickDmImageForRegistration(true, false),
                             child: DottedBorder(
                               color: Theme.of(context).primaryColor,
                               strokeWidth: 1,
@@ -426,7 +426,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           XFile? file = index == authController.pickedIdentities.length ? null : authController.pickedIdentities[index];
                           if(index == authController.pickedIdentities.length) {
                             return InkWell(
-                              onTap: () => authController.pickDmImage(false, false),
+                              onTap: () => authController.pickDmImageForRegistration(false, false),
                               child: DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 strokeWidth: 1,

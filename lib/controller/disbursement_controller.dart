@@ -1,7 +1,7 @@
 // import 'package:flutter/foundation.dart';
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+// import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 // import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 // import 'package:sixam_mart_delivery/api/api_checker.dart';
 // import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/withdraw_method_model.dart';

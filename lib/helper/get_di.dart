@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
-import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/data/repository/order_repo.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/address/controllers/address_controller.dart';
@@ -10,6 +8,11 @@ import 'package:sixam_mart_delivery/features/address/domain/repositories/address
 import 'package:sixam_mart_delivery/features/address/domain/repositories/address_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/address/domain/services/address_service.dart';
 import 'package:sixam_mart_delivery/features/address/domain/services/address_service_interface.dart';
+import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/auth/domain/repositories/auth_repository.dart';
+import 'package:sixam_mart_delivery/features/auth/domain/repositories/auth_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/auth/domain/services/auth_service.dart';
+import 'package:sixam_mart_delivery/features/auth/domain/services/auth_service_interface.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
@@ -71,7 +74,7 @@ Future<Map<String, Map<String, String>>> init() async {
   /// Repository
   //Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   //Get.lazyPut(() => LanguageRepo());
-  Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+ // Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
@@ -82,7 +85,7 @@ Future<Map<String, Map<String, String>>> init() async {
   //Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   //Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
   //Get.lazyPut(() => LanguageController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => AuthController(authRepo: Get.find()));
+  //Get.lazyPut(() => AuthController(authRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   //Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   //Get.lazyPut(() => ChatController(chatRepo: Get.find()));
@@ -119,6 +122,9 @@ Future<Map<String, Map<String, String>>> init() async {
   AddressRepositoryInterface addressRepositoryInterface = AddressRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => addressRepositoryInterface);
 
+  AuthRepositoryInterface authRepositoryInterface = AuthRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => authRepositoryInterface);
+
   /// Service Interface
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
@@ -150,6 +156,9 @@ Future<Map<String, Map<String, String>>> init() async {
   AddressServiceInterface addressServiceInterface = AddressService(addressRepositoryInterface: Get.find());
   Get.lazyPut(() => addressServiceInterface);
 
+  AuthServiceInterface authServiceInterface = AuthService(authRepositoryInterface: Get.find());
+  Get.lazyPut(() => authServiceInterface);
+
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
@@ -161,6 +170,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationService(notificationRepositoryInterface: Get.find()));
   Get.lazyPut(() => ProfileService(profileRepositoryInterface: Get.find()));
   Get.lazyPut(() => AddressService(addressRepositoryInterface: Get.find()));
+  Get.lazyPut(() => AuthService(authRepositoryInterface: Get.find()));
 
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
@@ -174,6 +184,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));
   Get.lazyPut(() => ProfileController(profileServiceInterface: Get.find()));
   Get.lazyPut(() => AddressController(addressServiceInterface: Get.find()));
+  Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
