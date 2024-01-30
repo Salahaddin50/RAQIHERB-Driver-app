@@ -1,28 +1,22 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
-import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/vehicle_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_response_model.dart';
 import 'package:sixam_mart_delivery/data/repository/auth_repo.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
-import 'package:sixam_mart_delivery/common/widgets/confirmation_dialog_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_alert_dialog_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:geocoding/geocoding.dart' as geo_coding;
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
@@ -32,9 +26,9 @@ class AuthController extends GetxController implements GetxService {
 
   bool _isLoading = false;
   bool _notification = true;
-  ProfileModel? _profileModel;
-  XFile? _pickedFile;
-  Timer? _timer;
+  //ProfileModel? _profileModel;
+  //XFile? _pickedFile;
+  //Timer? _timer;
 
   XFile? _pickedImage;
   List<XFile> _pickedIdentities = [];
@@ -65,14 +59,14 @@ class AuthController extends GetxController implements GetxService {
   //int _paymentIndex = 0;
  // String? _digitalPaymentName;
   //List<Transactions>? _transactions;
-  RecordLocationBodyModel? _recordLocation;
+  //RecordLocationBodyModel? _recordLocation;
   //int _selectedIndex = 0;
   //List<Transactions>? _walletProvidedTransactions;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
-  ProfileModel? get profileModel => _profileModel;
-  XFile? get pickedFile => _pickedFile;
+  //ProfileModel? get profileModel => _profileModel;
+  //XFile? get pickedFile => _pickedFile;
 
   XFile? get pickedImage => _pickedImage;
   List<XFile> get pickedIdentities => _pickedIdentities;
@@ -103,7 +97,7 @@ class AuthController extends GetxController implements GetxService {
   //int get paymentIndex => _paymentIndex;
   //String? get digitalPaymentName => _digitalPaymentName;
   //List<Transactions>? get transactions => _transactions;
-  RecordLocationBodyModel? get recordLocationBody => _recordLocation;
+  //RecordLocationBodyModel? get recordLocationBody => _recordLocation;
   //int get selectedIndex => _selectedIndex;
   //List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
 
@@ -175,7 +169,7 @@ class AuthController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<void> getProfile() async {
+/*  Future<void> getProfile() async {
     Response response = await authRepo.getProfileInfo();
     if (response.statusCode == 200) {
       _profileModel = ProfileModel.fromJson(response.body);
@@ -203,7 +197,8 @@ class AuthController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
-  }
+  }*/
+  
   Future<void> getVehicleList() async {
     Response response = await authRepo.getVehicleList();
     if (response.statusCode == 200) {
@@ -227,7 +222,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
 
-  Future<bool> updateUserInfo(ProfileModel updateUserModel, String token) async {
+  /*Future<bool> updateUserInfo(ProfileModel updateUserModel, String token) async {
     _isLoading = true;
     update();
     Response response = await authRepo.updateProfile(updateUserModel, _pickedFile, token);
@@ -243,12 +238,12 @@ class AuthController extends GetxController implements GetxService {
     }
     update();
     return isSuccess;
-  }
+  }*/
 
-  void pickImage() async {
+/*  void pickImage() async {
     _pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     update();
-  }
+  }*/
 
 /*  Future<bool> changePassword(ProfileModel updatedUserModel, String password) async {
     _isLoading = true;
@@ -268,7 +263,7 @@ class AuthController extends GetxController implements GetxService {
     return isSuccess;
   }*/
 
-  Future<bool> updateActiveStatus() async {
+/*  Future<bool> updateActiveStatus() async {
     Response response = await authRepo.updateActiveStatus();
     bool isSuccess;
     if (response.statusCode == 200) {
@@ -301,9 +296,9 @@ class AuthController extends GetxController implements GetxService {
     }
     update();
     return isSuccess;
-  }
+  }*/
 
-  void startLocationRecord() {
+/*  void startLocationRecord() {
     // _location.enableBackgroundMode(enable: true);
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
@@ -338,13 +333,13 @@ class AuthController extends GetxController implements GetxService {
     } else {
       await authRepo.recordLocation(_recordLocation!);
     }
-  }
+  }*/
 
   double getRestaurantDistance(LatLng storeLatLng, {LatLng? customerLatLng}) {
     double distance = 0;
     distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
-        customerLatLng?.latitude ?? _recordLocation?.latitude ?? 0,
-        customerLatLng?.longitude ?? _recordLocation?.longitude?? 0
+        customerLatLng?.latitude ?? Get.find<ProfileController>().recordLocationBody?.latitude ?? 0,
+        customerLatLng?.longitude ?? Get.find<ProfileController>().recordLocationBody?.longitude?? 0
     ) / 1000;
 
     return distance;
@@ -458,11 +453,11 @@ class AuthController extends GetxController implements GetxService {
     return _notification;
   }
 
-  void initData() {
+/*  void initData() {
     _pickedFile = null;
-  }
+  }*/
 
-  void _checkPermission(Function callback) async {
+/*  void _checkPermission(Function callback) async {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
     if(permission == LocationPermission.denied
@@ -481,9 +476,9 @@ class AuthController extends GetxController implements GetxService {
     }else {
       callback();
     }
-  }
+  }*/
 
-  Future removeDriver() async {
+/*  Future deleteDriver() async {
     _isLoading = true;
     update();
     Response response = await authRepo.deleteDriver();
@@ -497,7 +492,7 @@ class AuthController extends GetxController implements GetxService {
       Get.back();
       ApiChecker.checkApi(response);
     }
-  }
+  }*/
 
   void setDMTypeIndex(int dmType, bool notify) {
     _dmTypeIndex = dmType;
@@ -731,7 +726,7 @@ class AuthController extends GetxController implements GetxService {
     update();
     Response response = await authRepo.makeWalletAdjustment();
     if(response.statusCode == 200) {
-      Get.find<AuthController>().getProfile();
+      Get.find<ProfileController>().getProfile();
       Get.back();
       showCustomSnackBar('wallet_adjustment_successfully'.tr, isError: false);
     }else {

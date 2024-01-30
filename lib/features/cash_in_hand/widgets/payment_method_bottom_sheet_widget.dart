@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -45,11 +45,17 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
             const SizedBox(height: Dimensions.paddingSizeDefault),
 
             Row(children: [
+
               Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-              Text(
-                '(${'faster_and_secure_way_to_pay_bill'.tr})',
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+
+              Flexible(
+                child: Text(
+                  '(${'faster_and_secure_way_to_pay_bill'.tr})',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                ),
               ),
+
             ]),
 
           ]),
@@ -98,7 +104,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
 
                         CustomImageWidget(
                           height: 20, fit: BoxFit.contain,
-                          image: '${Get.find<SplashController>().configModel!.baseUrls!.gatewayImageUrl}/${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage!}',
+                          image: '${Get.find<SplashController>().configModel!.baseUrls!.gatewayImageUrl}/${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage}',
                         ),
 
                       ]),
@@ -116,7 +122,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
                 radius: Dimensions.radiusDefault,
                 buttonText: 'select'.tr,
                 onPressed: () {
-                  double amount = Get.find<AuthController>().profileModel!.payableBalance!;
+                  double amount = Get.find<ProfileController>().profileModel!.payableBalance!;
                   cashInHandController.makeCollectCashPayment(amount, cashInHandController.digitalPaymentName!);
                 }
               ),

@@ -1,4 +1,5 @@
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -27,15 +28,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
 
-    Get.find<AuthController>().getProfile();
+    Get.find<ProfileController>().getProfile();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
-      body: GetBuilder<AuthController>(builder: (authController) {
-        return authController.profileModel == null ? const Center(child: CircularProgressIndicator()) : ProfileBgWidget(
+      body: GetBuilder<ProfileController>(builder: (profileController) {
+        return profileController.profileModel == null ? const Center(child: CircularProgressIndicator()) : ProfileBgWidget(
           backButton: false,
           circularImage: Container(
             decoration: BoxDecoration(
@@ -45,7 +46,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             alignment: Alignment.center,
             child: ClipOval(child: CustomImageWidget(
               image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
-                  '/${authController.profileModel != null ? authController.profileModel!.image : ''}',
+                  '/${profileController.profileModel != null ? profileController.profileModel!.image : ''}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
           ),
@@ -55,15 +56,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(children: [
 
               Text(
-                '${authController.profileModel!.fName} ${authController.profileModel!.lName}',
+                '${profileController.profileModel!.fName} ${profileController.profileModel!.lName}',
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
               ),
               const SizedBox(height: 30),
 
               Row(children: [
-                ProfileCardWidget(title: 'since_joining'.tr, data: '${authController.profileModel!.memberSinceDays} ${'days'.tr}'),
+                ProfileCardWidget(title: 'since_joining'.tr, data: '${profileController.profileModel!.memberSinceDays} ${'days'.tr}'),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
-                ProfileCardWidget(title: 'total_order'.tr, data: authController.profileModel!.orderCount.toString()),
+                ProfileCardWidget(title: 'total_order'.tr, data: profileController.profileModel!.orderCount.toString()),
               ]),
               const SizedBox(height: 30),
 
@@ -74,8 +75,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               ProfileButtonWidget(
                 icon: Icons.notifications, title: 'notification'.tr,
-                isButtonActive: authController.notification, onTap: () {
-                  authController.setNotificationActive(!authController.notification);
+                isButtonActive: Get.find<AuthController>().notification, onTap: () {
+                Get.find<AuthController>().setNotificationActive(!Get.find<AuthController>().notification);
                 },
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -85,14 +86,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              (authController.profileModel != null && authController.profileModel!.earnings == 1) ? Padding(
+              (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: ProfileButtonWidget(icon: Icons.account_balance, title: 'my_account'.tr, onTap: () {
                   Get.toNamed(RouteHelper.getCashInHandRoute());
                 }),
               ) : const SizedBox(),
 
-              if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && (authController.profileModel!.type! == 'store_wise' || authController.profileModel!.type! == 'zone_wise') && authController.profileModel!.earnings != 0)
+              if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && (profileController.profileModel!.type! == 'store_wise' || profileController.profileModel!.type! == 'zone_wise') && profileController.profileModel!.earnings != 0)
                 Column(children: [
                   Padding(
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -136,9 +137,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.delete, title: 'delete_account'.tr,
                 onTap: () {
                   Get.dialog(ConfirmationDialogWidget(icon: Images.warning, title: 'are_you_sure_to_delete_account'.tr,
-                      description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
-                      onYesPressed: () => authController.removeDriver()),
-                      useSafeArea: false);
+                    description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
+                    onYesPressed: () => profileController.deleteDriver()),
+                    useSafeArea: false,
+                  );
                 },
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -147,7 +149,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Get.back();
                 Get.dialog(ConfirmationDialogWidget(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
                   Get.find<AuthController>().clearSharedData();
-                  Get.find<AuthController>().stopLocationRecord();
+                  Get.find<ProfileController>().stopLocationRecord();
                   Get.offAllNamed(RouteHelper.getSignInRoute());
                 }));
               }),

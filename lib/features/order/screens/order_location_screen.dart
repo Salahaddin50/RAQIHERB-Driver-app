@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
@@ -74,30 +74,30 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
       LatLngBounds? bounds;
       if(_controller != null) {
         if(parcel) {
-          if (((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0'))
-           && ((Get.find<AuthController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0'))) {
+          if (((Get.find<ProfileController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0'))
+           && ((Get.find<ProfileController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0'))) {
             bounds = LatLngBounds(
               southwest: LatLng(
               double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
               double.parse(orderModel.deliveryAddress?.longitude ?? '0'),
               ),
-              northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
+              northeast: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, Get.find<ProfileController>().recordLocationBody?.latitude ?? 0),
             );
-          } else if ((Get.find<AuthController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0')) {
+          } else if ((Get.find<ProfileController>().recordLocationBody?.longitude ?? 0) > double.parse(orderModel.deliveryAddress?.longitude ?? '0')) {
             bounds = LatLngBounds(
-              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, double.parse(orderModel.deliveryAddress?.longitude ?? '0')),
+              southwest: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, double.parse(orderModel.deliveryAddress?.longitude ?? '0')),
               northeast: LatLng(
                 double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
-                Get.find<AuthController>().recordLocationBody?.latitude ?? 0,
+                Get.find<ProfileController>().recordLocationBody?.latitude ?? 0,
               ),
             );
-          } else if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0')) {
+          } else if ((Get.find<ProfileController>().recordLocationBody?.latitude ?? 0) > double.parse(orderModel.deliveryAddress?.latitude ?? '0')) {
             bounds = LatLngBounds(
-                southwest: LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), (Get.find<AuthController>().recordLocationBody?.longitude ?? 0)),
-                northeast: LatLng((Get.find<AuthController>().recordLocationBody?.latitude ?? 0), double.parse(orderModel.deliveryAddress?.longitude ?? '0')));
+                southwest: LatLng(double.parse(orderModel.deliveryAddress?.latitude ?? '0'), (Get.find<ProfileController>().recordLocationBody?.longitude ?? 0)),
+                northeast: LatLng((Get.find<ProfileController>().recordLocationBody?.latitude ?? 0), double.parse(orderModel.deliveryAddress?.longitude ?? '0')));
           } else {
             bounds = LatLngBounds(
-              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+              southwest: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, Get.find<ProfileController>().recordLocationBody?.longitude ?? 0),
               northeast: LatLng(
                 double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
                 double.parse(orderModel.deliveryAddress?.latitude ?? '0'),
@@ -105,15 +105,15 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
             );
           }
         } else {
-          if ((Get.find<AuthController>().recordLocationBody?.latitude ?? 0) < double.parse(orderModel.storeLat ?? '0')) {
+          if ((Get.find<ProfileController>().recordLocationBody?.latitude ?? 0) < double.parse(orderModel.storeLat ?? '0')) {
             bounds = LatLngBounds(
-              southwest: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.latitude ?? 0),
+              southwest: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, Get.find<ProfileController>().recordLocationBody?.latitude ?? 0),
               northeast: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
             );
           } else {
             bounds = LatLngBounds(
               southwest: LatLng(double.parse(orderModel.storeLat ?? '0'), double.parse(orderModel.storeLng ?? '0')),
-              northeast: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+              northeast: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, Get.find<ProfileController>().recordLocationBody?.longitude ?? 0),
             );
           }
         }
@@ -152,12 +152,12 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
         icon: BitmapDescriptor.fromBytes(restaurantImageData),
       )) : const SizedBox();
 
-      Get.find<AuthController>().recordLocationBody != null ? _markers.add(Marker(
+      Get.find<ProfileController>().recordLocationBody != null ? _markers.add(Marker(
         markerId: const MarkerId('delivery_boy'),
-        position: LatLng(Get.find<AuthController>().recordLocationBody?.latitude ?? 0, Get.find<AuthController>().recordLocationBody?.longitude ?? 0),
+        position: LatLng(Get.find<ProfileController>().recordLocationBody?.latitude ?? 0, Get.find<ProfileController>().recordLocationBody?.longitude ?? 0),
         infoWindow: InfoWindow(
           title: 'delivery_man'.tr,
-          snippet: Get.find<AuthController>().recordLocationBody?.location,
+          snippet: Get.find<ProfileController>().recordLocationBody?.location,
         ),
         // rotation: rotation,
         icon: BitmapDescriptor.fromBytes(deliveryBoyImageData),

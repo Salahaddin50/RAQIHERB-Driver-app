@@ -108,7 +108,7 @@
 //         }*/
 //
 //         if(Get.find<AuthController>().profileModel == null) {
-//           await Get.find<AuthController>().getProfile();
+//           await Get.find<ProfileController>().getProfile();
 //         }
 //
 //         /// Manage Receiver

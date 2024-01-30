@@ -40,6 +40,11 @@ import 'package:sixam_mart_delivery/features/notification/domain/repositories/no
 import 'package:sixam_mart_delivery/features/notification/domain/repositories/notification_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/services/notification_service.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/services/notification_service_interface.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/domain/repositories/profile_repository.dart';
+import 'package:sixam_mart_delivery/features/profile/domain/repositories/profile_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/profile/domain/services/profile_service.dart';
+import 'package:sixam_mart_delivery/features/profile/domain/services/profile_service_interface.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/domain/repositories/splash_repository.dart';
 import 'package:sixam_mart_delivery/features/splash/domain/repositories/splash_repository_interface.dart';
@@ -103,6 +108,9 @@ Future<Map<String, Map<String, String>>> init() async {
   NotificationRepositoryInterface notificationRepositoryInterface = NotificationRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => notificationRepositoryInterface);
 
+  ProfileRepositoryInterface profileRepositoryInterface = ProfileRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => profileRepositoryInterface);
+
   /// Service Interface
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
@@ -128,6 +136,9 @@ Future<Map<String, Map<String, String>>> init() async {
   NotificationServiceInterface notificationServiceInterface = NotificationService(notificationRepositoryInterface: Get.find());
   Get.lazyPut(() => notificationServiceInterface);
 
+  ProfileServiceInterface profileServiceInterface = ProfileService(profileRepositoryInterface: Get.find());
+  Get.lazyPut(() => profileServiceInterface);
+
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
@@ -137,6 +148,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => LanguageService(languageRepositoryInterface: Get.find()));
   Get.lazyPut(() => SplashService(splashRepositoryInterface: Get.find()));
   Get.lazyPut(() => NotificationService(notificationRepositoryInterface: Get.find()));
+  Get.lazyPut(() => ProfileService(profileRepositoryInterface: Get.find()));
 
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
@@ -148,6 +160,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => LocalizationController(languageServiceInterface: Get.find()));
   Get.lazyPut(() => SplashController(splashServiceInterface: Get.find()));
   Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));
+  Get.lazyPut(() => ProfileController(profileServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};

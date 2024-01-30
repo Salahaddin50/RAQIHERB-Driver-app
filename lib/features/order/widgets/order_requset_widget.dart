@@ -1,6 +1,7 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
@@ -180,8 +181,8 @@ class OrderRequestWidget extends StatelessWidget {
               Expanded(
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  (Get.find<SplashController>().configModel!.showDmEarning! && Get.find<AuthController>().profileModel != null
-                      && Get.find<AuthController>().profileModel!.earnings == 1) ? Text(
+                  (Get.find<SplashController>().configModel!.showDmEarning! && Get.find<ProfileController>().profileModel != null
+                      && Get.find<ProfileController>().profileModel!.earnings == 1) ? Text(
                     PriceConverterHelper.convertPrice(orderModel.originalDeliveryCharge! + orderModel.dmTips!),
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                   ) : const SizedBox(),

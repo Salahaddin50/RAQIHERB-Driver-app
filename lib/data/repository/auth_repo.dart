@@ -1,18 +1,11 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
-import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
-import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
-import 'package:web_socket_channel/status.dart' as status;
 
 class AuthRepo {
   final ApiClient apiClient;
@@ -23,16 +16,16 @@ class AuthRepo {
     return await apiClient.postData(AppConstants.loginUri, {"phone": phone, "password": password});
   }
 
-  Future<Response> getProfileInfo() async {
+/*  Future<Response> getProfileInfo() async {
     return await apiClient.getData(AppConstants.profileUri + getUserToken());
-  }
+  }*/
 
-  Future<Response> recordLocation(RecordLocationBodyModel recordLocationBody) {
+/*  Future<Response> recordLocation(RecordLocationBodyModel recordLocationBody) {
     recordLocationBody.token = getUserToken();
     return apiClient.postData(AppConstants.recordLocationUri, recordLocationBody.toJson());
-  }
+  }*/
 
-  Future<void> recordWebSocketLocation(RecordLocationBodyModel recordLocationBody) async {
+/*  Future<void> recordWebSocketLocation(RecordLocationBodyModel recordLocationBody) async {
     recordLocationBody.token = getUserToken();
     String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
     if (kDebugMode) {
@@ -44,25 +37,25 @@ class AuthRepo {
     channel.sink.add(jsonEncode(recordLocationBody));
     channel.sink.close(status.goingAway);
 
-  }
+  }*/
 
-  Future<Response> updateProfile(ProfileModel userInfoModel, XFile? data, String token) async {
+/*  Future<Response> updateProfile(ProfileModel userInfoModel, XFile? data, String token) async {
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
       '_method': 'put', 'f_name': userInfoModel.fName!, 'l_name': userInfoModel.lName!,
       'email': userInfoModel.email!, 'token': getUserToken()
     });
     return await apiClient.postMultipartData(AppConstants.updateProfileUri, fields, [MultipartBody('image', data)]);
-  }
+  }*/
 
 /*  Future<Response> changePassword(ProfileModel userInfoModel, String password) async {
     return await apiClient.postData(AppConstants.updateProfileUri, {'_method': 'put', 'f_name': userInfoModel.fName,
       'l_name': userInfoModel.lName, 'email': userInfoModel.email, 'password': password, 'token': getUserToken()});
   }*/
 
-  Future<Response> updateActiveStatus() async {
+/*  Future<Response> updateActiveStatus() async {
     return await apiClient.postData(AppConstants.activeStatusUri, {'token': getUserToken()});
-  }
+  }*/
 
   Future<Response> updateToken() async {
     String? deviceToken;
@@ -187,10 +180,10 @@ class AuthRepo {
     await sharedPreferences.remove(AppConstants.userCountryCode);
     return await sharedPreferences.remove(AppConstants.userNumber);
   }
-
+/*
   Future<Response> deleteDriver() async {
     return await apiClient.deleteData(AppConstants.driverRemoveUri + getUserToken());
-  }
+  }*/
 
   Future<Response> getZoneList() async {
     return await apiClient.getData(AppConstants.zoneListUri);

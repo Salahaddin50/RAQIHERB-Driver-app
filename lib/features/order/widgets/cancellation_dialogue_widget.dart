@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -80,7 +80,7 @@ class CancellationDialogueWidget extends StatelessWidget {
                     if(orderController.cancelReason != '' && orderController.cancelReason != null){
                       orderController.updateOrderStatus(OrderModel(id: orderId), AppConstants.canceled, back: true, reason: orderController.cancelReason).then((success) {
                         if(success) {
-                          Get.find<AuthController>().getProfile();
+                          Get.find<ProfileController>().getProfile();
                           Get.find<OrderController>().getCurrentOrders();
                         }
                       });

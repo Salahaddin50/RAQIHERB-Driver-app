@@ -1,5 +1,6 @@
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/controllers/forgot_password_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -99,7 +100,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
       showCustomSnackBar('password_does_not_matched'.tr);
     }else {
       if(widget.fromPasswordChange) {
-        ProfileModel user = Get.find<AuthController>().profileModel!;
+        ProfileModel user = Get.find<ProfileController>().profileModel!;
         Get.find<ForgotPasswordController>().changePassword(user, password);
       }else {
         Get.find<ForgotPasswordController>().resetPassword(widget.resetToken, '+${widget.number!.trim()}', password, confirmPassword).then((value) {

@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/message_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/services/chat_service_interface.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 
 class ChatController extends GetxController implements GetxService {
   final ChatServiceInterface chatServiceInterface;
@@ -90,14 +90,14 @@ class ChatController extends GetxController implements GetxService {
 
     if (messageModel != null) {
       if (offset == 1) {
-        if(Get.find<AuthController>().profileModel == null) {
-          await Get.find<AuthController>().getProfile();
+        if(Get.find<ProfileController>().profileModel == null) {
+          await Get.find<ProfileController>().getProfile();
         }
         _messageModel = messageModel;
         if(_messageModel!.conversation == null && user != null) {
           _messageModel!.conversation = Conversation(sender: User(
-            id: Get.find<AuthController>().profileModel!.id, image: Get.find<AuthController>().profileModel!.image,
-            fName: Get.find<AuthController>().profileModel!.fName, lName: Get.find<AuthController>().profileModel!.lName,
+            id: Get.find<ProfileController>().profileModel!.id, image: Get.find<ProfileController>().profileModel!.image,
+            fName: Get.find<ProfileController>().profileModel!.fName, lName: Get.find<ProfileController>().profileModel!.lName,
           ), receiver: user);
         }else if(_messageModel!.conversation != null && _messageModel!.conversation!.receiverType == 'delivery_man') {
           User? receiver = _messageModel!.conversation!.receiver;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_report_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
@@ -39,7 +40,7 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
       appBar: CustomAppBarWidget(
         title: 'disbursement'.tr,
         isBackButtonExist: true,
-        actionWidget: GetBuilder<AuthController>(builder: (authController) {
+        actionWidget: GetBuilder<ProfileController>(builder: (profileController) {
           return Container(
             margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
@@ -47,7 +48,7 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
               borderRadius: BorderRadius.circular(200),
               child: CustomImageWidget(
                 image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
-                    '/${(authController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? authController.profileModel!.image ?? '' : ''}',
+                    '/${(profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.image ?? '' : ''}',
                 width: 35, height: 35, fit: BoxFit.cover,
               ),
             ),

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -35,40 +36,40 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   void initState() {
     super.initState();
 
-    if(Get.find<AuthController>().profileModel == null) {
-      Get.find<AuthController>().getProfile();
+    if(Get.find<ProfileController>().profileModel == null) {
+      Get.find<ProfileController>().getProfile();
     }
-    Get.find<AuthController>().initData();
+    Get.find<ProfileController>().initData();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
-      body: GetBuilder<AuthController>(builder: (authController) {
+      body: GetBuilder<ProfileController>(builder: (profileController) {
 
-        if(authController.profileModel != null && _firstNameController.text.isEmpty) {
-          _firstNameController.text = authController.profileModel!.fName ?? '';
-          _lastNameController.text = authController.profileModel!.lName ?? '';
-          _phoneController.text = authController.profileModel!.phone ?? '';
-          _emailController.text = authController.profileModel!.email ?? '';
+        if(profileController.profileModel != null && _firstNameController.text.isEmpty) {
+          _firstNameController.text = profileController.profileModel!.fName ?? '';
+          _lastNameController.text = profileController.profileModel!.lName ?? '';
+          _phoneController.text = profileController.profileModel!.phone ?? '';
+          _emailController.text = profileController.profileModel!.email ?? '';
         }
 
-        return authController.profileModel != null ? ProfileBgWidget(
+        return profileController.profileModel != null ? ProfileBgWidget(
           backButton: true,
           circularImage: Center(child: Stack(children: [
 
-            ClipOval(child: authController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
-              authController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
-              File(authController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : CustomImageWidget(
-              image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${authController.profileModel!.image}',
+            ClipOval(child: profileController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
+              profileController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
+              File(profileController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : CustomImageWidget(
+              image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${profileController.profileModel!.image}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
 
             Positioned(
               bottom: 0, right: 0, top: 0, left: 0,
               child: InkWell(
-                onTap: () => authController.pickImage(),
+                onTap: () => profileController.pickImage(),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.3), shape: BoxShape.circle,
@@ -161,8 +162,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             )),
 
             SafeArea(
-              child: !authController.isLoading ? CustomButtonWidget(
-                onPressed: () => _updateProfile(authController),
+              child: !profileController.isLoading ? CustomButtonWidget(
+                onPressed: () => _updateProfile(profileController),
                 margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 buttonText: 'update'.tr,
               ) : const Center(child: CircularProgressIndicator()),
@@ -174,14 +175,14 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
-  void _updateProfile(AuthController authController) async {
+  void _updateProfile(ProfileController profileController) async {
     String firstName = _firstNameController.text.trim();
     String lastName = _lastNameController.text.trim();
     String email = _emailController.text.trim();
     String phoneNumber = _phoneController.text.trim();
-    if (authController.profileModel!.fName == firstName &&
-        authController.profileModel!.lName == lastName && authController.profileModel!.phone == phoneNumber &&
-        authController.profileModel!.email == _emailController.text && authController.pickedFile == null) {
+    if (profileController.profileModel!.fName == firstName &&
+        profileController.profileModel!.lName == lastName && profileController.profileModel!.phone == phoneNumber &&
+        profileController.profileModel!.email == _emailController.text && profileController.pickedFile == null) {
       showCustomSnackBar('change_something_to_update'.tr);
     }else if (firstName.isEmpty) {
       showCustomSnackBar('enter_your_first_name'.tr);
@@ -197,9 +198,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       showCustomSnackBar('enter_a_valid_phone_number'.tr);
     } else {
       ProfileModel updatedUser = ProfileModel(fName: firstName, lName: lastName, email: email, phone: phoneNumber);
-      authController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken()).then((isSuccess) async {
+      profileController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken()).then((isSuccess) async {
         if(isSuccess){
-          await authController.getProfile();
+          await profileController.getProfile();
           Get.offAllNamed(RouteHelper.getMainRoute('profile'));
         }
       });

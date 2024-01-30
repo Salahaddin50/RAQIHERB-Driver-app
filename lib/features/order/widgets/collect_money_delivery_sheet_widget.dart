@@ -1,6 +1,6 @@
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -90,7 +90,7 @@ class CollectMoneyDeliverySheetWidget extends StatelessWidget {
                 } else{
                   Get.find<OrderController>().updateOrderStatus(currentOrderModel, isSenderPay ? 'picked_up' : 'delivered', parcel: isParcel).then((success) {
                     if(success) {
-                      Get.find<AuthController>().getProfile();
+                      Get.find<ProfileController>().getProfile();
                       Get.find<OrderController>().getCurrentOrders();
                       if(!isSenderPay) {
                         Get.offAllNamed(RouteHelper.getInitialRoute());

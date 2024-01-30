@@ -1,5 +1,5 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
@@ -260,7 +260,7 @@ class OrderController extends GetxController implements GetxService {
       if(gotoDashboard) {
         Get.offAllNamed(RouteHelper.getInitialRoute(fromOrderDetails: true));
       }
-      Get.find<AuthController>().getProfile();
+      Get.find<ProfileController>().getProfile();
       getCurrentOrders();
       currentOrder.orderStatus = status;
       showCustomSnackBar(response.body['message'], isError: false);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -28,7 +29,7 @@ class SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     if(Get.find<AuthController>().isLoggedIn()) {
-      Get.find<AuthController>().getProfile();
+      Get.find<ProfileController>().getProfile();
     }
 
     bool firstTime = true;
@@ -89,7 +90,7 @@ class SplashScreenState extends State<SplashScreen> {
             }else {
               if (Get.find<AuthController>().isLoggedIn()) {
                 Get.find<AuthController>().updateToken();
-                await Get.find<AuthController>().getProfile();
+                await Get.find<ProfileController>().getProfile();
                 Get.offNamed(RouteHelper.getInitialRoute());
               } else {
                 Get.offNamed(RouteHelper.getSignInRoute());

@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/order_requset_widget.dart';
@@ -22,8 +22,8 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
   initState() {
     super.initState();
 
-    if(Get.find<AuthController>().profileModel == null) {
-      Get.find<AuthController>().getProfile();
+    if(Get.find<ProfileController>().profileModel == null) {
+      Get.find<ProfileController>().getProfile();
     }
 
     Get.find<OrderController>().getLatestOrders();

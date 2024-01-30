@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/helper/disbursement_helper.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/notification_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/main.dart';
@@ -70,7 +71,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         }));
       }else if(type == 'block') {
         Get.find<AuthController>().clearSharedData();
-        Get.find<AuthController>().stopLocationRecord();
+        Get.find<ProfileController>().stopLocationRecord();
         Get.offAllNamed(RouteHelper.getSignInRoute());
       }
     });
@@ -84,11 +85,11 @@ class DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _navigateRequestPage() {
-    if(Get.find<AuthController>().profileModel != null && Get.find<AuthController>().profileModel!.active == 1
+    if(Get.find<ProfileController>().profileModel != null && Get.find<ProfileController>().profileModel!.active == 1
         && Get.find<OrderController>().currentOrderList != null && Get.find<OrderController>().currentOrderList!.isEmpty) {
       _setPage(1);
     }else {
-      if(Get.find<AuthController>().profileModel == null || Get.find<AuthController>().profileModel!.active == 0) {
+      if(Get.find<ProfileController>().profileModel == null || Get.find<ProfileController>().profileModel!.active == 0) {
         Get.dialog(CustomAlertDialogWidget(description: 'you_are_offline_now'.tr, onOkPressed: () => Get.back()));
       }else {
         _setPage(1);
@@ -111,7 +112,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         if(_pageIndex != 0) {
           _setPage(0);
         }else {
-          if (GetPlatform.isAndroid && Get.find<AuthController>().profileModel!.active == 1) {
+          if (GetPlatform.isAndroid && Get.find<ProfileController>().profileModel!.active == 1) {
             _channel.invokeMethod('sendToBackground');
           } else {
             return;

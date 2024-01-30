@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
@@ -92,7 +92,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
   Widget build(BuildContext context) {
 
     bool? cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman;
-    bool selfDelivery = Get.find<AuthController>().profileModel!.type != 'zone_wise';
+    bool selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
 
     return PopScope(
       canPop: false,
@@ -778,7 +778,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   }
 
                   else if(handover!) {
-                    if(Get.find<AuthController>().profileModel!.active == 1) {
+                    if(Get.find<ProfileController>().profileModel!.active == 1) {
                       Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
                         gotoDashboard: widget.fromLocationScreen? true: false);
                     }else {

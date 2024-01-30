@@ -1,8 +1,8 @@
 import 'package:disable_battery_optimization/disable_battery_optimization.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart_delivery/controller/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/controller/order_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -30,7 +30,7 @@ class HomeScreen extends StatelessWidget {
   Future<void> _loadData() async {
     Get.find<OrderController>().getIgnoreList();
     Get.find<OrderController>().removeFromIgnoreList();
-    await Get.find<AuthController>().getProfile();
+    await Get.find<ProfileController>().getProfile();
     await Get.find<OrderController>().getCurrentOrders();
     await Get.find<NotificationController>().getNotificationList();
     bool isBatteryOptimizationDisabled = GetPlatform.isAndroid ? (await DisableBatteryOptimization.isBatteryOptimizationDisabled)! : true;
@@ -72,12 +72,12 @@ class HomeScreen extends StatelessWidget {
             }),
             onPressed: () => Get.toNamed(RouteHelper.getNotificationRoute()),
           ),
-          GetBuilder<AuthController>(builder: (authController) {
+          GetBuilder<ProfileController>(builder: (profileController) {
             return GetBuilder<OrderController>(builder: (orderController) {
-              return (authController.profileModel != null && orderController.currentOrderList != null) ? FlutterSwitch(
+              return (profileController.profileModel != null && orderController.currentOrderList != null) ? FlutterSwitch(
                 width: 75, height: 30, valueFontSize: Dimensions.fontSizeExtraSmall, showOnOff: true,
                 activeText: 'online'.tr, inactiveText: 'offline'.tr, activeColor: Theme.of(context).primaryColor,
-                value: authController.profileModel!.active == 1, onToggle: (bool isActive) async {
+                value: profileController.profileModel!.active == 1, onToggle: (bool isActive) async {
                   if(!isActive && orderController.currentOrderList!.isNotEmpty) {
                     showCustomSnackBar('you_can_not_go_offline_now'.tr);
                   }else {
@@ -86,7 +86,7 @@ class HomeScreen extends StatelessWidget {
                         icon: Images.warning, description: 'are_you_sure_to_offline'.tr,
                         onYesPressed: () {
                           Get.back();
-                          authController.updateActiveStatus();
+                          profileController.updateActiveStatus();
                         },
                       ));
                     }else {
@@ -101,14 +101,14 @@ class HomeScreen extends StatelessWidget {
                             description: 'this_app_collects_location_data'.tr,
                             onYesPressed: () {
                               Get.back();
-                              _checkPermission(() => authController.updateActiveStatus());
+                              _checkPermission(() => profileController.updateActiveStatus());
                             },
                           ), barrierDismissible: false);
                         }else {
-                          _checkPermission(() => authController.updateActiveStatus());
+                          _checkPermission(() => profileController.updateActiveStatus());
                         }
                       }else {
-                        authController.updateActiveStatus();
+                        profileController.updateActiveStatus();
                       }
                     }
                   }
@@ -127,7 +127,7 @@ class HomeScreen extends StatelessWidget {
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: GetBuilder<AuthController>(builder: (authController) {
+          child: GetBuilder<ProfileController>(builder: (profileController) {
 
             return Column(children: [
 
@@ -150,7 +150,7 @@ class HomeScreen extends StatelessWidget {
                 ]);
               }),
 
-              (authController.profileModel != null && authController.profileModel!.earnings == 1) ? Column(children: [
+              (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Column(children: [
 
                 TitleWidget(title: 'earnings'.tr),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -177,8 +177,8 @@ class HomeScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        authController.profileModel != null ? Text(
-                          PriceConverterHelper.convertPrice(authController.profileModel!.balance),
+                        profileController.profileModel != null ? Text(
+                          PriceConverterHelper.convertPrice(profileController.profileModel!.balance),
                           style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ) : Container(height: 30, width: 60, color: Colors.white),
@@ -190,19 +190,19 @@ class HomeScreen extends StatelessWidget {
 
                       EarningWidget(
                         title: 'today'.tr,
-                        amount: authController.profileModel?.todaysEarning,
+                        amount: profileController.profileModel?.todaysEarning,
                       ),
                       Container(height: 30, width: 1, color: Theme.of(context).cardColor),
 
                       EarningWidget(
                         title: 'this_week'.tr,
-                        amount: authController.profileModel?.thisWeekEarning,
+                        amount: profileController.profileModel?.thisWeekEarning,
                       ),
                       Container(height: 30, width: 1, color: Theme.of(context).cardColor),
 
                       EarningWidget(
                         title: 'this_month'.tr,
-                        amount: authController.profileModel?.thisMonthEarning,
+                        amount: profileController.profileModel?.thisMonthEarning,
                       ),
 
                     ]),
@@ -219,13 +219,13 @@ class HomeScreen extends StatelessWidget {
 
                 Expanded(child: CountCardWidget(
                   title: 'todays_orders'.tr, backgroundColor: Theme.of(context).secondaryHeaderColor, height: 180,
-                  value: authController.profileModel?.todaysOrderCount.toString(),
+                  value: profileController.profileModel?.todaysOrderCount.toString(),
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
                 Expanded(child: CountCardWidget(
                   title: 'this_week_orders'.tr, backgroundColor: Theme.of(context).colorScheme.error, height: 180,
-                  value: authController.profileModel?.thisWeekOrderCount.toString(),
+                  value: profileController.profileModel?.thisWeekOrderCount.toString(),
                 )),
 
               ]),
@@ -233,11 +233,11 @@ class HomeScreen extends StatelessWidget {
 
               CountCardWidget(
                 title: 'total_orders'.tr, backgroundColor: Theme.of(context).primaryColor, height: 140,
-                value: authController.profileModel!.orderCount.toString(),
+                value: profileController.profileModel!.orderCount.toString(),
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              authController.profileModel != null ? Container(
+              profileController.profileModel != null ? Container(
                 height: 120, width: MediaQuery.of(context).size.width,
                 padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 decoration: BoxDecoration(
@@ -247,15 +247,15 @@ class HomeScreen extends StatelessWidget {
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                  crossAxisAlignment: profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
                   children: [
 
-                    Row(mainAxisAlignment: authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
+                    Row(mainAxisAlignment: profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
 
-                      Text(PriceConverterHelper.convertPrice(authController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
+                      Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                      (authController.profileModel!.cashInHands! > 0 && authController.profileModel!.earnings == 1) ? CustomButtonWidget(
+                      (profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1) ? CustomButtonWidget(
                         width: 110, height: 40,
                         buttonText: 'view_details'.tr,
                         backgroundColor: Theme.of(context).primaryColor,
