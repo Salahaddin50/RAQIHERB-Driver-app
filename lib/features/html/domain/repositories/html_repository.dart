@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/features/html/domain/repositories/html_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 
 class HtmlRepository implements HtmlRepositoryInterface {
@@ -14,7 +15,8 @@ class HtmlRepository implements HtmlRepositoryInterface {
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
         'Accept': 'application/json',
-        'moduleId': ''
+        'moduleId': '',
+        AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode,
       },
     );
   }
