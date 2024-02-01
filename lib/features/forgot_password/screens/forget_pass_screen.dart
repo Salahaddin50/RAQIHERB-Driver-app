@@ -1,7 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/controllers/forgot_password_controller.dart';
+import 'package:sixam_mart_delivery/helper/custom_validator_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -91,19 +91,12 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
     String phone = _numberController.text.trim();
 
     String numberWithCountryCode = countryCode+phone;
-    bool isValid = false;
-
-    try {
-      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
-      numberWithCountryCode = phoneNumber.international;
-      isValid = true;
-    }catch(e) {
-      debugPrint('Number is not valid ${e.toString()}');
-    }
+    PhoneValid phoneValid = await CustomValidatorHelper.isPhoneValid(numberWithCountryCode);
+    numberWithCountryCode = phoneValid.phone;
 
     if (phone.isEmpty) {
       showCustomSnackBar('enter_phone_number'.tr);
-    }else if (!isValid) {
+    }else if (!phoneValid.isValid) {
       showCustomSnackBar('invalid_phone_number'.tr);
     }else {
       Get.find<ForgotPasswordController>().forgetPassword(numberWithCountryCode).then((status) async {

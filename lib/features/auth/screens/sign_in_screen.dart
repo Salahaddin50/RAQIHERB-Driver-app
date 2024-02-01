@@ -1,9 +1,9 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart_delivery/helper/custom_validator_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -145,19 +145,12 @@ class SignInScreen extends StatelessWidget {
     String password = passText.text.trim();
 
     String numberWithCountryCode = countryCode+phone;
-    bool isValid = GetPlatform.isAndroid ? false : true;
-
-    try {
-      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
-      numberWithCountryCode = phoneNumber.international;
-      isValid = true;
-    }catch(e) {
-      debugPrint('Number is not valid ${e.toString()}');
-    }
+    PhoneValid phoneValid = await CustomValidatorHelper.isPhoneValid(numberWithCountryCode);
+    numberWithCountryCode = phoneValid.phone;
 
     if (phone.isEmpty) {
       showCustomSnackBar('enter_phone_number'.tr);
-    }else if (!isValid) {
+    }else if (!phoneValid.isValid) {
       showCustomSnackBar('invalid_phone_number'.tr);
     }else if (password.isEmpty) {
       showCustomSnackBar('enter_password'.tr);

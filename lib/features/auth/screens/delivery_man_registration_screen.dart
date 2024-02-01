@@ -10,6 +10,7 @@ import 'package:sixam_mart_delivery/features/address/controllers/address_control
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
+import 'package:sixam_mart_delivery/helper/custom_validator_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
@@ -554,18 +555,15 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
 
     String numberWithCountryCode = _countryDialCode!+phone;
-
-    try {
-      PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
-      numberWithCountryCode = phoneNumber.international;
-    } catch (e) {
-      debugPrint('Number is not valid ${e.toString()}');
-    }
+    PhoneValid phoneValid = await CustomValidatorHelper.isPhoneValid(numberWithCountryCode);
+    numberWithCountryCode = phoneValid.phone;
 
     if(identityNumber.isEmpty) {
       showCustomSnackBar('enter_delivery_man_identity_number'.tr);
     }else if(authController.pickedImage == null) {
       showCustomSnackBar('upload_delivery_man_image'.tr);
+    }else if (!phoneValid.isValid) {
+      showCustomSnackBar('invalid_phone_number'.tr);
     }else if(authController.vehicleIndex!-1 == -1) {
       showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
     }else {
