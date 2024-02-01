@@ -56,7 +56,7 @@ class _ChatScreenState extends State<ChatScreen> {
       return PopScope(
         canPop: true,
         onPopInvoked: (didPop) {
-          if(widget.fromNotification) {
+          if(widget.fromNotification && !didPop) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           } else {
             return;

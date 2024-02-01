@@ -56,7 +56,7 @@ class AddressController extends GetxController implements GetxService {
     if (zoneList != null) {
       _zoneList = [];
       _zoneList!.addAll(zoneList);
-      setLocation(LatLng(
+      _setLocation(LatLng(
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
       ));
@@ -69,13 +69,18 @@ class AddressController extends GetxController implements GetxService {
     update();
   }
 
-  void setLocation(LatLng location) async {
+  void _setLocation(LatLng location) async {
     ZoneResponseModel? response = await getZone(
       location.latitude.toString(), location.longitude.toString(), false,
     );
-    _restaurantLocation = addressServiceInterface.setRestaurantLocation(response!, location);
-    _zoneIds = addressServiceInterface.setZoneIds(response);
-    _selectedZoneIndex = addressServiceInterface.setSelectedZoneIndex(response, _zoneIds, _selectedZoneIndex, _zoneList);
+    if(response != null && response.isSuccess && response.zoneIds.isNotEmpty) {
+      _restaurantLocation = location;
+      _zoneIds = response.zoneIds;
+      _selectedZoneIndex = addressServiceInterface.setSelectedZoneIndex(_zoneIds, _selectedZoneIndex, _zoneList);
+    }else {
+      _restaurantLocation = null;
+      _zoneIds = null;
+    }
     update();
   }
 
