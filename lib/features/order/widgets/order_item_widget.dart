@@ -46,15 +46,15 @@ class OrderItemWidget extends StatelessWidget {
 
       Row(children: [
 
-        ClipRRect(
+        orderDetails.itemDetails!.image != null ? ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: CustomImageWidget(
             height: 50, width: 50, fit: BoxFit.cover,
             image: '${order.itemCampaignId != null ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
                 : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${orderDetails.itemDetails!.image}',
           ),
-        ),
-        const SizedBox(width: Dimensions.paddingSizeSmall),
+        ) : const SizedBox(),
+        SizedBox(width: orderDetails.itemDetails!.image != null ? Dimensions.paddingSizeSmall : 0),
 
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
