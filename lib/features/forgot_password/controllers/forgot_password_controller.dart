@@ -21,6 +21,7 @@ class ForgotPasswordController extends GetxController implements GetxService {
     ResponseModel responseModel = await forgotPasswordServiceInterface.changePassword(updatedUserModel, password);
     _isLoading = false;
     if (responseModel.isSuccess) {
+      Get.back();
       showCustomSnackBar(responseModel.message, isError: false);
     } else {
       showCustomSnackBar(responseModel.message, isError: true);
