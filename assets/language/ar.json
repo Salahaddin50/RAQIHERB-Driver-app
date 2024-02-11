@@ -365,5 +365,6 @@
   "want_to_collect_order_amount": "تريد جمع مبلغ الطلب",
   "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "حاليًا لا توجد خيارات دفع متاحة. يرجى الاتصال بالمسؤول بخصوص أي عملية دفع أو استفسارات.",
   "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "ليس لديك رصيد كافٍ لدفع. الحد الأدنى المستحق هو",
-  "payment_method_deleted" : "تم حذف طريقة الدفع"
+  "payment_method_deleted" : "تم حذف طريقة الدفع",
+  "pick_delivery_man_profile_image" : "اختر صورة ملف تعريف رجل التوصيل"
 }

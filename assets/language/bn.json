@@ -365,5 +365,6 @@
   "want_to_collect_order_amount": "অর্ডারের পরিমাণ সংগ্রহ করতে চান",
   "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "বর্তমানে কোন পেমেন্ট অপশন উপলব্ধ নেই। পেমেন্ট প্রক্রিয়া বা কোন প্রশ্নের সম্পর্কে অ্যাডমিনের সাথে যোগাযোগ করুন",
   "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "আপনার পরিশোধ করার জন্য যথেষ্ট ব্যালেন্স নেই। পরিশোধ করার নূন্যতম পরিশোধযোগ্য ব্যালেন্স",
-  "payment_method_deleted" : "পেমেন্ট পদ্ধতি মুছে ফেলা হয়েছে"
+  "payment_method_deleted" : "পেমেন্ট পদ্ধতি মুছে ফেলা হয়েছে",
+  "pick_delivery_man_profile_image" : "ডেলিভারি ম্যান প্রোফাইল ছবি নির্বাচন করুন"
 }
