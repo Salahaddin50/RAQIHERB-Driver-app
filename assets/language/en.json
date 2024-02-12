@@ -368,5 +368,9 @@
   "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "Currently, there are no payment options available. Please contact admin regarding any payment process or queries.",
   "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "You don't have sufficient balance to pay. The minimum payable balance is",
   "payment_method_deleted" : "Payment method deleted",
-  "pick_delivery_man_profile_image" : "Pick delivery man profile image"
+  "pick_delivery_man_profile_image" : "Pick delivery man profile image",
+  "provide_valid_password" : "Provide valid password",
+  "sorry_cannot_view_this_conversation" : "Sorry, cannot view this conversation.",
+  "may_have_been_removed_from" : "May have been removed from",
+  "please_upload_identity_image" : "Please upload identity image"
 }

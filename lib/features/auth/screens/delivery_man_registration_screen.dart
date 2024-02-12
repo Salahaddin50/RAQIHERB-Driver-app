@@ -251,8 +251,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           onCountryChanged: (CountryCode countryCode) {
                             _countryDialCode = countryCode.dialCode;
                           },
-                          countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                              : Get.find<LocalizationController>().locale.countryCode,
+                          countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -517,7 +516,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       try {
                         PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
                         numberWithCountryCode = phoneNumber.international;
-                        isValid = true;
+                        isValid = phoneNumber.isValid();
                       } catch (e) {
                         debugPrint('Number is not valid ${e.toString()}');
                       }
@@ -577,6 +576,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       showCustomSnackBar('invalid_phone_number'.tr);
     }else if(authController.vehicleIndex!-1 == -1) {
       showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
+    }else if(authController.pickedIdentities.isEmpty) {
+      showCustomSnackBar('please_upload_identity_image'.tr);
     }else {
       authController.registerDeliveryMan(DeliveryManBodyModel(
         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,

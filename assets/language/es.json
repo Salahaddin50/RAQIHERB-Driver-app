@@ -366,5 +366,9 @@
   "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "Actualmente no hay opciones de pago disponibles. Póngase en contacto con el administrador con respecto a cualquier proceso de pago o consultas.",
   "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "No tiene saldo suficiente para pagar. El saldo mínimo a pagar es",
   "payment_method_deleted" : "Método de pago eliminado",
-  "pick_delivery_man_profile_image" : "Recoger la imagen de perfil del repartidor"
+  "pick_delivery_man_profile_image" : "Recoger la imagen de perfil del repartidor",
+  "sorry_cannot_view_this_conversation" : "Lo siento, no puedo ver esta conversación",
+  "may_have_been_removed_from" : "puede haber sido eliminado de",
+  "provide_valid_password": "Proporcione una contraseña válida",
+  "please_upload_identity_image" : "Por favor, suba la imagen de identidad"
 }

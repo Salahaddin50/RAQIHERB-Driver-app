@@ -137,7 +137,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   conversationId: conversation.id,
                                 ))!.then((value) => Get.find<ChatController>().getConversationList(1));
                               }else{
-                                showCustomSnackBar('${type!.tr} ${'not_found'.tr}');
+                                showCustomSnackBar('${'sorry_cannot_view_this_conversation'.tr} ${type!.tr} ${'may_have_been_removed_from'.tr} ${AppConstants.appName}');
                               }
                             },
                             highlightColor: Theme.of(context).colorScheme.background.withOpacity(0.1),

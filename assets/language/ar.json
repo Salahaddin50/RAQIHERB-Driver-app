@@ -366,5 +366,9 @@
   "currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries" : "حاليًا لا توجد خيارات دفع متاحة. يرجى الاتصال بالمسؤول بخصوص أي عملية دفع أو استفسارات.",
   "you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is" : "ليس لديك رصيد كافٍ لدفع. الحد الأدنى المستحق هو",
   "payment_method_deleted" : "تم حذف طريقة الدفع",
-  "pick_delivery_man_profile_image" : "اختر صورة ملف تعريف رجل التوصيل"
+  "pick_delivery_man_profile_image" : "اختر صورة ملف تعريف رجل التوصيل",
+  "sorry_cannot_view_this_conversation" : "عذرًا، لا يمكن عرض هذه المحادثة",
+  "may_have_been_removed_from" : "قد تمت إزالته من",
+  "provide_valid_password": "يرجى تقديم كلمة مرور صالحة",
+  "please_upload_identity_image" : "يرجى تحميل صورة الهوية"
 }
