@@ -330,7 +330,8 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
 
                         Text("transaction_history".tr, style: robotoMedium),
 
-                        InkWell(
+                        (cashInHandController.selectedIndex == 0 && cashInHandController.transactions!.isEmpty) ||
+                        (cashInHandController.selectedIndex == 1 && cashInHandController.walletProvidedTransactions!.isEmpty) ? const SizedBox() : InkWell(
                           onTap: () {
                             if(cashInHandController.selectedIndex == 0) {
                               Get.toNamed(RouteHelper.getTransactionHistoryRoute());
