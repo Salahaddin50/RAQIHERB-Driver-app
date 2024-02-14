@@ -139,7 +139,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
+              boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
             ),
             child: SafeArea(
               child: Padding(

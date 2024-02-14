@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
@@ -19,7 +20,7 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
-  Future<OrderModel?> getOrderWithId(int? orderId) async {
+  Future<Response> getOrderWithId(int? orderId) async {
     return await orderRepositoryInterface.get(orderId);
   }
 

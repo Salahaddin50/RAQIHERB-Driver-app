@@ -27,7 +27,7 @@ class DisbursementStatusCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 500 : 200]!, spreadRadius: 0.5, blurRadius: 0.5)],
+        boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 0.5, blurRadius: 0.5)],
       ),
       child: Column(children: [
 

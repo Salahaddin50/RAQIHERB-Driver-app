@@ -51,6 +51,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
   Timer? _timer;
 
   void _startApiCalling(){
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
       Get.find<OrderController>().getOrderWithId(widget.orderId!);
     });
@@ -325,7 +326,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                        boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
                       ),
                       child: controllerOrderModel.parcelCategory != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('parcel_category'.tr, style: robotoRegular),

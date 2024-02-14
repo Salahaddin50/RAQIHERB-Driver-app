@@ -109,9 +109,12 @@ class OrderController extends GetxController implements GetxService {
 
   Future<void> getOrderWithId(int? orderId) async {
     _orderModel = null;
-    OrderModel? orderModel = await orderServiceInterface.getOrderWithId(orderId);
-    if(orderModel != null) {
-      _orderModel = orderModel;
+    Response response = await orderServiceInterface.getOrderWithId(orderId);
+    if(response.statusCode == 200) {
+      _orderModel = OrderModel.fromJson(response.body);
+    }else if(response.statusCode == 204) {
+      Get.find<OrderController>().getCurrentOrders();
+      Get.back();
     }
     update();
   }

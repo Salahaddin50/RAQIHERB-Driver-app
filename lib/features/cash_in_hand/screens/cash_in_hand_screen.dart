@@ -226,7 +226,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               color: Theme.of(context).cardColor,
-                              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 0.5, blurRadius: 5)],
+                              boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 0.5, blurRadius: 5)],
                             ),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
@@ -249,7 +249,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               color: Theme.of(context).cardColor,
-                              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 0.5, blurRadius: 5)],
+                              boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 0.5, blurRadius: 5)],
                             ),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 

@@ -72,7 +72,7 @@ class TextFieldWidgetState extends State<TextFieldWidget> {
 
       Container(
         decoration: BoxDecoration(
-          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
+          boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
         ),
         child: TextField(
           maxLines: widget.maxLines,

@@ -31,13 +31,9 @@ class OrderRepository implements OrderRepositoryInterface {
   }
 
   @override
-  Future<OrderModel?> get(int? id) async {
-    OrderModel? orderModel;
+  Future<Response> get(int? id) async {
     Response response = await apiClient.getData('${AppConstants.currentOrderUri}${_getUserToken()}&order_id=$id');
-    if (response.statusCode == 200) {
-      orderModel = OrderModel.fromJson(response.body);
-    }
-    return orderModel;
+    return response;
   }
 
   @override
