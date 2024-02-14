@@ -370,5 +370,6 @@
   "sorry_cannot_view_this_conversation" : "দুঃখিত, এই কনভার্সেশনটি দেখা যাবে না",
   "may_have_been_removed_from" : "মুছে ফেলা হতে পারে",
   "provide_valid_password": "বৈধ পাসওয়ার্ড সরবরাহ করুন",
-  "please_upload_identity_image" : "দয়া করে পরিচয় চিত্র আপলোড করুন"
+  "please_upload_identity_image" : "দয়া করে পরিচয় চিত্র আপলোড করুন",
+  "maximum_image_limit_is_6": "সর্বাধিক ছবি সীমা 6"
 }

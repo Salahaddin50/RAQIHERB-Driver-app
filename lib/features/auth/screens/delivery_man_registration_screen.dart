@@ -431,12 +431,18 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           scrollDirection: Axis.vertical,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: authController.pickedIdentities.length+1,
+                          itemCount: authController.pickedIdentities.length + 1,
                           itemBuilder: (context, index) {
                             XFile? file = index == authController.pickedIdentities.length ? null : authController.pickedIdentities[index];
                             if(index == authController.pickedIdentities.length) {
                               return InkWell(
-                                onTap: () => authController.pickDmImageForRegistration(false, false),
+                                onTap: () {
+                                  if(authController.pickedIdentities.length < 6){
+                                    authController.pickDmImageForRegistration(false, false);
+                                  }else{
+                                    showCustomSnackBar('maximum_image_limit_is_6'.tr);
+                                  }
+                                },
                                 child: DottedBorder(
                                   color: Theme.of(context).primaryColor,
                                   strokeWidth: 1,

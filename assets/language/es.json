@@ -370,5 +370,6 @@
   "sorry_cannot_view_this_conversation" : "Lo siento, no puedo ver esta conversación",
   "may_have_been_removed_from" : "puede haber sido eliminado de",
   "provide_valid_password": "Proporcione una contraseña válida",
-  "please_upload_identity_image" : "Por favor, suba la imagen de identidad"
+  "please_upload_identity_image" : "Por favor, suba la imagen de identidad",
+  "maximum_image_limit_is_6" : "El límite máximo de imágenes es 6"
 }
