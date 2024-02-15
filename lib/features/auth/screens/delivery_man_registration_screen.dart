@@ -70,7 +70,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         if(Get.find<AuthController>().dmStatus != 0.4 && !didPop) {
           Get.find<AuthController>().dmStatusChange(0.4);
         }else{
-          Get.offAllNamed(RouteHelper.getSignInRoute());
+          Future.delayed(const Duration(milliseconds: 0), () {
+            Get.offAllNamed(RouteHelper.getSignInRoute());
+          });
         }
       },
       child: Scaffold(
@@ -78,7 +80,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           if(Get.find<AuthController>().dmStatus != 0.4){
             Get.find<AuthController>().dmStatusChange(0.4);
           }else{
-            Get.back();
+            Future.delayed(const Duration(milliseconds: 0), () {
+              Get.back();
+            });
           }
         }),
         body: GetBuilder<AuthController>(builder: (authController) {
