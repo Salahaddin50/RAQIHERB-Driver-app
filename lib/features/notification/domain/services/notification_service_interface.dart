@@ -1,6 +1,8 @@
+import 'package:sixam_mart_delivery/features/notification/domain/models/notification_model.dart';
+
 abstract class NotificationServiceInterface {
-  Future<dynamic> getNotificationList();
+  Future<List<NotificationModel>?> getNotificationList();
   void saveSeenNotificationCount(int count);
   int? getSeenNotificationCount();
-  Future<dynamic> sendDeliveredNotification(int? orderID);
+  Future<bool> sendDeliveredNotification(int? orderID);
 }

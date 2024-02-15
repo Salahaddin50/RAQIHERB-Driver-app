@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 abstract class HtmlServiceInterface {
-  Future<dynamic> getHtmlText(bool isPrivacyPolicy);
+  Future<Response> getHtmlText(bool isPrivacyPolicy);
 }

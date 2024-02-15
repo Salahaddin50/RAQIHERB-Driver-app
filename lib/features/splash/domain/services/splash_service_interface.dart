@@ -1,5 +1,7 @@
+import 'package:get/get.dart';
+
 abstract class SplashServiceInterface {
-  Future<dynamic> getConfigData();
+  Future<Response> getConfigData();
   Future<bool> initSharedData();
   Future<bool> removeSharedData();
 }
