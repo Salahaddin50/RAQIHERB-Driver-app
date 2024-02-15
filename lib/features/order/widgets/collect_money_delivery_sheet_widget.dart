@@ -24,7 +24,7 @@ class CollectMoneyDeliverySheetWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: Get.isDarkMode ? Colors.grey.shade900 : Theme.of(context).cardColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: GetBuilder<OrderController>(builder: (orderController) {

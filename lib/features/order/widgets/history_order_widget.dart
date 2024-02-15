@@ -1,7 +1,6 @@
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
-import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
@@ -20,10 +19,7 @@ class HistoryOrderWidget extends StatelessWidget {
     bool parcel = orderModel.orderType == 'parcel';
 
     return InkWell(
-      onTap: () => Get.toNamed(
-        RouteHelper.getOrderDetailsRoute(orderModel.id),
-        arguments: OrderDetailsScreen(orderId: orderModel.id, isRunningOrder: isRunning, orderIndex: index),
-      ),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderId: orderModel.id, isRunningOrder: isRunning, orderIndex: index))),
       child: Container(
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),

@@ -97,10 +97,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
     bool selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
 
     return PopScope(
-      canPop: Navigator.of(context).canPop(),
+      canPop: true,
       onPopInvoked: (didPop) async{
-        if((widget.fromNotification || widget.fromLocationScreen) && !didPop) {
-          Get.offAllNamed(RouteHelper.getInitialRoute());
+        if((widget.fromNotification || widget.fromLocationScreen)) {
+          Future.delayed(const Duration(milliseconds: 0), () async {
+            await Get.offAllNamed(RouteHelper.getInitialRoute());
+          });
         } else {
           return;
         }

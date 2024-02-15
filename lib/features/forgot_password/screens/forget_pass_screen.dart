@@ -57,6 +57,8 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                 favorite: [_countryDialCode!],
                 showDropDownButton: true,
                 padding: EdgeInsets.zero,
+                dialogBackgroundColor: Theme.of(context).cardColor,
+                backgroundColor: Theme.of(context).cardColor,
                 showFlagMain: true,
                 textStyle: robotoRegular.copyWith(
                   fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,

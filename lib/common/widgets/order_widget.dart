@@ -51,7 +51,7 @@ class OrderWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
         Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start, children: [
-          Image.asset((parcel || orderModel.orderStatus == 'picked_up') ? Images.user : Images.house, width: 20, height: 15),
+          Image.asset((parcel || orderModel.orderStatus == 'picked_up') ? Images.user : Images.house, width: 20, height: 15, color: Get.isDarkMode ? Colors.white : Colors.black),
           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
           Expanded(child: Text(
             parcel ? 'customer_location'.tr : (parcel && orderModel.orderStatus == 'picked_up') ? 'receiver_location'.tr : 'store_location'.tr,
@@ -73,7 +73,7 @@ class OrderWidget extends StatelessWidget {
           const Icon(Icons.location_on, size: 20),
           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
           Expanded(child: Text(
-            (parcel && orderModel.orderStatus != 'picked_up') ? orderModel.deliveryAddress!.address.toString() : (parcel && orderModel.orderStatus == 'picked_up') ? orderModel.receiverDetails!.address.toString() : orderModel.storeAddress ?? '',
+            (parcel && orderModel.orderStatus != 'picked_up') ? orderModel.deliveryAddress!.address.toString() : (parcel && orderModel.orderStatus == 'picked_up') ? orderModel.receiverDetails!.address.toString() : orderModel.storeAddress ?? 'address_not_found'.tr,
             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           )),

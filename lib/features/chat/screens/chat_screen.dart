@@ -48,7 +48,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return GetBuilder<ChatController>(builder: (chatController) {
 
       String? baseUrl = '';
-      if(widget.notificationBody!.customerId != null) {
+      if(widget.notificationBody!.customerId != null || (widget.notificationBody!.conversationId != null && widget.notificationBody!.type == 'user')) {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
       }else {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
@@ -124,7 +124,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             message: chatController.messageModel!.messages![index],
                             user: chatController.messageModel!.conversation!.receiver,
                             sender: chatController.messageModel!.conversation!.sender,
-                            userType: widget.notificationBody!.customerId != null ? AppConstants.user : AppConstants.vendor,
+                            userType: widget.notificationBody!.customerId != null || (widget.notificationBody!.conversationId != null && widget.notificationBody!.type == 'user')
+                                ? AppConstants.user : AppConstants.vendor,
                           );
                         },
                       ),

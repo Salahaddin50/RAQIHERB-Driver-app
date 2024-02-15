@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
@@ -112,9 +113,9 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderServiceInterface.getOrderWithId(orderId);
     if(response.statusCode == 200) {
       _orderModel = OrderModel.fromJson(response.body);
-    }else if(response.statusCode == 204) {
-      Get.find<OrderController>().getCurrentOrders();
-      Get.back();
+    }else {
+      Navigator.pop(Get.context!);
+      await Get.find<OrderController>().getCurrentOrders();
     }
     update();
   }

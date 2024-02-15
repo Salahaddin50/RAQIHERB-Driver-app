@@ -113,6 +113,8 @@ class CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
               padding: const EdgeInsets.only(left: 5),
               child: Center(
                 child: CodePickerWidget(
+                  backgroundColor: Theme.of(context).cardColor,
+                  dialogBackgroundColor: Theme.of(context).cardColor,
                   flagWidth: 25,
                   padding: EdgeInsets.zero,
                   onChanged: widget.onCountryChanged,

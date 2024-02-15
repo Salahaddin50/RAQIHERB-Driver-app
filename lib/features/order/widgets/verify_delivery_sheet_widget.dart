@@ -40,7 +40,7 @@ class _VerifyDeliverySheetWidgetState extends State<VerifyDeliverySheetWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: Get.isDarkMode ? Colors.grey.shade900 : Theme.of(context).cardColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: GetBuilder<OrderController>(builder: (orderController) {
@@ -79,11 +79,11 @@ class _VerifyDeliverySheetWidgetState extends State<VerifyDeliverySheetWidget> {
                     borderWidth: 2,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     selectedColor: Theme.of(context).primaryColor,
-                    selectedFillColor: Colors.white,
-                    inactiveFillColor: Theme.of(context).cardColor,
+                    selectedFillColor: Get.isDarkMode ? Colors.grey.shade900 : Colors.white,
+                    inactiveFillColor: Get.isDarkMode ? Colors.grey.shade900 : Theme.of(context).cardColor,
                     inactiveColor: Theme.of(context).primaryColor.withOpacity(0.2),
                     activeColor: Theme.of(context).primaryColor.withOpacity(0.7),
-                    activeFillColor: Theme.of(context).cardColor,
+                    activeFillColor: Get.isDarkMode ? Colors.grey.shade900 : Theme.of(context).cardColor,
                   ),
                   animationDuration: const Duration(milliseconds: 300),
                   backgroundColor: Colors.transparent,

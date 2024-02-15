@@ -25,10 +25,19 @@ class NewPassScreen extends StatefulWidget {
 }
 
 class _NewPassScreenState extends State<NewPassScreen> {
+
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
   final FocusNode _newPasswordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    if(Get.find<AuthController>().showPassView){
+      Get.find<AuthController>().showHidePass();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
