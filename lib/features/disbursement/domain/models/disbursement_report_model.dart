@@ -114,7 +114,7 @@ class WithdrawMethod {
   int? withdrawalMethodId;
   String? methodName;
   MethodFields? methodFields;
-  int? isDefault;
+  bool? isDefault;
   String? createdAt;
   String? updatedAt;
 
