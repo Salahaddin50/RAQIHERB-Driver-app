@@ -13,7 +13,7 @@
   "invalid_phone_number": "অচল ফোন নম্বর. দেশের কোড ছাড়াই আপনার ফোন নম্বর লিখুন",
   "enter_password": "আপনার পাসওয়ার্ড লিখুন",
   "password_does_not_matched": "নিশ্চিত করুন পাসওয়ার্ড মেলে না",
-  "password_should_be": "পাসওয়ার্ড 6 টি অক্ষরের চেয়ে বেশি হওয়া উচিত",
+  "password_should_be": "পাসওয়ার্ড ৮ টি অক্ষরের চেয়ে বেশি হওয়া উচিত",
   "otp_verification": "ওটিপি যাচাইকরণ",
   "enter_the_verification_sent_to": "প্রেরিত যাচাইকরণ কোড (ওটিপি) প্রবেশ করান",
   "verify": "যাচাই করুন",

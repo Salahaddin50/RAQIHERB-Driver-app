@@ -13,7 +13,7 @@
   "invalid_phone_number": "رقم الهاتف غير صحيح. الرجاء إدخال رقم هاتفك بدون رمز الدولة",
   "enter_password": "أدخل كلمة المرور",
   "password_does_not_matched": "كلمة المرور غير متطابقة",
-  "password_should_be": "يجب أن تكون كلمة المرور أكبر من 6 أحرف",
+  "password_should_be": "يجب أن تكون كلمة المرور أكبر من 8 أحرف",
   "otp_verification": "التحقق من الهاتف",
   "enter_the_verification_sent_to": "أدخل التحقق المرسل إلى",
   "verify": "تحقق",

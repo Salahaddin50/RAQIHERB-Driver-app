@@ -13,7 +13,7 @@
   "invalid_phone_number": "Invalid phone number. Please enter your phone number without country code",
   "enter_password": "Enter your password",
   "password_does_not_matched": "Confirm Password doesn't matched",
-  "password_should_be": "Password should be greater than 6 characters",
+  "password_should_be": "Password should be greater than 8 characters",
   "otp_verification": "OTP Verification",
   "enter_the_verification_sent_to": "Enter the verification code (OTP) sent to",
   "verify": "Verify",
