@@ -12,7 +12,8 @@ class NewRequestDialogWidget extends StatefulWidget {
   final bool isRequest;
   final Function onTap;
   final int orderId;
-  const NewRequestDialogWidget({super.key, required this.isRequest, required this.onTap, required this.orderId});
+  final bool isParcel;
+  const NewRequestDialogWidget({super.key, required this.isRequest, required this.onTap, required this.orderId, required this.isParcel});
 
   @override
   State<NewRequestDialogWidget> createState() => _NewRequestDialogWidgetState();
@@ -26,7 +27,7 @@ class _NewRequestDialogWidgetState extends State<NewRequestDialogWidget> {
     super.initState();
 
     _startAlarm();
-    Get.find<OrderController>().getOrderDetails(widget.orderId, false);
+    Get.find<OrderController>().getOrderDetails(widget.orderId, widget.isParcel);
   }
 
   @override

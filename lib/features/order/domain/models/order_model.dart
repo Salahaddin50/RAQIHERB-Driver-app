@@ -196,7 +196,9 @@ class OrderModel {
         }
       }else{
         orderProof = [];
-        orderProof!.add(json['order_proof'].toString());
+        if(json['order_proof'] != '') {
+          orderProof!.add(json['order_proof'].toString());
+        }
       }
     }
     if (json['payments'] != null) {
