@@ -26,7 +26,7 @@ class WalletAttentionAlertWidget extends StatelessWidget {
           Image.asset(Images.attentionWarningIcon, width: 20, height: 20),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          Text('attention_please'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
+          Text('attention_please'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
 
         ]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -34,7 +34,7 @@ class WalletAttentionAlertWidget extends StatelessWidget {
         isOverFlowBlockWarning ? RichText(
           text: TextSpan(
             text: '${'over_flow_block_warning_message'.tr}  ',
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
+            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),
             children: [
               TextSpan(
                 recognizer: TapGestureRecognizer()..onTap = () {
@@ -57,7 +57,7 @@ class WalletAttentionAlertWidget extends StatelessWidget {
               ),
             ],
           ),
-        ) : Text('over_flow_warning_message'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+        ) : Text('over_flow_warning_message'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
       ]),
     );
   }

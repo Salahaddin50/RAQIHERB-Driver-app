@@ -61,6 +61,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
     Get.find<OrderController>().pickPrescriptionImage(isRemove: true, isCamera: false);
     await Get.find<OrderController>().getOrderWithId(widget.orderId);
     Get.find<OrderController>().getOrderDetails(widget.orderId, Get.find<OrderController>().orderModel!.orderType == 'parcel');
+    await Get.find<OrderController>().getLatestOrders();
     if(Get.find<OrderController>().showDeliveryImageField){
       Get.find<OrderController>().changeDeliveryImageStatus(isUpdate: false);
     }
