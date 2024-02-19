@@ -3,9 +3,9 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart Delivery';
-  static const double appVersion = 2.5; // web version: 2.5.1
+  static const double appVersion = 2.6; // web version: 2.6
 
-  static const String baseUrl = 'https://6ammart.ragnar66.com/dev';
+  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
   static const String verifyTokenUri = '/api/v1/auth/delivery-man/verify-token';
