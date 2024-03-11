@@ -289,7 +289,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       isStore: true,
                       messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                         notificationBody: NotificationBodyModel(
-                          orderId: controllerOrderModel.id, vendorId: controllerOrderModel.storeId,
+                          orderId: controllerOrderModel.id, vendorId: orderController.orderDetailsModel![0].vendorId,
                         ),
                         user: User(
                           id: controllerOrderModel.storeId, fName: controllerOrderModel.storeName,

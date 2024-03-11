@@ -16,6 +16,7 @@ class OrderDetailsModel {
   String? updatedAt;
   int? itemCampaignId;
   double? totalAddOnPrice;
+  int? vendorId;
 
   OrderDetailsModel({
     this.id,
@@ -35,6 +36,7 @@ class OrderDetailsModel {
     this.updatedAt,
     this.itemCampaignId,
     this.totalAddOnPrice,
+    this.vendorId,
   });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -71,6 +73,7 @@ class OrderDetailsModel {
     updatedAt = json['updated_at'];
     itemCampaignId = json['item_campaign_id'];
     totalAddOnPrice = json['total_add_on_price']?.toDouble();
+    vendorId = json['vendor_id'];
   }
 
   Map<String, dynamic> toJson() {
@@ -99,6 +102,7 @@ class OrderDetailsModel {
     data['updated_at'] = updatedAt;
     data['item_campaign_id'] = itemCampaignId;
     data['total_add_on_price'] = totalAddOnPrice;
+    data['vendor_id'] = vendorId;
     return data;
   }
 }
