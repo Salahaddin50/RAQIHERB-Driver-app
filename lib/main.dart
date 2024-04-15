@@ -27,7 +27,20 @@ Future<void> main() async {
   }
   setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+
+  if(GetPlatform.isAndroid) {
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: "AIzaSyCic6Mw3RRPFcimXhwGidwhCN0tXY7HFFc",
+        appId: "1:1000163153346:android:9d8caf29b912e11606b25b",
+        messagingSenderId: "1000163153346",
+        projectId: "ammart-8885e",
+      ),
+    );
+  }else {
+    await Firebase.initializeApp();
+  }
+
   Map<String, Map<String, String>> languages = await di.init();
 
   NotificationBodyModel? body;
