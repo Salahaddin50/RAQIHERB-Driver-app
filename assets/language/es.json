@@ -372,5 +372,7 @@
   "provide_valid_password": "Proporcione una contraseña válida",
   "please_upload_identity_image" : "Por favor, suba la imagen de identidad",
   "maximum_image_limit_is_6" : "El límite máximo de imágenes es 6",
-  "address_not_found" : "Dirección no encontrada"
+  "address_not_found" : "Dirección no encontrada",
+  "extra_packaging" : "Embalaje Extra",
+  "referral_discount" : "Descuento de Referencia"
 }

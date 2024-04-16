@@ -374,5 +374,7 @@
   "may_have_been_removed_from" : "May have been removed from",
   "please_upload_identity_image" : "Please upload identity image",
   "maximum_image_limit_is_6": "Maximum image limit is 6",
-  "address_not_found" : "Address not found"
+  "address_not_found" : "Address not found",
+  "extra_packaging" : "Extra Packaging",
+  "referral_discount" : "Referral Discount"
 }

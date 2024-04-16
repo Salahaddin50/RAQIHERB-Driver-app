@@ -372,5 +372,7 @@
   "provide_valid_password": "يرجى تقديم كلمة مرور صالحة",
   "please_upload_identity_image" : "يرجى تحميل صورة الهوية",
   "maximum_image_limit_is_6": "الحد الأقصى لعدد الصور هو 6",
-  "address_not_found" : "لم يتم العثور على العنوان"
+  "address_not_found" : "لم يتم العثور على العنوان",
+  "extra_packaging" : "تغليف إضافي",
+  "referral_discount" : "خصم الإحالة"
 }

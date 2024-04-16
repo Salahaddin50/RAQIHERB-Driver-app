@@ -140,6 +140,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
               double addOns = 0;
               double? dmTips = 0;
               double additionalCharge = 0;
+              double extraPackagingAmount = 0;
+              double referrerBonusAmount = 0;
               bool? isPrescriptionOrder = false;
               bool? taxIncluded = false;
               OrderModel? order = controllerOrderModel;
@@ -151,6 +153,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 tax = order.totalTaxAmount;
                 taxIncluded = order.taxStatus;
                 additionalCharge = order.additionalCharge!;
+                extraPackagingAmount = order.extraPackagingAmount!;
+                referrerBonusAmount = order.referrerBonusAmount!;
                 couponDiscount = order.couponDiscountAmount;
                 if(isPrescriptionOrder!){
                   double orderAmount = order.orderAmount ?? 0;
@@ -165,7 +169,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 }
               }
               double subTotal = itemsPrice + addOns;
-              double total = itemsPrice + addOns - discount+ (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips! + additionalCharge;
+              double total = itemsPrice + addOns - discount+ (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips! + additionalCharge + extraPackagingAmount - referrerBonusAmount;
 
               if(controllerOrderModel != null){
                 parcel = controllerOrderModel.orderType == 'parcel';
@@ -499,6 +503,24 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ],
                     ),
                     const SizedBox(height: 10),
+
+                    (extraPackagingAmount > 0) ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('extra_packaging'.tr, style: robotoRegular),
+                        Text('(+) ${PriceConverterHelper.convertPrice(extraPackagingAmount)}', style: robotoRegular),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
+
+                    (referrerBonusAmount > 0) ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('referral_discount'.tr, style: robotoRegular),
+                        Text('(-) ${PriceConverterHelper.convertPrice(referrerBonusAmount)}', style: robotoRegular),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
