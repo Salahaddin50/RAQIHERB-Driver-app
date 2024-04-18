@@ -489,6 +489,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ]) : const SizedBox(),
                     SizedBox(height: couponDiscount > 0 ? 10 : 0),
 
+                    (referrerBonusAmount > 0) ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('referral_discount'.tr, style: robotoRegular),
+                        Text('(-) ${PriceConverterHelper.convertPrice(referrerBonusAmount)}', style: robotoRegular),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
+
                     !taxIncluded && !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
                       Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
@@ -512,15 +521,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
-
-                    (referrerBonusAmount > 0) ? Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('referral_discount'.tr, style: robotoRegular),
-                        Text('(-) ${PriceConverterHelper.convertPrice(referrerBonusAmount)}', style: robotoRegular),
-                      ],
-                    ) : const SizedBox(),
-                    SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
