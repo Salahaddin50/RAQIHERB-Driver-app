@@ -50,8 +50,9 @@ class OrderItemWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: CustomImageWidget(
             height: 50, width: 50, fit: BoxFit.cover,
-            image: '${order.itemCampaignId != null ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
-                : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${orderDetails.itemDetails!.image}',
+            image: '${orderDetails.itemDetails!.image}',
+            imageType: order.itemCampaignId != null ? ImageType.campaign_image_url.name : ImageType.item_image_url.name,
+            storage: orderDetails.itemDetails!.storage,
           ),
         ) : const SizedBox(),
         SizedBox(width: orderDetails.itemDetails!.image != null ? Dimensions.paddingSizeSmall : 0),

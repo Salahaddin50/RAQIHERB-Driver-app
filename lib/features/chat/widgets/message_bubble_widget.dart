@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart_delivery/common/models/config_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/message_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
@@ -21,7 +18,6 @@ class MessageBubbleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    BaseUrls? baseUrl = Get.find<SplashController>().configModel!.baseUrls;
     bool isReply = message.senderId == user!.id;
 
     return (isReply) ? Container(
@@ -39,7 +35,9 @@ class MessageBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImageWidget(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == AppConstants.vendor ? baseUrl!.storeImageUrl : baseUrl!.customerImageUrl}/${user!.image ?? ''}',
+              image: user!.image ?? '',
+              imageType: userType == AppConstants.vendor ? ImageType.store_image_url.name : ImageType.customer_image_url.name,
+              storage: user!.storage,
             ),
           ),
           const SizedBox(width: 10),
@@ -78,12 +76,18 @@ class MessageBubbleWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 8),
                     child: InkWell(
                       hoverColor: Colors.transparent,
-                      onTap: () => showDialog(context: context, builder: (ctx) => ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}')),
+                      onTap: () => showDialog(context: context, builder: (ctx) => ImageDialogWidget(
+                        imageUrl: message.files![index],
+                        imageType: ImageType.chat_image_url.name,
+                        storage: message.storage,
+                      )),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                         child: CustomImageWidget(
                           height: 100, width: 100, fit: BoxFit.cover,
-                          image: '${baseUrl.chatImageUrl}/${message.files![index]}',
+                          image: message.files![index],
+                          imageType: ImageType.chat_image_url.name,
+                          storage: message.storage,
                         ),
                       ),
                     ),
@@ -150,7 +154,11 @@ class MessageBubbleWidget extends StatelessWidget {
                   itemCount: message.files!.length,
                   itemBuilder: (BuildContext context, index){
                     return  message.files!.isNotEmpty ? InkWell(
-                      onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}' )),
+                      onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialogWidget(
+                        imageUrl: message.files![index],
+                        imageType: ImageType.chat_image_url.name,
+                        storage: message.storage,
+                      )),
                       child: Padding(
                         padding: EdgeInsets.only(
                           left: Dimensions.paddingSizeSmall , right:  0,
@@ -159,7 +167,9 @@ class MessageBubbleWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImageWidget(
                             height: 100, width: 100, fit: BoxFit.cover,
-                            image: '${baseUrl!.chatImageUrl}/${message.files![index]}',
+                            image: message.files![index],
+                            imageType: ImageType.chat_image_url.name,
+                            storage: message.storage,
                           ),
                         ),
                       ),
@@ -175,7 +185,9 @@ class MessageBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImageWidget(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${baseUrl!.deliveryManImageUrl}/${sender!.image}',
+              image: '${sender!.image}',
+              imageType: ImageType.delivery_man_image_url.name,
+              storage: sender!.storage,
             ),
           ),
         ]),

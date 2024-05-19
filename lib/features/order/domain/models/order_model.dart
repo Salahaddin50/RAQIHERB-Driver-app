@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 
 class PaginatedOrderModel {
   int? totalSize;
@@ -83,6 +84,7 @@ class OrderModel {
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
+  Storage? storage;
 
   OrderModel({
     this.id,
@@ -134,6 +136,7 @@ class OrderModel {
     this.flashStoreDiscountAmount,
     this.extraPackagingAmount,
     this.referrerBonusAmount,
+    this.storage,
   });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -219,6 +222,7 @@ class OrderModel {
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble() ?? 0;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -281,6 +285,9 @@ class OrderModel {
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -365,6 +372,7 @@ class Customer {
   String? createdAt;
   String? updatedAt;
   String? cmFirebaseToken;
+  Storage? storage;
 
   Customer({
     this.id,
@@ -376,6 +384,7 @@ class Customer {
     this.createdAt,
     this.updatedAt,
     this.cmFirebaseToken,
+    this.storage,
   });
 
   Customer.fromJson(Map<String, dynamic> json) {
@@ -388,6 +397,7 @@ class Customer {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     cmFirebaseToken = json['cm_firebase_token'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -401,6 +411,9 @@ class Customer {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['cm_firebase_token'] = cmFirebaseToken;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -412,6 +425,7 @@ class ParcelCategory {
   String? description;
   String? createdAt;
   String? updatedAt;
+  Storage? storage;
 
   ParcelCategory({
     this.id,
@@ -420,6 +434,7 @@ class ParcelCategory {
     this.description,
     this.createdAt,
     this.updatedAt,
+    this.storage,
   });
 
   ParcelCategory.fromJson(Map<String, dynamic> json) {
@@ -429,6 +444,7 @@ class ParcelCategory {
     description = json['description'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -439,6 +455,9 @@ class ParcelCategory {
     data['description'] = description;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

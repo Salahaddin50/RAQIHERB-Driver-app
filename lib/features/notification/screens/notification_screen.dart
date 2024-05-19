@@ -1,5 +1,4 @@
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -83,8 +82,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     },
                     leading: ClipOval(child: CustomImageWidget(
                       isNotification: true,
-                      image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}'
-                          '/${notificationController.notificationList![index].image}',
+                      image: '${notificationController.notificationList![index].image}',
+                      imageType: ImageType.notification_image_url.name,
+                      storage: notificationController.notificationList![index].storage,
                       height: 40, width: 40, fit: BoxFit.cover,
                     )),
                     title: Text(

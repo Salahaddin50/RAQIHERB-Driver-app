@@ -283,7 +283,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     InfoCardWidget(
                       title: parcel ? 'sender_details'.tr : 'store_details'.tr,
                       address: parcel ? controllerOrderModel.deliveryAddress : DeliveryAddress(address: controllerOrderModel.storeAddress),
-                      image: parcel ? '' : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${controllerOrderModel.storeLogo}',
+                      image: parcel ? '' : '${controllerOrderModel.storeLogo}',
+                      imageType: parcel ? '' : ImageType.store_image_url.name,
+                      storage: parcel ? null : controllerOrderModel.storage,
                       name: parcel ? controllerOrderModel.deliveryAddress!.contactPersonName : controllerOrderModel.storeName,
                       phone: parcel ? controllerOrderModel.deliveryAddress!.contactPersonNumber : controllerOrderModel.storePhone,
                       latitude: parcel ? controllerOrderModel.deliveryAddress!.latitude : controllerOrderModel.storeLat,
@@ -307,7 +309,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     InfoCardWidget(
                       title: parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
                       address: parcel ? controllerOrderModel.receiverDetails : controllerOrderModel.deliveryAddress,
-                      image: parcel ? '' : controllerOrderModel.customer != null ? '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${controllerOrderModel.customer!.image}' : '',
+                      image: parcel ? '' : controllerOrderModel.customer != null ? '${controllerOrderModel.customer!.image}' : '',
+                      imageType: parcel ? '' : ImageType.customer_image_url.name,
+                      storage: parcel ? null : controllerOrderModel.customer!.storage,
                       name: parcel ? controllerOrderModel.receiverDetails!.contactPersonName : controllerOrderModel.deliveryAddress!.contactPersonName,
                       phone: parcel ? controllerOrderModel.receiverDetails!.contactPersonNumber : controllerOrderModel.deliveryAddress!.contactPersonNumber,
                       latitude: parcel ? controllerOrderModel.receiverDetails!.latitude : controllerOrderModel.deliveryAddress!.latitude,
@@ -340,7 +344,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                         Row(children: [
                           ClipOval(child: CustomImageWidget(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${controllerOrderModel.parcelCategory!.image}',
+                            image: '${controllerOrderModel.parcelCategory!.image}',
+                            imageType: ImageType.parcel_category_image_url.name,
+                            storage: controllerOrderModel.parcelCategory!.storage,
                             height: 35, width: 35, fit: BoxFit.cover,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -398,7 +404,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         Center(child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImageWidget(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderAttachment}',
+                            image: '${controllerOrderModel.orderAttachment}',
+                            imageType: ImageType.order_attachment_url.name,
+                            storage: controllerOrderModel.storage,
                             width: 200,
                           ),
                         )),
@@ -431,7 +439,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                                 child: Center(child: ClipRRect(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   child: CustomImageWidget(
-                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}',
+                                    image: controllerOrderModel.orderProof![index],
+                                    imageType: ImageType.order_attachment_url.name,
+                                    storage: controllerOrderModel.storage,
                                     width: 100, height: 100,
                                   ),
                                 )),

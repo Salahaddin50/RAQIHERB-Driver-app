@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
@@ -59,7 +58,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             ClipOval(child: profileController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
               profileController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
               File(profileController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : CustomImageWidget(
-              image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${profileController.profileModel!.image}',
+              image: '${profileController.profileModel!.image}',
+              imageType: ImageType.delivery_man_image_url.name,
+              storage: profileController.profileModel!.storage,
               height: 100, width: 100, fit: BoxFit.cover,
             )),
 

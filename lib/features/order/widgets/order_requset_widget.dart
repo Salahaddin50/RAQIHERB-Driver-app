@@ -56,8 +56,9 @@ class OrderRequestWidget extends StatelessWidget {
                     color: Theme.of(context).primaryColor.withOpacity(0.2),
                   ) : null,
                   child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), child: CustomImageWidget(
-                    image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${orderModel.parcelCategory != null
-                        ? orderModel.parcelCategory!.image : ''}' : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${orderModel.storeLogo ?? ''}',
+                    image: parcel ? '${orderModel.parcelCategory != null ? orderModel.parcelCategory!.image : ''}' : orderModel.storeLogo ?? '',
+                    imageType: parcel ? ImageType.parcel_category_image_url.name : ImageType.store_image_url.name,
+                    storage: parcel ? orderModel.parcelCategory?.storage : orderModel.storage,
                     height: parcel ? 30 : 45, width: parcel ? 30 : 45, fit: BoxFit.cover,
                   )),
                 ),

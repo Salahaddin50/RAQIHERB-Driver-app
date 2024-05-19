@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
@@ -49,9 +48,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
       String? baseUrl = '';
       if(widget.notificationBody!.customerId != null || (widget.notificationBody!.conversationId != null && widget.notificationBody!.type == 'user')) {
-        baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
+        baseUrl = ImageType.customer_image_url.name;
       }else {
-        baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+        baseUrl = ImageType.store_image_url.name;
       }
       return PopScope(
         canPop: true,
@@ -89,8 +88,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: Theme.of(context).cardColor,
                   ),
                   child: ClipOval(child: CustomImageWidget(
-                    image:'$baseUrl'
-                        '/${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
+                    image: '${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
+                    imageType: baseUrl,
+                    storage: chatController.messageModel?.conversation!.receiver!.storage,
                     fit: BoxFit.cover, height: 40, width: 40,
                   )),
                 ),

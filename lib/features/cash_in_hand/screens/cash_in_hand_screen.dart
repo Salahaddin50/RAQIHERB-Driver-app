@@ -53,8 +53,9 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(200),
               child: CustomImageWidget(
-                image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
-                    '/${(profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.image ?? '' : ''}',
+                image: (profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.image ?? '' : '',
+                imageType: ImageType.delivery_man_image_url.name,
+                storage: profileController.profileModel?.storage,
                 width: 35, height: 35, fit: BoxFit.cover,
               ),
             ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
@@ -114,9 +113,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                         String? baseUrl = '';
                         if(type == AppConstants.customer) {
-                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl;
+                          baseUrl = ImageType.customer_image_url.name;
                         }else {
-                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+                          baseUrl = ImageType.store_image_url.name;
                         }
 
                         return Container(
@@ -149,7 +148,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   ClipOval(
                                     child: CustomImageWidget(
                                       height: 50, width: 50,fit: BoxFit.cover,
-                                      image: '$baseUrl/${user != null ? user.image : ''}',
+                                      image: '${user != null ? user.image : ''}',
+                                      imageType: baseUrl,
+                                      storage: user?.storage,
                                     ),
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),

@@ -1,4 +1,3 @@
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
@@ -39,9 +38,9 @@ class HistoryOrderWidget extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImageWidget(
-                image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${orderModel.parcelCategory != null
-                    ? orderModel.parcelCategory!.image : ''}'
-                    : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${orderModel.storeLogo ?? ''}',
+                image: parcel ? '${orderModel.parcelCategory != null ? orderModel.parcelCategory!.image : ''}' : orderModel.storeLogo ?? '',
+                imageType: parcel ? ImageType.parcel_category_image_url.name : ImageType.store_image_url.name,
+                storage: parcel ? orderModel.parcelCategory?.storage : orderModel.storage,
                 height: parcel ? 45 : 70, width: parcel ? 45 : 70, fit: BoxFit.cover,
               ),
             ),

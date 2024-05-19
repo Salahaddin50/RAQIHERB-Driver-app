@@ -1,3 +1,5 @@
+import 'package:sixam_mart_delivery/common/models/storage_model.dart';
+
 class ConversationsModel {
   int? totalSize;
   int? limit;
@@ -112,6 +114,7 @@ class User {
   int? deliveryManId;
   String? createdAt;
   String? updatedAt;
+  Storage? storage;
 
   User({
     this.id,
@@ -125,6 +128,7 @@ class User {
     this.deliveryManId,
     this.createdAt,
     this.updatedAt,
+    this.storage,
   });
 
   User.fromJson(Map<String, dynamic> json) {
@@ -139,6 +143,7 @@ class User {
     deliveryManId = json['deliveryman_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -154,6 +159,9 @@ class User {
     data['deliveryman_id'] = deliveryManId;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

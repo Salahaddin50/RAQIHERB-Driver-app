@@ -1,3 +1,5 @@
+import 'package:sixam_mart_delivery/common/models/storage_model.dart';
+
 class OrderDetailsModel {
   int? id;
   int? itemId;
@@ -156,6 +158,7 @@ class ItemDetails {
   String? unitType;
   int? ratingCount;
   String? moduleType;
+  Storage? storage;
 
   ItemDetails({
     this.id,
@@ -184,6 +187,7 @@ class ItemDetails {
     this.unitType,
     this.ratingCount,
     this.moduleType,
+    this.storage,
   });
 
   ItemDetails.fromJson(Map<String, dynamic> json) {
@@ -237,6 +241,7 @@ class ItemDetails {
     unitType = json['unit_type'];
     ratingCount = json['rating_count'];
     moduleType = json['module_type'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -277,6 +282,9 @@ class ItemDetails {
     data['unit_type'] = unitType;
     data['rating_count'] = ratingCount;
     data['module_type'] = moduleType;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

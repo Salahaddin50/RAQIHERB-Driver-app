@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_report_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
@@ -47,8 +46,9 @@ class _DisbursementScreenState extends State<DisbursementScreen> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(200),
               child: CustomImageWidget(
-                image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
-                    '/${(profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.image ?? '' : ''}',
+                image: (profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.image ?? '' : '',
+                imageType: ImageType.delivery_man_image_url.name,
+                storage: profileController.profileModel?.storage,
                 width: 35, height: 35, fit: BoxFit.cover,
               ),
             ),

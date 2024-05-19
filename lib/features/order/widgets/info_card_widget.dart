@@ -1,3 +1,4 @@
+import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -10,6 +11,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 class InfoCardWidget extends StatelessWidget {
   final String title;
   final String image;
+  final String? imageType;
+  final Storage? storage;
   final String? name;
   final DeliveryAddress? address;
   final String? phone;
@@ -20,7 +23,7 @@ class InfoCardWidget extends StatelessWidget {
   final Function? messageOnTap;
   final OrderModel order;
   const InfoCardWidget({super.key, required this.title, required this.image, required this.name, required this.address, required this.phone,
-    required this.latitude, required this.longitude, required this.showButton, this.messageOnTap, this.isStore = false, required this.order});
+    required this.latitude, required this.longitude, required this.showButton, this.messageOnTap, this.isStore = false, required this.order, this.imageType, this.storage});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +42,10 @@ class InfoCardWidget extends StatelessWidget {
 
         (name != null && name!.isNotEmpty) ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          ClipOval(child: CustomImageWidget(image: image, height: 40, width: 40, fit: BoxFit.cover)),
+          ClipOval(child: CustomImageWidget(
+            image: image, imageType: imageType, storage: storage,
+            height: 40, width: 40, fit: BoxFit.cover,
+          )),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
