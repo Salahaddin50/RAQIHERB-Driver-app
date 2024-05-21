@@ -1,7 +1,7 @@
 class Storage {
   int? id;
   String? dataType;
-  int? dataId;
+  String? dataId;
   String? value;
   String? createdAt;
   String? updatedAt;
