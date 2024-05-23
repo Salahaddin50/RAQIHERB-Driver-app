@@ -46,7 +46,6 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       if (kDebugMode) {
-        print("onMessage: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
         print("onMessage message type:${message.data['type']}");
         print("onMessage message:${message.data}");
       }
@@ -86,7 +85,6 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       if (kDebugMode) {
-        print("onOpenApp: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
         print("onOpenApp message type:${message.data['type']}");
       }
       try{
@@ -116,23 +114,14 @@ class NotificationHelper {
       String? title;
       String? body;
       String? image;
-      NotificationBodyModel? notificationBody;
+      NotificationBodyModel? notificationBody = convertNotification(message.data);
 
-      title = message.notification!.title;
-      body = message.notification!.body;
-      notificationBody = convertNotification(message.data);
+      title = message.data['title'];
+      body = message.data['body'];
+      image = (message.data['image'] != null && message.data['image'].isNotEmpty) ? message.data['image'].startsWith('http') ? message.data['image']
+        : '${AppConstants.baseUrl}/storage/app/public/notification/${message.data['image']}' : null;
 
-      if(GetPlatform.isAndroid) {
-        image = (message.notification!.android!.imageUrl != null && message.notification!.android!.imageUrl!.isNotEmpty)
-            ? message.notification!.android!.imageUrl!.startsWith('http') ? message.notification!.android!.imageUrl
-            : '${AppConstants.baseUrl}/storage/app/public/notification/${message.notification!.android!.imageUrl}' : null;
-      }else if(GetPlatform.isIOS) {
-        image = (message.notification!.apple!.imageUrl != null && message.notification!.apple!.imageUrl!.isNotEmpty)
-            ? message.notification!.apple!.imageUrl!.startsWith('http') ? message.notification!.apple!.imageUrl
-            : '${AppConstants.baseUrl}/storage/app/public/notification/${message.notification!.apple!.imageUrl}' : null;
-      }
-
-      if(image != null && image.isNotEmpty /*&& _notificationBody.notificationType != NotificationType.message*/) {
+      if(image != null && image.isNotEmpty) {
         try{
           await showBigPictureNotificationHiddenLargeIcon(title, body, notificationBody, image, fln);
         }catch(e) {
@@ -219,6 +208,6 @@ class NotificationHelper {
 
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
   if (kDebugMode) {
-    print("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
+    print("onBackground: ${message.data}");
   }
 }
