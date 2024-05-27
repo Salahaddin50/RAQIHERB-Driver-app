@@ -283,9 +283,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     InfoCardWidget(
                       title: parcel ? 'sender_details'.tr : 'store_details'.tr,
                       address: parcel ? controllerOrderModel.deliveryAddress : DeliveryAddress(address: controllerOrderModel.storeAddress),
-                      image: parcel ? '' : '${controllerOrderModel.storeLogo}',
-                      imageType: parcel ? '' : ImageType.store_image_url.name,
-                      storage: parcel ? null : controllerOrderModel.storage,
+                      image: parcel ? '' : '${controllerOrderModel.storeLogoFullUrl}',
                       name: parcel ? controllerOrderModel.deliveryAddress!.contactPersonName : controllerOrderModel.storeName,
                       phone: parcel ? controllerOrderModel.deliveryAddress!.contactPersonNumber : controllerOrderModel.storePhone,
                       latitude: parcel ? controllerOrderModel.deliveryAddress!.latitude : controllerOrderModel.storeLat,
@@ -299,7 +297,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         ),
                         user: User(
                           id: controllerOrderModel.storeId, fName: controllerOrderModel.storeName,
-                          image: controllerOrderModel.storeLogo,
+                          imageFullUrl: controllerOrderModel.storeLogoFullUrl,
                         ),
                       )),
                       order: order!,
@@ -309,9 +307,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     InfoCardWidget(
                       title: parcel ? 'receiver_details'.tr : 'customer_contact_details'.tr,
                       address: parcel ? controllerOrderModel.receiverDetails : controllerOrderModel.deliveryAddress,
-                      image: parcel ? '' : controllerOrderModel.customer != null ? '${controllerOrderModel.customer!.image}' : '',
-                      imageType: parcel ? '' : ImageType.customer_image_url.name,
-                      storage: parcel ? null : controllerOrderModel.customer!.storage,
+                      image: parcel ? '' : controllerOrderModel.customer != null ? '${controllerOrderModel.customer!.imageFullUrl}' : '',
                       name: parcel ? controllerOrderModel.receiverDetails!.contactPersonName : controllerOrderModel.deliveryAddress!.contactPersonName,
                       phone: parcel ? controllerOrderModel.receiverDetails!.contactPersonNumber : controllerOrderModel.deliveryAddress!.contactPersonNumber,
                       latitude: parcel ? controllerOrderModel.receiverDetails!.latitude : controllerOrderModel.deliveryAddress!.latitude,
@@ -325,7 +321,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         ),
                         user: User(
                           id: controllerOrderModel.customer!.id, fName: controllerOrderModel.customer!.fName,
-                          lName: controllerOrderModel.customer!.lName, image: controllerOrderModel.customer!.image,
+                          lName: controllerOrderModel.customer!.lName, imageFullUrl: controllerOrderModel.customer!.imageFullUrl,
                         ),
                       )),
                       order: order,
@@ -344,9 +340,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                         Row(children: [
                           ClipOval(child: CustomImageWidget(
-                            image: '${controllerOrderModel.parcelCategory!.image}',
-                            imageType: ImageType.parcel_category_image_url.name,
-                            storage: controllerOrderModel.parcelCategory!.storage,
+                            image: '${controllerOrderModel.parcelCategory!.imageFullUrl}',
                             height: 35, width: 35, fit: BoxFit.cover,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -397,16 +391,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       (Get.find<SplashController>().getModule(controllerOrderModel.moduleType).orderAttachment!
-                      && controllerOrderModel.orderAttachment != null && controllerOrderModel.orderAttachment!.isNotEmpty)
+                      && controllerOrderModel.orderAttachmentFullUrl != null && controllerOrderModel.orderAttachmentFullUrl!.isNotEmpty)
                       ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('prescription'.tr, style: robotoRegular),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
                         Center(child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImageWidget(
-                            image: '${controllerOrderModel.orderAttachment}',
-                            imageType: ImageType.order_attachment_url.name,
-                            storage: controllerOrderModel.storage,
+                            image: '${controllerOrderModel.orderAttachmentFullUrl}',
                             width: 200,
                           ),
                         )),
@@ -415,8 +407,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                     ]) : const SizedBox(),
 
-                    (controllerOrderModel.orderStatus == 'delivered' && controllerOrderModel.orderProof != null
-                    && controllerOrderModel.orderProof!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    (controllerOrderModel.orderStatus == 'delivered' && controllerOrderModel.orderProofFullUrl != null
+                    && controllerOrderModel.orderProofFullUrl!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const SizedBox(height: Dimensions.paddingSizeSmall),
                       Text('order_proof'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -430,18 +422,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           ),
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: controllerOrderModel.orderProof!.length,
+                          itemCount: controllerOrderModel.orderProofFullUrl!.length,
                           itemBuilder: (BuildContext context, index) {
                             return Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: InkWell(
-                                onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${controllerOrderModel.orderProof![index]}'),
+                                onTap: () => openDialog(context, controllerOrderModel.orderProofFullUrl![index]),
                                 child: Center(child: ClipRRect(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   child: CustomImageWidget(
-                                    image: controllerOrderModel.orderProof![index],
-                                    imageType: ImageType.order_attachment_url.name,
-                                    storage: controllerOrderModel.storage,
+                                    image: controllerOrderModel.orderProofFullUrl![index],
                                     width: 100, height: 100,
                                   ),
                                 )),

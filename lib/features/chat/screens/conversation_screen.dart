@@ -111,12 +111,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
                           type = conversation.senderType;
                         }
 
-                        String? baseUrl = '';
-                        if(type == AppConstants.customer) {
-                          baseUrl = ImageType.customer_image_url.name;
-                        }else {
-                          baseUrl = ImageType.store_image_url.name;
-                        }
+                        // String? baseUrl = '';
+                        // if(type == AppConstants.customer) {
+                        //   baseUrl = ImageType.customer_image_url.name;
+                        // }else {
+                        //   baseUrl = ImageType.store_image_url.name;
+                        // }
 
                         return Container(
                           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
@@ -148,9 +148,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   ClipOval(
                                     child: CustomImageWidget(
                                       height: 50, width: 50,fit: BoxFit.cover,
-                                      image: '${user != null ? user.image : ''}',
-                                      imageType: baseUrl,
-                                      storage: user?.storage,
+                                      image: '${user != null ? user.imageFullUrl : ''}',
+                                      // imageType: baseUrl,
                                     ),
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),

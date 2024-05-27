@@ -4,8 +4,6 @@ class ConfigModel {
   String? address;
   String? phone;
   String? email;
-  BaseUrls? baseUrls;
-  S3BaseUrls? s3BaseUrls;
   String? country;
   DefaultLocation? defaultLocation;
   String? currencySymbol;
@@ -53,8 +51,6 @@ class ConfigModel {
     this.address,
     this.phone,
     this.email,
-    this.baseUrls,
-    this.s3BaseUrls,
     this.country,
     this.defaultLocation,
     this.currencySymbol,
@@ -103,13 +99,12 @@ class ConfigModel {
     address = json['address'];
     phone = json['phone'];
     email = json['email'];
-    baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
-    s3BaseUrls = json['s3_base_urls'] != null ? S3BaseUrls.fromJson(json['s3_base_urls']) : null;
     country = json['country'];
     defaultLocation = json['default_location'] != null ? DefaultLocation.fromJson(json['default_location']) : null;
     currencySymbol = json['currency_symbol'];
     currencySymbolDirection = json['currency_symbol_direction'];
-    appMinimumVersionAndroid = json['app_minimum_version_android_deliveryman'] != null ? json['app_minimum_version_android_deliveryman']?.toDouble() : 0.0;
+    appMinimumVersionAndroid =
+        json['app_minimum_version_android_deliveryman'] != null ? json['app_minimum_version_android_deliveryman']?.toDouble() : 0.0;
     appUrlAndroid = json['app_url_android_deliveryman'];
     appMinimumVersionIos = json['app_minimum_version_ios_deliveryman'] != null ? json['app_minimum_version_ios_deliveryman']?.toDouble() : 0.0;
     appUrlIos = json['app_url_ios_deliveryman'];
@@ -164,12 +159,6 @@ class ConfigModel {
     data['address'] = address;
     data['phone'] = phone;
     data['email'] = email;
-    if (baseUrls != null) {
-      data['base_urls'] = baseUrls!.toJson();
-    }
-    if (s3BaseUrls != null) {
-      data['s3_base_urls'] = s3BaseUrls!.toJson();
-    }
     data['country'] = country;
     if (defaultLocation != null) {
       data['default_location'] = defaultLocation!.toJson();
@@ -218,162 +207,6 @@ class ConfigModel {
       data['active_payment_method_list'] = activePaymentMethodList!.map((v) => v.toJson()).toList();
     }
     data['min_amount_to_pay_dm'] = minAmountToPayDm;
-    return data;
-  }
-}
-
-class BaseUrls {
-  String? itemImageUrl;
-  String? customerImageUrl;
-  String? bannerImageUrl;
-  String? categoryImageUrl;
-  String? reviewImageUrl;
-  String? notificationImageUrl;
-  String? vendorImageUrl;
-  String? storeImageUrl;
-  String? storeCoverPhotoUrl;
-  String? deliveryManImageUrl;
-  String? chatImageUrl;
-  String? campaignImageUrl;
-  String? moduleImageUrl;
-  String? orderAttachmentUrl;
-  String? parcelCategoryImageUrl;
-  String? gatewayImageUrl;
-
-  BaseUrls({
-    this.itemImageUrl,
-    this.customerImageUrl,
-    this.bannerImageUrl,
-    this.categoryImageUrl,
-    this.reviewImageUrl,
-    this.notificationImageUrl,
-    this.vendorImageUrl,
-    this.storeImageUrl,
-    this.storeCoverPhotoUrl,
-    this.deliveryManImageUrl,
-    this.chatImageUrl,
-    this.campaignImageUrl,
-    this.moduleImageUrl,
-    this.orderAttachmentUrl,
-    this.parcelCategoryImageUrl,
-    this.gatewayImageUrl,
-  });
-
-  BaseUrls.fromJson(Map<String, dynamic> json) {
-    itemImageUrl = json['item_image_url'];
-    customerImageUrl = json['customer_image_url'];
-    bannerImageUrl = json['banner_image_url'];
-    categoryImageUrl = json['category_image_url'];
-    reviewImageUrl = json['review_image_url'];
-    notificationImageUrl = json['notification_image_url'];
-    vendorImageUrl = json['vendor_image_url'];
-    storeImageUrl = json['store_image_url'];
-    storeCoverPhotoUrl = json['store_cover_photo_url'];
-    deliveryManImageUrl = json['delivery_man_image_url'];
-    chatImageUrl = json['chat_image_url'];
-    campaignImageUrl = json['campaign_image_url'];
-    moduleImageUrl = json['module_image_url'];
-    orderAttachmentUrl = json['order_attachment_url'];
-    parcelCategoryImageUrl = json['parcel_category_image_url'];
-    gatewayImageUrl = json['gateway_image_url'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['item_image_url'] = itemImageUrl;
-    data['customer_image_url'] = customerImageUrl;
-    data['banner_image_url'] = bannerImageUrl;
-    data['category_image_url'] = categoryImageUrl;
-    data['review_image_url'] = reviewImageUrl;
-    data['notification_image_url'] = notificationImageUrl;
-    data['vendor_image_url'] = vendorImageUrl;
-    data['store_image_url'] = storeImageUrl;
-    data['store_cover_photo_url'] = storeCoverPhotoUrl;
-    data['delivery_man_image_url'] = deliveryManImageUrl;
-    data['chat_image_url'] = chatImageUrl;
-    data['campaign_image_url'] = campaignImageUrl;
-    data['module_image_url'] = moduleImageUrl;
-    data['order_attachment_url'] = orderAttachmentUrl;
-    data['parcel_category_image_url'] = parcelCategoryImageUrl;
-    data['gateway_image_url'] = gatewayImageUrl;
-    return data;
-  }
-}
-
-class S3BaseUrls {
-  String? itemImageUrl;
-  String? customerImageUrl;
-  String? bannerImageUrl;
-  String? categoryImageUrl;
-  String? reviewImageUrl;
-  String? notificationImageUrl;
-  String? vendorImageUrl;
-  String? storeImageUrl;
-  String? storeCoverPhotoUrl;
-  String? deliveryManImageUrl;
-  String? chatImageUrl;
-  String? campaignImageUrl;
-  String? moduleImageUrl;
-  String? orderAttachmentUrl;
-  String? parcelCategoryImageUrl;
-  String? gatewayImageUrl;
-
-  S3BaseUrls({
-    this.itemImageUrl,
-    this.customerImageUrl,
-    this.bannerImageUrl,
-    this.categoryImageUrl,
-    this.reviewImageUrl,
-    this.notificationImageUrl,
-    this.vendorImageUrl,
-    this.storeImageUrl,
-    this.storeCoverPhotoUrl,
-    this.deliveryManImageUrl,
-    this.chatImageUrl,
-    this.campaignImageUrl,
-    this.moduleImageUrl,
-    this.orderAttachmentUrl,
-    this.parcelCategoryImageUrl,
-    this.gatewayImageUrl,
-  });
-
-  S3BaseUrls.fromJson(Map<String, dynamic> json) {
-    itemImageUrl = json['item_image_url'];
-    customerImageUrl = json['customer_image_url'];
-    bannerImageUrl = json['banner_image_url'];
-    categoryImageUrl = json['category_image_url'];
-    reviewImageUrl = json['review_image_url'];
-    notificationImageUrl = json['notification_image_url'];
-    vendorImageUrl = json['vendor_image_url'];
-    storeImageUrl = json['store_image_url'];
-    storeCoverPhotoUrl = json['store_cover_photo_url'];
-    deliveryManImageUrl = json['delivery_man_image_url'];
-    chatImageUrl = json['chat_image_url'];
-    campaignImageUrl = json['campaign_image_url'];
-    moduleImageUrl = json['module_image_url'];
-    orderAttachmentUrl = json['order_attachment_url'];
-    parcelCategoryImageUrl = json['parcel_category_image_url'];
-    gatewayImageUrl = json['gateway_image_url'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['item_image_url'] = itemImageUrl;
-    data['customer_image_url'] = customerImageUrl;
-    data['banner_image_url'] = bannerImageUrl;
-    data['category_image_url'] = categoryImageUrl;
-    data['review_image_url'] = reviewImageUrl;
-    data['notification_image_url'] = notificationImageUrl;
-    data['vendor_image_url'] = vendorImageUrl;
-    data['store_image_url'] = storeImageUrl;
-    data['store_cover_photo_url'] = storeCoverPhotoUrl;
-    data['delivery_man_image_url'] = deliveryManImageUrl;
-    data['chat_image_url'] = chatImageUrl;
-    data['campaign_image_url'] = campaignImageUrl;
-    data['module_image_url'] = moduleImageUrl;
-    data['order_attachment_url'] = orderAttachmentUrl;
-    data['parcel_category_image_url'] = parcelCategoryImageUrl;
-    data['gateway_image_url'] = gatewayImageUrl;
     return data;
   }
 }
@@ -512,16 +345,20 @@ class OrderStatus {
 class PaymentBody {
   String? getWay;
   String? getWayTitle;
-  String? getWayImage;
+  String? getWayImageFullUrl;
   String? storageType;
 
-
-  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage, this.storageType});
+  PaymentBody({
+    this.getWay,
+    this.getWayTitle,
+    this.getWayImageFullUrl,
+    this.storageType,
+  });
 
   PaymentBody.fromJson(Map<String, dynamic> json) {
     getWay = json['gateway'];
     getWayTitle = json['gateway_title'];
-    getWayImage = json['gateway_image'];
+    getWayImageFullUrl = json['gateway_image_full_url'];
     storageType = json['storage'];
   }
 
@@ -529,7 +366,7 @@ class PaymentBody {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['gateway'] = getWay;
     data['gateway_title'] = getWayTitle;
-    data['gateway_image'] = getWayImage;
+    data['gateway_image_full_url'] = getWayImageFullUrl;
     data['storage'] = storageType;
     return data;
   }

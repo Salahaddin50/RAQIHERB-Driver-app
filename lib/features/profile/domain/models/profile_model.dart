@@ -1,5 +1,3 @@
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
-
 class ProfileModel {
   int? id;
   String? fName;
@@ -8,8 +6,8 @@ class ProfileModel {
   String? email;
   String? identityNumber;
   String? identityType;
-  String? identityImage;
-  String? image;
+  String? identityImageFullUrl;
+  String? imageFullUrl;
   String? fcmToken;
   int? zoneId;
   int? active;
@@ -35,7 +33,6 @@ class ProfileModel {
   double? withDrawableBalance;
   double? totalWithdrawn;
   bool? showPayNowButton;
-  Storage? storage;
 
   ProfileModel({
     this.id,
@@ -45,8 +42,8 @@ class ProfileModel {
     this.email,
     this.identityNumber,
     this.identityType,
-    this.identityImage,
-    this.image,
+    this.identityImageFullUrl,
+    this.imageFullUrl,
     this.fcmToken,
     this.zoneId,
     this.active,
@@ -72,7 +69,6 @@ class ProfileModel {
     this.withDrawableBalance,
     this.totalWithdrawn,
     this.showPayNowButton,
-    this.storage,
   });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -83,8 +79,8 @@ class ProfileModel {
     email = json['email'];
     identityNumber = json['identity_number'];
     identityType = json['identity_type'];
-    identityImage = json['identity_image'];
-    image = json['image'];
+    identityImageFullUrl = json['identity_image_full_url'];
+    imageFullUrl = json['image_full_url'];
     fcmToken = json['fcm_token'];
     zoneId = json['zone_id'];
     active = json['active'];
@@ -110,7 +106,6 @@ class ProfileModel {
     withDrawableBalance = json['withdraw_able_balance']?.toDouble();
     totalWithdrawn = json['total_withdrawn']?.toDouble();
     showPayNowButton = json['show_pay_now_button'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -122,8 +117,8 @@ class ProfileModel {
     data['email'] = email;
     data['identity_number'] = identityNumber;
     data['identity_type'] = identityType;
-    data['identity_image'] = identityImage;
-    data['image'] = image;
+    data['identity_image_full_url'] = identityImageFullUrl;
+    data['image_full_url'] = imageFullUrl;
     data['fcm_token'] = fcmToken;
     data['zone_id'] = zoneId;
     data['active'] = active;
@@ -149,9 +144,6 @@ class ProfileModel {
     data['withdraw_able_balance'] = withDrawableBalance;
     data['total_withdrawn'] = totalWithdrawn;
     data['show_pay_now_button'] = showPayNowButton;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

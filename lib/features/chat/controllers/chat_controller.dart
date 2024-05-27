@@ -96,7 +96,7 @@ class ChatController extends GetxController implements GetxService {
         _messageModel = messageModel;
         if(_messageModel!.conversation == null && user != null) {
           _messageModel!.conversation = Conversation(sender: User(
-            id: Get.find<ProfileController>().profileModel!.id, image: Get.find<ProfileController>().profileModel!.image,
+            id: Get.find<ProfileController>().profileModel!.id, imageFullUrl: Get.find<ProfileController>().profileModel!.imageFullUrl,
             fName: Get.find<ProfileController>().profileModel!.fName, lName: Get.find<ProfileController>().profileModel!.lName,
           ), receiver: user);
         }else if(_messageModel!.conversation != null && _messageModel!.conversation!.receiverType == 'delivery_man') {

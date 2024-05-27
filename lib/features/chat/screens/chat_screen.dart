@@ -46,12 +46,13 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     return GetBuilder<ChatController>(builder: (chatController) {
 
-      String? baseUrl = '';
-      if(widget.notificationBody!.customerId != null || (widget.notificationBody!.conversationId != null && widget.notificationBody!.type == 'user')) {
-        baseUrl = ImageType.customer_image_url.name;
-      }else {
-        baseUrl = ImageType.store_image_url.name;
-      }
+      // String? baseUrl = '';
+      // if(widget.notificationBody!.customerId != null || (widget.notificationBody!.conversationId != null && widget.notificationBody!.type == 'user')) {
+      //   baseUrl = ImageType.customer_image_url.name;
+      // }else {
+      //   baseUrl = ImageType.store_image_url.name;
+      // }
+
       return PopScope(
         canPop: true,
         onPopInvoked: (didPop) {
@@ -88,9 +89,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: Theme.of(context).cardColor,
                   ),
                   child: ClipOval(child: CustomImageWidget(
-                    image: '${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
-                    imageType: baseUrl,
-                    storage: chatController.messageModel?.conversation!.receiver!.storage,
+                    image: '${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.imageFullUrl : ''}',
+                    // imageType: baseUrl,
                     fit: BoxFit.cover, height: 40, width: 40,
                   )),
                 ),

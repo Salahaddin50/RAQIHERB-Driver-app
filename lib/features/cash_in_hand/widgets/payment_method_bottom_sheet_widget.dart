@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
@@ -105,9 +104,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
 
                         CustomImageWidget(
                           height: 20, fit: BoxFit.contain,
-                          image: '${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage}',
-                          imageType: ImageType.gateway_image_url.name,
-                          storage: Storage(value: Get.find<SplashController>().configModel!.activePaymentMethodList![index].storageType),
+                          image: '${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl}',
                         ),
 
                       ]),

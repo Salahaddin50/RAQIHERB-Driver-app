@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 
 class MessageModel {
@@ -47,22 +45,20 @@ class Message {
   int? conversationId;
   int? senderId;
   String? message;
-  List<String>? files;
+  List<String>? filesFullUrl;
   int? isSeen;
   String? createdAt;
   String? updatedAt;
-  Storage? storage;
 
   Message({
     this.id,
     this.conversationId,
     this.senderId,
     this.message,
-    this.files,
+    this.filesFullUrl,
     this.isSeen,
     this.createdAt,
     this.updatedAt,
-    this.storage,
   });
 
   Message.fromJson(Map<String, dynamic> json) {
@@ -70,13 +66,10 @@ class Message {
     conversationId = json['conversation_id'];
     senderId = json['sender_id'];
     message = json['message'];
-    if(json['file'] != null && json['file'] != 'null'){
-      files = jsonDecode(json['file']).cast<String>();
-    }
+    filesFullUrl = json['file_full_url'].cast<String>();
     isSeen = json['is_seen'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -85,13 +78,10 @@ class Message {
     data['conversation_id'] = conversationId;
     data['sender_id'] = senderId;
     data['message'] = message;
-    data['file'] = files;
+    data['file_full_url'] = filesFullUrl;
     data['is_seen'] = isSeen;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

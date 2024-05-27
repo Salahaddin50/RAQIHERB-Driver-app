@@ -20,7 +20,7 @@ class NotificationRepository implements NotificationRepositoryInterface {
         NotificationModel notify = NotificationModel.fromJson(notification);
         notify.title = notification['data']['title'];
         notify.description = notification['data']['description'];
-        notify.image = notification['data']['image'];
+        notify.imageFullUrl = notification['data']['image_full_url'];
         notificationList!.add(notify);
       });
     }

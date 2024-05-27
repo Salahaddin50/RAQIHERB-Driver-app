@@ -38,9 +38,7 @@ class HistoryOrderWidget extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImageWidget(
-                image: parcel ? '${orderModel.parcelCategory != null ? orderModel.parcelCategory!.image : ''}' : orderModel.storeLogo ?? '',
-                imageType: parcel ? ImageType.parcel_category_image_url.name : ImageType.store_image_url.name,
-                storage: parcel ? orderModel.parcelCategory?.storage : orderModel.storage,
+                image: parcel ? '${orderModel.parcelCategory != null ? orderModel.parcelCategory!.imageFullUrl : ''}' : orderModel.storeLogoFullUrl ?? '',
                 height: parcel ? 45 : 70, width: parcel ? 45 : 70, fit: BoxFit.cover,
               ),
             ),

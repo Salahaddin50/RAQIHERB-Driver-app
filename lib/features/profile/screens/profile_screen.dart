@@ -45,9 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             alignment: Alignment.center,
             child: ClipOval(child: CustomImageWidget(
-              image: '${profileController.profileModel != null ? profileController.profileModel!.image : ''}',
-              imageType: ImageType.delivery_man_image_url.name,
-              storage: profileController.profileModel!.storage,
+              image: '${profileController.profileModel != null ? profileController.profileModel!.imageFullUrl : ''}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
           ),

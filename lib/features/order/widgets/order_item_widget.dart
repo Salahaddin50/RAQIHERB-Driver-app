@@ -46,16 +46,16 @@ class OrderItemWidget extends StatelessWidget {
 
       Row(children: [
 
-        orderDetails.itemDetails!.image != null ? ClipRRect(
+        orderDetails.itemDetails!.imageFullUrl != null ? ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: CustomImageWidget(
             height: 50, width: 50, fit: BoxFit.cover,
-            image: '${orderDetails.itemDetails!.image}',
-            imageType: order.itemCampaignId != null ? ImageType.campaign_image_url.name : ImageType.item_image_url.name,
-            storage: orderDetails.itemDetails!.storage,
+            image: '${orderDetails.itemDetails!.imageFullUrl}',
+            //imageType: order.itemCampaignId != null ? ImageType.campaign_image_url.name : ImageType.item_image_url.name,
+            //storage: orderDetails.itemDetails!.storage,
           ),
         ) : const SizedBox(),
-        SizedBox(width: orderDetails.itemDetails!.image != null ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(width: orderDetails.itemDetails!.imageFullUrl != null ? Dimensions.paddingSizeSmall : 0),
 
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -24,7 +24,7 @@ class NotificationDialogWidget extends StatelessWidget {
             ),
           ),
 
-          (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Container(
+          (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Container(
             width: MediaQuery.of(context).size.width,
             margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
@@ -32,14 +32,12 @@ class NotificationDialogWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImageWidget(
                 isNotification: true,
-                image: '${notificationModel.image}',
-                imageType: ImageType.notification_image_url.name,
-                storage: notificationModel.storage,
+                image: '${notificationModel.imageFullUrl}',
                 width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
               ),
             ),
           ) : const SizedBox(),
-          SizedBox(height: (notificationModel.image != null && notificationModel.image!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+          SizedBox(height: (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),

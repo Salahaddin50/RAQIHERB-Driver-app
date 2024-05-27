@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
 
 class ImageDialogWidget extends StatelessWidget {
   final String imageUrl;
-  final String? imageType;
-  final Storage? storage;
-  const ImageDialogWidget({super.key, required this.imageUrl, this.imageType, this.storage});
+  const ImageDialogWidget({super.key, required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +29,6 @@ class ImageDialogWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
              child: CustomImageWidget(
                image: imageUrl,
-               imageType: imageType ?? '',
-               storage: storage,
                fit: BoxFit.contain,
              ),
             ),

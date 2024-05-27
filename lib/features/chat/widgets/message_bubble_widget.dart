@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/message_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
-import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
@@ -35,9 +34,7 @@ class MessageBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImageWidget(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: user!.image ?? '',
-              imageType: userType == AppConstants.vendor ? ImageType.store_image_url.name : ImageType.customer_image_url.name,
-              storage: user!.storage,
+              image: user!.imageFullUrl ?? '',
             ),
           ),
           const SizedBox(width: 10),
@@ -61,7 +58,7 @@ class MessageBubbleWidget extends StatelessWidget {
               ),
               const SizedBox(height: 8.0),
 
-              message.files != null ? GridView.builder(
+              message.filesFullUrl != null ? GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   childAspectRatio: 1,
                   crossAxisCount: 3,
@@ -70,24 +67,20 @@ class MessageBubbleWidget extends StatelessWidget {
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: message.files!.length,
+                itemCount: message.filesFullUrl!.length,
                 itemBuilder: (BuildContext context, index){
-                  return  message.files!.isNotEmpty ? Padding(
+                  return  message.filesFullUrl!.isNotEmpty ? Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: InkWell(
                       hoverColor: Colors.transparent,
                       onTap: () => showDialog(context: context, builder: (ctx) => ImageDialogWidget(
-                        imageUrl: message.files![index],
-                        imageType: ImageType.chat_image_url.name,
-                        storage: message.storage,
+                        imageUrl: message.filesFullUrl![index],
                       )),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                         child: CustomImageWidget(
                           height: 100, width: 100, fit: BoxFit.cover,
-                          image: message.files![index],
-                          imageType: ImageType.chat_image_url.name,
-                          storage: message.storage,
+                          image: message.filesFullUrl![index],
                         ),
                       ),
                     ),
@@ -139,7 +132,7 @@ class MessageBubbleWidget extends StatelessWidget {
                 ),
               ) : const SizedBox(),
 
-              message.files != null ? Directionality(
+              message.filesFullUrl != null ? Directionality(
                 textDirection: TextDirection.rtl,
                 child: GridView.builder(
                   reverse: true,
@@ -151,13 +144,11 @@ class MessageBubbleWidget extends StatelessWidget {
                   ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: message.files!.length,
+                  itemCount: message.filesFullUrl!.length,
                   itemBuilder: (BuildContext context, index){
-                    return  message.files!.isNotEmpty ? InkWell(
+                    return  message.filesFullUrl!.isNotEmpty ? InkWell(
                       onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialogWidget(
-                        imageUrl: message.files![index],
-                        imageType: ImageType.chat_image_url.name,
-                        storage: message.storage,
+                        imageUrl: message.filesFullUrl![index],
                       )),
                       child: Padding(
                         padding: EdgeInsets.only(
@@ -167,9 +158,7 @@ class MessageBubbleWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImageWidget(
                             height: 100, width: 100, fit: BoxFit.cover,
-                            image: message.files![index],
-                            imageType: ImageType.chat_image_url.name,
-                            storage: message.storage,
+                            image: message.filesFullUrl![index],
                           ),
                         ),
                       ),
@@ -185,9 +174,7 @@ class MessageBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImageWidget(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${sender!.image}',
-              imageType: ImageType.delivery_man_image_url.name,
-              storage: sender!.storage,
+              image: '${sender!.imageFullUrl}',
             ),
           ),
         ]),

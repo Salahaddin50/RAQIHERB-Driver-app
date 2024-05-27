@@ -1,5 +1,3 @@
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
-
 class OrderDetailsModel {
   int? id;
   int? itemId;
@@ -135,7 +133,7 @@ class ItemDetails {
   int? id;
   String? name;
   String? description;
-  String? image;
+  String? imageFullUrl;
   List<CategoryIds>? categoryIds;
   List<Variations>? variations;
   List<FoodVariation>? foodVariations;
@@ -158,13 +156,12 @@ class ItemDetails {
   String? unitType;
   int? ratingCount;
   String? moduleType;
-  Storage? storage;
 
   ItemDetails({
     this.id,
     this.name,
     this.description,
-    this.image,
+    this.imageFullUrl,
     this.categoryIds,
     this.variations,
     this.foodVariations,
@@ -187,14 +184,13 @@ class ItemDetails {
     this.unitType,
     this.ratingCount,
     this.moduleType,
-    this.storage,
   });
 
   ItemDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     if (json['category_ids'] != null) {
       categoryIds = [];
       json['category_ids'].forEach((v) {
@@ -241,7 +237,6 @@ class ItemDetails {
     unitType = json['unit_type'];
     ratingCount = json['rating_count'];
     moduleType = json['module_type'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -249,7 +244,7 @@ class ItemDetails {
     data['id'] = id;
     data['name'] = name;
     data['description'] = description;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     if (categoryIds != null) {
       data['category_ids'] = categoryIds!.map((v) => v.toJson()).toList();
     }
@@ -282,9 +277,6 @@ class ItemDetails {
     data['unit_type'] = unitType;
     data['rating_count'] = ratingCount;
     data['module_type'] = moduleType;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

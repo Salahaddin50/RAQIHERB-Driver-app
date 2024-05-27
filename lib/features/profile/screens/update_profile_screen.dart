@@ -58,9 +58,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             ClipOval(child: profileController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
               profileController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
               File(profileController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : CustomImageWidget(
-              image: '${profileController.profileModel!.image}',
-              imageType: ImageType.delivery_man_image_url.name,
-              storage: profileController.profileModel!.storage,
+              image: '${profileController.profileModel!.imageFullUrl}',
               height: 100, width: 100, fit: BoxFit.cover,
             )),
 

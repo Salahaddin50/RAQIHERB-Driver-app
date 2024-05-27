@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:sixam_mart_delivery/common/models/storage_model.dart';
 
 class PaginatedOrderModel {
   int? totalSize;
@@ -58,12 +57,12 @@ class OrderModel {
   String? storeAddress;
   String? storeLat;
   String? storeLng;
-  String? storeLogo;
+  String? storeLogoFullUrl;
   String? storePhone;
   int? detailsCount;
   String? orderNote;
   bool? prescriptionOrder;
-  List<String?>? orderAttachment;
+  List<String?>? orderAttachmentFullUrl;
   String? chargePayer;
   String? moduleType;
   DeliveryAddress? deliveryAddress;
@@ -74,7 +73,7 @@ class OrderModel {
   bool? cutlery;
   String? unavailableItemNote;
   String? deliveryInstruction;
-  List<String>? orderProof;
+  List<String>? orderProofFullUrl;
   List<Payments>? payments;
   double? storeDiscountAmount;
   bool? taxStatus;
@@ -84,7 +83,6 @@ class OrderModel {
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
-  Storage? storage;
 
   OrderModel({
     this.id,
@@ -110,12 +108,12 @@ class OrderModel {
     this.storeAddress,
     this.storeLat,
     this.storeLng,
-    this.storeLogo,
+    this.storeLogoFullUrl,
     this.storePhone,
     this.detailsCount,
     this.chargePayer,
     this.prescriptionOrder,
-    this.orderAttachment,
+    this.orderAttachmentFullUrl,
     this.orderNote,
     this.moduleType,
     this.deliveryAddress,
@@ -126,7 +124,7 @@ class OrderModel {
     this.cutlery,
     this.unavailableItemNote,
     this.deliveryInstruction,
-    this.orderProof,
+    this.orderProofFullUrl,
     this.payments,
     this.storeDiscountAmount,
     this.taxStatus,
@@ -136,7 +134,6 @@ class OrderModel {
     this.flashStoreDiscountAmount,
     this.extraPackagingAmount,
     this.referrerBonusAmount,
-    this.storage,
   });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -163,22 +160,22 @@ class OrderModel {
     storeAddress = json['store_address'];
     storeLat = json['store_lat'];
     storeLng = json['store_lng'];
-    storeLogo = json['store_logo'];
+    storeLogoFullUrl = json['store_logo_full_url'];
     storePhone = json['store_phone'];
     detailsCount = json['details_count'];
     orderNote = json['order_note'];
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];
     prescriptionOrder = json['prescription_order'];
-    if (json['order_attachment'] != null) {
-      if(json['order_attachment'].toString().startsWith('["')){
-        orderAttachment = [];
-        jsonDecode(json['order_attachment']).forEach((v) {
-          orderAttachment!.add(v);
+    if (json['order_attachment_full_url'] != null) {
+      if(json['order_attachment_full_url'].toString().startsWith('["')){
+        orderAttachmentFullUrl = [];
+        jsonDecode(json['order_attachment_full_url']).forEach((v) {
+          orderAttachmentFullUrl!.add(v);
         });
       }else{
-        orderAttachment = [];
-        orderAttachment!.add(json['order_attachment']);
+        orderAttachmentFullUrl = [];
+        orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
       }
     }
     deliveryAddress = json['delivery_address'] != null ? DeliveryAddress.fromJson(json['delivery_address']) : null;
@@ -189,22 +186,22 @@ class OrderModel {
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
-    if(json['order_proof'] != null){
-      if(json['order_proof'].toString().startsWith('[')){
-        orderProof = [];
-        if(json['order_proof'] is String) {
-          jsonDecode(json['order_proof']).forEach((v) {
-            orderProof!.add(v);
+    if(json['order_proof_full_url'] != null){
+      if(json['order_proof_full_url'].toString().startsWith('[')){
+        orderProofFullUrl = [];
+        if(json['order_proof_full_url'] is String) {
+          jsonDecode(json['order_proof_full_url']).forEach((v) {
+            orderProofFullUrl!.add(v);
           });
         }else{
-          json['order_proof'].forEach((v) {
-            orderProof!.add(v);
+          json['order_proof_full_url'].forEach((v) {
+            orderProofFullUrl!.add(v);
           });
         }
       }else{
-        orderProof = [];
-        if(json['order_proof'] != '') {
-          orderProof!.add(json['order_proof'].toString());
+        orderProofFullUrl = [];
+        if(json['order_proof_full_url'] != '') {
+          orderProofFullUrl!.add(json['order_proof_full_url'].toString());
         }
       }
     }
@@ -222,7 +219,6 @@ class OrderModel {
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble() ?? 0;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -250,11 +246,11 @@ class OrderModel {
     data['store_address'] = storeAddress;
     data['store_lat'] = storeLat;
     data['store_lng'] = storeLng;
-    data['store_logo'] = storeLogo;
+    data['store_logo_full_url'] = storeLogoFullUrl;
     data['store_phone'] = storePhone;
     data['details_count'] = detailsCount;
     data['prescription_order'] = prescriptionOrder;
-    data['order_attachment'] = orderAttachment;
+    data['order_attachment_full_url'] = orderAttachmentFullUrl;
     data['order_attachment'] = chargePayer;
     data['order_note'] = orderNote;
     data['module_type'] = moduleType;
@@ -274,7 +270,7 @@ class OrderModel {
     data['cutlery'] = cutlery;
     data['unavailable_item_note'] = unavailableItemNote;
     data['delivery_instruction'] = deliveryInstruction;
-    data['order_proof'] = orderProof;
+    data['order_proof_full_url'] = orderProofFullUrl;
     if (payments != null) {
       data['payments'] = payments!.map((v) => v.toJson()).toList();
     }
@@ -285,9 +281,6 @@ class OrderModel {
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }
@@ -368,23 +361,20 @@ class Customer {
   String? lName;
   String? phone;
   String? email;
-  String? image;
+  String? imageFullUrl;
   String? createdAt;
   String? updatedAt;
   String? cmFirebaseToken;
-  Storage? storage;
-
   Customer({
     this.id,
     this.fName,
     this.lName,
     this.phone,
     this.email,
-    this.image,
+    this.imageFullUrl,
     this.createdAt,
     this.updatedAt,
     this.cmFirebaseToken,
-    this.storage,
   });
 
   Customer.fromJson(Map<String, dynamic> json) {
@@ -393,11 +383,10 @@ class Customer {
     lName = json['l_name'];
     phone = json['phone'];
     email = json['email'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     cmFirebaseToken = json['cm_firebase_token'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -407,57 +396,48 @@ class Customer {
     data['l_name'] = lName;
     data['phone'] = phone;
     data['email'] = email;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['cm_firebase_token'] = cmFirebaseToken;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }
 
 class ParcelCategory {
   int? id;
-  String? image;
+  String? imageFullUrl;
   String? name;
   String? description;
   String? createdAt;
   String? updatedAt;
-  Storage? storage;
 
   ParcelCategory({
     this.id,
-    this.image,
+    this.imageFullUrl,
     this.name,
     this.description,
     this.createdAt,
     this.updatedAt,
-    this.storage,
   });
 
   ParcelCategory.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     name = json['name'];
     description = json['description'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['name'] = name;
     data['description'] = description;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

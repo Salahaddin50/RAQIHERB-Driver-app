@@ -82,9 +82,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     },
                     leading: ClipOval(child: CustomImageWidget(
                       isNotification: true,
-                      image: '${notificationController.notificationList![index].image}',
-                      imageType: ImageType.notification_image_url.name,
-                      storage: notificationController.notificationList![index].storage,
+                      image: '${notificationController.notificationList![index].imageFullUrl}',
                       height: 40, width: 40, fit: BoxFit.cover,
                     )),
                     title: Text(
