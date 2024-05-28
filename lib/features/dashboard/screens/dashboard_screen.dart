@@ -124,6 +124,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         bottomNavigationBar: GetPlatform.isDesktop ? const SizedBox() : BottomAppBar(
           elevation: 5,
           notchMargin: 5,
+          shadowColor: Colors.grey[300],
           shape: const CircularNotchedRectangle(),
 
           child: Padding(
