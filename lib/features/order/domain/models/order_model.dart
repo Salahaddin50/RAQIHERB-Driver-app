@@ -167,17 +167,36 @@ class OrderModel {
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];
     prescriptionOrder = json['prescription_order'];
-    if (json['order_attachment_full_url'] != null) {
-      if(json['order_attachment_full_url'].toString().startsWith('["')){
+    // if (json['order_attachment_full_url'] != null) {
+    //   if(json['order_attachment_full_url'].toString().startsWith('["')){
+    //     orderAttachmentFullUrl = [];
+    //     jsonDecode(json['order_attachment_full_url']).forEach((v) {
+    //       orderAttachmentFullUrl!.add(v);
+    //     });
+    //   }else{
+    //     orderAttachmentFullUrl = [];
+    //     orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
+    //   }
+    // }
+
+    if(json['order_attachment_full_url'] != null){
+      if(json['order_attachment_full_url'].toString().startsWith('[')){
         orderAttachmentFullUrl = [];
-        jsonDecode(json['order_attachment_full_url']).forEach((v) {
-          orderAttachmentFullUrl!.add(v);
-        });
+        if(json['order_attachment_full_url'] is String) {
+          jsonDecode(json['order_attachment_full_url']).forEach((v) {
+            orderAttachmentFullUrl!.add(v);
+          });
+        }else{
+          json['order_attachment_full_url'].forEach((v) {
+            orderAttachmentFullUrl!.add(v);
+          });
+        }
       }else{
         orderAttachmentFullUrl = [];
-        orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
+        orderAttachmentFullUrl!.add(json['order_attachment_full_url'].toString());
       }
     }
+
     deliveryAddress = json['delivery_address'] != null ? DeliveryAddress.fromJson(json['delivery_address']) : null;
     receiverDetails = json['receiver_details'] != null ? DeliveryAddress.fromJson(json['receiver_details']) : null;
     parcelCategory = json['parcel_category'] != null ? ParcelCategory.fromJson(json['parcel_category']) : null;

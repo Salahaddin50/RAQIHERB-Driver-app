@@ -51,7 +51,11 @@ class DialogImageWidget extends StatelessWidget {
               return InkWell(
                 onTap: () {
                   orderController.changeDeliveryImageStatus();
-                  Get.bottomSheet(const CameraButtonSheetWidget());
+                  if(GetPlatform.isIOS) {
+                    Get.find<OrderController>().pickPrescriptionImage(isRemove: false, isCamera: false);
+                  }else {
+                    Get.bottomSheet(const CameraButtonSheetWidget());
+                  }
                 },
                 child: Container(
                   height: 100, width: 150, alignment: Alignment.center, decoration: BoxDecoration(

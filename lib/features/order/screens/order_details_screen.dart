@@ -618,7 +618,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           if(index < 5 && index == orderController.pickedPrescriptions.length) {
                             return InkWell(
                               onTap: () {
-                                Get.bottomSheet(const CameraButtonSheetWidget());
+                                if(GetPlatform.isIOS) {
+                                  Get.find<OrderController>().pickPrescriptionImage(isRemove: false, isCamera: false);
+                                }else {
+                                  Get.bottomSheet(const CameraButtonSheetWidget());
+                                }
                               },
                               child: Container(
                                 height: 60, width: 60, alignment: Alignment.center, decoration: BoxDecoration(

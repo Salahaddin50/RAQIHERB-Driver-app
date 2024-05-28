@@ -6,7 +6,7 @@ class ProfileModel {
   String? email;
   String? identityNumber;
   String? identityType;
-  String? identityImageFullUrl;
+  List<String>? identityImageFullUrl;
   String? imageFullUrl;
   String? fcmToken;
   int? zoneId;
@@ -79,7 +79,7 @@ class ProfileModel {
     email = json['email'];
     identityNumber = json['identity_number'];
     identityType = json['identity_type'];
-    identityImageFullUrl = json['identity_image_full_url'];
+    identityImageFullUrl = json['identity_image_full_url'].cast<String>();
     imageFullUrl = json['image_full_url'];
     fcmToken = json['fcm_token'];
     zoneId = json['zone_id'];
