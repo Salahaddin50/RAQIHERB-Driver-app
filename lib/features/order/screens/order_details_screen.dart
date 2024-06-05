@@ -144,6 +144,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
               double referrerBonusAmount = 0;
               bool? isPrescriptionOrder = false;
               bool? taxIncluded = false;
+              bool showChatPermission = true;
               OrderModel? order = controllerOrderModel;
               if(order != null && orderController.orderDetailsModel != null) {
                 deliveryCharge = order.deliveryCharge;
@@ -166,6 +167,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     }
                     itemsPrice = itemsPrice + (orderDetails.price! * orderDetails.quantity!);
                   }
+                }
+
+                if (order.storeBusinessModel == 'commission') {
+                  showChatPermission = true;
+                } else if (order.storeBusinessModel == 'subscription') {
+                  showChatPermission = order.storeChatPermission == 1;
+                } else {
+                  showChatPermission = true;
                 }
               }
               double subTotal = itemsPrice + addOns;
@@ -290,7 +299,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       longitude: parcel ? controllerOrderModel.deliveryAddress!.longitude : controllerOrderModel.storeLng,
                       showButton: (controllerOrderModel.orderStatus != 'delivered' && controllerOrderModel.orderStatus != 'failed'
                           && controllerOrderModel.orderStatus != 'canceled' && controllerOrderModel.orderStatus != 'refunded'),
-                      isStore: true,
+                      isStore: true, isChatAllow: showChatPermission,
                       messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                         notificationBody: NotificationBodyModel(
                           orderId: controllerOrderModel.id, vendorId: orderController.orderDetailsModel![0].vendorId,
@@ -314,7 +323,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       longitude: parcel ? controllerOrderModel.receiverDetails!.longitude : controllerOrderModel.deliveryAddress!.longitude,
                       showButton: controllerOrderModel.orderStatus != 'delivered' && controllerOrderModel.orderStatus != 'failed'
                           && controllerOrderModel.orderStatus != 'canceled' && controllerOrderModel.orderStatus != 'refunded',
-                      isStore: parcel ? false : true,
+                      isStore: parcel ? false : true, isChatAllow: showChatPermission,
                       messageOnTap: () => Get.toNamed(RouteHelper.getChatRoute(
                         notificationBody: NotificationBodyModel(
                           orderId: controllerOrderModel.id, customerId: controllerOrderModel.customer!.id,

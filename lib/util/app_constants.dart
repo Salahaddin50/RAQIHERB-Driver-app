@@ -7,7 +7,7 @@ class AppConstants {
 
   //static const String baseUrl = 'https://6ammart-admin.6amtech.com';
   //static const String baseUrl = 'http://192.168.50.19/Backend-6amMart';
-  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
