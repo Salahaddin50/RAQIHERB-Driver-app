@@ -1,8 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class ConditionCheckBoxWidget extends StatelessWidget {
@@ -22,17 +22,24 @@ class ConditionCheckBoxWidget extends StatelessWidget {
       ) : const SizedBox(),
 
       fromSignUp ? const SizedBox() : const Text( '*', style: robotoRegular),
-      Text('by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: fromSignUp ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor)),
 
       Flexible(
-        child: InkWell(
-          onTap: () => Get.toNamed(RouteHelper.getTermsRoute()),
-          child: Padding(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-            child: Text('terms_conditions'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-          ),
+        child: RichText(
+          text: TextSpan(children: [
+            TextSpan(
+              text: 'by_login_i_agree_with_all_the'.tr,
+              style: robotoRegular.copyWith(color: fromSignUp ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor),
+            ),
+            const TextSpan(text: ' '),
+            TextSpan(
+              recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed(RouteHelper.getTermsRoute()),
+              text: 'terms_conditions'.tr,
+              style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+            ),
+          ]),
         ),
       ),
+
     ]);
   }
 }
