@@ -53,9 +53,9 @@ class DashboardScreenState extends State<DashboardScreen> {
     showDisbursementWarningMessage();
     
     _stream = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      
-      String? type = message.notification!.bodyLocKey;
-      String? orderID = message.notification!.titleLocKey;
+
+      String? type = message.data['body_loc_key'] ?? message.data['type'];
+      String? orderID = message.data['title_loc_key'] ?? message.data['order_id'];
       bool isParcel = (message.data['order_type'] == 'parcel_order');
       if(type != 'assign' && type != 'new_order' && type != 'message' && type != 'order_request' && type != 'order_status') {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
