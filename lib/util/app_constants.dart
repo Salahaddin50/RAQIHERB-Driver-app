@@ -59,6 +59,8 @@ class AppConstants {
   static const String token = 'sixam_mart_delivery_token';
   static const String countryCode = 'sixam_mart_delivery_country_code';
   static const String languageCode = 'sixam_mart_delivery_language_code';
+  static const String cacheCountryCode = 'cache_country_code';
+  static const String cacheLanguageCode = 'cache_language_code';
   static const String userPassword = 'sixam_mart_delivery_user_password';
   static const String userAddress = 'sixam_mart_delivery_user_address';
   static const String userNumber = 'sixam_mart_delivery_user_number';
@@ -92,7 +94,7 @@ class AppConstants {
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
-    // LanguageModel(imageUrl: Images.arabic, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
-    // LanguageModel(imageUrl: Images.bangla, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
+    LanguageModel(imageUrl: Images.spanish, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
+    LanguageModel(imageUrl: Images.bangla, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
   ];
 }

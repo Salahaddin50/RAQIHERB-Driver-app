@@ -376,5 +376,8 @@
   "maximum_image_limit_is_6": "Maximum image limit is 6",
   "address_not_found" : "Address not found",
   "extra_packaging" : "Extra Packaging",
-  "referral_discount" : "Referral Discount"
+  "referral_discount" : "Referral Discount",
+  "choose_your_language" : "Choose Your Language",
+  "choose_your_language_to_proceed" : "Choose your language to proceed",
+  "language_updated_successfully" : "Language updated successfully"
 }

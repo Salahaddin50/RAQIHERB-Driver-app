@@ -1,4 +1,6 @@
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
+import 'package:sixam_mart_delivery/features/language/widgets/language_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
@@ -108,7 +110,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ]),
 
               ProfileButtonWidget(icon: Icons.language, title: 'language'.tr, onTap: () {
-                Get.toNamed(RouteHelper.getLanguageRoute());
+                _manageLanguageFunctionality();
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -166,4 +168,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }),
     );
   }
+
+  _manageLanguageFunctionality() {
+    Get.find<LocalizationController>().saveCacheLanguage(null);
+    Get.find<LocalizationController>().searchSelectedLanguage();
+
+    showModalBottomSheet(
+      isScrollControlled: true, useRootNavigator: true, context: Get.context!,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+      ),
+      builder: (context) {
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          child: const LanguageBottomSheetWidget(),
+        );
+      },
+    ).then((value) => Get.find<LocalizationController>().setLanguage(Get.find<LocalizationController>().getCacheLocaleFromSharedPref()));
+  }
+
 }
