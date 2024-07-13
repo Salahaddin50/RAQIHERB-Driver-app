@@ -75,6 +75,9 @@ class AuthController extends GetxController implements GetxService {
   bool _acceptTerms = true;
   bool get acceptTerms => _acceptTerms;
 
+  bool _notificationLoading = false;
+  bool get notificationLoading => _notificationLoading;
+
   Future<ResponseModel> login(String phone, String password) async {
     _isLoading = true;
     update();
@@ -176,9 +179,12 @@ class AuthController extends GetxController implements GetxService {
     return authServiceInterface.getUserToken();
   }
 
-  bool setNotificationActive(bool isActive) {
+  Future<bool> setNotificationActive(bool isActive) async {
+    _notificationLoading = true;
+    update();
     _notification = isActive;
     authServiceInterface.setNotificationActive(isActive);
+    _notificationLoading = false;
     update();
     return _notification;
   }

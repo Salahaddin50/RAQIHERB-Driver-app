@@ -379,5 +379,8 @@
   "referral_discount" : "Referral Discount",
   "choose_your_language" : "Choose Your Language",
   "choose_your_language_to_proceed" : "Choose your language to proceed",
-  "language_updated_successfully" : "Language updated successfully"
+  "language_updated_successfully" : "Language updated successfully",
+  "are_you_sure" : "Are you sure?",
+  "you_want_to_enable_notification" : "You want to enable notification?",
+  "you_want_to_disable_notification" : "You want to disable notification?"
 }

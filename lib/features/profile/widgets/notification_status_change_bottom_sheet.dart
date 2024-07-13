@@ -1,7 +1,7 @@
-/*
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -20,7 +20,7 @@ class NotificationStatusChangeBottomSheet extends StatelessWidget {
           topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge),
         ),
       ),
-      child: GetBuilder<AddonController>(builder: (addonController) {
+      child: GetBuilder<AuthController>(builder: (authController) {
         return Column(mainAxisSize: MainAxisSize.min, children: [
 
           Container(
@@ -37,21 +37,25 @@ class NotificationStatusChangeBottomSheet extends StatelessWidget {
           ),
           const SizedBox(height: 35),
 
-          Text('sure_to_delete_the_addon'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textAlign: TextAlign.center),
+          Text('are_you_sure'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textAlign: TextAlign.center),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-            child: Text('once_you_delete_it_will_be_removed_from_all_the_items_where_it_is_added'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor), textAlign: TextAlign.center),
+            child: Text(
+              !authController.notification ? 'you_want_to_enable_notification'.tr : 'you_want_to_disable_notification'.tr,
+              style: robotoRegular.copyWith(color: Theme.of(context).hintColor), textAlign: TextAlign.center,
+            ),
           ),
           const SizedBox(height: 50),
 
           Row(children: [
 
             Expanded(
-              child: !addonController.isLoading ? CustomButtonWidget(
-                onPressed: () {
-                  addonController.deleteAddon(addonId);
+              child: !authController.notificationLoading ? CustomButtonWidget(
+                onPressed: () async {
+                  await authController.setNotificationActive(!authController.notification);
+                  Get.back();
                 },
                 buttonText: 'yes'.tr,
                 backgroundColor: Theme.of(context).colorScheme.error,
@@ -77,4 +81,3 @@ class NotificationStatusChangeBottomSheet extends StatelessWidget {
     );
   }
 }
-*/

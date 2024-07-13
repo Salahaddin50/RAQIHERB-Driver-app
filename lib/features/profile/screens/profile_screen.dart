@@ -1,7 +1,9 @@
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/language/widgets/language_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart_delivery/features/profile/widgets/notification_status_change_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -77,7 +79,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ProfileButtonWidget(
                 icon: Icons.notifications, title: 'notification'.tr,
                 isButtonActive: Get.find<AuthController>().notification, onTap: () {
-                Get.find<AuthController>().setNotificationActive(!Get.find<AuthController>().notification);
+                 //Get.find<AuthController>().setNotificationActive(!Get.find<AuthController>().notification);
+                showCustomBottomSheet(
+                  child: const NotificationStatusChangeBottomSheet(),
+                );
                 },
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
