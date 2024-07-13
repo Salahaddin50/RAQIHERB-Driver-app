@@ -42,4 +42,5 @@ class Images {
   static const String userMarker = 'assets/image/user_marker.png';
   static const String markerStore = 'assets/image/marker_store.png';
   static const String languageBackground = 'assets/image/language_bg.png';
+  static const String cautionDialogIcon = 'assets/image/caution_dialog_icon.png';
 }
