@@ -76,15 +76,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              ProfileButtonWidget(
-                icon: Icons.notifications, title: 'notification'.tr,
-                isButtonActive: Get.find<AuthController>().notification, onTap: () {
-                 //Get.find<AuthController>().setNotificationActive(!Get.find<AuthController>().notification);
-                showCustomBottomSheet(
-                  child: const NotificationStatusChangeBottomSheet(),
+              GetBuilder<AuthController>(builder: (authController) {
+                return ProfileButtonWidget(
+                  icon: Icons.notifications, title: 'notification'.tr,
+                  isButtonActive: authController.notification, onTap: () {
+                  showCustomBottomSheet(child: const NotificationStatusChangeBottomSheet());
+                  },
                 );
-                },
-              ),
+              }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               ProfileButtonWidget(icon: Icons.chat_bubble, title: 'conversation'.tr, onTap: () {
