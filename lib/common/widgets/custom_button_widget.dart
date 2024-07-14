@@ -15,7 +15,7 @@ class CustomButtonWidget extends StatelessWidget {
   final Color? fontColor;
   final double radius;
   const CustomButtonWidget({super.key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.icon, this.backgroundColor, this.fontColor, this.radius = Dimensions.radiusSmall});
+    this.fontSize, this.icon, this.backgroundColor, this.fontColor, this.radius = Dimensions.radiusSmall + 3});
 
   @override
   Widget build(BuildContext context) {

@@ -45,6 +45,7 @@ dependencies:
   web_socket_channel: ^2.4.0
   flutter_inappwebview: ^6.0.0
   just_the_tooltip: ^0.0.12
+  flutter_svg: ^2.0.10+1
 
 dev_dependencies:
   flutter_test:
