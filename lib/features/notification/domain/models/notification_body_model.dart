@@ -3,7 +3,12 @@ enum NotificationType{
   order,
   general,
   // ignore: constant_identifier_names
-  order_request
+  order_request,
+  block,
+  unblock,
+  otp,
+  // ignore: constant_identifier_names
+  cash_collect,
 }
 
 class NotificationBodyModel {
@@ -52,6 +57,14 @@ class NotificationBodyModel {
       return NotificationType.order_request;
     }else if(enumString == NotificationType.message.toString()) {
       return NotificationType.message;
+    }else if(enumString == NotificationType.block.toString()) {
+      return NotificationType.block;
+    }else if(enumString == NotificationType.unblock.toString()) {
+      return NotificationType.unblock;
+    }else if(enumString == NotificationType.otp.toString()) {
+      return NotificationType.otp;
+    }else if(enumString == NotificationType.cash_collect.toString()) {
+      return NotificationType.cash_collect;
     }
     return NotificationType.general;
   }

@@ -35,6 +35,7 @@ class NotificationHelper {
 
           }else if(payload.notificationType == NotificationType.general){
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          }else if(payload.notificationType == NotificationType.otp || payload.notificationType == NotificationType.block || payload.notificationType == NotificationType.unblock) {
           }else{
             Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: payload, conversationId: payload.conversationId, fromNotification: true));
           }
@@ -71,6 +72,8 @@ class NotificationHelper {
           Get.find<ChatController>().getConversationList(1);
         }
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
+      }else if(message.data['type'] == 'otp'){
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }else {
         String? type = message.data['type'];
 
@@ -100,8 +103,8 @@ class NotificationHelper {
           }
           else if(notificationBody.notificationType == NotificationType.general){
             Get.toNamed(RouteHelper.getNotificationRoute());
-          }
-          else{
+          }else if(notificationBody.notificationType == NotificationType.otp || notificationBody.notificationType == NotificationType.block || notificationBody.notificationType == NotificationType.unblock) {
+          }else{
             Get.toNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationId: notificationBody.conversationId));
           }
         }
@@ -184,16 +187,21 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel? convertNotification(Map<String, dynamic> data){
-    if(data['type'] == 'general'){
-      return NotificationBodyModel(notificationType: NotificationType.general) ;
+    if(data['type'] == 'general' || data['type'] == 'cash_collect'){
+      return NotificationBodyModel(notificationType: NotificationType.general);
     }
     else if(  data['type'] == 'order_status'){
       return NotificationBodyModel(orderId: int.parse(data['order_id']), notificationType: NotificationType.order);
     }
     else if(  data['type'] == 'order_request'){
       return NotificationBodyModel(orderId: int.parse(data['order_id']), notificationType: NotificationType.order_request);
-    }
-    else if(data['type'] == 'message'){
+    }else if(data['type'] == 'block'){
+      return NotificationBodyModel(notificationType: NotificationType.block);
+    }else if(data['type'] == 'unblock'){
+      return NotificationBodyModel(notificationType: NotificationType.unblock);
+    }else if(data['type'] == 'otp'){
+      return NotificationBodyModel(notificationType: NotificationType.otp);
+    } else if(data['type'] == 'message'){
       return NotificationBodyModel(
         conversationId: (data['conversation_id'] != null && data['conversation_id'].isNotEmpty) ? int.parse(data['conversation_id']) : null,
         notificationType: NotificationType.message,
