@@ -9,6 +9,7 @@ enum NotificationType{
   otp,
   // ignore: constant_identifier_names
   cash_collect,
+  unassign,
 }
 
 class NotificationBodyModel {
@@ -65,6 +66,8 @@ class NotificationBodyModel {
       return NotificationType.otp;
     }else if(enumString == NotificationType.cash_collect.toString()) {
       return NotificationType.cash_collect;
+    }else if(enumString == NotificationType.unassign.toString()) {
+      return NotificationType.unassign;
     }
     return NotificationType.general;
   }

@@ -187,7 +187,7 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel? convertNotification(Map<String, dynamic> data){
-    if(data['type'] == 'general' || data['type'] == 'cash_collect'){
+    if(data['type'] == 'general' || data['type'] == 'cash_collect' || data['type'] == 'unassign'){
       return NotificationBodyModel(notificationType: NotificationType.general);
     }
     else if(  data['type'] == 'order_status'){
