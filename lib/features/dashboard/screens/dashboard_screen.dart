@@ -109,7 +109,7 @@ class DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, result) async{
+      onPopInvoked: (didPop) async{
         if(_pageIndex != 0) {
           _setPage(0);
         }else {

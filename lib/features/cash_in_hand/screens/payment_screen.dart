@@ -68,7 +68,7 @@ class PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, result) async{
+      onPopInvoked: (didPop) async{
         _exitApp().then((value) => value!);
       },
       child: Scaffold(

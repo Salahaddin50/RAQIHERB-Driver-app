@@ -30,7 +30,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (didPop, result) async{
+      onPopInvoked: (didPop) async{
         if(widget.fromNotification && !didPop) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
         } else {
