@@ -5,7 +5,7 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 2.9; ///Flutter sdk 3.22.3
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -46,15 +46,16 @@ class AppConstants {
   static const String walletPaymentListUri = '/api/v1/delivery-man/wallet-payment-list';
   static const String makeWalletAdjustmentUri = '/api/v1/delivery-man/make-wallet-adjustment';
   static const String walletProvidedEarningListUri = '/api/v1/delivery-man/wallet-provided-earning-list';
+  static const String firebaseAuthVerify = '/api/v1/auth/delivery-man/firebase-verify-token';
 
 
-  //chat url
+  ///chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';
   static const String getMessageListUri = '/api/v1/delivery-man/message/details';
   static const String sendMessageUri = '/api/v1/delivery-man/message/send';
   static const String searchConversationListUri = '/api/v1/delivery-man/message/search-list';
 
-  // Shared Key
+  /// Shared Key
   static const String theme = 'sixam_mart_delivery_theme';
   static const String token = 'sixam_mart_delivery_token';
   static const String countryCode = 'sixam_mart_delivery_country_code';
@@ -73,7 +74,7 @@ class AppConstants {
   static const String localizationKey = 'X-localization';
   static const String langIntro = 'language_intro';
 
-  // Status
+  /// Status
   static const String pending = 'pending';
   static const String confirmed = 'confirmed';
   static const String accepted = 'accepted';
