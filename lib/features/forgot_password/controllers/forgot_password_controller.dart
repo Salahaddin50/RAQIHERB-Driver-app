@@ -73,8 +73,7 @@ class ForgotPasswordController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> firebaseVerifyPhoneNumber(String phoneNumber, {bool canRoute = true}) async {
-    bool isSuccess = false;
+  Future<void> firebaseVerifyPhoneNumber(String phoneNumber, {bool canRoute = true}) async {
     _isLoading = true;
     update();
 
@@ -82,18 +81,19 @@ class ForgotPasswordController extends GetxController implements GetxService {
       phoneNumber: phoneNumber,
       verificationCompleted: (PhoneAuthCredential credential) {},
       verificationFailed: (FirebaseAuthException e) {
+        _isLoading = false;
+        update();
 
         if(e.code == 'invalid-phone-number') {
           showCustomSnackBar('please_submit_a_valid_phone_number'.tr);
-
         }else{
           showCustomSnackBar(e.message?.replaceAll('_', ' '));
         }
 
       },
       codeSent: (String vId, int? resendToken) {
-
-        isSuccess = true;
+        _isLoading = false;
+        update();
 
         if(canRoute) {
           Get.toNamed(RouteHelper.getVerificationRoute(phoneNumber, session: vId));
@@ -101,10 +101,6 @@ class ForgotPasswordController extends GetxController implements GetxService {
       },
       codeAutoRetrievalTimeout: (String verificationId) {},
     );
-    _isLoading = false;
-    update();
-
-    return isSuccess;
   }
 
 }
