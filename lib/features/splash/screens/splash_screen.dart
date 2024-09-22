@@ -106,9 +106,10 @@ class SplashScreenState extends State<SplashScreen> {
       NotificationType.otp: () => null,
       NotificationType.unassign: () => Get.to(const DashboardScreen(pageIndex: 1)),
       NotificationType.message: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationId: notificationBody?.conversationId, fromNotification: true)),
+      NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
     };
 
-    notificationActions[notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+    notificationActions[notificationType]?.call();
   }
 
   Future<void> _handleDefaultRouting() async {

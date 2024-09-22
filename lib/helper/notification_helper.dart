@@ -35,9 +35,10 @@ class NotificationHelper {
             NotificationType.otp: () => null,
             NotificationType.unassign: () => Get.to(const DashboardScreen(pageIndex: 1)),
             NotificationType.message: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: payload, conversationId: payload.conversationId, fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
-          notificationActions[payload.notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          notificationActions[payload.notificationType]?.call();
         }
       }catch(_){}
       return;
@@ -100,9 +101,10 @@ class NotificationHelper {
             NotificationType.otp: () => null,
             NotificationType.unassign: () => Get.to(const DashboardScreen(pageIndex: 1)),
             NotificationType.message: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationId: notificationBody.conversationId, fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
-          notificationActions[notificationBody.notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          notificationActions[notificationBody.notificationType]?.call();
         }
       }catch (_) {}
     });
