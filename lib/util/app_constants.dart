@@ -5,7 +5,7 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 2.10; ///Flutter sdk 3.24.3
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -25,9 +25,9 @@ class AppConstants {
   static const String activeStatusUri = '/api/v1/delivery-man/update-active-status';
   static const String updateProfileUri = '/api/v1/delivery-man/update-profile';
   static const String notificationUri = '/api/v1/delivery-man/notifications?token=';
-  static const String aboutUsUri = '/about-us';
-  static const String privacyPolicyUri = '/privacy-policy';
-  static const String tramsAndConditionUri = '/terms-and-conditions';
+  static const String aboutUsUri = '/api/v1/about-us';
+  static const String privacyPolicyUri = '/api/v1/privacy-policy';
+  static const String tramsAndConditionUri = '/api/v1/terms-and-conditions';
   static const String driverRemoveUri = '/api/v1/delivery-man/remove-account?token=';
   static const String dmRegisterUri = '/api/v1/auth/delivery-man/store';
   static const String zoneListUri = '/api/v1/zone/list';
