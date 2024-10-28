@@ -84,7 +84,7 @@ class AuthController extends GetxController implements GetxService {
     Response response = await authServiceInterface.login(phone, password);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      authServiceInterface.saveUserToken(response.body['token'], response.body['topic']);
+      authServiceInterface.saveUserToken(response.body['token'], response.body['zone_topic'], response.body['topic']);
       await authServiceInterface.updateToken();
       responseModel = ResponseModel(true, 'successful');
     } else {

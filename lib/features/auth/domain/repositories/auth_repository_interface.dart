@@ -5,7 +5,7 @@ import 'package:sixam_mart_delivery/interface/repository_interface.dart';
 abstract class AuthRepositoryInterface implements RepositoryInterface {
   Future<dynamic> login(String phone, String password);
   Future<dynamic> updateToken();
-  Future<bool> saveUserToken(String token, String zoneTopic);
+  Future<bool> saveUserToken(String token, String zoneTopic, String vehicleWiseTopic);
   String getUserToken();
   bool isLoggedIn();
   Future<bool> clearSharedData();

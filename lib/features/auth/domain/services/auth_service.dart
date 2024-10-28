@@ -32,8 +32,8 @@ class AuthService implements AuthServiceInterface {
   }
 
   @override
-  Future<bool> saveUserToken(String token, String zoneTopic) async {
-    return await authRepositoryInterface.saveUserToken(token, zoneTopic);
+  Future<bool> saveUserToken(String token, String zoneTopic, String vehicleWiseTopic) async {
+    return await authRepositoryInterface.saveUserToken(token, zoneTopic, vehicleWiseTopic);
   }
 
   @override

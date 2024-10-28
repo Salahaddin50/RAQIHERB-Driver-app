@@ -71,6 +71,7 @@ class AppConstants {
   static const String ignoreList = 'sixam_mart_delivery_ignore_list';
   static const String topic = 'all_zone_delivery_man';
   static const String zoneTopic = 'zone_topic';
+  static const String vehicleWiseTopic = 'vehicle_wise_topic';
   static const String localizationKey = 'X-localization';
   static const String langIntro = 'language_intro';
 

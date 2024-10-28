@@ -7,7 +7,7 @@ import 'package:sixam_mart_delivery/features/auth/domain/models/vehicle_model.da
 abstract class AuthServiceInterface {
   Future<Response> login(String phone, String password);
   Future<Response> updateToken();
-  Future<bool> saveUserToken(String token, String zoneTopic);
+  Future<bool> saveUserToken(String token, String zoneTopic, String vehicleWiseTopic);
   String getUserToken();
   bool isLoggedIn();
   Future<bool> clearSharedData();
