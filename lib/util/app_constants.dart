@@ -3,7 +3,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart Delivery';
-  static const double appVersion = 2.12; ///Flutter sdk 3.24.5
+  static const double appVersion = 2.12; ///Flutter sdk 3.27.1
 
   static const String baseUrl = 'https://6ammart-admin.6amtech.com';
 
