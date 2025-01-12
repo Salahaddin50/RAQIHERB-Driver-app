@@ -60,18 +60,26 @@ class ProfileService implements ProfileServiceInterface {
   void checkPermission(Function callback) async {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied /*|| (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)*/) {
+
+    while(Get.isDialogOpen == true) {
+      Get.back();
+    }
+
+    if(permission == LocationPermission.denied) {
       Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
         Get.back();
-        await Geolocator.requestPermission();
-        checkPermission(callback);
-      }), barrierDismissible: false);
+        final perm = await Geolocator.requestPermission();
+        if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
+        if(GetPlatform.isAndroid) checkPermission(callback);
+      }));
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialogWidget(description: permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
-        // checkPermission(callback);
-      }), barrierDismissible: false);
+        Future.delayed(const Duration(seconds: 3), () {
+          if(GetPlatform.isAndroid) checkPermission(callback);
+        });
+      }));
     }else {
       callback();
     }

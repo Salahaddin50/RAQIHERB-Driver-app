@@ -5,8 +5,6 @@ import 'package:sixam_mart_delivery/features/splash/controllers/splash_controlle
 import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
-import 'package:sixam_mart_delivery/common/widgets/confirmation_dialog_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -36,20 +34,7 @@ class ProfileController extends GetxController implements GetxService {
     if (profileModel != null) {
       _profileModel = profileModel;
       if (_profileModel!.active == 1) {
-        LocationPermission permission = await Geolocator.checkPermission();
-        if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
-            || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-          Get.dialog(ConfirmationDialogWidget(
-            icon: Images.locationPermission, iconSize: 200, hasCancel: false,
-            description: 'this_app_collects_location_data'.tr,
-            onYesPressed: () {
-              Get.back();
-              profileServiceInterface.checkPermission(() => startLocationRecord());
-            },
-          ), barrierDismissible: false);
-        }else {
-          startLocationRecord();
-        }
+        profileServiceInterface.checkPermission(() => startLocationRecord());
       } else {
         stopLocationRecord();
       }
@@ -88,20 +73,7 @@ class ProfileController extends GetxController implements GetxService {
       _profileModel!.active = _profileModel!.active == 0 ? 1 : 0;
       showCustomSnackBar(responseModel.message, isError: false);
       if (_profileModel!.active == 1) {
-        LocationPermission permission = await Geolocator.checkPermission();
-        if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
-            || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-          Get.dialog(ConfirmationDialogWidget(
-            icon: Images.locationPermission, iconSize: 200, hasCancel: false,
-            description: 'this_app_collects_location_data'.tr,
-            onYesPressed: () {
-              Get.back();
-              profileServiceInterface.checkPermission(() => startLocationRecord());
-            },
-          ), barrierDismissible: false);
-        }else {
-          startLocationRecord();
-        }
+        profileServiceInterface.checkPermission(() => startLocationRecord());
       } else {
         stopLocationRecord();
       }

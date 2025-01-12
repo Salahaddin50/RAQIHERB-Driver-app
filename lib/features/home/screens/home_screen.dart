@@ -91,22 +91,8 @@ class HomeScreen extends StatelessWidget {
                       ));
                     }else {
                       LocationPermission permission = await Geolocator.checkPermission();
-                      if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
-                          || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-                        if(GetPlatform.isAndroid) {
-                          Get.dialog(ConfirmationDialogWidget(
-                            icon: Images.locationPermission,
-                            iconSize: 200,
-                            hasCancel: false,
-                            description: 'this_app_collects_location_data'.tr,
-                            onYesPressed: () {
-                              Get.back();
-                              _checkPermission(() => profileController.updateActiveStatus());
-                            },
-                          ), barrierDismissible: false);
-                        }else {
-                          _checkPermission(() => profileController.updateActiveStatus());
-                        }
+                      if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
+                        _checkPermission(() => profileController.updateActiveStatus());
                       }else {
                         profileController.updateActiveStatus();
                       }
@@ -280,18 +266,26 @@ class HomeScreen extends StatelessWidget {
   void _checkPermission(Function callback) async {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied /*|| (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)*/) {
+
+    while(Get.isDialogOpen == true) {
+      Get.back();
+    }
+
+    if(permission == LocationPermission.denied) {
       Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
         Get.back();
-        await Geolocator.requestPermission();
-        _checkPermission(callback);
-      }), barrierDismissible: false);
+        final perm = await Geolocator.requestPermission();
+        if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
+        if(GetPlatform.isAndroid) _checkPermission(callback);
+      }));
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialogWidget(description: permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
+      Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
-        // checkPermission(callback);
-      }), barrierDismissible: false);
+        Future.delayed(const Duration(seconds: 3), () {
+          if(GetPlatform.isAndroid) _checkPermission(callback);
+        });
+      }));
     }else {
       callback();
     }
