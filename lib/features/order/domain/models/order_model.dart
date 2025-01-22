@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class PaginatedOrderModel {
   int? totalSize;
   String? limit;
@@ -171,36 +169,14 @@ class OrderModel {
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];
     prescriptionOrder = json['prescription_order'];
-    // if (json['order_attachment_full_url'] != null) {
-    //   if(json['order_attachment_full_url'].toString().startsWith('["')){
-    //     orderAttachmentFullUrl = [];
-    //     jsonDecode(json['order_attachment_full_url']).forEach((v) {
-    //       orderAttachmentFullUrl!.add(v);
-    //     });
-    //   }else{
-    //     orderAttachmentFullUrl = [];
-    //     orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
-    //   }
-    // }
-
-    if(json['order_attachment_full_url'] != null){
-      if(json['order_attachment_full_url'].toString().startsWith('[')){
-        orderAttachmentFullUrl = [];
-        if(json['order_attachment_full_url'] is String) {
-          jsonDecode(json['order_attachment_full_url']).forEach((v) {
-            orderAttachmentFullUrl!.add(v);
-          });
-        }else{
-          json['order_attachment_full_url'].forEach((v) {
-            orderAttachmentFullUrl!.add(v);
-          });
+    if (json['order_attachment_full_url'] != null) {
+      orderAttachmentFullUrl = <String>[];
+      json['order_attachment_full_url'].forEach((v) {
+        if(v != null){
+          orderAttachmentFullUrl!.add(v.toString());
         }
-      }else{
-        orderAttachmentFullUrl = [];
-        orderAttachmentFullUrl!.add(json['order_attachment_full_url'].toString());
-      }
+      });
     }
-
     deliveryAddress = json['delivery_address'] != null ? DeliveryAddress.fromJson(json['delivery_address']) : null;
     receiverDetails = json['receiver_details'] != null ? DeliveryAddress.fromJson(json['receiver_details']) : null;
     parcelCategory = json['parcel_category'] != null ? ParcelCategory.fromJson(json['parcel_category']) : null;
@@ -209,24 +185,13 @@ class OrderModel {
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
-    if(json['order_proof_full_url'] != null){
-      if(json['order_proof_full_url'].toString().startsWith('[')){
-        orderProofFullUrl = [];
-        if(json['order_proof_full_url'] is String) {
-          jsonDecode(json['order_proof_full_url']).forEach((v) {
-            orderProofFullUrl!.add(v);
-          });
-        }else{
-          json['order_proof_full_url'].forEach((v) {
-            orderProofFullUrl!.add(v);
-          });
+    if (json['order_proof_full_url'] != null) {
+      orderProofFullUrl = <String>[];
+      json['order_proof_full_url'].forEach((v) {
+        if(v != null){
+          orderProofFullUrl!.add(v.toString());
         }
-      }else{
-        orderProofFullUrl = [];
-        if(json['order_proof_full_url'] != '') {
-          orderProofFullUrl!.add(json['order_proof_full_url'].toString());
-        }
-      }
+      });
     }
     if (json['payments'] != null) {
       payments = <Payments>[];
