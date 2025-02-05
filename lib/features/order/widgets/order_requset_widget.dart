@@ -81,6 +81,7 @@ class OrderRequestWidget extends StatelessWidget {
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ])),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -148,6 +149,7 @@ class OrderRequestWidget extends StatelessWidget {
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ])),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
                 InkWell(
                   onTap: () => Get.to(()=> OrderLocationScreen(orderModel: orderModel, orderController: orderController, index: index, onTap: onTap,)),
