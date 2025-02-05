@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_model.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/zone_response_model.dart';
@@ -28,9 +27,6 @@ class AddressController extends GetxController implements GetxService {
   int? _selectedZoneIndex = 0;
   int? get selectedZoneIndex => _selectedZoneIndex;
 
-  LatLng? _restaurantLocation;
-  LatLng? get restaurantLocation => _restaurantLocation;
-
   List<int>? _zoneIds;
   List<int>? get zoneIds => _zoneIds;
 
@@ -50,37 +46,17 @@ class AddressController extends GetxController implements GetxService {
     _pickedLogo = null;
     _pickedCover = null;
     _selectedZoneIndex = 0;
-    _restaurantLocation = null;
     _zoneIds = null;
     List<ZoneModel>? zoneList = await addressServiceInterface.getZoneList();
     if (zoneList != null) {
       _zoneList = [];
       _zoneList!.addAll(zoneList);
-      _setLocation(LatLng(
-        double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
-        double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
-      ));
     }
     update();
   }
 
   void setZoneIndex(int? index) {
     _selectedZoneIndex = index;
-    update();
-  }
-
-  void _setLocation(LatLng location) async {
-    ZoneResponseModel? response = await getZone(
-      location.latitude.toString(), location.longitude.toString(), false,
-    );
-    if(response != null && response.isSuccess && response.zoneIds.isNotEmpty) {
-      _restaurantLocation = location;
-      _zoneIds = response.zoneIds;
-      _selectedZoneIndex = addressServiceInterface.setSelectedZoneIndex(_zoneIds, _selectedZoneIndex, _zoneList);
-    }else {
-      _restaurantLocation = null;
-      _zoneIds = null;
-    }
     update();
   }
 
