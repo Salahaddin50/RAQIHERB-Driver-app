@@ -60,7 +60,7 @@ class OrderModel {
   int? detailsCount;
   String? orderNote;
   bool? prescriptionOrder;
-  List<String?>? orderAttachmentFullUrl;
+  List<String>? orderAttachmentFullUrl;
   String? chargePayer;
   String? moduleType;
   DeliveryAddress? deliveryAddress;

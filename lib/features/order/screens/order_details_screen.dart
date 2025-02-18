@@ -382,7 +382,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       },
                     ),
 
-                    (controllerOrderModel.orderNote  != null && controllerOrderModel.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    (controllerOrderModel.orderNote != null && controllerOrderModel.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('additional_note'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
                       Container(
@@ -397,23 +397,42 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                         ),
                       ),
+                    ]) : const SizedBox(),
+                    SizedBox(height: (controllerOrderModel.orderNote != null && controllerOrderModel.orderNote!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+
+                    (Get.find<SplashController>().getModule(controllerOrderModel.moduleType).orderAttachment!
+                        && controllerOrderModel.orderAttachmentFullUrl != null && controllerOrderModel.orderAttachmentFullUrl!.isNotEmpty)
+                        ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('prescription'.tr, style: robotoRegular),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                      GridView.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          childAspectRatio: 1.5,
+                          crossAxisCount: ResponsiveHelper.isTab(context) ? 5 : 3,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 5,
+                        ),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controllerOrderModel.orderAttachmentFullUrl!.length,
+                        itemBuilder: (BuildContext context, index) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: InkWell(
+                              onTap: () => openDialog(context, controllerOrderModel.orderAttachmentFullUrl![index]),
+                              child: Center(child: ClipRRect(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                child: CustomImageWidget(
+                                  image: controllerOrderModel.orderAttachmentFullUrl![index],
+                                  width: 100, height: 100,
+                                ),
+                              )),
+                            ),
+                          );
+                        },
+                      ),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      (Get.find<SplashController>().getModule(controllerOrderModel.moduleType).orderAttachment!
-                      && controllerOrderModel.orderAttachmentFullUrl != null && controllerOrderModel.orderAttachmentFullUrl!.isNotEmpty)
-                      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('prescription'.tr, style: robotoRegular),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-                        Center(child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          child: CustomImageWidget(
-                            image: '${controllerOrderModel.orderAttachmentFullUrl}',
-                            width: 200,
-                          ),
-                        )),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                      ]) : const SizedBox(),
-
                     ]) : const SizedBox(),
 
                     (controllerOrderModel.orderStatus == 'delivered' && controllerOrderModel.orderProofFullUrl != null
