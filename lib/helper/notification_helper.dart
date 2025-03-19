@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
@@ -223,8 +225,147 @@ class NotificationHelper {
 
 }
 
+@pragma('vm:entry-point')
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
-  if (kDebugMode) {
-    print("onBackground: ${message.data}");
+  debugPrint("onBackground: ${message.data}");
+  NotificationBodyModel? notificationBody = NotificationHelper.convertNotification(message.data);
+
+  if(notificationBody != null && (notificationBody.notificationType == NotificationType.order || notificationBody.notificationType == NotificationType.order_request)) {
+    FlutterForegroundTask.initCommunicationPort();
+
+    _initService();
+
+    await _startService(notificationBody.orderId.toString(), notificationBody.notificationType!);
+  }
+}
+
+
+
+@pragma('vm:entry-point')
+Future<ServiceRequestResult> _startService(String? orderId, NotificationType notificationType) async {
+  if (await FlutterForegroundTask.isRunningService) {
+    return FlutterForegroundTask.restartService();
+
+  } else {
+
+    return FlutterForegroundTask.startService(
+      serviceId: 256,
+      notificationTitle: notificationType == NotificationType.order_request ? 'Order Notification' : 'You have been assigned a new order ($orderId)',
+      notificationText: notificationType == NotificationType.order_request ? 'New order request arrived, you can confirmed this.' : 'Open app and check order details.',
+      callback: startCallback,
+      // notificationButtons: [
+      //   const NotificationButton(id: '1', text: 'Open'),
+      // ],
+      // notificationInitialRoute: RouteHelper.getOrderDetailsRoute(int.parse(orderId!), fromNotification: true),
+    );
+  }
+}
+
+@pragma('vm:entry-point')
+void _initService() {
+  FlutterForegroundTask.init(
+    androidNotificationOptions: AndroidNotificationOptions(
+      channelId: 'stackfood',
+      channelName: 'Foreground Service Notification',
+      channelDescription: 'This notification appears when the foreground service is running.',
+      onlyAlertOnce: false,
+    ),
+    iosNotificationOptions: const IOSNotificationOptions(
+      showNotification: false,
+      playSound: false,
+    ),
+    foregroundTaskOptions: ForegroundTaskOptions(
+      eventAction: ForegroundTaskEventAction.repeat(5000),
+      autoRunOnBoot: false,
+      autoRunOnMyPackageReplaced: false,
+      allowWakeLock: true,
+      allowWifiLock: true,
+    ),
+  );
+}
+
+@pragma('vm:entry-point')
+Future<ServiceRequestResult> stopService() async {
+  try{
+    _audioPlayer.dispose();
+
+  }catch(e) {
+    debugPrint('error-----$e');
+  }
+  return FlutterForegroundTask.stopService();
+}
+
+@pragma('vm:entry-point')
+void startCallback() {
+  FlutterForegroundTask.setTaskHandler(MyTaskHandler());
+}
+
+final AudioPlayer _audioPlayer = AudioPlayer();
+
+class MyTaskHandler extends TaskHandler {
+
+  void _playAudio() {
+    _audioPlayer.play(AssetSource('notification.mp3'));
+  }
+
+  // Called when the task is started.
+  @override
+  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
+    _playAudio();
+  }
+
+  // Called by eventAction in [ForegroundTaskOptions].
+  // - nothing() : Not use onRepeatEvent callback.
+  // - once() : Call onRepeatEvent only once.
+  // - repeat(interval) : Call onRepeatEvent at milliseconds interval.
+  @override
+  void onRepeatEvent(DateTime timestamp) {
+    _playAudio();
+  }
+
+  // Called when the task is destroyed.
+  @override
+  Future<void> onDestroy(DateTime timestamp) async {
+    stopService();
+  }
+
+  // Called when data is sent using [FlutterForegroundTask.sendDataToTask].
+  @override
+  void onReceiveData(Object data) {
+    _playAudio();
+  }
+
+  // Called when the notification button is pressed.
+  @override
+  void onNotificationButtonPressed(String id) {
+    debugPrint('onNotificationButtonPressed: $id');
+    if (id == '1') {
+      FlutterForegroundTask.launchApp('/');
+    }
+    stopService();
+  }
+
+  // Called when the notification itself is pressed.
+  //
+  // AOS: "android.permission.SYSTEM_ALERT_WINDOW" permission must be granted
+  // for this function to be called.
+  @override
+  void onNotificationPressed() {
+    debugPrint('onNotificationPressed');
+
+    FlutterForegroundTask.launchApp('/');
+    stopService();
+  }
+
+  // Called when the notification itself is dismissed.
+  //
+  // AOS: only work Android 14+
+  // iOS: only work iOS 10+
+  @override
+  void onNotificationDismissed() {
+    FlutterForegroundTask.updateService(
+      notificationTitle: 'You got a new order!',
+      notificationText: 'Open app and check order details.',
+    );
   }
 }

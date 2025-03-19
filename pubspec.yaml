@@ -45,6 +45,8 @@ dependencies:
   flutter_inappwebview: ^6.0.0
   just_the_tooltip: ^0.0.12
   flutter_svg: ^2.0.10+1
+  permission_handler: ^11.4.0
+  flutter_foreground_task: ^8.17.0
 
 dependency_overrides:
   collection: ^1.19.0

@@ -29,6 +29,9 @@ class ProfileController extends GetxController implements GetxService {
 
   Timer? _timer;
 
+  bool _backgroundNotification = true;
+  bool get backgroundNotification => _backgroundNotification;
+
   Future<void> getProfile() async {
     ProfileModel? profileModel = await profileServiceInterface.getProfileInfo();
     if (profileModel != null) {
@@ -124,6 +127,11 @@ class ProfileController extends GetxController implements GetxService {
     } else {
       await profileServiceInterface.recordLocation(_recordLocation!);
     }
+  }
+
+  void setBackgroundNotificationActive(bool isActive) {
+    _backgroundNotification = isActive;
+    update();
   }
 
 }
