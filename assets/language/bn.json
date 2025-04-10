@@ -385,5 +385,18 @@
   "please_enter_your_new_password_and_confirm_password": "দয়া করে আপনার নতুন পাসওয়ার্ড এবং নিশ্চিত পাসওয়ার্ড প্রবেশ করুন।",
   "number_verification_is_successful": "নম্বর যাচাই সফল হয়েছে।",
   "please_set_your_new_password": "দয়া করে আপনার নতুন পাসওয়ার্ড সেট করুন।",
-  "back_press_again_to_exit": "ব্যাক করতে আবার চাপুন।"
+  "back_press_again_to_exit": "ব্যাক করতে আবার চাপুন।",
+
+  "notification_is_disabled_please_allow_notification": "নোটিফিকেশন নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে নোটিফিকেশন চালু করুন",
+  "for_better_performance_allow_notification_to_run_in_background": "ভালো পারফরম্যান্সের জন্য, ব্যাকগ্রাউন্ডে নোটিফিকেশন চালু করার অনুমতি দিন",
+  "system_notification": "সিস্টেম নোটিফিকেশন",
+  "background_notification": "ব্যাকগ্রাউন্ড নোটিফিকেশন",
+  "allow": "অনুমতি দিন",
+  "disable": "বন্ধ করুন",
+  "to_run_notification_in_background": "নোটিফিকেশন ব্যাকগ্রাউন্ডে চালাতে চান?",
+  "you_will_be_able_to_get_order_notification_even_if_you_are_not_in_the_app": "আপনি অ্যাপে না থাকলেও অর্ডারের নোটিফিকেশন পেতে পারবেন",
+  "will_run_notification_service_in_the_background_always": "নোটিফিকেশন সার্ভিস সবসময় ব্যাকগ্রাউন্ডে চলবে",
+  "will_not_run_notification_service_in_the_background_always": "নোটিফিকেশন সার্ভিস সবসময় ব্যাকগ্রাউন্ডে চলবে না",
+  "notification_will_always_send_alert_from_the_background": "নোটিফিকেশন সবসময় ব্যাকগ্রাউন্ড থেকে এলার্ট পাঠাবে",
+  "notification_will_not_always_send_alert_from_the_background": "নোটিফিকেশন সবসময় ব্যাকগ্রাউন্ড থেকে এলার্ট পাঠাবে না"
 }

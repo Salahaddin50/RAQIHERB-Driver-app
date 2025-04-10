@@ -379,7 +379,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.tertiary,
+        color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.7),
       ),
       child: InkWell(
         onTap: onTap,
