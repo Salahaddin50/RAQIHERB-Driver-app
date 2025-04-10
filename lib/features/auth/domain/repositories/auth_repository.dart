@@ -139,6 +139,7 @@ class AuthRepository implements AuthRepositoryInterface {
       updateToken();
     }else {
       if(!GetPlatform.isWeb) {
+        apiClient.postData(AppConstants.tokenUri, {"_method": "put", "token": getUserToken()}, handleError: false);
         FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
         FirebaseMessaging.instance.unsubscribeFromTopic(sharedPreferences.getString(AppConstants.zoneTopic)!);
         FirebaseMessaging.instance.unsubscribeFromTopic(sharedPreferences.getString(AppConstants.vehicleWiseTopic)!);

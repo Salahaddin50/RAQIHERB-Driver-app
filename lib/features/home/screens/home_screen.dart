@@ -1,5 +1,6 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
@@ -41,6 +42,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
+    _checkSystemNotification();
+
     _listener = AppLifecycleListener(
       onStateChange: _onStateChanged,
     );
@@ -58,6 +61,12 @@ class _HomeScreenState extends State<HomeScreen> {
     await Get.find<ProfileController>().getProfile();
     await Get.find<OrderController>().getCurrentOrders();
     await Get.find<NotificationController>().getNotificationList();
+  }
+
+  _checkSystemNotification() async {
+    if(await Permission.notification.status.isDenied || await Permission.notification.status.isPermanentlyDenied) {
+      await Get.find<AuthController>().setNotificationActive(false);
+    }
   }
 
   // Listen to the app lifecycle state changes
@@ -86,6 +95,9 @@ class _HomeScreenState extends State<HomeScreen> {
         _isNotificationPermissionGranted = false;
         _isBatteryOptimizationGranted = true;
       });
+
+      await Get.find<AuthController>().setNotificationActive(!notificationStatus.isDenied);
+
     } else if(batteryStatus.isDenied) {
       setState(() {
         _isBatteryOptimizationGranted = false;
