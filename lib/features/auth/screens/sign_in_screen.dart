@@ -13,22 +13,36 @@ import 'package:sixam_mart_delivery/common/widgets/custom_text_field_widget.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SignInScreen extends StatelessWidget {
-  final FocusNode _phoneFocus = FocusNode();
-  final FocusNode _passwordFocus = FocusNode();
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
+
+  @override
+  State<SignInScreen> createState() => _SignInScreenState();
+}
+
+class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  SignInScreen({super.key});
+  final FocusNode _phoneFocus = FocusNode();
+  final FocusNode _passwordFocus = FocusNode();
+
+  String? _countryDialCode;
+  String? _countryCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _countryDialCode = Get.find<AuthController>().getUserCountryDialCode().isNotEmpty ? Get.find<AuthController>().getUserCountryDialCode()
+        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    _countryCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
+        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code;
+    _phoneController.text =  Get.find<AuthController>().getUserNumber();
+    _passwordController.text = Get.find<AuthController>().getUserPassword();
+  }
 
   @override
   Widget build(BuildContext context) {
-
-    String? countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
-        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
-    _phoneController.text =  Get.find<AuthController>().getUserNumber();
-    _passwordController.text = Get.find<AuthController>().getUserPassword();
-
     return Scaffold(
       body: SafeArea(child: Center(
         child: SingleChildScrollView(
@@ -65,9 +79,10 @@ class SignInScreen extends StatelessWidget {
                         isPhone: true,
                         border: false,
                         onCountryChanged: (CountryCode countryCode) {
-                          countryDialCode = countryCode.dialCode;
+                          _countryDialCode = countryCode.dialCode;
+                          _countryCode = countryCode.code;
                         },
-                        countryDialCode: countryDialCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
+                        countryDialCode: _countryCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
                       ),
 
                       CustomTextFieldWidget(
@@ -80,7 +95,7 @@ class SignInScreen extends StatelessWidget {
                         isPassword: true,
                         border: false,
                         onSubmit: (text) => GetPlatform.isWeb ? _login(
-                          authController, _phoneController, _passwordController, countryDialCode!, context,
+                          authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context,
                         ) : null,
                       ),
 
@@ -110,10 +125,11 @@ class SignInScreen extends StatelessWidget {
                   ]),
                   const SizedBox(height: 50),
 
-                  !authController.isLoading ? CustomButtonWidget(
+                  CustomButtonWidget(
                     buttonText: 'sign_in'.tr,
-                    onPressed: () => _login(authController, _phoneController, _passwordController, countryDialCode!, context),
-                  ) : const Center(child: CircularProgressIndicator()),
+                    isLoading: authController.isLoading,
+                    onPressed: () => _login(authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context),
+                  ),
                   SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
 
                   Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
@@ -138,11 +154,11 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  void _login(AuthController authController, TextEditingController phoneText, TextEditingController passText, String countryCode, BuildContext context) async {
+  void _login(AuthController authController, TextEditingController phoneText, TextEditingController passText, String countryDialCode, String countryCode, BuildContext context) async {
     String phone = phoneText.text.trim();
     String password = passText.text.trim();
 
-    String numberWithCountryCode = countryCode+phone;
+    String numberWithCountryCode = countryDialCode + phone;
     PhoneValid phoneValid = await CustomValidatorHelper.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
@@ -158,7 +174,7 @@ class SignInScreen extends StatelessWidget {
       authController.login(numberWithCountryCode, password).then((status) async {
         if (status.isSuccess) {
           if (authController.isActiveRememberMe) {
-            authController.saveUserNumberAndPassword(phone, password, countryCode);
+            authController.saveUserNumberAndPassword(phone, password, countryDialCode, countryCode);
           } else {
             authController.clearUserNumberAndPassword();
           }

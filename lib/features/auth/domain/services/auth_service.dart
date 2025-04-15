@@ -52,13 +52,18 @@ class AuthService implements AuthServiceInterface {
   }
 
   @override
-  Future<void> saveUserNumberAndPassword(String number, String password, String countryCode) async {
-    await authRepositoryInterface.saveUserNumberAndPassword(number, password, countryCode);
+  Future<void> saveUserNumberAndPassword(String number, String password, String countryDialCode, String countryCode) async {
+    await authRepositoryInterface.saveUserNumberAndPassword(number, password, countryDialCode, countryCode);
   }
 
   @override
   String getUserNumber() {
     return authRepositoryInterface.getUserNumber();
+  }
+
+  @override
+  String getUserCountryDialCode() {
+    return authRepositoryInterface.getUserCountryDialCode();
   }
 
   @override

@@ -30,7 +30,6 @@ dependencies:
   url_launcher: ^6.3.0
   vibration: ^2.0.0
   image_picker: ^1.1.2
-  disable_battery_optimization: ^1.1.1
   phone_numbers_parser: ^9.0.0
   country_code_picker: ^3.0.0
   audioplayers: ^6.1.0

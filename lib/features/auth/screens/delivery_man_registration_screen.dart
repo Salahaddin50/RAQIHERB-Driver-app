@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/address/controllers/address_controller.dart';
-import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_body_model.dart';
 import 'package:sixam_mart_delivery/helper/custom_validator_helper.dart';
@@ -44,12 +43,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
   final FocusNode _passwordNode = FocusNode();
   final FocusNode _identityNumberNode = FocusNode();
   String? _countryDialCode;
+  String? _countryCode;
 
   @override
   void initState() {
     super.initState();
 
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    _countryCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code;
     if(Get.find<AuthController>().showPassView){
       Get.find<AuthController>().showHidePass(isUpdate: false);
     }
@@ -255,7 +256,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           onCountryChanged: (CountryCode countryCode) {
                             _countryDialCode = countryCode.dialCode;
                           },
-                          countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                          countryDialCode: _countryCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -509,54 +510,56 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ]),
                 )),
 
-                !authController.isLoading ? CustomButtonWidget(
-                  buttonText: authController.dmStatus == 0.4 ? 'next'.tr : 'submit'.tr,
-                  margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  height: 50,
-                  onPressed:  !authController.acceptTerms ? null : () async {
-                    if(authController.dmStatus == 0.4){
-                      String fName = _fNameController.text.trim();
-                      String lName = _lNameController.text.trim();
-                      String email = _emailController.text.trim();
-                      String phone = _phoneController.text.trim();
-                      String password = _passwordController.text.trim();
-                      String numberWithCountryCode = _countryDialCode!+phone;
-                      bool isValid = GetPlatform.isAndroid ? false : true;
+                SafeArea(
+                  child: !authController.isLoading ? CustomButtonWidget(
+                    buttonText: authController.dmStatus == 0.4 ? 'next'.tr : 'submit'.tr,
+                    margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    height: 50,
+                    onPressed:  !authController.acceptTerms ? null : () async {
+                      if(authController.dmStatus == 0.4){
+                        String fName = _fNameController.text.trim();
+                        String lName = _lNameController.text.trim();
+                        String email = _emailController.text.trim();
+                        String phone = _phoneController.text.trim();
+                        String password = _passwordController.text.trim();
+                        String numberWithCountryCode = _countryDialCode!+phone;
+                        bool isValid = GetPlatform.isAndroid ? false : true;
 
-                      try {
-                        PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
-                        numberWithCountryCode = phoneNumber.international;
-                        isValid = phoneNumber.isValid();
-                      } catch (e) {
-                        debugPrint('Number is not valid ${e.toString()}');
-                      }
+                        try {
+                          PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
+                          numberWithCountryCode = phoneNumber.international;
+                          isValid = phoneNumber.isValid();
+                        } catch (e) {
+                          debugPrint('Number is not valid ${e.toString()}');
+                        }
 
-                      if(fName.isEmpty) {
-                        showCustomSnackBar('enter_delivery_man_first_name'.tr);
-                      }else if(lName.isEmpty) {
-                        showCustomSnackBar('enter_delivery_man_last_name'.tr);
-                      }else if(authController.pickedImage == null) {
-                        showCustomSnackBar('pick_delivery_man_profile_image'.tr);
-                      }else if(email.isEmpty) {
-                        showCustomSnackBar('enter_delivery_man_email_address'.tr);
-                      }else if(!GetUtils.isEmail(email)) {
-                        showCustomSnackBar('enter_a_valid_email_address'.tr);
-                      }else if(phone.isEmpty) {
-                        showCustomSnackBar('enter_delivery_man_phone_number'.tr);
-                      }else if(!isValid) {
-                        showCustomSnackBar('enter_a_valid_phone_number'.tr);
-                      }else if(password.isEmpty) {
-                        showCustomSnackBar('enter_password_for_delivery_man'.tr);
-                      }else if(!authController.spatialCheck || !authController.lowercaseCheck || !authController.uppercaseCheck || !authController.numberCheck || !authController.lengthCheck) {
-                        showCustomSnackBar('provide_valid_password'.tr);
-                      }else {
-                        authController.dmStatusChange(0.8);
+                        if(fName.isEmpty) {
+                          showCustomSnackBar('enter_delivery_man_first_name'.tr);
+                        }else if(lName.isEmpty) {
+                          showCustomSnackBar('enter_delivery_man_last_name'.tr);
+                        }else if(authController.pickedImage == null) {
+                          showCustomSnackBar('pick_delivery_man_profile_image'.tr);
+                        }else if(email.isEmpty) {
+                          showCustomSnackBar('enter_delivery_man_email_address'.tr);
+                        }else if(!GetUtils.isEmail(email)) {
+                          showCustomSnackBar('enter_a_valid_email_address'.tr);
+                        }else if(phone.isEmpty) {
+                          showCustomSnackBar('enter_delivery_man_phone_number'.tr);
+                        }else if(!isValid) {
+                          showCustomSnackBar('enter_a_valid_phone_number'.tr);
+                        }else if(password.isEmpty) {
+                          showCustomSnackBar('enter_password_for_delivery_man'.tr);
+                        }else if(!authController.spatialCheck || !authController.lowercaseCheck || !authController.uppercaseCheck || !authController.numberCheck || !authController.lengthCheck) {
+                          showCustomSnackBar('provide_valid_password'.tr);
+                        }else {
+                          authController.dmStatusChange(0.8);
+                        }
+                      }else{
+                        _addDeliveryMan(authController, addressController);
                       }
-                    }else{
-                      _addDeliveryMan(authController, addressController);
-                    }
-                  },
-                ) : const Center(child: CircularProgressIndicator()),
+                    },
+                  ) : const Center(child: CircularProgressIndicator()),
+                ),
 
               ]);
             });

@@ -11,8 +11,9 @@ abstract class AuthServiceInterface {
   String getUserToken();
   bool isLoggedIn();
   Future<bool> clearSharedData();
-  Future<void> saveUserNumberAndPassword(String number, String password, String countryCode);
+  Future<void> saveUserNumberAndPassword(String number, String password, String countryDialCode, String countryCode);
   String getUserNumber();
+  String getUserCountryDialCode();
   String getUserCountryCode();
   String getUserPassword();
   bool isNotificationActive();

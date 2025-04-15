@@ -38,30 +38,32 @@ class _OrderLocationScreenState extends State<OrderLocationScreen> {
 
       appBar: CustomAppBarWidget(title: 'order_location'.tr),
 
-      body: Stack(children: [
+      body: SafeArea(
+        child: Stack(children: [
 
-        GoogleMap(
-          initialCameraPosition: CameraPosition(target: LatLng(
-            double.parse(widget.orderModel.deliveryAddress?.latitude ?? '0'), double.parse(widget.orderModel.deliveryAddress?.longitude ?? '0'),
-          ), zoom: 16),
-          minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
-          zoomControlsEnabled: false,
-          markers: _markers,
-          onMapCreated: (GoogleMapController controller) {
-            _controller = controller;
-            setMarker(widget.orderModel, parcel);
-          },
-        ),
-
-        Positioned(
-          bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
-          child: LocationCardWidget(
-            orderModel: widget.orderModel, orderController: widget.orderController,
-            onTap: widget.onTap, index: widget.index,
+          GoogleMap(
+            initialCameraPosition: CameraPosition(target: LatLng(
+              double.parse(widget.orderModel.deliveryAddress?.latitude ?? '0'), double.parse(widget.orderModel.deliveryAddress?.longitude ?? '0'),
+            ), zoom: 16),
+            minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
+            zoomControlsEnabled: false,
+            markers: _markers,
+            onMapCreated: (GoogleMapController controller) {
+              _controller = controller;
+              setMarker(widget.orderModel, parcel);
+            },
           ),
-        ),
 
-      ]),
+          Positioned(
+            bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
+            child: LocationCardWidget(
+              orderModel: widget.orderModel, orderController: widget.orderController,
+              onTap: widget.onTap, index: widget.index,
+            ),
+          ),
+
+        ]),
+      ),
 
     );
   }

@@ -155,12 +155,16 @@ class AuthController extends GetxController implements GetxService {
     return await authServiceInterface.clearSharedData();
   }
 
-  void saveUserNumberAndPassword(String number, String password, String countryCode) {
-    authServiceInterface.saveUserNumberAndPassword(number, password, countryCode);
+  void saveUserNumberAndPassword(String number, String password, String countryDialCode, String countryCode) {
+    authServiceInterface.saveUserNumberAndPassword(number, password, countryDialCode, countryCode);
   }
 
   String getUserNumber() {
     return authServiceInterface.getUserNumber();
+  }
+
+  String getUserCountryDialCode() {
+    return authServiceInterface.getUserCountryDialCode();
   }
 
   String getUserCountryCode() {

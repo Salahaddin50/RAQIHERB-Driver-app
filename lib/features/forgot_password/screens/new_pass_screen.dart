@@ -124,18 +124,20 @@ class _NewPassScreenState extends State<NewPassScreen> {
           ),
 
           GetBuilder<ForgotPasswordController>(builder: (forgotPasswordController) {
-            return Container(
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeExtraLarge),
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 0, blurRadius: 5)],
-              ),
-              child: !forgotPasswordController.isLoading ? CustomButtonWidget(
-                buttonText: 'done'.tr,
-                backgroundColor: _newPasswordController.text.trim().isEmpty || _confirmPasswordController.text.trim().isEmpty ? const Color(0xff9DA7BC).withValues(alpha: 0.7) : Theme.of(context).primaryColor,
-                onPressed: () => _newPasswordController.text.trim().isNotEmpty && _confirmPasswordController.text.trim().isNotEmpty ? _resetPassword(authController) : null,
-              ) : const Center(child: CircularProgressIndicator()),
+            return SafeArea(
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeExtraLarge),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 0, blurRadius: 5)],
+                ),
+                child: !forgotPasswordController.isLoading ? CustomButtonWidget(
+                  buttonText: 'done'.tr,
+                  backgroundColor: _newPasswordController.text.trim().isEmpty || _confirmPasswordController.text.trim().isEmpty ? const Color(0xff9DA7BC).withValues(alpha: 0.7) : Theme.of(context).primaryColor,
+                  onPressed: () => _newPasswordController.text.trim().isNotEmpty && _confirmPasswordController.text.trim().isNotEmpty ? _resetPassword(authController) : null,
+                ) : const Center(child: CircularProgressIndicator()),
 
+              ),
             );
           }),
 

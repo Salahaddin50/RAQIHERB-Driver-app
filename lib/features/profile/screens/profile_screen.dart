@@ -255,67 +255,69 @@ class _ProfileScreenState extends State<ProfileScreen> {
         borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
       ),
       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-
-        Container(
-          height: 5, width: 50,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-            color: Theme.of(context).disabledColor,
-          ),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeLarge),
-
-        Text(
-          '${!allow ? 'allow'.tr : 'disable'.tr} ${AppConstants.appName} ${!allow ? 'to_run_notification_in_background'.tr : 'from_running_notification_in_background'.tr}',
-          textAlign: TextAlign.center,
-          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-        ),
-
-        allow ? Text(
-          '(${AppConstants.appName} -> Battery -> Select Optimized)',
-          textAlign: TextAlign.center,
-          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-        ) : const SizedBox(),
-        const SizedBox(height: Dimensions.paddingSizeLarge),
-
-        _buildInfoText("you_will_be_able_to_get_order_notification_even_if_you_are_not_in_the_app".tr),
-        _buildInfoText("${AppConstants.appName} ${!allow ? 'will_run_notification_service_in_the_background_always'.tr : 'will_not_run_notification_service_in_the_background_always'.tr}"),
-        _buildInfoText(!allow ? "notification_will_always_send_alert_from_the_background".tr : 'notification_will_not_always_send_alert_from_the_background'.tr),
-        const SizedBox(height: 20.0),
-
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text("cancel".tr, style: robotoMedium),
+      child: SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+            
+          Container(
+            height: 5, width: 50,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+              color: Theme.of(context).disabledColor,
             ),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-            ElevatedButton(
-              onPressed: () async {
-                if(await Permission.ignoreBatteryOptimizations.status.isGranted) {
-                  openAppSettings();
-                } else {
-                  await Permission.ignoreBatteryOptimizations.request();
-                }
-                Get.back();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Theme.of(context).primaryColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+            
+          Text(
+            '${!allow ? 'allow'.tr : 'disable'.tr} ${AppConstants.appName} ${!allow ? 'to_run_notification_in_background'.tr : 'from_running_notification_in_background'.tr}',
+            textAlign: TextAlign.center,
+            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+          ),
+            
+          allow ? Text(
+            '(${AppConstants.appName} -> Battery -> Select Optimized)',
+            textAlign: TextAlign.center,
+            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+          ) : const SizedBox(),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+            
+          _buildInfoText("you_will_be_able_to_get_order_notification_even_if_you_are_not_in_the_app".tr),
+          _buildInfoText("${AppConstants.appName} ${!allow ? 'will_run_notification_service_in_the_background_always'.tr : 'will_not_run_notification_service_in_the_background_always'.tr}"),
+          _buildInfoText(!allow ? "notification_will_always_send_alert_from_the_background".tr : 'notification_will_not_always_send_alert_from_the_background'.tr),
+          const SizedBox(height: 20.0),
+            
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text("cancel".tr, style: robotoMedium),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+            
+              ElevatedButton(
+                onPressed: () async {
+                  if(await Permission.ignoreBatteryOptimizations.status.isGranted) {
+                    openAppSettings();
+                  } else {
+                    await Permission.ignoreBatteryOptimizations.request();
+                  }
+                  Get.back();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).primaryColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                ),
+                child: Text(
+                  "okay".tr,
+                  style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
                 ),
               ),
-              child: Text(
-                "okay".tr,
-                style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
-              ),
-            ),
-          ],
-        ),
-      ]),
+            ],
+          ),
+        ]),
+      ),
     ), isScrollControlled: true).then((value) {
       checkBatteryPermission();
     });

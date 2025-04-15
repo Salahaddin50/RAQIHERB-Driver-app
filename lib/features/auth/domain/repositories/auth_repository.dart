@@ -103,10 +103,11 @@ class AuthRepository implements AuthRepositoryInterface {
   }
 
   @override
-  Future<void> saveUserNumberAndPassword(String number, String password, String countryCode) async {
+  Future<void> saveUserNumberAndPassword(String number, String password, String countryDialCode, String countryCode) async {
     try {
       await sharedPreferences.setString(AppConstants.userPassword, password);
       await sharedPreferences.setString(AppConstants.userNumber, number);
+      await sharedPreferences.setString(AppConstants.userCountryDialCode, countryDialCode);
       await sharedPreferences.setString(AppConstants.userCountryCode, countryCode);
     } catch (e) {
       rethrow;
@@ -116,6 +117,11 @@ class AuthRepository implements AuthRepositoryInterface {
   @override
   String getUserNumber() {
     return sharedPreferences.getString(AppConstants.userNumber) ?? "";
+  }
+
+  @override
+  String getUserCountryDialCode() {
+    return sharedPreferences.getString(AppConstants.userCountryDialCode) ?? "";
   }
 
   @override
@@ -151,6 +157,7 @@ class AuthRepository implements AuthRepositoryInterface {
   @override
   Future<bool> clearUserNumberAndPassword() async {
     await sharedPreferences.remove(AppConstants.userPassword);
+    await sharedPreferences.remove(AppConstants.userCountryDialCode);
     await sharedPreferences.remove(AppConstants.userCountryCode);
     return await sharedPreferences.remove(AppConstants.userNumber);
   }
