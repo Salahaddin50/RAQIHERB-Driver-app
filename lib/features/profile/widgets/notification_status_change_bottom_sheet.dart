@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -55,8 +57,12 @@ class NotificationStatusChangeBottomSheet extends StatelessWidget {
               Expanded(
                 child: !authController.notificationLoading ? CustomButtonWidget(
                   onPressed: () async {
-                    await authController.setNotificationActive(!authController.notification);
-                    Get.back();
+                    if(await Permission.notification.status.isDenied || await Permission.notification.status.isPermanentlyDenied){
+                      showCustomSnackBar('make_sure_to_enable_app_notifications_first'.tr);
+                    }else{
+                      await authController.setNotificationActive(!authController.notification);
+                      Get.back();
+                    }
                   },
                   buttonText: 'yes'.tr,
                   backgroundColor: Theme.of(context).colorScheme.error,
