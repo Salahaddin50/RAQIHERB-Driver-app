@@ -398,5 +398,6 @@
   "will_run_notification_service_in_the_background_always": "নোটিফিকেশন সার্ভিস সবসময় ব্যাকগ্রাউন্ডে চলবে",
   "will_not_run_notification_service_in_the_background_always": "নোটিফিকেশন সার্ভিস সবসময় ব্যাকগ্রাউন্ডে চলবে না",
   "notification_will_always_send_alert_from_the_background": "নোটিফিকেশন সবসময় ব্যাকগ্রাউন্ড থেকে এলার্ট পাঠাবে",
-  "notification_will_not_always_send_alert_from_the_background": "নোটিফিকেশন সবসময় ব্যাকগ্রাউন্ড থেকে এলার্ট পাঠাবে না"
+  "notification_will_not_always_send_alert_from_the_background": "নোটিফিকেশন সবসময় ব্যাকগ্রাউন্ড থেকে এলার্ট পাঠাবে না",
+  "make_sure_to_enable_app_notifications_first" : "প্রথমে অ্যাপের নোটিফিকেশন সক্রিয় করতে নিশ্চিত করুন"
 }

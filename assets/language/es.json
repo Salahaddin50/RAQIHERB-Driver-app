@@ -398,5 +398,6 @@
   "will_run_notification_service_in_the_background_always": "El servicio de notificaciones se ejecutará siempre en segundo plano",
   "will_not_run_notification_service_in_the_background_always": "El servicio de notificaciones no se ejecutará siempre en segundo plano",
   "notification_will_always_send_alert_from_the_background": "Las notificaciones siempre enviarán alertas desde segundo plano",
-  "notification_will_not_always_send_alert_from_the_background": "Las notificaciones no siempre enviarán alertas desde segundo plano"
+  "notification_will_not_always_send_alert_from_the_background": "Las notificaciones no siempre enviarán alertas desde segundo plano",
+  "make_sure_to_enable_app_notifications_first" : "asegúrese de habilitar las notificaciones de la aplicación primero"
 }

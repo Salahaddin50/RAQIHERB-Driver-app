@@ -398,5 +398,6 @@
   "will_run_notification_service_in_the_background_always": "سيعمل نظام الإشعارات دائمًا في الخلفية",
   "will_not_run_notification_service_in_the_background_always": "لن يعمل نظام الإشعارات دائمًا في الخلفية",
   "notification_will_always_send_alert_from_the_background": "ستقوم الإشعارات دائمًا بإرسال تنبيهات من الخلفية",
-  "notification_will_not_always_send_alert_from_the_background": "لن تقوم الإشعارات دائمًا بإرسال تنبيهات من الخلفية"
+  "notification_will_not_always_send_alert_from_the_background": "لن تقوم الإشعارات دائمًا بإرسال تنبيهات من الخلفية",
+  "make_sure_to_enable_app_notifications_first" : "تأكد من تمكين إشعارات التطبيق أولاً"
 }
