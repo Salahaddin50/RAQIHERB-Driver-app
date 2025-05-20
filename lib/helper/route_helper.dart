@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:sixam_mart_delivery/features/cash_in_hand/screens/my_earning_filter_screen.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/screens/my_earning_screen.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/auth/screens/sign_in_screen.dart';
@@ -54,6 +56,8 @@ class RouteHelper {
   static const String transactionHistory = '/transaction-history';
   static const String cashInHand = '/cash-in-hand';
   static const String walletProvidedEarning = '/wallet-provided-earning';
+  static const String myEarning = '/my-earning';
+  static const String myEarningFilter = '/my-earning-filter';
 
   static String getInitialRoute({bool? fromOrderDetails}) => '$initial?from_order_details=${fromOrderDetails.toString()}';
   static String getSplashRoute(NotificationBodyModel? body) {
@@ -108,7 +112,8 @@ class RouteHelper {
   static String getTransactionHistoryRoute() => transactionHistory;
   static String getCashInHandRoute() => cashInHand;
   static String getWalletProvidedEarningRoute() => walletProvidedEarning;
-
+  static String getMyEarningRoute() => myEarning;
+  static String getMyEarningFilterRoute() => myEarningFilter;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0, fromOrderDetails: Get.parameters['from_order_details'] == 'true')),
@@ -120,7 +125,7 @@ class RouteHelper {
       }
       return SplashScreen(body: data);
     }),
-    GetPage(name: signIn, page: () => SignInScreen()),
+    GetPage(name: signIn, page: () => const SignInScreen()),
     GetPage(name: verification, page: () {
       String? session;
       if(Get.parameters['session'] != null && Get.parameters['session'] != 'null') {
@@ -178,5 +183,7 @@ class RouteHelper {
     GetPage(name: transactionHistory, page: () => const TransactionHistoryScreen()),
     GetPage(name: cashInHand, page: () => const CashInHandScreen()),
     GetPage(name: walletProvidedEarning, page: () => const WalletProvidedHistoryScreen()),
+    GetPage(name: myEarning, page: () => const MyEarningScreen()),
+    GetPage(name: myEarningFilter, page: () => const MyEarningFilterScreen()),
   ];
 }

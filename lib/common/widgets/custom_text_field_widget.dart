@@ -85,15 +85,15 @@ class CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
         decoration: InputDecoration(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
+            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).disabledColor),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
+            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).disabledColor),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 1, color: Theme.of(context).primaryColor),
+            borderSide: BorderSide(style: widget.border ? BorderStyle.solid : BorderStyle.none, width: 1, color: Theme.of(context).disabledColor),
           ),
           isDense: true,
           hintText: widget.hintText,

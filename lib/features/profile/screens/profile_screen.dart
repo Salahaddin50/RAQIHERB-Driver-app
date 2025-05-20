@@ -173,6 +173,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 }),
               ) : const SizedBox(),
 
+              (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: ProfileButtonWidget(icon: Icons.monetization_on, title: 'my_earning'.tr, onTap: () {
+                  Get.toNamed(RouteHelper.getMyEarningRoute());
+                }),
+              ) : const SizedBox(),
+
               if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && profileController.profileModel!.type != 'store_wise' && profileController.profileModel!.earnings != 0)
                 Column(children: [
                   Padding(

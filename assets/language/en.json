@@ -400,5 +400,23 @@
   "will_not_run_notification_service_in_the_background_always" : "will not run notification service in the background always",
   "notification_will_always_send_alert_from_the_background" : "Notification will always send alert from the background",
   "notification_will_not_always_send_alert_from_the_background" : "Notification will not always send alert from the background",
-  "make_sure_to_enable_app_notifications_first" : "Make sure to enable app notifications first"
+  "make_sure_to_enable_app_notifications_first" : "Make sure to enable app notifications first",
+
+  "my_earning" : "My Earning",
+  "total_earning" : "Total Earning",
+  "delivery_fee_earned" : "Delivery Fee Earned",
+  "earning_statement" : "Earning Statement",
+  "earning" : "Earning",
+  "pay_by" : "Pay by",
+  "trx_id" : "Trx ID",
+  "total" : "Total",
+  "delivery_tips" : "Delivery Tips",
+  "admin_incentive" : "Admin Incentive",
+  "filter_by" : "Filter By",
+  "reset" : "Reset",
+  "apply_filter" : "Apply Filter",
+  "price_from" : "Price From",
+  "price_to" : "Price To",
+  "select_earning_types" : "Select Earning Types",
+  "select_date_range" : "Select Date Range"
 }
