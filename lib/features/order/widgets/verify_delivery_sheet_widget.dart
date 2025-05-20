@@ -157,7 +157,7 @@ class _VerifyDeliverySheetWidgetState extends State<VerifyDeliverySheetWidget> {
                    if(widget.verify! && widget.isParcel!) {
                      Get.back(result: 'show_price_view');
                    } else {
-                     Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
+                     Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.currentOrderModel.orderStatus == 'handover' ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                        if(success) {
                          Get.find<OrderController>().getOrderWithId(widget.currentOrderModel.id);
                          Get.find<ProfileController>().getProfile();
@@ -166,7 +166,7 @@ class _VerifyDeliverySheetWidgetState extends State<VerifyDeliverySheetWidget> {
                      });
                    }
                 } else{
-                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.isSenderPay ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
+                  Get.find<OrderController>().updateOrderStatus(widget.currentOrderModel, widget.currentOrderModel.orderStatus == 'handover' ? 'picked_up' : 'delivered', parcel: widget.isParcel).then((success) {
                     if(success) {
                       Get.find<ProfileController>().getProfile();
                       Get.find<OrderController>().getCurrentOrders();
