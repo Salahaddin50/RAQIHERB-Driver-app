@@ -821,7 +821,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                         Get.bottomSheet(VerifyDeliverySheetWidget(
                           currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
                           orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                        ), isScrollControlled: true);
+                        ), isScrollControlled: true).then((value) {
+                          if(value == 'show_price_view') {
+                            Get.bottomSheet(VerifyDeliverySheetWidget(
+                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
+                              orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                            ), isScrollControlled: true);
+                          }
+                        });
                       } else {
                         Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
                         gotoDashboard: widget.fromLocationScreen? true: false);
