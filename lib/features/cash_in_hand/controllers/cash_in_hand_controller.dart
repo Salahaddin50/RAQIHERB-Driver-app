@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:async';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
@@ -27,6 +28,17 @@ class CashInHandController extends GetxController implements GetxService {
 
   List<Transactions>? _walletProvidedTransactions;
   List<Transactions>? get walletProvidedTransactions => _walletProvidedTransactions;
+
+  late DateTimeRange _selectedDateRange;
+
+  String? _from;
+  String? get from => _from;
+
+  String? _to;
+  String? get to => _to;
+
+  String? _searchText;
+  String? get searchText => _searchText;
 
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
@@ -88,6 +100,26 @@ class CashInHandController extends GetxController implements GetxService {
   void setIndex(int index) {
     _selectedIndex = index;
     update();
+  }
+
+  void showDatePicker(BuildContext context) async {
+    final DateTimeRange? result = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime.now().subtract(const Duration(days: 365)),
+      lastDate: DateTime.now(),
+      currentDate: DateTime.now(),
+      saveText: 'Done',
+    );
+
+    if (result != null) {
+      _selectedDateRange = result;
+
+      _from = _selectedDateRange.start.toString().split(' ')[0];
+      _to = _selectedDateRange.end.toString().split(' ')[0];
+      update();
+      //getExpenseList(offset: '1', from: _from, to: _to, searchText: searchText);
+      debugPrint('===$from / ===$to');
+    }
   }
 
 }
