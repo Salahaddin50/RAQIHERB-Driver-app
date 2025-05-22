@@ -829,6 +829,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                             ), isScrollControlled: true);
                           }
                         });
+                      }else if(orderVerificationActive){
+                        Get.bottomSheet(VerifyDeliverySheetWidget(
+                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                        ), isScrollControlled: true);
                       } else {
                         Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
                         gotoDashboard: widget.fromLocationScreen? true: false);
