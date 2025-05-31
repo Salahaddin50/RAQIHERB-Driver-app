@@ -529,12 +529,11 @@ class _HomeScreenState extends State<HomeScreen> {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
 
-    while(Get.isDialogOpen == true) {
+    while(Get.isBottomSheetOpen == true) {
       Get.back();
     }
 
     if(permission == LocationPermission.denied) {
-
       showCustomBottomSheet(
         child: CustomConfirmationBottomSheet(
           title: 'location_access_needed'.tr,
@@ -554,15 +553,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       );
-
-      /*Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
-        Get.back();
-        final perm = await Geolocator.requestPermission();
-        if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
-        if(GetPlatform.isAndroid) _checkPermission(callback);
-      }));*/
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-
       showCustomBottomSheet(
         child: CustomConfirmationBottomSheet(
           title: 'location_access_needed'.tr,
@@ -583,14 +574,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       );
-
-      /*Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
-        Get.back();
-        await Geolocator.openAppSettings();
-        Future.delayed(const Duration(seconds: 3), () {
-          if(GetPlatform.isAndroid) _checkPermission(callback);
-        });
-      }));*/
     }else {
       callback();
     }

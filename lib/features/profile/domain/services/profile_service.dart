@@ -1,13 +1,17 @@
+import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_alert_dialog_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_confirmation_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/repositories/profile_repository_interface.dart';
 import 'package:geocoding/geocoding.dart' as geo_coding;
 import 'package:sixam_mart_delivery/features/profile/domain/services/profile_service_interface.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 
 class ProfileService implements ProfileServiceInterface {
   final ProfileRepositoryInterface profileRepositoryInterface;
@@ -61,25 +65,51 @@ class ProfileService implements ProfileServiceInterface {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
 
-    while(Get.isDialogOpen == true) {
+    while(Get.isBottomSheetOpen == true) {
       Get.back();
     }
 
     if(permission == LocationPermission.denied) {
-      Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
-        Get.back();
-        final perm = await Geolocator.requestPermission();
-        if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
-        if(GetPlatform.isAndroid) checkPermission(callback);
-      }));
+      showCustomBottomSheet(
+        child: CustomConfirmationBottomSheet(
+          title: 'location_access_needed'.tr,
+          description: 'you_denied'.tr,
+          image: Images.locationAccessIcon,
+          buttonWidget: Padding(
+            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
+            child: CustomButtonWidget(
+              onPressed: () async {
+                Get.back();
+                final perm = await Geolocator.requestPermission();
+                if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
+                if(GetPlatform.isAndroid) checkPermission(callback);
+              },
+              buttonText: 'allow_location_permission'.tr,
+            ),
+          ),
+        ),
+      );
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
-        Get.back();
-        await Geolocator.openAppSettings();
-        Future.delayed(const Duration(seconds: 3), () {
-          if(GetPlatform.isAndroid) checkPermission(callback);
-        });
-      }));
+      showCustomBottomSheet(
+        child: CustomConfirmationBottomSheet(
+          title: 'location_access_needed'.tr,
+          description: permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr,
+          image: Images.locationAccessIcon,
+          buttonWidget: Padding(
+            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
+            child: CustomButtonWidget(
+              onPressed: () async {
+                Get.back();
+                await Geolocator.openAppSettings();
+                Future.delayed(const Duration(seconds: 3), () {
+                  if(GetPlatform.isAndroid) checkPermission(callback);
+                });
+              },
+              buttonText: 'allow_location_permission'.tr,
+            ),
+          ),
+        ),
+      );
     }else {
       callback();
     }

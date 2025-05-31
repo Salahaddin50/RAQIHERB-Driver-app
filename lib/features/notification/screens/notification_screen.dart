@@ -54,10 +54,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             onRefresh: () async {
               await notificationController.getNotificationList();
             },
-            child: SingleChildScrollView(child: Center(child: SizedBox(width: 1170, child: ListView.builder(
+            child: ListView.builder(
               itemCount: notificationController.notificationList!.length,
-              padding: EdgeInsets.zero,
-              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               shrinkWrap: true,
               itemBuilder: (context, index) {
                 DateTime originalDateTime = DateConverterHelper.dateTimeStringToDate(notificationController.notificationList![index].createdAt!);
@@ -70,7 +69,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   addTitle ? Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+                    padding: const EdgeInsets.only(bottom: 5),
                     child: Text(DateConverterHelper.dateTimeStringToDateOnly(notificationController.notificationList![index].createdAt!)),
                   ) : const SizedBox(),
 
@@ -80,6 +79,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         return NotificationDialogWidget(notificationModel: notificationController.notificationList![index]);
                       });
                     },
+                    tileColor: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
                     leading: ClipOval(child: CustomImageWidget(
                       isNotification: true,
                       image: '${notificationController.notificationList![index].imageFullUrl}',
@@ -102,7 +105,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                 ]);
               },
-            )))),
+            ),
           ) : Center(child: Text('no_notification_found'.tr)) : const Center(child: CircularProgressIndicator());
         }),
       ),
