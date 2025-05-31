@@ -112,7 +112,7 @@
   "swipe_to_pick_up_parcel": "Swipe to pick up parcel",
   "swipe_to_deliver_order": "Swipe to deliver order",
   "swipe_to_deliver_parcel": "Swipe to deliver parcel",
-  "you_can_not_go_offline_now": "You can not go offline now because you have an active order.",
+  "you_can_not_go_offline_now": "You have an active order and cannot go offline at this time.",
   "make_yourself_online_first": "Make yourself online first",
   "order_details": "Order Details",
   "total_amount": "Total Amount",
@@ -141,8 +141,8 @@
   "change_something_to_update": "Change something to update",
   "logout": "Logout",
   "are_you_sure_to_logout": "Are you sure want to logout from here?",
-  "are_you_sure_to_offline": "Are you sure want to go offline?",
-  "you_denied": "You denied location permission or allowed for foreground use only. You need to allow permission for all time to use this service.",
+  "are_you_sure_to_offline": "Are you sure you want to go offline? You won't receive new order requests while offline.",
+  "you_denied": "You’ve denied location permission or allowed it only while using the app. To use this service properly, please enable location access set to “Allow all the time” in your device settings.",
   "you_denied_forever": "You denied location permission for forever. You need to allow permission to use this service.",
   "cod": "COD",
   "digitally_paid": "Digitally Paid",
@@ -418,5 +418,12 @@
   "price_from" : "Price From",
   "price_to" : "Price To",
   "select_earning_types" : "Select Earning Types",
-  "select_date_range" : "Select Date Range"
+  "select_date_range" : "Select Date Range",
+  "order" : "Order",
+  "limit_exceeded" : "Limit Exceeded",
+  "go_offline" : "Go Offline?",
+  "yes_proceed" : "Yes, Proceed",
+  "you_cant_go_offline" : "You can’t Go Offline.",
+  "location_access_needed" : "Location Access Needed",
+  "allow_location_permission" : "Allow Location Permission"
 }

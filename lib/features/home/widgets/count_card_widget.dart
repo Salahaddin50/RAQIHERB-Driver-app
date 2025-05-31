@@ -16,25 +16,25 @@ class CountCardWidget extends StatelessWidget {
       height: height, width: MediaQuery.of(context).size.width,
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
       decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        color: value != null ? backgroundColor : Theme.of(context).shadowColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
       ),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
         value != null ? Text(
-          value!, style: robotoBold.copyWith(fontSize: 40, color: Colors.white), textAlign: TextAlign.center,
+          value!, style: robotoBold.copyWith(fontSize: 40, color: Theme.of(context).textTheme.bodyLarge?.color), textAlign: TextAlign.center,
           maxLines: 1, overflow: TextOverflow.ellipsis,
         ) : Shimmer(
           duration: const Duration(seconds: 2),
           enabled: value == null,
           color: Colors.grey[500]!,
-          child: Container(height: 60, width: 50, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(5))),
+          child: Container(height: 60, width: 50, decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(5))),
         ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
+        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         Text(
           title,
-          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Colors.white),
+          style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color),
           textAlign: TextAlign.center,
         ),
 

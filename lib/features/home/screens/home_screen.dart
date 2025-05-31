@@ -1,19 +1,21 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_confirmation_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/home/widgets/order_count_card_widget.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
+import 'package:sixam_mart_delivery/util/color_resources.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
-import 'package:sixam_mart_delivery/common/widgets/confirmation_dialog_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_alert_dialog_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/order_shimmer_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/order_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/title_widget.dart';
@@ -152,11 +154,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).cardColor,
+        surfaceTintColor: Theme.of(context).cardColor,
+        shadowColor: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+        elevation: 2,
         leading: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Image.asset(Images.logo, height: 30, width: 30),
         ),
-        titleSpacing: 0, elevation: 0,
+        titleSpacing: 0,
         title: Text(AppConstants.appName, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium.copyWith(
           color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault,
         )),
@@ -185,16 +190,61 @@ class _HomeScreenState extends State<HomeScreen> {
                 activeText: 'online'.tr, inactiveText: 'offline'.tr, activeColor: Theme.of(context).primaryColor,
                 value: profileController.profileModel!.active == 1, onToggle: (bool isActive) async {
                   if(!isActive && orderController.currentOrderList!.isNotEmpty) {
-                    showCustomSnackBar('you_can_not_go_offline_now'.tr);
+                    showCustomBottomSheet(
+                      child: CustomConfirmationBottomSheet(
+                        title: 'you_cant_go_offline'.tr,
+                        description: 'you_can_not_go_offline_now'.tr,
+                        buttonWidget: Padding(
+                          padding: const EdgeInsets.only(bottom: 20, top: 10),
+                          child: CustomButtonWidget(
+                            width: 150,
+                            onPressed: () {
+                              Get.back();
+                            },
+                            buttonText: 'okay'.tr,
+                          ),
+                        ),
+                      ),
+                    );
                   }else {
                     if(!isActive) {
-                      Get.dialog(ConfirmationDialogWidget(
-                        icon: Images.warning, description: 'are_you_sure_to_offline'.tr,
-                        onYesPressed: () {
-                          Get.back();
-                          profileController.updateActiveStatus();
-                        },
-                      ));
+                      showCustomBottomSheet(
+                        child: CustomConfirmationBottomSheet(
+                          title: 'go_offline'.tr,
+                          description: 'are_you_sure_to_offline'.tr,
+                          image: Images.dmOfflineIcon,
+                          buttonWidget: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 40, right: 40, bottom: 20, top: 10,
+                            ),
+                            child: Row(children: [
+
+                              Expanded(
+                                child: CustomButtonWidget(
+                                  onPressed: () {
+                                    profileController.updateActiveStatus();
+                                  },
+                                  buttonText: 'yes_proceed'.tr,
+                                ),
+                              ),
+                              const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                              Expanded(
+                                child: CustomButtonWidget(
+                                  onPressed: () {
+                                    Get.back();
+                                  },
+                                  buttonText: 'cancel'.tr,
+                                  backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                                  fontColor: Theme.of(context).disabledColor,
+                                  isBorder: true,
+                                ),
+                              ),
+
+                            ]),
+                          ),
+                        ),
+                      );
                     }else {
                       LocationPermission permission = await Geolocator.checkPermission();
                       if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
@@ -234,27 +284,32 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: GetBuilder<ProfileController>(builder: (profileController) {
 
                 return Column(children: [
 
                   GetBuilder<OrderController>(builder: (orderController) {
+
                     bool hasActiveOrder = orderController.currentOrderList == null || orderController.currentOrderList!.isNotEmpty;
                     bool hasMoreOrder = orderController.currentOrderList != null && orderController.currentOrderList!.length > 1;
+
                     return Column(children: [
+
                       hasActiveOrder ? TitleWidget(
                         title: 'active_order'.tr, onTap: hasMoreOrder ? () {
                           Get.toNamed(RouteHelper.getRunningOrderRoute(), arguments: const RunningOrderScreen());
                         } : null,
                       ) : const SizedBox(),
                       SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeExtraSmall : 0),
+
                       orderController.currentOrderList == null ? OrderShimmerWidget(
                         isEnabled: orderController.currentOrderList == null,
                       ) : orderController.currentOrderList!.isNotEmpty ? OrderWidget(
                         orderModel: orderController.currentOrderList![0], isRunningOrder: true, orderIndex: 0,
                       ) : const SizedBox(),
                       SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeDefault : 0),
+
                     ]);
                   }),
 
@@ -266,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Container(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         color: Theme.of(context).primaryColor,
                       ),
                       child: Column(children: [
@@ -323,60 +378,92 @@ class _HomeScreenState extends State<HomeScreen> {
                   TitleWidget(title: 'orders'.tr),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  Row(children: [
+                  (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Row(children: [
 
-                    Expanded(child: CountCardWidget(
-                      title: 'todays_orders'.tr, backgroundColor: Theme.of(context).secondaryHeaderColor, height: 180,
+                    OrderCountCardWidget(
+                      title: 'todays_orders'.tr,
                       value: profileController.profileModel?.todaysOrderCount.toString(),
-                    )),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                    Expanded(child: CountCardWidget(
-                      title: 'this_week_orders'.tr, backgroundColor: Theme.of(context).colorScheme.error, height: 180,
+                    OrderCountCardWidget(
+                      title: 'this_week_orders'.tr,
                       value: profileController.profileModel?.thisWeekOrderCount.toString(),
-                    )),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                    OrderCountCardWidget(
+                      title: 'total_orders'.tr,
+                      value: profileController.profileModel?.orderCount.toString(),
+                    ),
+
+                  ]) : Column(children: [
+
+                    Row(children: [
+
+                      Expanded(child: CountCardWidget(
+                        title: 'todays_orders'.tr, backgroundColor: const Color(0xffE5EAFF), height: 180,
+                        value: profileController.profileModel?.todaysOrderCount.toString(),
+                      )),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      Expanded(child: CountCardWidget(
+                        title: 'this_week_orders'.tr, backgroundColor: const Color(0xffE84E50).withValues(alpha: 0.2), height: 180,
+                        value: profileController.profileModel?.thisWeekOrderCount.toString(),
+                      )),
+
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    CountCardWidget(
+                      title: 'total_orders'.tr, backgroundColor: const Color(0xffE1FFD8), height: 140,
+                      value: profileController.profileModel?.orderCount.toString(),
+                    ),
 
                   ]),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  CountCardWidget(
-                    title: 'total_orders'.tr, backgroundColor: Theme.of(context).primaryColor, height: 140,
-                    value: profileController.profileModel?.orderCount.toString(),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                  profileController.profileModel != null ? profileController.profileModel!.earnings == 1 ? CustomCard(
+                    height: 85, width: MediaQuery.of(context).size.width,
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
+                    child: Row(children: [
 
-                  profileController.profileModel != null ? Container(
-                    height: 120, width: MediaQuery.of(context).size.width,
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
-                      border: Border.all(width: 2, color: Theme.of(context).primaryColor.withValues(alpha: 0.1)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                      children: [
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                          Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
-                        Row(mainAxisAlignment: profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
-
-                          Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: 30)),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                          (profileController.profileModel!.cashInHands! > 0 && profileController.profileModel!.earnings == 1) ? CustomButtonWidget(
-                            width: 110, height: 40,
-                            buttonText: 'view_details'.tr,
-                            backgroundColor: Theme.of(context).primaryColor,
-                            onPressed: () => Get.toNamed(RouteHelper.getCashInHandRoute()),
-                          ) : const SizedBox(),
-
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+                                TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
+                              ],
+                            ),
+                          ),
                         ]),
+                      ),
 
-                        Text('cash_in_your_hand'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      CustomButtonWidget(
+                        width: 90, height: 40,
+                        isBold: false,
+                        fontSize: Dimensions.fontSizeDefault,
+                        buttonText: 'pay_now'.tr,
+                        backgroundColor: Theme.of(context).primaryColor,
+                        onPressed: () => Get.toNamed(RouteHelper.getCashInHandRoute()),
+                      ),
 
-                      ],
+                    ]),
+                  ) : const SizedBox() : Shimmer(
+                    duration: const Duration(seconds: 2),
+                    enabled: true,
+                    child: Container(
+                      height: 85, width: MediaQuery.of(context).size.width,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        color: Theme.of(context).shadowColor,
+                      ),
                     ),
-                  ) : const CashInHandCardShimmer(),
+                  ),
 
                 ]);
               }),
@@ -447,56 +534,65 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if(permission == LocationPermission.denied) {
-      Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
+
+      showCustomBottomSheet(
+        child: CustomConfirmationBottomSheet(
+          title: 'location_access_needed'.tr,
+          description: 'you_denied'.tr,
+          image: Images.locationAccessIcon,
+          buttonWidget: Padding(
+            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
+            child: CustomButtonWidget(
+              onPressed: () async {
+                Get.back();
+                final perm = await Geolocator.requestPermission();
+                if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
+                if(GetPlatform.isAndroid) _checkPermission(callback);
+              },
+              buttonText: 'allow_location_permission'.tr,
+            ),
+          ),
+        ),
+      );
+
+      /*Get.dialog(CustomAlertDialogWidget(description: 'you_denied'.tr, onOkPressed: () async {
         Get.back();
         final perm = await Geolocator.requestPermission();
         if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
         if(GetPlatform.isAndroid) _checkPermission(callback);
-      }));
+      }));*/
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
+
+      showCustomBottomSheet(
+        child: CustomConfirmationBottomSheet(
+          title: 'location_access_needed'.tr,
+          description: permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr,
+          image: Images.locationAccessIcon,
+          buttonWidget: Padding(
+            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
+            child: CustomButtonWidget(
+              onPressed: () async {
+                Get.back();
+                await Geolocator.openAppSettings();
+                Future.delayed(const Duration(seconds: 3), () {
+                  if(GetPlatform.isAndroid) _checkPermission(callback);
+                });
+              },
+              buttonText: 'allow_location_permission'.tr,
+            ),
+          ),
+        ),
+      );
+
+      /*Get.dialog(CustomAlertDialogWidget(description:  permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr, onOkPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
         Future.delayed(const Duration(seconds: 3), () {
           if(GetPlatform.isAndroid) _checkPermission(callback);
         });
-      }));
+      }));*/
     }else {
       callback();
     }
-  }
-}
-
-class CashInHandCardShimmer extends StatelessWidget {
-  const CashInHandCardShimmer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Shimmer(
-      duration: const Duration(seconds: 2),
-      enabled: true,
-      child: Container(
-        height: 120, width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          color: Colors.grey[300],
-        ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Container(height: 20, width: 150, color: Colors.white),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-    
-            Container(height: 40, width: 100, color: Colors.white),
-          ]),
-    
-          Row(children: [
-            Container(height: 15, width: 200, color: Colors.white),
-          ]),
-    
-        ]),
-      ),
-    );
   }
 }

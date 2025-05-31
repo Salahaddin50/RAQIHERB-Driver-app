@@ -43,6 +43,9 @@ class Images {
   static const String markerStore = 'assets/image/marker_store.png';
   static const String languageBackground = 'assets/image/language_bg.png';
   static const String cautionDialogIcon = 'assets/image/caution_dialog_icon.png';
+  static const String personIcon = 'assets/image/person.png';
+  static const String dmOfflineIcon = 'assets/image/dm_offline_icon.png';
+  static const String locationAccessIcon = 'assets/image/location_access_icon.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

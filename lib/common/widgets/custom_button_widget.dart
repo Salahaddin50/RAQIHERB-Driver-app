@@ -17,8 +17,9 @@ class CustomButtonWidget extends StatelessWidget {
   final Color? fontColor;
   final bool isLoading;
   final bool isBold;
+  final bool isBorder;
   const CustomButtonWidget({super.key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.radius = 10, this.icon, this.backgroundColor, this.fontColor, this.isLoading = false, this.isBold = true});
+    this.fontSize, this.radius = 10, this.icon, this.backgroundColor, this.fontColor, this.isLoading = false, this.isBold = true, this.isBorder = false});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,10 @@ class CustomButtonWidget extends StatelessWidget {
       backgroundColor: onPressed == null ? Theme.of(context).disabledColor : transparent ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
       minimumSize: Size(width != null ? width! : Dimensions.webMaxWidth, height != null ? height! : 50),
       padding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(radius),
+        side: isBorder ? BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)) : BorderSide.none,
+      ),
     );
 
     return Center(child: SizedBox(width: width ?? Dimensions.webMaxWidth, child: Padding(
