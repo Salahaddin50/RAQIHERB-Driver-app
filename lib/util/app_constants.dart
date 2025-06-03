@@ -5,7 +5,7 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 3.1; ///Flutter sdk 3.29.3
 
-  static const String baseUrl = 'https://6ammart-demo.6amdev.xyz';
+  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -75,6 +75,7 @@ class AppConstants {
   static const String vehicleWiseTopic = 'vehicle_wise_topic';
   static const String localizationKey = 'X-localization';
   static const String langIntro = 'language_intro';
+  static const String notificationIdList = 'notification_id_list';
 
   /// Status
   static const String pending = 'pending';

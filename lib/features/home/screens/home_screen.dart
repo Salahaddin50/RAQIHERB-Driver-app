@@ -297,7 +297,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(children: [
 
                       hasActiveOrder ? TitleWidget(
-                        title: 'active_order'.tr, onTap: hasMoreOrder ? () {
+                        title: 'active_order'.tr, showOrderCount: true, orderCount: orderController.currentOrderList?.length ?? 0,
+                          onTap: hasMoreOrder ? () {
                           Get.toNamed(RouteHelper.getRunningOrderRoute(), arguments: const RunningOrderScreen());
                         } : null,
                       ) : const SizedBox(),

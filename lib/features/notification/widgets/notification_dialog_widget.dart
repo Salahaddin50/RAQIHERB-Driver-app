@@ -14,7 +14,7 @@ class NotificationDialogWidget extends StatelessWidget {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10.0))),
       child:  SizedBox(
         width: 400,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Align(
             alignment: Alignment.centerRight,
@@ -24,26 +24,24 @@ class NotificationDialogWidget extends StatelessWidget {
             ),
           ),
 
-          (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Container(
-            width: MediaQuery.of(context).size.width,
+          Container(
+            height: 150, width: MediaQuery.of(context).size.width,
             margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withValues(alpha: 0.20)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImageWidget(
-                isNotification: true,
                 image: '${notificationModel.imageFullUrl}',
-                width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
+                height: 150, width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
               ),
             ),
-          ) : const SizedBox(),
-          SizedBox(height: (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             child: Text(
-              notificationModel.title!,
-              textAlign: TextAlign.center,
+              notificationModel.title ?? '',
               style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
             ),
           ),
@@ -51,8 +49,7 @@ class NotificationDialogWidget extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
             child: Text(
-              notificationModel.description!,
-              textAlign: TextAlign.center,
+              notificationModel.description ?? '',
               style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
             ),
           ),

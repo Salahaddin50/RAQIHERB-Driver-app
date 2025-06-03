@@ -1,7 +1,9 @@
+import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
@@ -27,29 +29,35 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return PopScope(
-      canPop: true,
-      onPopInvokedWithResult: (didPop, result) async{
-        if(widget.fromNotification && !didPop) {
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (widget.fromNotification) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
         } else {
-          return;
+          Future.delayed(Duration.zero, () {
+            Get.back();
+          });
         }
       },
       child: Scaffold(
-        appBar: CustomAppBarWidget(title: 'notification'.tr, onBackPressed: (){
-          if(widget.fromNotification){
-            Get.offAllNamed(RouteHelper.getInitialRoute());
-          }else{
-            Get.back();
-          }
-        }),
+        appBar: CustomAppBarWidget(
+          title: 'notification'.tr,
+          onBackPressed: () {
+            if (widget.fromNotification) {
+              Get.offAllNamed(RouteHelper.getInitialRoute());
+            } else {
+              Get.back();
+            }
+          },
+        ),
         body: GetBuilder<NotificationController>(builder: (notificationController) {
-          if(notificationController.notificationList != null) {
+          if (notificationController.notificationList != null) {
             notificationController.saveSeenNotificationCount(notificationController.notificationList!.length);
           }
+
           List<DateTime> dateTimeList = [];
+
           return notificationController.notificationList != null ? notificationController.notificationList!.isNotEmpty ? RefreshIndicator(
             onRefresh: () async {
               await notificationController.getNotificationList();
@@ -59,51 +67,101 @@ class _NotificationScreenState extends State<NotificationScreen> {
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               shrinkWrap: true,
               itemBuilder: (context, index) {
+
                 DateTime originalDateTime = DateConverterHelper.dateTimeStringToDate(notificationController.notificationList![index].createdAt!);
                 DateTime convertedDate = DateTime(originalDateTime.year, originalDateTime.month, originalDateTime.day);
                 bool addTitle = false;
-                if(!dateTimeList.contains(convertedDate)) {
+
+                if (!dateTimeList.contains(convertedDate)) {
                   addTitle = true;
                   dateTimeList.add(convertedDate);
                 }
-                return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  addTitle ? Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: Text(DateConverterHelper.dateTimeStringToDateOnly(notificationController.notificationList![index].createdAt!)),
-                  ) : const SizedBox(),
+                bool isSeen = notificationController.getSeenNotificationIdList()!.contains(notificationController.notificationList![index].id);
 
-                  ListTile(
-                    onTap: () {
-                      showDialog(context: context, builder: (BuildContext context) {
-                        return NotificationDialogWidget(notificationModel: notificationController.notificationList![index]);
-                      });
-                    },
-                    tileColor: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                    addTitle ? Padding(
+                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                      child: Text(
+                        DateConverterHelper.convertTodayYesterdayDate(notificationController.notificationList![index].createdAt!),
+                        style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
+                      ),
+                    ) : const SizedBox(),
+
+                    InkWell(
+                      onTap: () {
+                        notificationController.addSeenNotificationId(notificationController.notificationList![index].id!);
+
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return NotificationDialogWidget(notificationModel: notificationController.notificationList![index]);
+                          },
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                        decoration: BoxDecoration(
+                          color: isSeen ? null : Theme.of(context).disabledColor.withValues(alpha: 0.05),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        ),
+                        child: Row(children: [
+
+                          notificationController.notificationList![index].data?.type == 'push_notification' ? ClipOval(
+                            child: CustomImageWidget(
+                              image: '${notificationController.notificationList![index].imageFullUrl}',
+                              height: 60, width: 60,
+                              fit: BoxFit.cover,
+                            ),
+                          ) : const CustomAssetImageWidget(
+                            image: Images.orderIcon,
+                            height: 60, width: 60,
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                              Row(children: [
+
+                                Expanded(
+                                  child: Text(
+                                    notificationController.notificationList![index].title ?? '',
+                                    style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color, fontWeight: isSeen ? FontWeight.w400 : FontWeight.w700),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                Text(
+                                  DateConverterHelper.convertTimeDifferenceInMinutes(notificationController.notificationList![index].createdAt!),
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color),
+                                ),
+
+                              ]),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                              Padding(
+                                padding: const EdgeInsets.only(right: 40),
+                                child: Text(
+                                  notificationController.notificationList![index].description ?? '',
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: isSeen ? Theme.of(context).disabledColor : Theme.of(context).hintColor),
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+
+                            ]),
+                          ),
+
+                        ]),
+                      ),
                     ),
-                    leading: ClipOval(child: CustomImageWidget(
-                      isNotification: true,
-                      image: '${notificationController.notificationList![index].imageFullUrl}',
-                      height: 40, width: 40, fit: BoxFit.cover,
-                    )),
-                    title: Text(
-                      notificationController.notificationList![index].title ?? '',
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                    ),
-                    subtitle: Text(
-                      notificationController.notificationList![index].description ?? '',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                    ),
-                  ),
 
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                    child: Divider(color: Theme.of(context).disabledColor),
-                  ),
-
-                ]);
+                  ]),
+                );
               },
             ),
           ) : Center(child: Text('no_notification_found'.tr)) : const Center(child: CircularProgressIndicator());

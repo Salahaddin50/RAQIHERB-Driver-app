@@ -50,4 +50,16 @@ class NotificationController extends GetxController implements GetxService {
     return notificationServiceInterface.getSeenNotificationCount();
   }
 
+  void addSeenNotificationId(int id) {
+    List<int> idList = [];
+    idList.addAll(notificationServiceInterface.getNotificationIdList());
+    idList.add(id);
+    notificationServiceInterface.addSeenNotificationIdList(idList);
+    update();
+  }
+
+  List<int>? getSeenNotificationIdList() {
+    return notificationServiceInterface.getNotificationIdList();
+  }
+
 }

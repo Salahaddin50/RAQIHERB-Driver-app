@@ -115,10 +115,10 @@ class LocationCardWidget extends StatelessWidget {
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                Text(
+                (Get.find<SplashController>().configModel!.showDmEarning! && Get.find<ProfileController>().profileModel!.earnings == 1) ? Text(
                   '(${orderModel.paymentMethod == 'cash_on_delivery' ? 'cod'.tr : 'digitally_paid'.tr})',
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                ),
+                ) : const SizedBox(),
 
               ]),
             ),

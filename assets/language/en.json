@@ -425,5 +425,6 @@
   "yes_proceed" : "Yes, Proceed",
   "you_cant_go_offline" : "You can’t Go Offline.",
   "location_access_needed" : "Location Access Needed",
-  "allow_location_permission" : "Allow Location Permission"
+  "allow_location_permission" : "Allow Location Permission",
+  "min_ago": "min ago"
 }

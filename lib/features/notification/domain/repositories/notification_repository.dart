@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
@@ -20,7 +21,7 @@ class NotificationRepository implements NotificationRepositoryInterface {
         NotificationModel notify = NotificationModel.fromJson(notification);
         notify.title = notification['data']['title'];
         notify.description = notification['data']['description'];
-        notify.imageFullUrl = notification['data']['image_full_url'];
+        notify.imageFullUrl = notification['image_full_url'];
         notificationList!.add(notify);
       });
     }
@@ -47,6 +48,27 @@ class NotificationRepository implements NotificationRepositoryInterface {
     return sharedPreferences.getString(AppConstants.token) ?? "";
   }
 
+  @override
+  List<int> getNotificationIdList() {
+    List<String>? list = [];
+    if(sharedPreferences.containsKey(AppConstants.notificationIdList)) {
+      list = sharedPreferences.getStringList(AppConstants.notificationIdList);
+    }
+    List<int> notificationIdList = [];
+    for (var id in list!) {
+      notificationIdList.add(jsonDecode(id));
+    }
+    return notificationIdList;
+  }
+
+  @override
+  void addSeenNotificationIdList(List<int> notificationList) {
+    List<String> list = [];
+    for (int id in notificationList) {
+      list.add(jsonEncode(id));
+    }
+    sharedPreferences.setStringList(AppConstants.notificationIdList, list);
+  }
 
   @override
   Future add(value) {

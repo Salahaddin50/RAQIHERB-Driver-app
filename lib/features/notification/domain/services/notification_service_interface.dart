@@ -5,4 +5,6 @@ abstract class NotificationServiceInterface {
   void saveSeenNotificationCount(int count);
   int? getSeenNotificationCount();
   Future<bool> sendDeliveredNotification(int? orderID);
+  List<int> getNotificationIdList();
+  void addSeenNotificationIdList(List<int> notificationList);
 }

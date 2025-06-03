@@ -49,4 +49,5 @@ class Images {
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';
+  static const String orderIcon = 'assets/image/order_on_the_way_icon.svg';
 }

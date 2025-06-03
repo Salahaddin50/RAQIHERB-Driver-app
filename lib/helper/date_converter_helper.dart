@@ -78,4 +78,33 @@ class DateConverterHelper {
     return DateFormat('yyyy-MM-dd').format(dateTime);
   }
 
+  static String convertTodayYesterdayDate(String createdAt) {
+    final DateTime createdDate = DateFormat('yyyy-MM-dd HH:mm:ss').parse(createdAt);
+    final DateTime now = DateTime.now();
+    final DateFormat formatter = DateFormat('dd MMM yyyy');
+
+    if (createdDate.year == now.year && createdDate.month == now.month && createdDate.day == now.day) {
+      return 'Today';
+    }
+
+    final DateTime yesterday = now.subtract(const Duration(days: 1));
+    if (createdDate.year == yesterday.year && createdDate.month == yesterday.month && createdDate.day == yesterday.day) {
+      return 'Yesterday';
+    }
+
+    return formatter.format(createdDate);
+  }
+
+  static String convertTimeDifferenceInMinutes(String createdAt) {
+    final DateTime createdDate = DateFormat('yyyy-MM-dd HH:mm:ss').parse(createdAt);
+    final DateTime now = DateTime.now();
+
+    if (createdDate.year == now.year && createdDate.month == now.month && createdDate.day == now.day) {
+      int differenceInMinutes = now.difference(createdDate).inMinutes;
+      return '$differenceInMinutes ${'min_ago'.tr}';
+    } else {
+      return DateFormat('h:mm a').format(createdDate);
+    }
+  }
+
 }

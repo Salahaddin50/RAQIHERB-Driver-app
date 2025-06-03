@@ -53,6 +53,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     ];
 
     showDisbursementWarningMessage();
+    Get.find<OrderController>().getLatestOrders();
     
     _stream = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
 
@@ -150,7 +151,7 @@ class DashboardScreenState extends State<DashboardScreen> {
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             child: Row(children: [
               BottomNavItemWidget(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-              BottomNavItemWidget(iconData: Icons.list_alt_rounded, isSelected: _pageIndex == 1, onTap: () {
+              BottomNavItemWidget(iconData: Icons.list_alt_rounded, isSelected: _pageIndex == 1, pageIndex: 1, onTap: () {
                 _navigateRequestPage();
               }),
               BottomNavItemWidget(iconData: Icons.shopping_bag, isSelected: _pageIndex == 2, onTap: () => _setPage(2)),
