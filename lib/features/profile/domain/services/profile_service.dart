@@ -69,6 +69,8 @@ class ProfileService implements ProfileServiceInterface {
       Get.back();
     }
 
+    print('jnfjgj$permission');
+
     if(permission == LocationPermission.denied) {
       showCustomBottomSheet(
         child: CustomConfirmationBottomSheet(
@@ -80,9 +82,10 @@ class ProfileService implements ProfileServiceInterface {
             child: CustomButtonWidget(
               onPressed: () async {
                 Get.back();
-                final perm = await Geolocator.requestPermission();
-                if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
-                if(GetPlatform.isAndroid) checkPermission(callback);
+                await Geolocator.openAppSettings();
+                Future.delayed(const Duration(seconds: 3), () {
+                  if(GetPlatform.isAndroid) checkPermission(callback);
+                });
               },
               buttonText: 'allow_location_permission'.tr,
             ),
