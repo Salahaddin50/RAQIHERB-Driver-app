@@ -1,4 +1,5 @@
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
 
 abstract class CashInHandServiceInterface {
@@ -6,4 +7,5 @@ abstract class CashInHandServiceInterface {
   Future<List<Transactions>?> getWalletPaymentList();
   Future<List<Transactions>?> getWalletProvidedEarningList();
   Future<ResponseModel> makeWalletAdjustment();
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate});
 }

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -75,6 +76,16 @@ class CashInHandRepository implements CashInHandRepositoryInterface {
 
   String _getUserToken() {
     return sharedPreferences.getString(AppConstants.token) ?? "";
+  }
+
+  @override
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
+    EarningReportModel? earningReportModel;
+    Response response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+    if(response.statusCode == 200) {
+      earningReportModel = EarningReportModel.fromJson(response.body);
+    }
+    return earningReportModel;
   }
 
   @override

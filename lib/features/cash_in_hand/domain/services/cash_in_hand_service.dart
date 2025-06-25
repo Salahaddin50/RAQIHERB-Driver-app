@@ -1,4 +1,5 @@
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service_interface.dart';
@@ -25,6 +26,11 @@ class CashInHandService implements CashInHandServiceInterface {
   @override
   Future<ResponseModel> makeWalletAdjustment() async {
     return await cashInHandRepositoryInterface.makeWalletAdjustment();
+  }
+
+  @override
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
+    return await cashInHandRepositoryInterface.getEarningReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
   }
 
 }

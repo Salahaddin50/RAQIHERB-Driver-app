@@ -107,4 +107,8 @@ class DateConverterHelper {
     }
   }
 
+  static String utcToDateTime(String dateTime) {
+    return DateFormat('dd MMM, yyyy h:mm a').format(DateTime.parse(dateTime).toLocal());
+  }
+
 }

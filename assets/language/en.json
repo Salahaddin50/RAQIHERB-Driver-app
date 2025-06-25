@@ -426,5 +426,9 @@
   "you_cant_go_offline" : "You can’t Go Offline.",
   "location_access_needed" : "Location Access Needed",
   "allow_location_permission" : "Allow Location Permission",
-  "min_ago": "min ago"
+  "min_ago": "min ago",
+  "no_earning_found" : "No earning found",
+  "all" : "All",
+  "delivery_tips_earned" : "Delivery Tips Earned",
+  "earning_details" : "Earning Details"
 }

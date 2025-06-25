@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class EarningHistoryBottomSheet extends StatelessWidget {
-  const EarningHistoryBottomSheet({super.key});
+  final Data? data;
+  const EarningHistoryBottomSheet({super.key, this.data});
 
   @override
   Widget build(BuildContext context) {
+
+    final orderWiseTotalEarning = (data?.dmTips ?? 0) + (data?.originalDeliveryCharge ?? 0) + (data?.deliveryFeeComission ?? 0);
+    final deliveryFee = data?.originalDeliveryCharge ?? 0;
+    final deliveryTip = data?.dmTips ?? 0;
+    final adminIncentive = data?.deliveryFeeComission ?? 0;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -27,16 +36,27 @@ class EarningHistoryBottomSheet extends StatelessWidget {
         ),
 
         Text(
-          'earning'.tr,
+          'earning_details'.tr,
           style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        Text(PriceConverterHelper.convertPrice(1000), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge + 2, color: Theme.of(context).primaryColor)),
+        Text(PriceConverterHelper.convertPrice(orderWiseTotalEarning), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge + 2, color: Theme.of(context).primaryColor)),
 
-        Text('28 April 2021, 01:15 PM', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+        RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'order_id'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
+              TextSpan(text: ': ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
+              TextSpan(text: data?.order?.id.toString(), style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
+            ],
+          ),
+        ),
 
-        Text('${'pay_by'.tr}: Bkash', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+        Text(DateConverterHelper.utcToDateTime(data!.createAt!), style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+        Text('${'pay_by'.tr}: ${data?.order?.paymentMethod?.tr}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
         Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
@@ -44,51 +64,7 @@ class EarningHistoryBottomSheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               decoration: BoxDecoration(
-                color: const Color(0xff313F38).withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              ),
-              child: Row(children: [
-
-                Expanded(
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(text: 'order_id'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
-                        TextSpan(text: ': ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
-                        TextSpan(text: '125008', style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      ],
-                    ),
-                  ),
-                ),
-
-                Container(
-                  width: 1, height: 20,
-                  margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                  color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
-                ),
-
-                Expanded(
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(text: 'trx_id'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
-                        TextSpan(text: ': ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
-                        TextSpan(text: PriceConverterHelper.convertPrice(1000), style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      ],
-                    ),
-                  ),
-                ),
-
-              ]),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
-
-            Container(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-              decoration: BoxDecoration(
-                color: const Color(0xff313F38).withValues(alpha: 0.05),
+                color: const Color(0xff313F38).withValues(alpha: 0.03),
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               ),
               child: Column(children: [
@@ -96,21 +72,21 @@ class EarningHistoryBottomSheet extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('delivery_fee'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
 
-                  Text(PriceConverterHelper.convertPrice(1000), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(deliveryFee), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('delivery_tips'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
 
-                  Text(PriceConverterHelper.convertPrice(1000), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(deliveryTip), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('admin_incentive'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
 
-                  Text(PriceConverterHelper.convertPrice(1000), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(adminIncentive), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
                 ]),
 
                 Container(
@@ -122,7 +98,7 @@ class EarningHistoryBottomSheet extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('total'.tr, style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeLarge)),
 
-                  Text(PriceConverterHelper.convertPrice(1000), style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(orderWiseTotalEarning), style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeLarge)),
                 ]),
 
               ]),
