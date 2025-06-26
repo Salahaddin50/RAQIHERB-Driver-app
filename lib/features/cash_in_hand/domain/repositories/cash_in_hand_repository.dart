@@ -89,6 +89,12 @@ class CashInHandRepository implements CashInHandRepositoryInterface {
   }
 
   @override
+  Future<Response> downloadEarningInvoice({required int dmId}) async {
+    Response response = await apiClient.getData('${AppConstants.earningReportInvoiceUri}/$dmId', handleError: false);
+    return response;
+  }
+
+  @override
   Future add(value) {
     throw UnimplementedError();
   }

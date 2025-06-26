@@ -1,5 +1,11 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'dart:async';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
@@ -61,6 +67,9 @@ class CashInHandController extends GetxController implements GetxService {
 
   String? _selectedEarningType = 'all';
   String? get selectedEarningType => _selectedEarningType;
+
+  bool? _downloadLoading = false;
+  bool? get downloadLoading => _downloadLoading;
 
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
@@ -186,6 +195,38 @@ class CashInHandController extends GetxController implements GetxService {
 
   void showBottomLoader() {
     _isLoading = true;
+    update();
+  }
+
+  Future<void> downloadEarningInvoice({required int dmId}) async {
+    _downloadLoading = true;
+    update();
+
+    final response = await cashInHandServiceInterface.downloadEarningInvoice(dmId: dmId);
+
+    if (response.statusCode == 200) {
+
+      try {
+
+        // Get the document directory path
+        final directory = await getApplicationDocumentsDirectory();
+        final filePath = '${directory.path}/earning_invoice_$dmId.pdf';
+
+        // Save the PDF file
+        final file = File(filePath);
+        await file.writeAsBytes(response.bodyString!.codeUnits);
+
+        // Open the PDF file
+        OpenFilex.open(filePath);
+      } catch (e) {
+        showCustomSnackBar('file_opening_failed'.tr);
+      }
+
+    } else {
+      ApiChecker.checkApi(response);
+    }
+
+    _downloadLoading = false;
     update();
   }
 

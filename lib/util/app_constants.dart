@@ -49,6 +49,7 @@ class AppConstants {
   static const String walletProvidedEarningListUri = '/api/v1/delivery-man/wallet-provided-earning-list';
   static const String firebaseAuthVerify = '/api/v1/auth/delivery-man/firebase-verify-token';
   static const String earningReportUri = '/api/v1/delivery-man/earning-report';
+  static const String earningReportInvoiceUri = '/deliveryman-earning-report-invoice';
 
 
   ///chat url
