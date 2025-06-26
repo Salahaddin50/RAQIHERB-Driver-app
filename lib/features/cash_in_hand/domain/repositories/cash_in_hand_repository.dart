@@ -81,7 +81,14 @@ class CashInHandRepository implements CashInHandRepositoryInterface {
   @override
   Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
     EarningReportModel? earningReportModel;
-    Response response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+    Response response;
+
+    if(startDate != null && endDate != null) {
+      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+    } else {
+      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+    }
+
     if(response.statusCode == 200) {
       earningReportModel = EarningReportModel.fromJson(response.body);
     }

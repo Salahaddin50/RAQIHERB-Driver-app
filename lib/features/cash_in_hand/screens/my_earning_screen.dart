@@ -28,13 +28,13 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   void initState() {
     super.initState();
 
-    Get.find<CashInHandController>().initSetDate();
+    Get.find<CashInHandController>().resetEarningFilter(isUpdate: false);
     Get.find<CashInHandController>().setOffset(1);
 
     Get.find<CashInHandController>().getEarningReport(
       offset: Get.find<CashInHandController>().offset.toString(),
       startDate: Get.find<CashInHandController>().from, endDate: Get.find<CashInHandController>().to,
-      type: 'all',
+      type: 'all_types_earning',
     );
 
     scrollController.addListener(() {

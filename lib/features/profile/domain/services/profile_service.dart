@@ -69,8 +69,6 @@ class ProfileService implements ProfileServiceInterface {
       Get.back();
     }
 
-    print('jnfjgj$permission');
-
     if(permission == LocationPermission.denied) {
       showCustomBottomSheet(
         child: CustomConfirmationBottomSheet(

@@ -1,6 +1,4 @@
 import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:open_filex/open_filex.dart';
@@ -13,7 +11,6 @@ import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_p
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service_interface.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 
 class CashInHandController extends GetxController implements GetxService {
   final CashInHandServiceInterface cashInHandServiceInterface;
@@ -45,9 +42,6 @@ class CashInHandController extends GetxController implements GetxService {
   String? _to;
   String? get to => _to;
 
-  String? _searchText;
-  String? get searchText => _searchText;
-
   int? _pageSize;
   int? get pageSize => _pageSize;
 
@@ -62,11 +56,17 @@ class CashInHandController extends GetxController implements GetxService {
   List<Data>? _earningList;
   List<Data>? get earningList => _earningList;
 
-  List<String> _earningTypes = ['all', 'delivery_fee', 'delivery_tips'];
+  List<String> _earningTypes = ['all_types_earning', 'delivery_fee', 'delivery_tips'];
   List<String> get earningTypes => _earningTypes;
 
-  String? _selectedEarningType = 'all';
+  String? _selectedEarningType = 'all_types_earning';
   String? get selectedEarningType => _selectedEarningType;
+
+  List<String> _dateTypes = ['all_time', 'custom_date_range'];
+  List<String> get dateTypes => _dateTypes;
+
+  String? _selectedDateType = 'all_time';
+  String? get selectedDateType => _selectedDateType;
 
   bool? _downloadLoading = false;
   bool? get downloadLoading => _downloadLoading;
@@ -133,11 +133,11 @@ class CashInHandController extends GetxController implements GetxService {
     update();
   }
 
-  void initSetDate(){
+  /*void initSetDate(){
     _from = DateConverterHelper.dateTimeForCoupon(DateTime.now().subtract(const Duration(days: 365)));
     _to = DateConverterHelper.dateTimeForCoupon(DateTime.now());
     _searchText = '';
-  }
+  }*/
 
   void showDatePicker(BuildContext context) async {
     final DateTimeRange? result = await showDateRangePicker(
@@ -170,7 +170,7 @@ class CashInHandController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      EarningReportModel? earningReportModel = await cashInHandServiceInterface.getEarningReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
+      EarningReportModel? earningReportModel = await cashInHandServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
       if (earningReportModel != null) {
         if (offset == '1') {
           _earningList = [];
@@ -196,6 +196,26 @@ class CashInHandController extends GetxController implements GetxService {
   void showBottomLoader() {
     _isLoading = true;
     update();
+  }
+
+  void setEarningType(String? type) {
+    _selectedEarningType = type;
+    update();
+  }
+
+  void setDateType(String? type) {
+    _selectedDateType = type;
+    update();
+  }
+
+  void resetEarningFilter({bool isUpdate = true}) {
+    _selectedEarningType = 'all_types_earning';
+    _selectedDateType = 'all_time';
+    _from = null;
+    _to = null;
+    if(isUpdate) {
+      update();
+    }
   }
 
   Future<void> downloadEarningInvoice({required int dmId}) async {

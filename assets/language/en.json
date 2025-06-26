@@ -430,5 +430,8 @@
   "no_earning_found" : "No earning found",
   "all" : "All",
   "delivery_tips_earned" : "Delivery Tips Earned",
-  "earning_details" : "Earning Details"
+  "earning_details" : "Earning Details",
+  "all_time" : "All Time",
+  "custom_date_range" : "Custom Date Range",
+  "all_types_earning" : "All Types Earning"
 }
