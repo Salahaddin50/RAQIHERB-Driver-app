@@ -127,7 +127,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                       child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice((cashInHandController.earningReportModel?.totalDmTips ?? 0) + (cashInHandController.earningReportModel?.totalDmTips ?? 0)), style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
+                        Text(PriceConverterHelper.convertPrice((cashInHandController.earningReportModel?.totalDeliveryCharge ?? 0) + (cashInHandController.earningReportModel?.totalDmTips ?? 0)), style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
 
                         Text('total_earning'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
@@ -187,6 +187,8 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                       final deliveryFee = earning.originalDeliveryCharge ?? 0;
                       final deliveryTip = earning.dmTips ?? 0;
 
+                      print('=====>> ${cashInHandController.selectedEarningType}');
+
                       return InkWell(
                         onTap: () {
                           showCustomBottomSheet(child: EarningHistoryBottomSheet(data: earning));
@@ -199,13 +201,13 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Text(
                                   PriceConverterHelper.convertPrice(
-                                  cashInHandController.selectedEarningType == 'all' ? orderWiseTotalEarning
+                                  cashInHandController.selectedEarningType == 'all_types_earning' ? orderWiseTotalEarning
                                     : cashInHandController.selectedEarningType == 'delivery_fee' ? deliveryFee : deliveryTip,
                                   ),
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                                 ),
 
-                                Text('${'order'.tr} #${earning.id}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
+                                Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
 
                                 Row(
                                   children: [
