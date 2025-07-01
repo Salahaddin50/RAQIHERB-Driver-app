@@ -528,7 +528,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ) : const SizedBox(),
                     SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
-                    !taxIncluded && !parcel ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
                       Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
                     ]) : const SizedBox(),
