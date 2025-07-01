@@ -122,7 +122,7 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                   onPressed: () {
                     cashInHandController.showBottomLoader();
                     cashInHandController.getEarningReport(
-                      offset:cashInHandController.offset.toString(),
+                      offset: 1.toString(),
                       startDate: cashInHandController.from, endDate: cashInHandController.to,
                       type: cashInHandController.selectedEarningType,
                     ).then((value) {

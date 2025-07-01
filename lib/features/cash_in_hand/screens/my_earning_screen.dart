@@ -183,11 +183,9 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                     itemBuilder: (context, index) {
 
                       final earning = cashInHandController.earningList![index];
-                      final orderWiseTotalEarning = (earning.dmTips ?? 0) + (earning.originalDeliveryCharge ?? 0) + (earning.deliveryFeeComission ?? 0);
-                      final deliveryFee = earning.originalDeliveryCharge ?? 0;
-                      final deliveryTip = earning.dmTips ?? 0;
-
-                      print('=====>> ${cashInHandController.selectedEarningType}');
+                      double orderWiseTotalEarning = (earning.dmTips ?? 0) + (earning.originalDeliveryCharge ?? 0);
+                      double deliveryFee = earning.originalDeliveryCharge ?? 0;
+                      double deliveryTip = earning.dmTips ?? 0;
 
                       return InkWell(
                         onTap: () {
@@ -209,7 +207,13 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
                                 Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
 
-                                Row(
+                                (cashInHandController.selectedEarningType == 'delivery_fee' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
+                                  'delivery_fee'.tr,
+                                  style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                ) : (cashInHandController.selectedEarningType == 'delivery_tips' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
+                                  'delivery_tips'.tr,
+                                  style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                ) : Row(
                                   children: [
                                     earning.originalDeliveryCharge != 0 ? Text(
                                       'delivery_fee'.tr,

@@ -13,10 +13,9 @@ class EarningHistoryBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final orderWiseTotalEarning = (data?.dmTips ?? 0) + (data?.originalDeliveryCharge ?? 0) + (data?.deliveryFeeComission ?? 0);
+    final orderWiseTotalEarning = (data?.dmTips ?? 0) + (data?.originalDeliveryCharge ?? 0);
     final deliveryFee = data?.originalDeliveryCharge ?? 0;
     final deliveryTip = data?.dmTips ?? 0;
-    final adminIncentive = data?.deliveryFeeComission ?? 0;
 
     return Container(
       width: double.infinity,
@@ -56,7 +55,7 @@ class EarningHistoryBottomSheet extends StatelessWidget {
 
         Text(DateConverterHelper.utcToDateTime(data!.createAt!), style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
-        Text('${'pay_by'.tr}: ${data?.order?.paymentMethod?.tr}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+        Text('${'pay_by'.tr}: ${data?.order?.paymentMethod?.tr}'.replaceAll('_', ' '), style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
         Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
@@ -83,11 +82,11 @@ class EarningHistoryBottomSheet extends StatelessWidget {
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('admin_incentive'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
-
-                  Text(PriceConverterHelper.convertPrice(adminIncentive), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
-                ]),
+                // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                //   Text('admin_incentive'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                //
+                //   Text(PriceConverterHelper.convertPrice(adminIncentive), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                // ]),
 
                 Container(
                   width: double.infinity, height: 1,
