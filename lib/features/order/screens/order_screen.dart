@@ -5,33 +5,43 @@ import 'package:sixam_mart_delivery/features/order/widgets/history_order_widget.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OrderScreen extends StatelessWidget {
+class OrderScreen extends StatefulWidget {
   const OrderScreen({super.key});
 
   @override
+  State<OrderScreen> createState() => _OrderScreenState();
+}
+
+class _OrderScreenState extends State<OrderScreen> {
+  final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<OrderController>().getCompletedOrders(1, willUpdate: false);
+    scrollController.addListener(() {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent
+          && Get.find<OrderController>().completedOrderList != null
+          && !Get.find<OrderController>().paginate) {
+        int pageSize = (Get.find<OrderController>().pageSize! / 10).ceil();
+        if (Get.find<OrderController>().offset < pageSize) {
+          Get.find<OrderController>().setOffset(Get.find<OrderController>().offset+1);
+          debugPrint('end of the page');
+          Get.find<OrderController>().showBottomLoader();
+          Get.find<OrderController>().getCompletedOrders(Get.find<OrderController>().offset);
+        }
+      }
+    });
+  }
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
-    Get.find<OrderController>().getCompletedOrders(1);
 
     return Scaffold(
 
       appBar: CustomAppBarWidget(title: 'my_orders'.tr, isBackButtonExist: false),
 
       body: GetBuilder<OrderController>(builder: (orderController) {
-
-        scrollController.addListener(() {
-          if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-              && orderController.completedOrderList != null
-              && !Get.find<OrderController>().paginate) {
-            int pageSize = (Get.find<OrderController>().pageSize! / 10).ceil();
-            if (Get.find<OrderController>().offset < pageSize) {
-              Get.find<OrderController>().setOffset(Get.find<OrderController>().offset+1);
-              debugPrint('end of the page');
-              Get.find<OrderController>().showBottomLoader();
-              Get.find<OrderController>().getCompletedOrders(Get.find<OrderController>().offset);
-            }
-          }
-        });
 
         return orderController.completedOrderList != null ? orderController.completedOrderList!.isNotEmpty ? RefreshIndicator(
           onRefresh: () async {
