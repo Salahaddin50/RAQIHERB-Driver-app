@@ -433,5 +433,6 @@
   "earning_details" : "Earning Details",
   "all_time" : "All Time",
   "custom_date_range" : "Custom Date Range",
-  "all_types_earning" : "All Types Earning"
+  "all_types_earning" : "All Types Earning",
+  "result_found" : "Result Found"
 }

@@ -36,6 +36,9 @@ class CashInHandController extends GetxController implements GetxService {
 
   late DateTimeRange _selectedDateRange;
 
+  bool _isFiltered = false;
+  bool get isFiltered => _isFiltered;
+
   String? _from;
   String? get from => _from;
 
@@ -159,7 +162,7 @@ class CashInHandController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getEarningReport({required String offset, required String? type, required String? startDate, required String? endDate}) async {
+  Future<void> getEarningReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
 
     if(offset == '1') {
       _offsetList = [];
@@ -179,6 +182,7 @@ class CashInHandController extends GetxController implements GetxService {
         _earningList!.addAll(earningReportModel.earning!.data!);
         _pageSize = earningReportModel.earning!.total;
         _isLoading = false;
+        _isFiltered = fromFilter;
         update();
       }
     }else {
@@ -213,6 +217,7 @@ class CashInHandController extends GetxController implements GetxService {
     _selectedDateType = 'all_time';
     _from = null;
     _to = null;
+    _isFiltered = false;
     if(isUpdate) {
       update();
     }

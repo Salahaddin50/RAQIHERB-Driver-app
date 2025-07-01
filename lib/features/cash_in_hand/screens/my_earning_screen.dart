@@ -49,7 +49,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
           Get.find<CashInHandController>().getEarningReport(
             offset: Get.find<CashInHandController>().offset.toString(),
             startDate: Get.find<CashInHandController>().from, endDate: Get.find<CashInHandController>().to,
-            type: Get.find<CashInHandController>().selectedEarningType,
+            type: Get.find<CashInHandController>().selectedEarningType, fromFilter: Get.find<CashInHandController>().isFiltered,
           );
         }
       }
@@ -91,15 +91,39 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
               onTap: () {
                 Get.toNamed(RouteHelper.getMyEarningFilterRoute());
               },
-              child: Container(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                ),
-                child: Icon(Icons.filter_list_sharp, size: 20,
-                  color: Theme.of(context).cardColor,
-                ),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    ),
+                    child: Icon(Icons.filter_list_sharp, size: 20,
+                      color: Theme.of(context).cardColor,
+                    ),
+                  ),
+
+                  if(cashInHandController.isFiltered)
+                    Positioned(
+                      top: -4, right: -4,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          shape: BoxShape.circle,
+                        ),
+                        padding: const EdgeInsets.all(2),
+                        child: Container(
+                          height: 10, width: 10,
+                          decoration: const BoxDecoration(
+                            color: Colors.redAccent,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
 
@@ -170,7 +194,10 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-              Text('earning_statement'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('earning_statement'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
+                Text('${cashInHandController.pageSize ?? 0} ${'result_found'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
+              ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CustomCard(

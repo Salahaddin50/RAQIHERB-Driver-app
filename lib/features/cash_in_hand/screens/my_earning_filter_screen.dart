@@ -106,10 +106,12 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                   onPressed: () {
                     cashInHandController.resetEarningFilter();
                     cashInHandController.getEarningReport(
-                      offset: cashInHandController.offset.toString(),
+                      offset: '1',
                       startDate: cashInHandController.from, endDate: cashInHandController.to,
                       type: cashInHandController.selectedEarningType,
-                    );
+                    ).then((value) {
+                      Get.back(result: true);
+                    });
                   },
                 ),
               ),
@@ -125,6 +127,7 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                       offset: 1.toString(),
                       startDate: cashInHandController.from, endDate: cashInHandController.to,
                       type: cashInHandController.selectedEarningType,
+                      fromFilter: true,
                     ).then((value) {
                       Get.back(result: true);
                     });
