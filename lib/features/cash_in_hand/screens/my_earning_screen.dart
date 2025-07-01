@@ -202,38 +202,38 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                                   cashInHandController.selectedEarningType == 'all_types_earning' ? orderWiseTotalEarning
                                     : cashInHandController.selectedEarningType == 'delivery_fee' ? deliveryFee : deliveryTip,
                                   ),
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                                 ),
 
-                                Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
+                                Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.6), fontSize: Dimensions.fontSizeSmall)),
 
                                 (cashInHandController.selectedEarningType == 'delivery_fee' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
                                   'delivery_fee'.tr,
-                                  style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                 ) : (cashInHandController.selectedEarningType == 'delivery_tips' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
                                   'delivery_tips'.tr,
-                                  style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                 ) : Row(
                                   children: [
                                     earning.originalDeliveryCharge != 0 ? Text(
                                       'delivery_fee'.tr,
-                                      style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                     ) : const SizedBox(),
 
                                     earning.originalDeliveryCharge != 0 && earning.dmTips != 0 ? Text(', ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)) : const SizedBox(),
 
                                     earning.dmTips != 0 ? Text(
                                       'delivery_tips'.tr,
-                                      style: robotoMedium.copyWith(color: Theme.of(context).hintColor),
+                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                     ) : const SizedBox(),
                                   ],
                                 ),
                               ]),
                               const Spacer(),
 
-                              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                Text(DateConverterHelper.utcToDateTime(earning.createAt!), style: robotoRegular.copyWith(color: const Color(0xff313F38).withValues(alpha: 0.7))),
-                                const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
+                              Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                Text(DateConverterHelper.utcToDateTime(earning.createAt!), style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                                const SizedBox(height: Dimensions.paddingSizeDefault),
 
                                 Container(
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
