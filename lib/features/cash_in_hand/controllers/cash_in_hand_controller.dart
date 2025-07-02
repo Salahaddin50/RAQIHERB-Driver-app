@@ -59,13 +59,13 @@ class CashInHandController extends GetxController implements GetxService {
   List<Data>? _earningList;
   List<Data>? get earningList => _earningList;
 
-  List<String> _earningTypes = ['all_types_earning', 'delivery_fee', 'delivery_tips'];
+  final List<String> _earningTypes = ['all_types_earning', 'delivery_fee', 'delivery_tips'];
   List<String> get earningTypes => _earningTypes;
 
   String? _selectedEarningType = 'all_types_earning';
   String? get selectedEarningType => _selectedEarningType;
 
-  List<String> _dateTypes = ['all_time', 'custom_date_range'];
+  final List<String> _dateTypes = ['all_time', 'custom_date_range'];
   List<String> get dateTypes => _dateTypes;
 
   String? _selectedDateType = 'all_time';
