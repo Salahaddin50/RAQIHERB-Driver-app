@@ -151,7 +151,8 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                       child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice((cashInHandController.earningReportModel?.totalDeliveryCharge ?? 0) + (cashInHandController.earningReportModel?.totalDmTips ?? 0)), style: robotoBold.copyWith(color: const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
+                        Text(PriceConverterHelper.convertPrice((cashInHandController.earningReportModel?.totalDeliveryCharge ?? 0) + (cashInHandController.earningReportModel?.totalDmTips ?? 0)),
+                            style: robotoBold.copyWith(color: Get.isDarkMode ? Theme.of(context).primaryColor : const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
 
                         Text('total_earning'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),

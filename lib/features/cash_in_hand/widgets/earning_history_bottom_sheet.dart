@@ -82,12 +82,6 @@ class EarningHistoryBottomSheet extends StatelessWidget {
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                //   Text('admin_incentive'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
-                //
-                //   Text(PriceConverterHelper.convertPrice(adminIncentive), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
-                // ]),
-
                 Container(
                   width: double.infinity, height: 1,
                   margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
