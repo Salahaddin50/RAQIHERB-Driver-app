@@ -117,7 +117,6 @@ class FolderGenerator {
 
   static String _toLowerCase(String input) {
     return input;
-    return input.split('_').map((s) => s[0].toLowerCase() + s.substring(1)).join();
   }
 
   static final Map<String, String> _templates = {

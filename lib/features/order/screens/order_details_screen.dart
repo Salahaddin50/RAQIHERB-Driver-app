@@ -528,11 +528,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ) : const SizedBox(),
                     SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
-                    !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('vat_tax'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
-                    ]) : const SizedBox(),
-                    SizedBox(height: taxIncluded ? 0 : 10),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('delivery_fee'.tr, style: robotoRegular),
+                      Text('(+) ${PriceConverterHelper.convertPrice(deliveryCharge)}', style: robotoRegular),
+                    ]),
+                    const SizedBox(height: 10),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -559,8 +559,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('delivery_fee'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverterHelper.convertPrice(deliveryCharge)}', style: robotoRegular),
+                      Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular),
+                      Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
                     ]),
 
                     Padding(
