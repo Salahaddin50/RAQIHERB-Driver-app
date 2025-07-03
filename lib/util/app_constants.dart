@@ -5,8 +5,8 @@ class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 3.1; ///Flutter sdk 3.29.3
 
-  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
-  //static const String baseUrl = 'http://192.168.50.247/Backend-6amMart';
+  //static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  static const String baseUrl = 'http://192.168.50.243:8000';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';

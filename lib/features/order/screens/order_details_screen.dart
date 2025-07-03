@@ -496,7 +496,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('${'subtotal'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}', style: robotoMedium),
+                        Text('subtotal'.tr, style: robotoMedium),
                         Text(PriceConverterHelper.convertPrice(subTotal), style: robotoMedium),
                       ],
                     ) : const SizedBox(),
@@ -558,10 +558,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    (tax! > 0) || !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
                       Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
-                    ]),
+                    ]) : const SizedBox(),
 
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -613,10 +613,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ) : const SizedBox(),
                     SizedBox(height: partialPay ? 20 : 0),
 
-                    !partialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    !partialPay ? Row(children: [
                       Text('total_amount'.tr, style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
                       )),
+
+                      taxIncluded ? Text(' ${'vat_tax_inc'.tr}', style: robotoMedium.copyWith(
+                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
+                      )) : const SizedBox(),
+
+                      const Expanded(child: SizedBox()),
+
                       Text(
                         PriceConverterHelper.convertPrice(total),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
