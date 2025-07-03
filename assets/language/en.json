@@ -434,5 +434,6 @@
   "all_time" : "All Time",
   "custom_date_range" : "Custom Date Range",
   "all_types_earning" : "All Types Earning",
-  "result_found" : "Result Found"
+  "result_found" : "Result Found",
+  "vat_tax_inc" : "VAT/Tax (Inc.)"
 }

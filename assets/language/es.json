@@ -433,5 +433,6 @@
   "all_time": "Todo el tiempo",
   "custom_date_range": "Rango de fechas personalizado",
   "all_types_earning": "Todos los tipos de ganancias",
-  "result_found": "Resultado encontrado"
+  "result_found": "Resultado encontrado",
+  "vat_tax_inc" : "IVA incluido"
 }

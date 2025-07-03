@@ -433,5 +433,6 @@
   "all_time": "সকল সময়",
   "custom_date_range": "কাস্টম তারিখ পরিসর",
   "all_types_earning": "সব ধরনের আয়",
-  "result_found": "ফলাফল পাওয়া গেছে"
+  "result_found": "ফলাফল পাওয়া গেছে",
+  "vat_tax_inc" : "ভ্যাট/ট্যাক্স অন্তর্ভুক্ত"
 }
