@@ -558,10 +558,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    (tax! > 0) || !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    (tax! == 0) || taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('vat_tax'.tr, style: robotoRegular),
                       Text('(+) ${PriceConverterHelper.convertPrice(tax)}', style: robotoRegular),
-                    ]) : const SizedBox(),
+                    ]),
 
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
