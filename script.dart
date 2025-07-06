@@ -1,7 +1,7 @@
 // scripts/folder_generator/lib/generator.dart
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as path;
-
 import 'package:args/args.dart';
 
 void main(List<String> args) {
@@ -19,9 +19,13 @@ void main(List<String> args) {
     }
 
     FolderGenerator.generate(folderName);
-    print('✅ Successfully generated $folderName');
+    if (kDebugMode) {
+      print('✅ Successfully generated $folderName');
+    }
   } catch (e) {
-    print('❌ Error: $e');
+    if (kDebugMode) {
+      print('❌ Error: $e');
+    }
     exit(1);
   }
 }
@@ -34,7 +38,9 @@ class FolderGenerator {
 
     // Create folder
     newDir.createSync(recursive: true);
-    print('📁 Created folder: ${newDir.path}');
+    if (kDebugMode) {
+      print('📁 Created folder: ${newDir.path}');
+    }
 
     final controllerDir = Directory(path.join(newDir.path, 'controllers'));
     controllerDir.createSync(recursive: true);
