@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'package:sixam_mart_delivery/features/auth/screens/dm_registration_success_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/my_earning_filter_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/my_earning_screen.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/auth/screens/sign_in_screen.dart';
-import 'package:sixam_mart_delivery/features/auth/screens/delivery_man_registration_screen.dart';
+import 'package:sixam_mart_delivery/features/auth/screens/dm_registration_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/cash_in_hand_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/transaction_history_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/wallet_provided_earning_history_screen.dart';
@@ -58,6 +59,7 @@ class RouteHelper {
   static const String walletProvidedEarning = '/wallet-provided-earning';
   static const String myEarning = '/my-earning';
   static const String myEarningFilter = '/my-earning-filter';
+  static const String dmRegistrationSuccess = '/dm-registration-success';
 
   static String getInitialRoute({bool? fromOrderDetails}) => '$initial?from_order_details=${fromOrderDetails.toString()}';
   static String getSplashRoute(NotificationBodyModel? body) {
@@ -114,6 +116,7 @@ class RouteHelper {
   static String getWalletProvidedEarningRoute() => walletProvidedEarning;
   static String getMyEarningRoute() => myEarning;
   static String getMyEarningFilterRoute() => myEarningFilter;
+  static String getDmRegistrationSuccessRoute() => dmRegistrationSuccess;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0, fromOrderDetails: Get.parameters['from_order_details'] == 'true')),
@@ -171,7 +174,7 @@ class RouteHelper {
       );
     }),
     GetPage(name: conversationListScreen, page: () => const ConversationScreen()),
-    GetPage(name: deliveryManRegistration, page: () => const DeliveryManRegistrationScreen()),
+    GetPage(name: deliveryManRegistration, page: () => const DmRegistrationScreen()),
     GetPage(name: disbursement, page: () => const DisbursementScreen()),
     GetPage(name: withdrawMethod, page: () => WithdrawMethodScreen(isFromDashboard: Get.parameters['is_from_dashboard'] == 'true')),
     GetPage(name: addWithdrawMethod, page: () => const AddWithDrawMethodScreen()),
@@ -185,5 +188,6 @@ class RouteHelper {
     GetPage(name: walletProvidedEarning, page: () => const WalletProvidedHistoryScreen()),
     GetPage(name: myEarning, page: () => const MyEarningScreen()),
     GetPage(name: myEarningFilter, page: () => const MyEarningFilterScreen()),
+    GetPage(name: dmRegistrationSuccess, page: () => const DmRegistrationSuccessScreen()),
   ];
 }

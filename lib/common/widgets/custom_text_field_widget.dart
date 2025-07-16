@@ -28,6 +28,10 @@ class CustomTextFieldWidget extends StatefulWidget {
   final String? countryDialCode;
   final Function(CountryCode countryCode)? onCountryChanged;
   final bool border;
+  final bool isRequired;
+  final bool showLabelText;
+  final String? labelText;
+  final double? labelTextSize;
 
   const CustomTextFieldWidget({
     super.key,
@@ -53,6 +57,10 @@ class CustomTextFieldWidget extends StatefulWidget {
     this.countryDialCode,
     this.onCountryChanged,
     this.border = true,
+    this.isRequired = false,
+    this.showLabelText = true,
+    this.labelText,
+    this.labelTextSize,
   });
 
   @override
@@ -100,6 +108,15 @@ class CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
           fillColor: Theme.of(context).cardColor,
           hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
           filled: true,
+          labelStyle : widget.showLabelText ? robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).hintColor) : null,
+          label: widget.showLabelText ? Text.rich(TextSpan(children: [
+            TextSpan(text: widget.labelText ?? '', style: robotoRegular.copyWith(
+              fontSize: widget.labelTextSize ?? Dimensions.fontSizeDefault,
+              color: ((widget.focusNode?.hasFocus == true || widget.controller!.text.isNotEmpty ) &&  widget.isEnabled) ? Theme.of(context).textTheme.bodyLarge?.color :  Theme.of(context).hintColor.withValues(alpha: 0.7),
+            )),
+            if(widget.isRequired && widget.labelText != null)
+              TextSpan(text : ' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeDefault)),
+          ])) : null,
           prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
             Container(
               width: 85, height: 50,

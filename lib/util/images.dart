@@ -46,6 +46,8 @@ class Images {
   static const String personIcon = 'assets/image/person.png';
   static const String dmOfflineIcon = 'assets/image/dm_offline_icon.png';
   static const String locationAccessIcon = 'assets/image/location_access_icon.png';
+  static const String pictureIcon = 'assets/image/picture_icon.png';
+  static const String successIcon = 'assets/image/success_icon.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

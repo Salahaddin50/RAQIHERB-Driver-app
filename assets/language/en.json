@@ -217,7 +217,7 @@
   "type": "Type",
   "receiver_name": "Receiver Name",
   "join_as_a_delivery_man": "Join As A Delivery Man",
-  "delivery_man_registration": "Delivery Man Registration",
+  "delivery_man_registration": "Deliveryman Registration",
   "delivery_man_image": "Delivery Man Image",
   "identity_type": "Identity Type",
   "passport": "Passport",
@@ -259,7 +259,7 @@
   "complete_registration_process_to_serve_as_delivery_man_in_this_platform": "Complete registration process to serve as delivery man in this platform",
   "upload_deliveryman_photo": "Upload deliveryman \nphoto",
   "select_vehicle_type": "Select Vehicle Type",
-  "upload_identity_image": "Upload Identity Image",
+  "upload_identity_image": "Upload Identity\nImage",
   "8_or_more_character": "8 or more character",
   "1_number": "1 number",
   "1_upper_case": "1 upper case",
@@ -435,5 +435,32 @@
   "custom_date_range" : "Custom Date Range",
   "all_types_earning" : "All Types Earning",
   "result_found" : "Result Found",
-  "vat_tax_inc" : "(Vat/Tax Incl.)"
+  "vat_tax_inc" : "(Vat/Tax Incl.)",
+
+  "or" : "or",
+  "log_in" : "Log In",
+  "phone_number" : "Phone Number",
+  "registration_successful" : "Your registration request has been\nsent successfully !",
+  "registration_successful_message" : "Registration request need to reviewed by Admin.\nBe patient to get the feedback. Otherwise you\ncan contact with admin.",
+  "back_to_login_page" : "Back to Login Page",
+  "basic_information" : "Basic Information",
+  "enter_email": "Enter Email",
+  "image_format_and_ratio_for_profile" : "JPG, JPEG, PNG Less Than 2MB",
+  "profile_picture" : "Profile Picture",
+  "account_information" : "Account Information",
+  "click_to_add" : "Click to add",
+  "setup" : "Setup",
+  "identity_information" : "Identity Information",
+  "identity_image" : "Identity Image",
+  "eight_characters": "Ex: 8+ Characters",
+  "re_enter_your_password" : "Re-enter your password",
+  "select_delivery_type" : "Select Delivery Type",
+  "select_delivery_zone" : "Select Delivery Zone",
+  "select_identity_type" : "Select Identity Type",
+  "number" : "Number",
+
+
+
+  "ex_jhon": "Ex: Jhon",
+  "ex_doe": "Ex: Doe"
 }

@@ -50,7 +50,6 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
         borderRadius: BorderRadius.circular(widget.borderRadius ?? Dimensions.radiusDefault),
       ),
       child: DropdownButtonFormField2<String>(
-
         isExpanded: true,
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -68,7 +67,7 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
         items: (widget.dropdownMenuItems ?? widget.items?.map((item) => DropdownMenuItem<String>(
           value: item,
           child: Text(
-            item, style: robotoRegular,
+            item.tr, style: robotoRegular,
           ),
         )).toList()) ?? [
           DropdownMenuItem<String>(
@@ -92,7 +91,7 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
           padding: EdgeInsets.only(right: 8),
         ),
         iconStyleData: IconStyleData(
-          icon: Icon(Icons.arrow_drop_down_outlined, color: Theme.of(context).disabledColor, size: 30),
+          icon: Icon(Icons.keyboard_arrow_down, color: Theme.of(context).disabledColor),
         ),
         dropdownStyleData: DropdownStyleData(
           maxHeight: 300,

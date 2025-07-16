@@ -46,109 +46,94 @@ class _SignInScreenState extends State<SignInScreen> {
     return Scaffold(
       body: SafeArea(child: Center(
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Center(
-            child: SizedBox(
-              width: 1170,
-              child: GetBuilder<AuthController>(builder: (authController) {
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+          child: GetBuilder<AuthController>(builder: (authController) {
 
-                return Column(children: [
+            return Column(children: [
 
-                  Image.asset(Images.logo, width: 200),
-                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+              InkWell(
+                onTap: () => Get.toNamed(RouteHelper.getDmRegistrationSuccessRoute()),
 
-                  Text('sign_in'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
-                  const SizedBox(height: 50),
+                  child: Image.asset(Images.logo, width: 200)),
+              const SizedBox(height: 80),
 
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      color: Theme.of(context).cardColor,
-                      boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
+              CustomTextFieldWidget(
+                hintText: 'xxx-xxxx-xxxx',
+                labelText: 'phone_number'.tr,
+                controller: _phoneController,
+                focusNode: _phoneFocus,
+                nextFocus: _passwordFocus,
+                inputType: TextInputType.phone,
+                isPhone: true,
+                isRequired: true,
+                onCountryChanged: (CountryCode countryCode) {
+                  _countryDialCode = countryCode.dialCode;
+                  _countryCode = countryCode.code;
+                },
+                countryDialCode: _countryCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
+              ),
+              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+              CustomTextFieldWidget(
+                hintText: '********',
+                labelText: 'password'.tr,
+                controller: _passwordController,
+                focusNode: _passwordFocus,
+                inputAction: TextInputAction.done,
+                inputType: TextInputType.visiblePassword,
+                isPassword: true,
+                isRequired: true,
+                onSubmit: (text) => GetPlatform.isWeb ? _login(
+                  authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context,
+                ) : null,
+              ),
+
+              Row(children: [
+                Expanded(
+                  child: ListTile(
+                    onTap: () => authController.toggleRememberMe(),
+                    leading: Checkbox(
+                      activeColor: Theme.of(context).primaryColor,
+                      value: authController.isActiveRememberMe,
+                      onChanged: (bool? isChecked) => authController.toggleRememberMe(),
                     ),
-                    child: Column(children: [
-
-                      CustomTextFieldWidget(
-                        hintText: 'phone'.tr,
-                        controller: _phoneController,
-                        focusNode: _phoneFocus,
-                        nextFocus: _passwordFocus,
-                        inputType: TextInputType.phone,
-                        divider: true,
-                        isPhone: true,
-                        border: false,
-                        onCountryChanged: (CountryCode countryCode) {
-                          _countryDialCode = countryCode.dialCode;
-                          _countryCode = countryCode.code;
-                        },
-                        countryDialCode: _countryCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
-                      ),
-
-                      CustomTextFieldWidget(
-                        hintText: 'password'.tr,
-                        controller: _passwordController,
-                        focusNode: _passwordFocus,
-                        inputAction: TextInputAction.done,
-                        inputType: TextInputType.visiblePassword,
-                        prefixIcon: Icons.lock,
-                        isPassword: true,
-                        border: false,
-                        onSubmit: (text) => GetPlatform.isWeb ? _login(
-                          authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context,
-                        ) : null,
-                      ),
-
-                    ]),
+                    title: Text('remember_me'.tr),
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    horizontalTitleGap: 0,
                   ),
-                  const SizedBox(height: 10),
+                ),
+                TextButton(
+                  onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute()),
+                  child: Text('${'forgot_password'.tr}?'),
+                ),
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                  Row(children: [
-                    Expanded(
-                      child: ListTile(
-                        onTap: () => authController.toggleRememberMe(),
-                        leading: Checkbox(
-                          activeColor: Theme.of(context).primaryColor,
-                          value: authController.isActiveRememberMe,
-                          onChanged: (bool? isChecked) => authController.toggleRememberMe(),
-                        ),
-                        title: Text('remember_me'.tr),
-                        contentPadding: EdgeInsets.zero,
-                        dense: true,
-                        horizontalTitleGap: 0,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute()),
-                      child: Text('${'forgot_password'.tr}?'),
-                    ),
-                  ]),
-                  const SizedBox(height: 50),
+              CustomButtonWidget(
+                buttonText: 'log_in'.tr,
+                isLoading: authController.isLoading,
+                onPressed: () => _login(authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context),
+              ),
+              SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
 
-                  CustomButtonWidget(
-                    buttonText: 'sign_in'.tr,
-                    isLoading: authController.isLoading,
-                    onPressed: () => _login(authController, _phoneController, _passwordController, _countryDialCode!, _countryCode!, context),
-                  ),
-                  SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
+              Text('or'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
 
-                  Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(1, 40),
-                    ),
-                    onPressed: () {
-                      Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
-                    },
-                    child: RichText(text: TextSpan(children: [
-                      TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                      TextSpan(text: 'delivery_man'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
-                    ])),
-                  ) : const SizedBox(),
+              Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(1, 40),
+                ),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+                },
+                child: RichText(text: TextSpan(children: [
+                  TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.underline)),
+                  TextSpan(text: 'delivery_man'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color, decoration: TextDecoration.underline)),
+                ])),
+              ) : const SizedBox(),
 
-                ]);
-              }),
-            ),
-          ),
+            ]);
+          }),
         ),
       )),
     );
@@ -159,7 +144,7 @@ class _SignInScreenState extends State<SignInScreen> {
     String password = passText.text.trim();
 
     String numberWithCountryCode = countryDialCode + phone;
-    PhoneValid phoneValid = await CustomValidatorHelper.isPhoneValid(numberWithCountryCode);
+    PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
     if (phone.isEmpty) {

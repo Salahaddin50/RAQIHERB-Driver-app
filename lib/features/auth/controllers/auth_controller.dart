@@ -4,7 +4,6 @@ import 'package:sixam_mart_delivery/features/auth/domain/models/delivery_man_bod
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/models/vehicle_model.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/services/auth_service_interface.dart';
@@ -32,24 +31,30 @@ class AuthController extends GetxController implements GetxService {
   
   final List<String> _identityTypeList = ['passport', 'driving_license', 'nid'];
   List<String> get identityTypeList => _identityTypeList;
+
+  String? _selectedIdentityType;
+  String? get selectedIdentityType => _selectedIdentityType;
   
-  int _identityTypeIndex = 0;
-  int get identityTypeIndex => _identityTypeIndex;
-  
-  final List<String?> _dmTypeList = ['freelancer', 'salary_based'];
-  List<String?> get dmTypeList => _dmTypeList;
-  
-  int _dmTypeIndex = 0;
-  int get dmTypeIndex => _dmTypeIndex;
+  final List<String> _dmTypeList = ['freelancer', 'salary_based'];
+  List<String> get dmTypeList => _dmTypeList;
+
+  String? _selectedDmType;
+  String? get selectedDmType => _selectedDmType;
+
+  String? _selectedDmTypeId;
+  String? get selectedDmTypeId => _selectedDmTypeId;
   
   List<VehicleModel>? _vehicles;
   List<VehicleModel>? get vehicles => _vehicles;
   
   List<int?>? _vehicleIds;
   List<int?>? get vehicleIds => _vehicleIds;
-  
-  int? _vehicleIndex = 0;
-  int? get vehicleIndex => _vehicleIndex;
+
+  String? _selectedVehicleType;
+  String? get selectedVehicleType => _selectedVehicleType;
+
+  String? _selectedVehicleId;
+  String? get selectedVehicleId => _selectedVehicleId;
   
   double _dmStatus = 0.4;
   double get dmStatus => _dmStatus;
@@ -96,15 +101,34 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<void> registerDeliveryMan(DeliveryManBodyModel deliveryManBody) async {
-    _isLoading = true;
+
+    print('Registering ${deliveryManBody.toJson()}');
+
+    /*_isLoading = true;
     update();
     List<MultipartBody> multiParts = authServiceInterface.prepareMultiPartsBody(_pickedImage, _pickedIdentities);
     bool isSuccess = await authServiceInterface.registerDeliveryMan(deliveryManBody, multiParts);
     if (isSuccess) {
-      Get.offAllNamed(RouteHelper.getSignInRoute());
-      showCustomSnackBar('delivery_man_registration_successful'.tr, isError: false);
+      Get.offAllNamed(RouteHelper.getDmRegistrationSuccessRoute());
     }
     _isLoading = false;
+    update();*/
+  }
+
+  void setSelectedDmType(String? dmType) {
+    _selectedDmType = dmType;
+    _selectedDmTypeId = _selectedDmType == 'freelancer' ? '1' : '0';
+    update();
+  }
+
+  void setSelectedVehicleType({String? vehicleType, String? vehicleId}) {
+    _selectedVehicleType = vehicleType;
+    _selectedVehicleId = vehicleId;
+    update();
+  }
+
+  void setSelectedIdentityType(String? identityType) {
+    _selectedIdentityType = identityType;
     update();
   }
 
@@ -117,13 +141,6 @@ class AuthController extends GetxController implements GetxService {
       _vehicleIds!.addAll(authServiceInterface.vehicleIds(vehicles));
     }
     update();
-  }
-
-  void setVehicleIndex(int? index, bool notify) {
-    _vehicleIndex = index;
-    if(notify) {
-      update();
-    }
   }
 
   Future<void> updateToken() async {
@@ -193,27 +210,6 @@ class AuthController extends GetxController implements GetxService {
     return _notification;
   }
 
-  void setDMTypeIndex(int dmType, bool notify) {
-    _dmTypeIndex = dmType;
-    if(notify) {
-      update();
-    }
-  }
-
-  void setIdentityTypeIndex(String? identityType, bool notify) {
-    int index0 = 0;
-    for(int index=0; index<_identityTypeList.length; index++) {
-      if(_identityTypeList[index] == identityType) {
-        index0 = index;
-        break;
-      }
-    }
-    _identityTypeIndex = index0;
-    if(notify) {
-      update();
-    }
-  }
-
   void pickDmImageForRegistration(bool isLogo, bool isRemove) async {
     if(isRemove) {
       _pickedImage = null;
@@ -229,11 +225,6 @@ class AuthController extends GetxController implements GetxService {
       }
       update();
     }
-  }
-
-  void removeDmImage(){
-    _pickedImage = null;
-    update();
   }
 
   void removeIdentityImage(int index) {
@@ -273,6 +264,23 @@ class AuthController extends GetxController implements GetxService {
     if(isUpdate) {
       update();
     }
+  }
+
+  void resetDmRegistrationData(){
+    _pickedImage = null;
+    _pickedIdentities = [];
+    _selectedIdentityType = null;
+    _selectedDmType = null;
+    _selectedDmTypeId = null;
+    _selectedVehicleType = null;
+    _selectedVehicleId = null;
+    _dmStatus = 0.7;
+    _showPassView = false;
+    _lengthCheck = false;
+    _numberCheck = false;
+    _uppercaseCheck = false;
+    _lowercaseCheck = false;
+    _spatialCheck = false;
   }
   
 }
