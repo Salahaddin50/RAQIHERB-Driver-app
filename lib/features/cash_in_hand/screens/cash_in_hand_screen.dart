@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/empty_state_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
@@ -12,7 +14,6 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/payment_method_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/wallet_attention_alert_widget.dart';
 
@@ -178,24 +179,12 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
                               InkWell(
                                 onTap: () {
                                   if(profileController.profileModel!.showPayNowButton!) {
-                                    showModalBottomSheet(
-                                      isScrollControlled: true, useRootNavigator: true, context: context,
-                                      backgroundColor: Colors.white,
-                                      shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                                      ),
-                                      builder: (context) {
-                                        return ConstrainedBox(
-                                          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
-                                          child: const PaymentMethodBottomSheetWidget(),
-                                        );
-                                      },
-                                    );
+                                    showCustomBottomSheet(child: const PaymentMethodBottomSheetWidget());
                                   } else {
                                     if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
-                                      showCustomSnackBar('currently_there_are_no_payment_options_available_please_contact_admin_regarding_any_payment_process_or_queries'.tr);
+                                      showCustomBottomSheet(child: EmptyStateBottomSheet(noPaymentMethod: Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!));
                                     }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > profileController.profileModel!.payableBalance!){
-                                      showCustomSnackBar('${'you_do_not_have_sufficient_balance_to_pay_the_minimum_payable_balance_is'.tr} ${PriceConverterHelper.convertPrice(Get.find<SplashController>().configModel!.minAmountToPayDm)}');
+                                      showCustomBottomSheet(child: const EmptyStateBottomSheet());
                                     }
                                   }
                                 },

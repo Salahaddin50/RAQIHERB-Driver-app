@@ -458,6 +458,9 @@
   "select_delivery_zone" : "Select Delivery Zone",
   "select_identity_type" : "Select Identity Type",
   "number" : "Number",
+  "no_payment_method_is_available" : "No Payment Method is available.",
+  "please_contact_the_admin" : "Please contact the admin.",
+  "insufficient_balance" : "Insufficient Balance",
 
 
 
