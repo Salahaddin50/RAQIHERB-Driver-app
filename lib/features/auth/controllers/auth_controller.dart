@@ -50,9 +50,6 @@ class AuthController extends GetxController implements GetxService {
   List<int?>? _vehicleIds;
   List<int?>? get vehicleIds => _vehicleIds;
 
-  String? _selectedVehicleType;
-  String? get selectedVehicleType => _selectedVehicleType;
-
   String? _selectedVehicleId;
   String? get selectedVehicleId => _selectedVehicleId;
   
@@ -101,10 +98,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   Future<void> registerDeliveryMan(DeliveryManBodyModel deliveryManBody) async {
-
-    print('Registering ${deliveryManBody.toJson()}');
-
-    /*_isLoading = true;
+    _isLoading = true;
     update();
     List<MultipartBody> multiParts = authServiceInterface.prepareMultiPartsBody(_pickedImage, _pickedIdentities);
     bool isSuccess = await authServiceInterface.registerDeliveryMan(deliveryManBody, multiParts);
@@ -112,7 +106,7 @@ class AuthController extends GetxController implements GetxService {
       Get.offAllNamed(RouteHelper.getDmRegistrationSuccessRoute());
     }
     _isLoading = false;
-    update();*/
+    update();
   }
 
   void setSelectedDmType(String? dmType) {
@@ -121,8 +115,7 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  void setSelectedVehicleType({String? vehicleType, String? vehicleId}) {
-    _selectedVehicleType = vehicleType;
+  void setSelectedVehicleType({String? vehicleId}) {
     _selectedVehicleId = vehicleId;
     update();
   }
@@ -272,9 +265,8 @@ class AuthController extends GetxController implements GetxService {
     _selectedIdentityType = null;
     _selectedDmType = null;
     _selectedDmTypeId = null;
-    _selectedVehicleType = null;
     _selectedVehicleId = null;
-    _dmStatus = 0.7;
+    _dmStatus = 0.4;
     _showPassView = false;
     _lengthCheck = false;
     _numberCheck = false;

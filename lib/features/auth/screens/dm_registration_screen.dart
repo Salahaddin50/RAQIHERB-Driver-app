@@ -97,25 +97,27 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
           elevation: 2,
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(0),
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
-              height: 4,
-              child: Row(spacing: Dimensions.paddingSizeSmall, children: [
-                Expanded(
-                  child: Container(
-                    height: 4,
-                    color: Get.find<AuthController>().dmStatus == 0.4 ? Theme.of(context).primaryColor.withValues(alpha: 0.5) : Theme.of(context).primaryColor,
+            child: GetBuilder<AuthController>(builder: (authController) {
+              return Container(
+                margin: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
+                height: 4,
+                child: Row(spacing: Dimensions.paddingSizeSmall, children: [
+                  Expanded(
+                    child: Container(
+                      height: 4,
+                      color: authController.dmStatus == 0.4 ? Theme.of(context).primaryColor.withValues(alpha: 0.5) : Theme.of(context).primaryColor,
+                    ),
                   ),
-                ),
 
-                Expanded(
-                  child: Container(
-                    height: 4,
-                    color: Get.find<AuthController>().dmStatus != 0.4 ? Theme.of(context).primaryColor.withValues(alpha: 0.5) :  Get.find<AuthController>().dmStatus != 0.4 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                  Expanded(
+                    child: Container(
+                      height: 4,
+                      color: authController.dmStatus != 0.4 ? Theme.of(context).primaryColor.withValues(alpha: 0.5) :  authController.dmStatus != 0.4 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                    ),
                   ),
-                ),
-              ]),
-            ),
+                ]),
+              );
+            }),
           ),
         ),
 
@@ -350,12 +352,11 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               hintText: 'select_delivery_zone'.tr,
                               dropdownMenuItems: addressController.zoneList!.map((zone) => DropdownMenuItem<String>(
                                 value: zone.id.toString(),
-                                child: Text(zone.name ?? ''),
+                                child: Text(zone.name ?? '', style: robotoRegular),
                               )).toList(),
-                              selectedValue: addressController.selectedDeliveryZone,
+                              selectedValue: addressController.selectedDeliveryZoneId,
                               onChanged: (value) {
-                                String? zoneName = addressController.zoneList!.firstWhereOrNull((zone) => zone.id.toString() == value)?.name;
-                                addressController.setSelectedDeliveryZone(zoneId: value, zoneName: zoneName);
+                                addressController.setSelectedDeliveryZone(zoneId: value);
                               },
                             ),
 
@@ -383,12 +384,11 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               hintText: 'select_vehicle_type'.tr,
                               dropdownMenuItems: authController.vehicles!.map((vehicle) => DropdownMenuItem<String>(
                                 value: vehicle.id.toString(),
-                                child: Text(vehicle.type ?? ''),
+                                child: Text(vehicle.type ?? '', style: robotoRegular),
                               )).toList(),
-                              selectedValue: authController.selectedVehicleType,
+                              selectedValue: authController.selectedVehicleId,
                               onChanged: (value) {
-                                String? vehicleType = authController.vehicles!.firstWhereOrNull((vehicle) => vehicle.id.toString() == value)?.type;
-                                authController.setSelectedVehicleType(vehicleId: value, vehicleType: vehicleType);
+                                authController.setSelectedVehicleType(vehicleId: value);
                               },
                             ),
 

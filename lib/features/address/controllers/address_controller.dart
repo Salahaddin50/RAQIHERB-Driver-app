@@ -42,9 +42,6 @@ class AddressController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  String? _selectedDeliveryZone;
-  String? get selectedDeliveryZone => _selectedDeliveryZone;
-
   String? _selectedDeliveryZoneId;
   String? get selectedDeliveryZoneId => _selectedDeliveryZoneId;
 
@@ -61,21 +58,13 @@ class AddressController extends GetxController implements GetxService {
     update();
   }
 
-  void setSelectedDeliveryZone({String? zoneName, String? zoneId}) {
-    _selectedDeliveryZone = zoneName;
+  void setSelectedDeliveryZone({String? zoneId}) {
     _selectedDeliveryZoneId = zoneId;
-    print('Selected Delivery Zone: $_selectedDeliveryZone, ID: $_selectedDeliveryZoneId');
     update();
   }
 
   void resetSelectedDeliveryZone() {
-    _selectedDeliveryZone = null;
     _selectedDeliveryZoneId = null;
-  }
-
-  void setZoneIndex(int? index) {
-    _selectedZoneIndex = index;
-    update();
   }
 
   Future<ZoneResponseModel?> getZone(String lat, String long, bool markerLoad, {bool updateInAddress = false}) async {
