@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
@@ -47,13 +48,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
         }
 
         return Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           child: Column(children: [
 
             (conversation0 != null && conversation0.conversations != null) ? SearchFieldWidget(
               controller: _searchController,
               hint: 'search'.tr,
-              suffixIcon: chatController.searchConversationModel != null ? Icons.close : Icons.search,
+              suffixIcon: chatController.searchConversationModel != null ? Icons.close : CupertinoIcons.search,
               onSubmit: (String text) {
                 if(_searchController.text.trim().isNotEmpty) {
                   chatController.searchConversation(_searchController.text.trim());
@@ -111,18 +112,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
                           type = conversation.senderType;
                         }
 
-                        // String? baseUrl = '';
-                        // if(type == AppConstants.customer) {
-                        //   baseUrl = ImageType.customer_image_url.name;
-                        // }else {
-                        //   baseUrl = ImageType.store_image_url.name;
-                        // }
-
                         return Container(
-                          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
+                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
                           ),
                           child: CustomInkWellWidget(
                             onTap: (){
@@ -140,50 +135,51 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               }
                             },
                             highlightColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.1),
-                            radius: Dimensions.radiusSmall,
+                            radius: Dimensions.radiusMedium,
                             child: Stack(children: [
-                              Padding(
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                child: Row(children: [
-                                  ClipOval(
-                                    child: CustomImageWidget(
-                                      height: 50, width: 50,fit: BoxFit.cover,
-                                      image: '${user != null ? user.imageFullUrl : ''}',
-                                      // imageType: baseUrl,
-                                    ),
+                              Row(children: [
+                                ClipOval(
+                                  child: CustomImageWidget(
+                                    height: 55, width: 55, fit: BoxFit.cover,
+                                    image: '${user != null ? user.imageFullUrl : ''}',
+                                    // imageType: baseUrl,
                                   ),
-                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                  Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                    user != null ? Text('${user.fName} ${user.lName}', style: robotoMedium)
-                                        : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
-                                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                                  user != null ? Text('${user.fName} ${user.lName}', style: robotoMedium)
+                                      : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
+                                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                    Text(
-                                      type!.tr,
-                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                    ),
-                                  ])),
-                                ]),
-                              ),
+                                  Text(
+                                    type!.tr,
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  ),
+                                ])),
+                              ]),
 
-                              Positioned( right: 5,bottom: 5,
+                              Positioned(
+                                right: 0, top: 0,
                                 child: Text(
-                                  DateConverterHelper.localDateToIsoStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
+                                  DateConverterHelper.localDateToStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
                                   style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
+                                  textAlign: TextAlign.end,
                                 ),
                               ),
 
-                              conversation.unreadMessageCount! > 0 ? Positioned( right: 5,top: 5,
+                              conversation.unreadMessageCount! > 0 ? Positioned(right: 0, bottom: 0,
                                 child: Container(
-                                    padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
-                                    decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
-                                    child: Text(
-                                      conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user?.id)
-                                          ? conversation.unreadMessageCount.toString() : '' : conversation.unreadMessageCount.toString(),
-                                      style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
-                                    )),
+                                  padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
+                                  decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                                  child: Text(
+                                    conversation.lastMessage != null ? (conversation.lastMessage!.senderId == user?.id)
+                                        ? conversation.unreadMessageCount.toString() : '' : conversation.unreadMessageCount.toString(),
+                                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
+                                  ),
+                                ),
                               ) : const SizedBox(),
 
                             ]),

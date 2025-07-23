@@ -111,4 +111,8 @@ class DateConverterHelper {
     return DateFormat('dd MMM, yyyy h:mm a').format(DateTime.parse(dateTime).toLocal());
   }
 
+  static String localDateToStringAMPM(DateTime dateTime) {
+    return DateFormat('${_timeFormatter()}\nd-MMM-yyyy ').format(dateTime.toLocal());
+  }
+
 }

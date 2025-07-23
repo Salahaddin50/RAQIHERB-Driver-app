@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
@@ -22,7 +21,8 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.2)),
+        borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
       ),
       child: TextField(
         controller: widget.controller,
@@ -30,12 +30,12 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
         decoration: InputDecoration(
           hintText: widget.hint,
           hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusMedium), borderSide: BorderSide.none),
           filled: true, fillColor: Theme.of(context).cardColor,
           isDense: true,
           suffixIcon: IconButton(
             onPressed: widget.iconPressed as void Function()?,
-            icon: Icon(widget.suffixIcon),
+            icon: Icon(widget.suffixIcon, color: Theme.of(context).disabledColor.withValues(alpha: 0.6), size: 22, textDirection: TextDirection.ltr),
           ),
         ),
         onSubmitted: widget.onSubmit as void Function(String)?,
