@@ -23,6 +23,7 @@ class ForgetPassScreen extends StatefulWidget {
 class _ForgetPassScreenState extends State<ForgetPassScreen> {
   final TextEditingController _numberController = TextEditingController();
   String? _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+  final String? _countryCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code;
 
   @override
   Widget build(BuildContext context) {
@@ -30,62 +31,64 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
       appBar: CustomAppBarWidget(title: 'forgot_password'.tr),
 
-      body: SafeArea(child: Center(child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-        child: Center(child: SizedBox(width: 1170, child: Column(children: [
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+          child: Column(children: [
 
-          Image.asset(Images.forgot, height: 220),
+            Image.asset(Images.forgot, height: 220),
 
-          Padding(
-            padding: const EdgeInsets.all(30),
-            child: Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
-          ),
-
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              color: Theme.of(context).cardColor,
+            Padding(
+              padding: const EdgeInsets.all(30),
+              child: Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
             ),
-            child: Row(children: [
 
-              CountryCodePicker(
-                onChanged: (CountryCode countryCode) {
-                  _countryDialCode = countryCode.dialCode;
-                },
-                initialSelection: _countryDialCode,
-                favorite: [_countryDialCode!],
-                showDropDownButton: true,
-                padding: EdgeInsets.zero,
-                dialogBackgroundColor: Theme.of(context).cardColor,
-                backgroundColor: Theme.of(context).cardColor,
-                showFlagMain: true,
-                textStyle: robotoRegular.copyWith(
-                  fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                ),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                color: Theme.of(context).cardColor,
               ),
+              child: Row(children: [
 
-              Expanded(child: CustomTextFieldWidget(
-                controller: _numberController,
-                inputType: TextInputType.phone,
-                inputAction: TextInputAction.done,
-                hintText: 'phone'.tr,
-                onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
-              )),
+                CountryCodePicker(
+                  onChanged: (CountryCode countryCode) {
+                    _countryDialCode = countryCode.dialCode;
+                  },
+                  initialSelection: _countryCode,
+                  favorite: [_countryDialCode!],
+                  showDropDownButton: true,
+                  padding: EdgeInsets.zero,
+                  dialogBackgroundColor: Theme.of(context).cardColor,
+                  backgroundColor: Theme.of(context).cardColor,
+                  showFlagMain: true,
+                  textStyle: robotoRegular.copyWith(
+                    fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
+                  ),
+                ),
 
-            ]),
-          ),
-          const SizedBox(height: Dimensions.paddingSizeLarge),
+                Expanded(child: CustomTextFieldWidget(
+                  controller: _numberController,
+                  inputType: TextInputType.phone,
+                  inputAction: TextInputAction.done,
+                  hintText: 'xxx-xxx-xxxxx'.tr,
+                  labelText: 'phone'.tr,
+                  onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
+                )),
 
-          GetBuilder<ForgotPasswordController>(builder: (forgotPasswordController) {
-            return !forgotPasswordController.isLoading ? CustomButtonWidget(
-              buttonText: 'next'.tr,
-              onPressed: () => _forgetPass(_countryDialCode!),
-            ) : const Center(child: CircularProgressIndicator());
-          }),
+              ]),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-        ]))),
-      ))),
+            GetBuilder<ForgotPasswordController>(builder: (forgotPasswordController) {
+              return !forgotPasswordController.isLoading ? CustomButtonWidget(
+                buttonText: 'next'.tr,
+                onPressed: () => _forgetPass(_countryDialCode!),
+              ) : const Center(child: CircularProgressIndicator());
+            }),
+
+          ]),
+        ),
+      ),
     );
   }
 
