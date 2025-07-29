@@ -61,20 +61,20 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
         ),
         hint: Text(
           widget.hintText ?? 'select_an_option'.tr,
-          style: robotoRegular.copyWith(color: Colors.grey),
+          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeDefault),
         ),
         value: widget.selectedValue,
         items: (widget.dropdownMenuItems ?? widget.items?.map((item) => DropdownMenuItem<String>(
           value: item,
           child: Text(
-            item.tr, style: robotoRegular,
+            item.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color, fontSize: Dimensions.fontSizeDefault),
           ),
         )).toList()) ?? [
           DropdownMenuItem<String>(
             value: null,
             child: Text(
               'no_data_available'.tr,
-              style: robotoRegular.copyWith(color: Colors.grey),
+              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeDefault),
             ),
           )
         ],

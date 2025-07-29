@@ -339,7 +339,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                 color: Theme.of(context).cardColor,
                                 padding: const EdgeInsets.all(2),
                                 child: Row(children: [
-                                  Text('select_delivery_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                                  Text('select_delivery_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
                                   Text(' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                                 ]),
                               ),
@@ -352,7 +352,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               hintText: 'select_delivery_zone'.tr,
                               dropdownMenuItems: addressController.zoneList!.map((zone) => DropdownMenuItem<String>(
                                 value: zone.id.toString(),
-                                child: Text(zone.name ?? '', style: robotoRegular),
+                                child: Text(zone.name ?? '', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color, fontSize: Dimensions.fontSizeDefault)),
                               )).toList(),
                               selectedValue: addressController.selectedDeliveryZoneId,
                               onChanged: (value) {
@@ -366,7 +366,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                 color: Theme.of(context).cardColor,
                                 padding: const EdgeInsets.all(2),
                                 child: Row(children: [
-                                  Text('select_delivery_zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                                  Text('select_delivery_zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
                                   Text(' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                                 ]),
                               ),
@@ -384,7 +384,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               hintText: 'select_vehicle_type'.tr,
                               dropdownMenuItems: authController.vehicles!.map((vehicle) => DropdownMenuItem<String>(
                                 value: vehicle.id.toString(),
-                                child: Text(vehicle.type ?? '', style: robotoRegular),
+                                child: Text(vehicle.type ?? '', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color, fontSize: Dimensions.fontSizeDefault)),
                               )).toList(),
                               selectedValue: authController.selectedVehicleId,
                               onChanged: (value) {
@@ -398,7 +398,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                 color: Theme.of(context).cardColor,
                                 padding: const EdgeInsets.all(2),
                                 child: Row(children: [
-                                  Text('select_vehicle_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                                  Text('select_vehicle_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
                                   Text(' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                                 ]),
                               ),
@@ -436,7 +436,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                 color: Theme.of(context).cardColor,
                                 padding: const EdgeInsets.all(2),
                                 child: Row(children: [
-                                  Text('select_identity_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                                  Text('select_identity_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
                                   Text(' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                                 ]),
                               ),
