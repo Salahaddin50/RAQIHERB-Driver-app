@@ -53,7 +53,7 @@ class AuthController extends GetxController implements GetxService {
   String? _selectedVehicleId;
   String? get selectedVehicleId => _selectedVehicleId;
   
-  double _dmStatus = 0.7;
+  double _dmStatus = 0.4;
   double get dmStatus => _dmStatus;
   
   bool _lengthCheck = false;
