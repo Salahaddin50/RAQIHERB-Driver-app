@@ -705,11 +705,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ), isScrollControlled: true).then((isSuccess) {
 
                         if(isSuccess && (cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'))){
-                          Get.bottomSheet(CollectMoneyDeliverySheetWidget(
-                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                            orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
-                            cod: cod || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                          ), isScrollControlled: true, isDismissible: false);
+
+                          Future.delayed(const Duration(milliseconds: 800), () {
+                            Get.bottomSheet(CollectMoneyDeliverySheetWidget(
+                              currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                              orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
+                              cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
+                            ), isScrollControlled: true, isDismissible: false);
+                          });
+
                         }
                       });
                     } else{
