@@ -65,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await Get.find<NotificationController>().getNotificationList();
   }
 
-  _checkSystemNotification() async {
+  Future<void> _checkSystemNotification() async {
     if(await Permission.notification.status.isDenied || await Permission.notification.status.isPermanentlyDenied) {
       await Get.find<AuthController>().setNotificationActive(false);
     }
@@ -476,7 +476,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget permissionWarning({required bool isBatteryPermission, required Function() onTap, required Function() closeOnTap}) {
-    return Container(
+    return GetPlatform.isAndroid ? Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.7),
@@ -523,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-    );
+    ) : const SizedBox();
   }
 
   void _checkPermission(Function callback) async {

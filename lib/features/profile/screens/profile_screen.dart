@@ -124,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              InkWell(
+              GetPlatform.isAndroid ? InkWell(
                 onTap: () {
                   showBgNotificationBottomSheet(profileController.backgroundNotification);
                 },
@@ -158,8 +158,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ]),
                 ),
-              ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+              ) : SizedBox(),
+              SizedBox(height: GetPlatform.isAndroid ? Dimensions.paddingSizeSmall : 0),
 
               ProfileButtonWidget(icon: Icons.chat_bubble, title: 'conversation'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getConversationListRoute());
@@ -345,7 +345,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  _manageLanguageFunctionality() {
+  void _manageLanguageFunctionality() {
     Get.find<LocalizationController>().saveCacheLanguage(null);
     Get.find<LocalizationController>().searchSelectedLanguage();
 

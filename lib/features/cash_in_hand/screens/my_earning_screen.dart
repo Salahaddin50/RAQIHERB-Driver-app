@@ -281,8 +281,11 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                           index != cashInHandController.earningList!.length - 1 ? Padding(
                             padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeDefault),
                             child: DottedBorder(
-                              color: Theme.of(context).hintColor.withValues(alpha: 0.2), strokeWidth: 1, dashPattern: const [4, 8],
-                              padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+                              options: RoundedRectDottedBorderOptions(
+                                color: Theme.of(context).hintColor.withValues(alpha: 0.2), strokeWidth: 1, dashPattern: const [4, 8],
+                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+                                radius: Radius.zero,
+                              ),
                               child: Container(),
                             ),
                           ) : const SizedBox(),

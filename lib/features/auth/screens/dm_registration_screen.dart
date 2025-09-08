@@ -292,13 +292,14 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               child: InkWell(
                                 onTap: () => authController.pickDmImageForRegistration(true, false),
                                 child: DottedBorder(
-                                  color: Theme.of(context).disabledColor,
-                                  strokeWidth: 1,
-                                  strokeCap: StrokeCap.butt,
-                                  dashPattern: const [5, 5],
-                                  padding: const EdgeInsets.all(0),
-                                  borderType: BorderType.RRect,
-                                  radius: const Radius.circular(Dimensions.radiusDefault),
+                                  options: RoundedRectDottedBorderOptions(
+                                    color: Theme.of(context).disabledColor,
+                                    strokeWidth: 1,
+                                    strokeCap: StrokeCap.butt,
+                                    dashPattern: const [5, 5],
+                                    padding: const EdgeInsets.all(0),
+                                    radius: const Radius.circular(Dimensions.radiusDefault),
+                                  ),
                                   child: const SizedBox(width: 120, height: 120),
                                 ),
                               ),
@@ -502,11 +503,12 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                         }
                                       },
                                       child: DottedBorder(
-                                        borderType: BorderType.RRect,
-                                        radius: const Radius.circular(Dimensions.radiusDefault),
-                                        dashPattern: const [8, 4],
-                                        strokeWidth: 1,
-                                        color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                                        options: RoundedRectDottedBorderOptions(
+                                          radius: const Radius.circular(Dimensions.radiusDefault),
+                                          dashPattern: const [8, 4],
+                                          strokeWidth: 1,
+                                          color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                                        ),
                                         child: Container(
                                           height: 130, width: 180,
                                           decoration: BoxDecoration(
@@ -531,11 +533,12 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                                     );
                                   }
                                   return DottedBorder(
-                                    borderType: BorderType.RRect,
-                                    radius: const Radius.circular(Dimensions.radiusDefault),
-                                    dashPattern: const [8, 5],
-                                    strokeWidth: 1,
-                                    color: const Color(0xFFE5E5E5),
+                                    options: RoundedRectDottedBorderOptions(
+                                      radius: const Radius.circular(Dimensions.radiusDefault),
+                                      dashPattern: const [8, 5],
+                                      strokeWidth: 1,
+                                      color: const Color(0xFFE5E5E5),
+                                    ),
                                     child: SizedBox(
                                       width: 180,
                                       child: Stack(children: [

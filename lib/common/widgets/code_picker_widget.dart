@@ -1,7 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
 
 class CodePickerWidget extends StatefulWidget {
   final ValueChanged<CountryCode>? onChanged;
@@ -74,16 +74,15 @@ class CodePickerWidget extends StatefulWidget {
     this.countryList = codes,
     super.key,
   });
-
   @override
   State<CodePickerWidget> createState() => _CodePickerWidgetState();
 }
 
 class _CodePickerWidgetState extends State<CodePickerWidget> {
-
   CountryCode? selectedItem;
   List<CountryCode>? elements = [];
   List<CountryCode>? favoriteElements = [];
+
 
   List<CountryCode> getCountryList(){
     List<Map<String, String>> jsonList = widget.countryList != null? widget.countryList! : [];
@@ -120,8 +119,14 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialSelection != widget.initialSelection) {
       if (widget.initialSelection != null) {
-        selectedItem = elements!.firstWhere((e) => (e.code!.toUpperCase() == widget.initialSelection!.toUpperCase()) ||
-            (e.dialCode == widget.initialSelection) || (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()), orElse: () => elements![0]);
+        selectedItem = elements!.firstWhere(
+                (e) =>
+            (e.code!.toUpperCase() ==
+                widget.initialSelection!.toUpperCase()) ||
+                (e.dialCode == widget.initialSelection) ||
+                (e.name!.toUpperCase() ==
+                    widget.initialSelection!.toUpperCase()),
+            orElse: () => elements![0]);
       } else {
         selectedItem = elements![0];
       }
@@ -135,15 +140,25 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
     elements = getCountryList();
     if(widget.countryList != null && widget.countryList!.isNotEmpty){
       if (widget.initialSelection != null) {
-        selectedItem = elements!.firstWhere((e) => (e.code!.toUpperCase() == widget.initialSelection!.toUpperCase()) ||
-            (e.dialCode == widget.initialSelection) || (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()), orElse: () => elements![0]);
+        selectedItem = elements!.firstWhere(
+                (e) =>
+            (e.code!.toUpperCase() == widget.initialSelection!.toUpperCase()) ||
+                (e.dialCode == widget.initialSelection) ||
+                (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
+            orElse: () => elements![0]);
       } else {
         selectedItem = elements![0];
       }
 
-      favoriteElements = elements!.where((e) => widget.favorite!.firstWhereOrNull((f) => e.code!.toUpperCase() == f.toUpperCase() ||
-          e.dialCode == f || e.name!.toUpperCase() == f.toUpperCase()) != null).toList();
+      favoriteElements = elements!.where((e) =>
+      widget.favorite!.firstWhereOrNull((f) =>
+      e.code!.toUpperCase() == f.toUpperCase() ||
+          e.dialCode == f ||
+          e.name!.toUpperCase() == f.toUpperCase()) !=
+          null)
+          .toList();
     }
+
   }
 
   void showCountryCodePickerDialog() {
@@ -172,6 +187,10 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
                 hideSearch: widget.hideSearch!,
                 closeIcon: widget.closeIcon,
                 flagDecoration: widget.flagDecoration,
+                hideHeaderText: false,
+                headerAlignment: MainAxisAlignment.start,
+                headerTextStyle: robotoMedium,
+                topBarPadding: EdgeInsets.zero,
               ),
             ),
           ),
@@ -186,9 +205,11 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
         }
       });
     } else {
-      Get.bottomSheet(
-        ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(Get.context!).size.height * 0.45),
+      showModalBottomSheet(
+        barrierColor: widget.barrierColor ?? Colors.grey.withValues(alpha: 0.5),
+        backgroundColor: widget.backgroundColor ?? Colors.transparent,
+        context: context,
+        builder: (context) => Center(
           child: SelectionDialog(
             elements!,
             favoriteElements!,
@@ -206,15 +227,10 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
             barrierColor: widget.barrierColor,
             hideSearch: widget.hideSearch!,
             closeIcon: widget.closeIcon,
-          ),
-        ),
-        useRootNavigator: true,
-        backgroundColor: Colors.white,
-        isScrollControlled: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Dimensions.radiusExtraLarge),
-            topRight: Radius.circular(Dimensions.radiusExtraLarge),
+            hideHeaderText: false,
+            headerAlignment: MainAxisAlignment.start,
+            headerTextStyle: robotoMedium,
+            topBarPadding: EdgeInsets.zero,
           ),
         ),
       ).then((e) {
