@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart';
 import 'package:sixam_mart_delivery/features/disbursement/helper/disbursement_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/features/disbursement/widgets/confirm_dialog_widget.dart';
@@ -36,17 +38,17 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBarWidget(title: 'disbursement_methods'.tr),
+    return GetBuilder<DisbursementController>(builder: (disbursementController) {
+      return Scaffold(
+        appBar: CustomAppBarWidget(title: 'withdraw_method'.tr),
 
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Get.toNamed(RouteHelper.getAddWithdrawMethodRoute()),
-        backgroundColor: Theme.of(context).primaryColor,
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
+        floatingActionButton: disbursementController.disbursementMethodBody != null && disbursementController.disbursementMethodBody!.methods!.isNotEmpty? FloatingActionButton(
+          onPressed: () => Get.toNamed(RouteHelper.getAddWithdrawMethodRoute()),
+          backgroundColor: Theme.of(context).primaryColor,
+          child: const Icon(Icons.add, color: Colors.white),
+        ) : const SizedBox(),
 
-      body: GetBuilder<DisbursementController>(builder: (disbursementController) {
-        return disbursementController.disbursementMethodBody != null ? disbursementController.disbursementMethodBody!.methods!.isNotEmpty ? ListView.builder(
+        body: disbursementController.disbursementMethodBody != null ? disbursementController.disbursementMethodBody!.methods!.isNotEmpty ? ListView.builder(
           itemCount: disbursementController.disbursementMethodBody!.methods!.length,
           shrinkWrap: true,
           padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -92,8 +94,8 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                         ),
                         padding: const EdgeInsets.all(Dimensions.fontSizeSmall),
                         child: !(disbursementController.isLoading && (index == disbursementController.index))
-                          ? Text('make_default'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor))
-                          : SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Theme.of(context).cardColor)),
+                            ? Text('make_default'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor))
+                            : SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Theme.of(context).cardColor)),
                       ),
                     ),
 
@@ -152,8 +154,47 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
             );
           },
-        ) : Center(child: Text('no_method_found'.tr, style: robotoMedium)) : const Center(child: CircularProgressIndicator());
-      }),
+        ) : const _EmptyWithdrawScreen() : const Center(child: CircularProgressIndicator()),
+      );
+    });
+  }
+}
+
+class _EmptyWithdrawScreen extends StatelessWidget {
+  const _EmptyWithdrawScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge * 1.5),
+        child: Column(mainAxisSize: MainAxisSize.min ,children: [
+
+          Image.asset(Images.withdraw, height: 70, width: 70),
+          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+          Text('withdraw_method'.tr, style: robotoMedium.copyWith(
+              fontSize: Dimensions.fontSizeExtraLarge
+          ), textAlign: TextAlign.center),
+
+          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+          Text('add_withdraw_hint'.tr, style: robotoRegular.copyWith(
+              fontSize: Dimensions.fontSizeDefault, height: 1.6, color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.5)
+          ), textAlign: TextAlign.center),
+
+          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+          CustomButtonWidget(
+            width: 200,
+            buttonText: "add_withdraw_info".tr,
+            onPressed: () => Get.toNamed(RouteHelper.getAddWithdrawMethodRoute()),
+          ),
+
+          SizedBox(height : Get.height * 0.2)
+
+        ]),
+      ),
     );
   }
 }

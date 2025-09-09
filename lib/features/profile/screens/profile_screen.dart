@@ -180,6 +180,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 }),
               ) : const SizedBox(),
 
+              ProfileButtonWidget(icon: Icons.money, title: 'withdraw_method'.tr, onTap: () {
+                Get.toNamed(RouteHelper.getWithdrawMethodRoute());
+              }),
+
               if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && profileController.profileModel!.type != 'store_wise' && profileController.profileModel!.earnings != 0)
                 Column(children: [
                   Padding(
@@ -189,10 +193,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }),
                   ),
 
-                  ProfileButtonWidget(icon: Icons.money, title: 'disbursement_methods'.tr, onTap: () {
+                  /*ProfileButtonWidget(icon: Icons.money, title: 'disbursement_methods'.tr, onTap: () {
                     Get.toNamed(RouteHelper.getWithdrawMethodRoute());
                   }),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),*/
                 ]),
 
               ProfileButtonWidget(icon: Icons.language, title: 'language'.tr, onTap: () {
