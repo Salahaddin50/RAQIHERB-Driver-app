@@ -6,7 +6,7 @@ import 'package:sixam_mart_delivery/features/notification/domain/models/notifica
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart_delivery/features/auth/screens/dm_registration_screen.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/screens/cash_in_hand_screen.dart';
+import 'package:sixam_mart_delivery/features/my_account/screens/my_account_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/transaction_history_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/wallet_provided_earning_history_screen.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/screens/payment_screen.dart';
@@ -14,9 +14,9 @@ import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/payment_succes
 import 'package:sixam_mart_delivery/features/chat/screens/chat_screen.dart';
 import 'package:sixam_mart_delivery/features/chat/screens/conversation_screen.dart';
 import 'package:sixam_mart_delivery/features/dashboard/screens/dashboard_screen.dart';
-import 'package:sixam_mart_delivery/features/disbursement/screens/add_withdraw_method_screen.dart';
+import 'package:sixam_mart_delivery/features/withdraw_method/screens/add_withdraw_method_screen.dart';
 import 'package:sixam_mart_delivery/features/disbursement/screens/disbursement_screen.dart';
-import 'package:sixam_mart_delivery/features/disbursement/screens/withdraw_method_screen.dart';
+import 'package:sixam_mart_delivery/features/withdraw_method/screens/withdraw_method_screen.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/screens/forget_pass_screen.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/screens/new_pass_screen.dart';
 import 'package:sixam_mart_delivery/features/forgot_password/screens/verification_screen.dart';
@@ -184,7 +184,7 @@ class RouteHelper {
       return PaymentScreen(redirectUrl: walletPayment);
     }),
     GetPage(name: transactionHistory, page: () => const TransactionHistoryScreen()),
-    GetPage(name: cashInHand, page: () => const CashInHandScreen()),
+    GetPage(name: cashInHand, page: () => const MyAccountScreen()),
     GetPage(name: walletProvidedEarning, page: () => const WalletProvidedHistoryScreen()),
     GetPage(name: myEarning, page: () => const MyEarningScreen()),
     GetPage(name: myEarningFilter, page: () => const MyEarningFilterScreen()),

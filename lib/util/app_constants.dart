@@ -4,6 +4,7 @@ import 'package:sixam_mart_delivery/util/images.dart';
 class AppConstants {
   static const String appName = '6amMart Delivery';
   static const double appVersion = 3.3; ///Flutter sdk 3.32.8
+  static const String fontFamily = 'Roboto';
 
   static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
 

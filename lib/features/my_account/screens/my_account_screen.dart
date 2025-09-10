@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/empty_state_bottom_sheet.dart';
@@ -17,16 +19,17 @@ import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/payment_method_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/wallet_attention_alert_widget.dart';
 
-class CashInHandScreen extends StatefulWidget {
-  const CashInHandScreen({super.key});
+class MyAccountScreen extends StatefulWidget {
+  const MyAccountScreen({super.key});
 
   @override
-  State<CashInHandScreen> createState() => _CashInHandScreenState();
+  State<MyAccountScreen> createState() => _MyAccountScreenState();
 }
 
-class _CashInHandScreenState extends State<CashInHandScreen> {
+class _MyAccountScreenState extends State<MyAccountScreen> {
 
   final ScrollController scrollController = ScrollController();
+  bool isPayable = false;
 
   @override
   void initState() {
@@ -47,7 +50,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
       appBar: CustomAppBarWidget(
         title: 'my_account'.tr,
         isBackButtonExist: true,
-        actionWidget: GetBuilder<ProfileController>(builder: (profileController) {
+        /*actionWidget: GetBuilder<ProfileController>(builder: (profileController) {
           return Container(
             margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
@@ -59,7 +62,7 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
               ),
             ),
           );
-        }),
+        }),*/
       ),
 
       body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
@@ -72,13 +75,203 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
               return await Future.delayed(const Duration(seconds: 1));
             },
             child: Padding(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: Column(children: [
 
                 Expanded(
                   child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
                     child: Column(children: [
+
+                      Container(
+                        width: context.width,
+                        padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                        ),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          Text(isPayable ? 'pay_able_balance'.tr : 'withdrawable_balance'.tr, style: robotoSemiBold),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          Text('you_can_send_withdraw_request_to_admin'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Container(
+                            padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              color: Theme.of(context).cardColor,
+                            ),
+                            child: Row(children: [
+
+                              CustomAssetImageWidget(
+                                image: Images.balanceIcon, width: 40, height: 40,
+                              ),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                              Expanded(
+                                child: Text(
+                                  PriceConverterHelper.convertPrice(profileController.profileModel!.payableBalance),
+                                  style: robotoSemiBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                                  textDirection: TextDirection.ltr,
+                                ),
+                              ),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                              isPayable ? Container(
+                                width: 100,
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                child: Text('pay_now'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
+                              ) : Container(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                child: Icon(Icons.arrow_forward_ios_rounded, color: Theme.of(context).cardColor, size: 20)
+                              ),
+
+                            ]),
+                          ),
+
+                        ]),
+                      ),
+
+                      Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+                        child: Row(children: [
+
+                          InkWell(
+                            onTap: () {
+                              if(cashInHandController.selectedIndex != 0) {
+                                cashInHandController.setIndex(0);
+                              }
+                            },
+                            hoverColor: Colors.transparent,
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                              Text('withdraw_history'.tr, style: robotoMedium.copyWith(
+                                color: cashInHandController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                fontWeight: cashInHandController.selectedIndex == 0 ? FontWeight.w600 : FontWeight.normal,
+                              )),
+                              const SizedBox(height: 3),
+
+                              Container(
+                                height: 3, width: 110,
+                                margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  color: cashInHandController.selectedIndex == 0 ? Theme.of(context).primaryColor : null,
+                                ),
+                              ),
+
+                            ]),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeLarge),
+
+                          InkWell(
+                            onTap: () {
+                              if(cashInHandController.selectedIndex != 1) {
+                                cashInHandController.setIndex(1);
+                              }
+                            },
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                              Text('collected_cash'.tr, style: robotoMedium.copyWith(
+                                color: cashInHandController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                fontWeight: cashInHandController.selectedIndex == 1 ? FontWeight.w600 : FontWeight.normal,
+                              )),
+                              const SizedBox(height: 3),
+
+                              Container(
+                                height: 3, width: 150,
+                                margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  color: cashInHandController.selectedIndex == 1 ? Theme.of(context).primaryColor : null,
+                                ),
+                              ),
+
+                            ]),
+                          ),
+                        ]),
+                      ),
+
+                      if(cashInHandController.selectedIndex == 0)
+
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+                            child: Row( spacing: 10, children: [
+
+                              AmountCardWidget(
+                                title: 'pending_withdraw'.tr,
+                                amount: profileController.profileModel?.totalWithdrawn ?? 0,
+                                image: Images.balanceIcon,
+                                borderColor: Theme.of(context).primaryColor,
+                              ),
+
+                              AmountCardWidget(
+                                title: 'total_withdrawn'.tr,
+                                amount: profileController.profileModel?.totalWithdrawn ?? 0,
+                                image: Images.balanceIcon,
+                                borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                              ),
+
+                              AmountCardWidget(
+                                title: 'cash_in_hand'.tr,
+                                amount: profileController.profileModel?.cashInHands ?? 0,
+                                image: Images.balanceIcon,
+                                borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                              ),
+
+                            ]),
+                          ),
+                        ),
+                        SizedBox(height: Dimensions.paddingSizeDefault),
+
+                        Align(alignment: Alignment.centerLeft, child: Text('withdraw_request'.tr, style: robotoSemiBold)),
+
+                        cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
+                          itemCount: cashInHandController.transactions!.length > 25 ? 25 : cashInHandController.transactions!.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return Column(children: [
+
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                                child: Row(children: [
+                                  Expanded(
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Text(PriceConverterHelper.convertPrice(cashInHandController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                      Text('${'paid_via'.tr} ${cashInHandController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor,
+                                      )),
+                                    ]),
+                                  ),
+                                  Text(cashInHandController.transactions![index].paymentTime.toString(),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                                  ),
+                                ]),
+                              ),
+
+                              const Divider(height: 1),
+                            ]);
+                          },
+                        ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
+                            : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
+
+                      //Todo: Pervious UI
+                      SizedBox(height: 50,),
                       Container(
                         width: context.width, height: 129,
                         decoration: BoxDecoration(
@@ -428,6 +621,44 @@ class _CashInHandScreenState extends State<CashInHandScreen> {
           ) : const Center(child: CircularProgressIndicator());
         });
       }),
+    );
+  }
+}
+
+class AmountCardWidget extends StatelessWidget {
+  final String title;
+  final double amount;
+  final String image;
+  final Color borderColor;
+  const AmountCardWidget({super.key,  required this.title, required this.amount, required this.image, required this.borderColor});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 150,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        color: Theme.of(context).cardColor,
+        border: Border.all(color: borderColor),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+        CustomAssetImageWidget(
+          image: image,
+          height: 25, width: 25,
+        ),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+        Text(
+          PriceConverterHelper.convertPrice(amount),
+          style: robotoSemiBold,
+        ),
+        //const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+        Text(title.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+
+      ]),
     );
   }
 }

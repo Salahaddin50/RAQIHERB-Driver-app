@@ -466,5 +466,14 @@
 
   "withdraw_method" : "Withdraw Method",
   "add_withdraw_hint": "You don’t have any withdrawal information yet. Please add at least one to withdraw your earnings.",
-  "add_withdraw_info": "Add Withdraw Info"
+  "add_withdraw_info": "Add Withdraw Info",
+  "delete_this_payment_method" : "Delete this payment method ?",
+  "once_delete_you_cannot_recover_this_information" : "Once Delete, you cannot recover\nthis information.",
+  "pay_able_balance" : "Pay-able Balance",
+  "you_can_send_withdraw_request_to_admin" : "You can send withdraw request to admin",
+  "withdrawable_balance" : "Withdrawable Balance",
+  "withdraw_history" : "Withdraw History",
+  "collected_cash" : "Collected Cash",
+  "withdraw_request" : "Withdraw Request",
+  "pending_withdraw" : "Pending Withdraw"
 }
