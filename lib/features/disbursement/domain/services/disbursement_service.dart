@@ -38,4 +38,10 @@ class DisbursementService implements DisbursementServiceInterface {
     return await disbursementRepositoryInterface.getWithdrawMethodList();
   }
 
+  @override
+  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
+    return await disbursementRepositoryInterface.createWithdrawRequest(methodId: methodId, amount: amount, remark: remark);
+  }
+
+
 }

@@ -52,6 +52,7 @@ class Images {
   static const String withdraw = 'assets/image/withdraw.png';
   static const String deleteIcon = 'assets/image/delete_icon.png';
   static const String balanceIcon = 'assets/image/balance_icon.png';
+  static const String coin = 'assets/image/coin.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

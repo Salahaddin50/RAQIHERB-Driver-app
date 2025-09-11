@@ -51,6 +51,7 @@ class AppConstants {
   static const String earningReportUri = '/api/v1/delivery-man/earning-report';
   static const String earningReportInvoiceUri = '/deliveryman-earning-report-invoice';
 
+  static const String createWithdrawRequest = '/api/v1/delivery-man/withdraw-request/create';
 
   ///chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

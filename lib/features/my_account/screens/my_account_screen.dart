@@ -5,6 +5,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dar
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/empty_state_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/withdrawal_bottomsheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
@@ -119,21 +120,39 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                              isPayable ? Container(
-                                width: 100,
-                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
-                                  color: Theme.of(context).primaryColor,
+                              isPayable ? InkWell(
+                                onTap: () {
+                                  if(profileController.profileModel!.showPayNowButton!) {
+                                    showCustomBottomSheet(child: const PaymentMethodBottomSheetWidget());
+                                  } else {
+                                    if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
+                                      showCustomBottomSheet(child: EmptyStateBottomSheet(noPaymentMethod: Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!));
+                                    }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > profileController.profileModel!.payableBalance!){
+                                      showCustomBottomSheet(child: const EmptyStateBottomSheet());
+                                    }
+                                  }
+                                },
+                                child: Container(
+                                  width: 100,
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                  child: Text('pay_now'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
                                 ),
-                                child: Text('pay_now'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
-                              ) : Container(
-                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
-                                  color: Theme.of(context).primaryColor,
+                              ) : InkWell(
+                                onTap: () {
+                                  Get.bottomSheet(WithdrawBottomSheet(withdrawAmount: profileController.profileModel?.payableBalance ?? 0,), isScrollControlled: true);
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                  child: Icon(Icons.arrow_forward_ios_rounded, color: Theme.of(context).cardColor, size: 20)
                                 ),
-                                child: Icon(Icons.arrow_forward_ios_rounded, color: Theme.of(context).cardColor, size: 20)
                               ),
 
                             ]),
@@ -246,7 +265,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                             return Column(children: [
 
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                                 child: Row(children: [
                                   Expanded(
                                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

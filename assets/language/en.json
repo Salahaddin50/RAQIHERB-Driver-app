@@ -475,5 +475,13 @@
   "withdraw_history" : "Withdraw History",
   "collected_cash" : "Collected Cash",
   "withdraw_request" : "Withdraw Request",
-  "pending_withdraw" : "Pending Withdraw"
+  "pending_withdraw" : "Pending Withdraw",
+  "your_request_successfully_sent" : "Your request successfully sent",
+  "the_request_just_sent_to_admin" : "The request just sent to admin. Please wait for admin approval.",
+  "select_withdrawal_method" : "Select Withdrawal Method",
+  "withdraw_amount" : "Withdraw Amount",
+  "enter_amount" : "Enter Amount",
+  "remark" : "Remark",
+  "remark_text" : "Remark Text",
+  "amount_should_not_be_zero" : "Amount should not be zero"
 }

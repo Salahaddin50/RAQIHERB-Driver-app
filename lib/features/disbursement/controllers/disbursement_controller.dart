@@ -44,6 +44,9 @@ class DisbursementController extends GetxController implements GetxService {
   report.DisbursementReportModel? _disbursementReportModel;
   report.DisbursementReportModel? get disbursementReportModel => _disbursementReportModel;
 
+  disburse.Methods? _selectedWithdrawMethod;
+  disburse.Methods? get selectedWithdrawMethod => _selectedWithdrawMethod;
+
   void setMethodId(int? id, {bool canUpdate = true}) {
     _selectedMethodIndex = id;
     if(canUpdate){
@@ -151,6 +154,28 @@ class DisbursementController extends GetxController implements GetxService {
     }
     update();
     return _widthDrawMethods;
+  }
+
+  void updateSelectedWithdrawMethod({disburse.Methods? newValue, bool shouldUpdate = true}){
+    _selectedWithdrawMethod = newValue;
+
+    if(shouldUpdate){
+      update();
+    }
+  }
+
+  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
+    _isLoading = true;
+    update();
+    bool isSuccess = await disbursementServiceInterface.createWithdrawRequest(methodId: methodId, amount: amount, remark: remark);
+    if(isSuccess) {
+      Get.back();
+      getDisbursementMethodList();
+      showCustomSnackBar('add_successfully'.tr, isError: false);
+    }
+    _isLoading = false;
+    update();
+    return isSuccess;
   }
   
 }
