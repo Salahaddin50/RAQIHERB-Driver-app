@@ -483,5 +483,13 @@
   "enter_amount" : "Enter Amount",
   "remark" : "Remark",
   "remark_text" : "Remark Text",
-  "amount_should_not_be_zero" : "Amount should not be zero"
+  "amount_should_not_be_zero" : "Amount should not be zero",
+  "please_select_cancellation_reason" : "Please select cancellation reason",
+  "continue_delivery" : "Continue Delivery",
+  "type_here_your_cancel_reason" : "Type here your cancel reason...",
+  "comments" : "Comments",
+  "set_return_date_and_estimated_time" : "Set Return Date and  Estimated Time",
+  "please_select_a_suitable_return_date_and_estimated_delivery_time_for_your_parcel" : "Please select a suitable return date and estimated delivery time for your parcel.",
+  "date" : "Date",
+  "estimated_delivery_time" : "Estimated Delivery Time"
 }

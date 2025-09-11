@@ -7,6 +7,7 @@ import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.da
 import 'package:sixam_mart_delivery/features/home/widgets/order_count_card_widget.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/parcel_return_date_time_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -26,6 +27,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+
+import '../../order/widgets/parcel_cancelation/cancellation_reason_bottom_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -295,6 +298,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     bool hasMoreOrder = orderController.currentOrderList != null && orderController.currentOrderList!.length > 1;
 
                     return Column(children: [
+
+                      CustomButtonWidget(
+                        buttonText: 'Cancel Order',
+                        onPressed: (){
+                          showCustomBottomSheet(
+                            child: ParcelReturnDateTimeBottomSheet(),
+                          );
+                        },
+                      ),
 
                       hasActiveOrder ? TitleWidget(
                         title: 'active_order'.tr, showOrderCount: true, orderCount: orderController.currentOrderList?.length ?? 0,
