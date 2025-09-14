@@ -491,5 +491,8 @@
   "set_return_date_and_estimated_time" : "Set Return Date and  Estimated Time",
   "please_select_a_suitable_return_date_and_estimated_delivery_time_for_your_parcel" : "Please select a suitable return date and estimated delivery time for your parcel.",
   "date" : "Date",
-  "estimated_delivery_time" : "Estimated Delivery Time"
+  "estimated_delivery_time" : "Estimated Delivery Time",
+  "enter_cancellation_otp" : "Enter Cancellation OTP",
+  "collect_the_otp_from_customer" : "Collect the OTP from customer",
+  "return_fee" : "Return Fee"
 }
