@@ -1,10 +1,10 @@
 import 'dart:io';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:open_filex/open_filex.dart';
+import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
-import 'dart:async';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
@@ -136,12 +136,6 @@ class CashInHandController extends GetxController implements GetxService {
     update();
   }
 
-  /*void initSetDate(){
-    _from = DateConverterHelper.dateTimeForCoupon(DateTime.now().subtract(const Duration(days: 365)));
-    _to = DateConverterHelper.dateTimeForCoupon(DateTime.now());
-    _searchText = '';
-  }*/
-
   void showDatePicker(BuildContext context) async {
     final DateTimeRange? result = await showDateRangePicker(
       context: context,
@@ -157,7 +151,6 @@ class CashInHandController extends GetxController implements GetxService {
       _from = _selectedDateRange.start.toString().split(' ')[0];
       _to = _selectedDateRange.end.toString().split(' ')[0];
       update();
-      //getExpenseList(offset: '1', from: _from, to: _to, searchText: searchText);
       debugPrint('===$from / ===$to');
     }
   }
@@ -242,7 +235,7 @@ class CashInHandController extends GetxController implements GetxService {
         await file.writeAsBytes(response.bodyString!.codeUnits);
 
         // Open the PDF file
-        OpenFilex.open(filePath);
+        OpenFile.open(filePath);
       } catch (e) {
         showCustomSnackBar('file_opening_failed'.tr);
       }
