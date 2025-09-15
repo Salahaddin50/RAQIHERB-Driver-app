@@ -494,5 +494,6 @@
   "estimated_delivery_time" : "Estimated Delivery Time",
   "enter_cancellation_otp" : "Enter Cancellation OTP",
   "collect_the_otp_from_customer" : "Collect the OTP from customer",
-  "return_fee" : "Return Fee"
+  "return_fee" : "Return Fee",
+  "cancel_delivery" : "Cancel Delivery"
 }

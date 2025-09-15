@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/cancellation_reason_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
@@ -784,161 +786,130 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     },
                   )),
 
-                ]) : SliderButton(
-                  action: () {
+                ]) : Column(children: [
 
-                    if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
+                  SliderButton(
+                    action: () {
 
-                      if(orderController.isLoading) {
-                        orderController.initLoading();
-                      }
-                      Get.dialog(ConfirmationDialogWidget(
-                        icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
-                        description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
-                        onYesPressed: () {
-                          orderController.updateOrderStatus(
-                            controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
-                            gotoDashboard: widget.fromLocationScreen? true: false
-                          );
-                        },
-                      ), barrierDismissible: false);
-                    } else if(handover!){
-                      if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                        ), isScrollControlled: true);
-                      }else {
-                        if(Get.find<ProfileController>().profileModel!.active == 1) {
-                          Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
-                          gotoDashboard: widget.fromLocationScreen? true: false);
-                        }else {
-                          showCustomSnackBar('make_yourself_online_first'.tr);
+                      if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
+
+                        if(orderController.isLoading) {
+                          orderController.initLoading();
                         }
-                      }
-                    } else if(parcel && pickedUp!){
-                      if(orderVerificationActive && controllerOrderModel.chargePayer != 'sender' && cod) {
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isParcel: parcel, isSenderPay: false,
-                        ), isScrollControlled: true).then((value) {
-                          if(value == 'show_price_view') {
-                            Get.bottomSheet(VerifyDeliverySheetWidget(
-                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                              orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: false, isParcel: parcel,
-                            ), isScrollControlled: true);
-                          }
-                        });
-                      } else if(orderVerificationActive && controllerOrderModel.chargePayer == 'sender' && cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                        ), isScrollControlled: true).then((value) {
-                          if(value == 'show_price_view') {
-                            Get.bottomSheet(VerifyDeliverySheetWidget(
-                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                              orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                            ), isScrollControlled: true);
-                          }
-                        });
-                      }else if(orderVerificationActive){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      } else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
-                        gotoDashboard: widget.fromLocationScreen? true: false);
-                      }
-                    }else if(!parcel && pickedUp!){
-                      if(orderVerificationActive || cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      }
-                      else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
-                        gotoDashboard: widget.fromLocationScreen? true: false);
-                      }
-                    }
-
-                    /*else if(pickedUp!) {
-                      if(parcel && controllerOrderModel.chargePayer != 'sender') {
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: true, isParcel: parcel,
-                        ), isScrollControlled: true).then((value) {
-                          if(value == 'show_price_view') {
-                            Get.bottomSheet(VerifyDeliverySheetWidget(
-                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                              orderAmount: controllerOrderModel.orderAmount, cod: true, isSenderPay: false, isParcel: parcel,
-                            ), isScrollControlled: true);
-                          }
-                        });
-                      }
-                      else if((orderVerificationActive || cod) && !parcel){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      }
-                      else if(!cod && parcel && controllerOrderModel.chargePayer == 'sender'){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      }
-                      else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
-                          gotoDashboard: widget.fromLocationScreen? true: false);
-                      }
-                    }
-
-                    else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                      Get.bottomSheet(VerifyDeliverySheetWidget(
-                        currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                        orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                      ), isScrollControlled: true).then((value) {
-                        if(value == 'show_price_view') {
+                        Get.dialog(ConfirmationDialogWidget(
+                          icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
+                          description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
+                          onYesPressed: () {
+                            orderController.updateOrderStatus(
+                              controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
+                              gotoDashboard: widget.fromLocationScreen? true: false
+                            );
+                          },
+                        ), barrierDismissible: false);
+                      } else if(handover!){
+                        if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
                           Get.bottomSheet(VerifyDeliverySheetWidget(
                             currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
                             orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
                           ), isScrollControlled: true);
+                        }else {
+                          if(Get.find<ProfileController>().profileModel!.active == 1) {
+                            Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
+                            gotoDashboard: widget.fromLocationScreen? true: false);
+                          }else {
+                            showCustomSnackBar('make_yourself_online_first'.tr);
+                          }
                         }
-                      });
-                    }
-
-                    else if(handover!) {
-                      if(Get.find<ProfileController>().profileModel!.active == 1) {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
+                      } else if(parcel && pickedUp!){
+                        if(orderVerificationActive && controllerOrderModel.chargePayer != 'sender' && cod) {
+                          Get.bottomSheet(VerifyDeliverySheetWidget(
+                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                            orderAmount: controllerOrderModel.orderAmount, cod: cod, isParcel: parcel, isSenderPay: false,
+                          ), isScrollControlled: true).then((value) {
+                            if(value == 'show_price_view') {
+                              Get.bottomSheet(VerifyDeliverySheetWidget(
+                                currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
+                                orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: false, isParcel: parcel,
+                              ), isScrollControlled: true);
+                            }
+                          });
+                        } else if(orderVerificationActive && controllerOrderModel.chargePayer == 'sender' && cod){
+                          Get.bottomSheet(VerifyDeliverySheetWidget(
+                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                            orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                          ), isScrollControlled: true).then((value) {
+                            if(value == 'show_price_view') {
+                              Get.bottomSheet(VerifyDeliverySheetWidget(
+                                currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
+                                orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
+                              ), isScrollControlled: true);
+                            }
+                          });
+                        }else if(orderVerificationActive){
+                          Get.bottomSheet(VerifyDeliverySheetWidget(
+                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                            orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                          ), isScrollControlled: true);
+                        } else {
+                          Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
                           gotoDashboard: widget.fromLocationScreen? true: false);
-                      }else {
-                        showCustomSnackBar('make_yourself_online_first'.tr);
+                        }
+                      }else if(!parcel && pickedUp!){
+                        if(orderVerificationActive || cod){
+                          Get.bottomSheet(VerifyDeliverySheetWidget(
+                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
+                            orderAmount: controllerOrderModel.orderAmount, cod: cod,
+                          ), isScrollControlled: true);
+                        }
+                        else {
+                          Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
+                          gotoDashboard: widget.fromLocationScreen? true: false);
+                        }
                       }
-                    }*/
-
-                  },
-                  label: Text(
-                    (parcel && accepted) ? 'swipe_to_confirm_delivery'.tr
-                        : (cod && accepted && !restConfModel && !selfDelivery) ? 'swipe_to_confirm_order'.tr
-                        : pickedUp! ? parcel ? 'swipe_to_deliver_parcel'.tr
-                        : 'swipe_to_deliver_order'.tr : handover! ? parcel ? 'swipe_to_pick_up_parcel'.tr
-                        : 'swipe_to_pick_up_order'.tr : '',
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                    },
+                    label: Text(
+                      (parcel && accepted) ? 'swipe_to_confirm_delivery'.tr
+                          : (cod && accepted && !restConfModel && !selfDelivery) ? 'swipe_to_confirm_order'.tr
+                          : pickedUp! ? parcel ? 'swipe_to_deliver_parcel'.tr
+                          : 'swipe_to_deliver_order'.tr : handover! ? parcel ? 'swipe_to_pick_up_parcel'.tr
+                          : 'swipe_to_pick_up_order'.tr : '',
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                    ),
+                    dismissThresholds: 0.5, dismissible: false, shimmer: true,
+                    width: 1170, height: 60, buttonSize: 50, radius: 10,
+                    icon: Center(child: Icon(
+                      Get.find<LocalizationController>().isLtr ? Icons.double_arrow_sharp : Icons.keyboard_arrow_left,
+                      color: Colors.white, size: 20.0,
+                    )),
+                    isLtr: Get.find<LocalizationController>().isLtr,
+                    boxShadow: const BoxShadow(blurRadius: 0),
+                    buttonColor: Theme.of(context).primaryColor,
+                    backgroundColor: const Color(0xffF4F7FC),
+                    baseColor: Theme.of(context).primaryColor,
                   ),
-                  dismissThresholds: 0.5, dismissible: false, shimmer: true,
-                  width: 1170, height: 60, buttonSize: 50, radius: 10,
-                  icon: Center(child: Icon(
-                    Get.find<LocalizationController>().isLtr ? Icons.double_arrow_sharp : Icons.keyboard_arrow_left,
-                    color: Colors.white, size: 20.0,
-                  )),
-                  isLtr: Get.find<LocalizationController>().isLtr,
-                  boxShadow: const BoxShadow(blurRadius: 0),
-                  buttonColor: Theme.of(context).primaryColor,
-                  backgroundColor: const Color(0xffF4F7FC),
-                  baseColor: Theme.of(context).primaryColor,
-                ) : const SizedBox() : const SizedBox(),
+
+                  /*Get.dialog(
+                            OtpDialog(),
+                          );*/
+
+                  parcel ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                    child: InkWell(
+                      onTap: () {
+                        showCustomBottomSheet(
+                          child: CancellationReasonBottomSheet(),
+                        );
+                      },
+                      child: Center(
+                        child: Text(
+                          'cancel_delivery'.tr,
+                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, decoration: TextDecoration.underline),
+                        ),
+                      ),
+                    ),
+                  ) : SizedBox(),
+
+                ]) : const SizedBox() : const SizedBox(),
 
               ]) : const Center(child: CircularProgressIndicator());
             }),
