@@ -897,7 +897,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     child: InkWell(
                       onTap: () {
                         showCustomBottomSheet(
-                          child: CancellationReasonBottomSheet(),
+                          child: CancellationReasonBottomSheet(isBeforePickup: true),
                         );
                       },
                       child: Center(

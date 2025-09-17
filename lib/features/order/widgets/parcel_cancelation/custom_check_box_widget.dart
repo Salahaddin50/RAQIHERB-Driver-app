@@ -4,13 +4,13 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 class CustomCheckBoxWidget extends StatelessWidget {
   final String title;
   final bool value;
-  final Function onClick;
+  final ValueChanged<bool> onClick;
   const CustomCheckBoxWidget({super.key, required this.title, required this.value, required this.onClick});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onClick as void Function()?,
+      onTap: () => onClick(!value),
       child: Row(children: [
         Expanded(child: Text(title, style: robotoRegular.copyWith(
           color: value ? Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.6) : Theme.of(context).hintColor,
@@ -19,7 +19,7 @@ class CustomCheckBoxWidget extends StatelessWidget {
 
         Checkbox(
           value: value,
-          onChanged: (bool? isActive) => onClick(),
+          onChanged: (bool? isActive) => onClick(isActive ?? false),
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           activeColor: Theme.of(context).primaryColor,
           side: BorderSide(

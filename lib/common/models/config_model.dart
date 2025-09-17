@@ -45,6 +45,9 @@ class ConfigModel {
   List<PaymentBody>? activePaymentMethodList;
   double? minAmountToPayDm;
   bool? firebaseOtpVerification;
+  int? parcelCancellationStatus;
+  ParcelCancellationBasicSetup? parcelCancellationBasicSetup;
+  ParcelReturnTimeFee? parcelReturnTimeFee;
 
   ConfigModel({
     this.businessName,
@@ -93,6 +96,9 @@ class ConfigModel {
     this.activePaymentMethodList,
     this.minAmountToPayDm,
     this.firebaseOtpVerification,
+    this.parcelCancellationStatus,
+    this.parcelCancellationBasicSetup,
+    this.parcelReturnTimeFee,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -153,6 +159,9 @@ class ConfigModel {
     }
     minAmountToPayDm = json['min_amount_to_pay_dm']?.toDouble();
     firebaseOtpVerification = json['firebase_otp_verification'] == 1;
+    parcelCancellationStatus = json['parcel_cancellation_status'];
+    parcelCancellationBasicSetup = json['parcel_cancellation_basic_setup'] != null ? ParcelCancellationBasicSetup.fromJson(json['parcel_cancellation_basic_setup']) : null;
+    parcelReturnTimeFee = json['parcel_return_time_fee'] != null ? ParcelReturnTimeFee.fromJson(json['parcel_return_time_fee']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -211,6 +220,13 @@ class ConfigModel {
     }
     data['min_amount_to_pay_dm'] = minAmountToPayDm;
     data['firebase_otp_verification'] = firebaseOtpVerification;
+    data['parcel_cancellation_status'] = parcelCancellationStatus;
+    if (parcelCancellationBasicSetup != null) {
+      data['parcel_cancellation_basic_setup'] = parcelCancellationBasicSetup!.toJson();
+    }
+    if (parcelReturnTimeFee != null) {
+      data['parcel_return_time_fee'] = parcelReturnTimeFee!.toJson();
+    }
     return data;
   }
 }
@@ -372,6 +388,50 @@ class PaymentBody {
     data['gateway_title'] = getWayTitle;
     data['gateway_image_full_url'] = getWayImageFullUrl;
     data['storage'] = storageType;
+    return data;
+  }
+}
+
+class ParcelCancellationBasicSetup {
+  String? returnFeeStatus;
+  String? returnFee;
+
+  ParcelCancellationBasicSetup({this.returnFeeStatus, this.returnFee});
+
+  ParcelCancellationBasicSetup.fromJson(Map<String, dynamic> json) {
+    returnFeeStatus = json['return_fee_status'];
+    returnFee = json['return_fee'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['return_fee_status'] = returnFeeStatus;
+    data['return_fee'] = returnFee;
+    return data;
+  }
+}
+
+class ParcelReturnTimeFee {
+  String? status;
+  String? parcelReturnTime;
+  String? returnTimeType;
+  String? returnFeeForDm;
+
+  ParcelReturnTimeFee({this.status, this.parcelReturnTime, this.returnTimeType, this.returnFeeForDm});
+
+  ParcelReturnTimeFee.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    parcelReturnTime = json['parcel_return_time'];
+    returnTimeType = json['return_time_type'];
+    returnFeeForDm = json['return_fee_for_dm'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['parcel_return_time'] = parcelReturnTime;
+    data['return_time_type'] = returnTimeType;
+    data['return_fee_for_dm'] = returnFeeForDm;
     return data;
   }
 }

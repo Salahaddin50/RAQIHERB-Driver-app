@@ -7,6 +7,7 @@ import 'package:sixam_mart_delivery/features/order/domain/models/ignore_model.da
 import 'package:sixam_mart_delivery/features/order/domain/models/order_cancellation_body.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart_delivery/features/order/domain/models/parcel_cancellation_reasons_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/update_status_body_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/repositories/order_repository_interface.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -125,6 +126,16 @@ class OrderRepository implements OrderRepositoryInterface {
 
   String _getUserToken() {
     return sharedPreferences.getString(AppConstants.token) ?? "";
+  }
+
+  @override
+  Future<ParcelCancellationReasonsModel?> getParcelCancellationReasons({required bool isBeforePickup}) async {
+    ParcelCancellationReasonsModel? cancellationReasonsModel;
+    Response response = await apiClient.getData('${AppConstants.getParcelCancellationReasons}?limit=25&offset=1&user_type=customer&cancellation_type=${isBeforePickup ? 'before_pickup' : 'after_pickup'}');
+    if(response.statusCode == 200){
+      cancellationReasonsModel = ParcelCancellationReasonsModel.fromJson(response.body);
+    }
+    return cancellationReasonsModel;
   }
 
   @override

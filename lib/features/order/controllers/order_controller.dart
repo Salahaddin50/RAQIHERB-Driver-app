@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
+import 'package:sixam_mart_delivery/features/order/domain/models/parcel_cancellation_reasons_model.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
@@ -66,6 +67,12 @@ class OrderController extends GetxController implements GetxService {
   
   List<XFile> _pickedPrescriptions = [];
   List<XFile> get pickedPrescriptions => _pickedPrescriptions;
+
+  List<Reason>? _parcelCancellationReasons;
+  List<Reason>? get parcelCancellationReasons => _parcelCancellationReasons;
+
+  final List<String> _selectedParcelCancelReason = [];
+  List<String>? get selectedParcelCancelReason => _selectedParcelCancelReason;
 
   void changeDeliveryImageStatus({bool isUpdate = true}){
     _showDeliveryImageField = !_showDeliveryImageField;
@@ -260,6 +267,30 @@ class OrderController extends GetxController implements GetxService {
     if(otp != '') {
       update();
     }
+  }
+
+  Future<void> getParcelCancellationReasons({required bool isBeforePickup}) async {
+    ParcelCancellationReasonsModel? parcelCancellationReasons = await orderServiceInterface.getParcelCancellationReasons(isBeforePickup: isBeforePickup);
+    if(parcelCancellationReasons != null) {
+      _parcelCancellationReasons = [];
+      _parcelCancellationReasons!.addAll(parcelCancellationReasons.data!);
+    }
+    update();
+  }
+
+  void toggleParcelCancelReason(String reason, bool isSelected) {
+    if (isSelected) {
+      if (!_selectedParcelCancelReason.contains(reason)) {
+        _selectedParcelCancelReason.add(reason);
+      }
+    } else {
+      _selectedParcelCancelReason.remove(reason);
+    }
+    update();
+  }
+
+  bool isReasonSelected(String reason) {
+    return _selectedParcelCancelReason.contains(reason);
   }
   
 }
