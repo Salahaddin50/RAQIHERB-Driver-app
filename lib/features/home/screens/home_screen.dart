@@ -424,7 +424,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  profileController.profileModel != null ? profileController.profileModel!.earnings == 1 ? CustomCard(
+                  profileController.profileModel != null ? profileController.profileModel!.cashInHands! > 0 ? CustomCard(
                     height: 85, width: MediaQuery.of(context).size.width,
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
                     child: Row(children: [
@@ -437,6 +437,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             text: TextSpan(
                               children: [
                                 TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                                if((profileController.profileModel!.dmMaxCashInHand != null) && (profileController.profileModel!.dmMaxCashInHand! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxCashInHand!))
                                 TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
                               ],
                             ),

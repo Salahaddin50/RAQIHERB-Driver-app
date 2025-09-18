@@ -33,6 +33,7 @@ class ProfileModel {
   double? withDrawableBalance;
   double? totalWithdrawn;
   bool? showPayNowButton;
+  double? dmMaxCashInHand;
 
   ProfileModel({
     this.id,
@@ -69,6 +70,7 @@ class ProfileModel {
     this.withDrawableBalance,
     this.totalWithdrawn,
     this.showPayNowButton,
+    this.dmMaxCashInHand,
   });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -106,6 +108,7 @@ class ProfileModel {
     withDrawableBalance = json['withdraw_able_balance']?.toDouble();
     totalWithdrawn = json['total_withdrawn']?.toDouble();
     showPayNowButton = json['show_pay_now_button'];
+    dmMaxCashInHand = json['dm_max_cash_in_hand']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -144,6 +147,7 @@ class ProfileModel {
     data['withdraw_able_balance'] = withDrawableBalance;
     data['total_withdrawn'] = totalWithdrawn;
     data['show_pay_now_button'] = showPayNowButton;
+    data['dm_max_cash_in_hand'] = dmMaxCashInHand;
     return data;
   }
 }
