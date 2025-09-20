@@ -83,6 +83,8 @@ class OrderModel {
   double? referrerBonusAmount;
   String? storeBusinessModel;
   int? storeChatPermission;
+  String? canceled;
+  ParcelCancellation? parcelCancellation;
 
   OrderModel({
     this.id,
@@ -136,6 +138,8 @@ class OrderModel {
     this.referrerBonusAmount,
     this.storeBusinessModel,
     this.storeChatPermission,
+    this.canceled,
+    this.parcelCancellation,
   });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -209,6 +213,8 @@ class OrderModel {
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
     storeBusinessModel = json['store_business_model'];
     storeChatPermission = json['chat_permission'];
+    canceled = json['canceled'];
+    parcelCancellation = json['parcel_cancellation'] != null ? ParcelCancellation.fromJson(json['parcel_cancellation']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -273,6 +279,10 @@ class OrderModel {
     data['ref_bonus_amount'] = referrerBonusAmount;
     data['store_business_model'] = storeBusinessModel;
     data['chat_permission'] = storeChatPermission;
+    data['canceled'] = canceled;
+    if (parcelCancellation != null) {
+      data['parcel_cancellation'] = parcelCancellation!.toJson();
+    }
     return data;
   }
 }
@@ -472,6 +482,76 @@ class Payments {
     data['payment_method'] = paymentMethod;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    return data;
+  }
+}
+
+class ParcelCancellation {
+  int? id;
+  int? orderId;
+  List<String>? reason;
+  String? cancelBy;
+  String? note;
+  int? returnOtp;
+  double? returnFee;
+  String? returnFeePaymentStatus;
+  String? returnDate;
+  double? dmPenaltyFee;
+  String? createdAt;
+  String? updatedAt;
+  int? beforePickup;
+  int? setReturnDate;
+
+  ParcelCancellation({
+    this.id,
+    this.orderId,
+    this.reason,
+    this.cancelBy,
+    this.note,
+    this.returnOtp,
+    this.returnFee,
+    this.returnFeePaymentStatus,
+    this.returnDate,
+    this.dmPenaltyFee,
+    this.createdAt,
+    this.updatedAt,
+    this.beforePickup,
+    this.setReturnDate,
+  });
+
+  ParcelCancellation.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    orderId = json['order_id'];
+    reason = json['reason'] != null ? List<String>.from(json['reason']) : [];
+    cancelBy = json['cancel_by'];
+    note = json['note'];
+    returnOtp = json['return_otp'];
+    returnFee = json['return_fee'] != null ? double.tryParse(json['return_fee'].toString()) : null;
+    returnFeePaymentStatus = json['return_fee_payment_status'];
+    returnDate = json['return_date'];
+    dmPenaltyFee = json['dm_penalty_fee'] != null ? double.tryParse(json['dm_penalty_fee'].toString()) : null;
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    beforePickup = json['before_pickup'];
+    setReturnDate = json['set_return_date'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['order_id'] = orderId;
+    data['reason'] = reason;
+    data['cancel_by'] = cancelBy;
+    data['note'] = note;
+    data['return_otp'] = returnOtp;
+    data['return_fee'] = returnFee;
+    data['return_fee_payment_status'] = returnFeePaymentStatus;
+    data['return_date'] = returnDate;
+    data['dm_penalty_fee'] = dmPenaltyFee;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['before_pickup'] = beforePickup;
+    data['set_return_date'] = setReturnDate;
     return data;
   }
 }

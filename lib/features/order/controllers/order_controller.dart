@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/parcel_cancellation_reasons_model.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
@@ -120,6 +123,8 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderServiceInterface.getOrderWithId(orderId);
     if(response.statusCode == 200) {
       _orderModel = OrderModel.fromJson(response.body);
+
+      debugPrint(_orderModel.toString());
     }else {
       Navigator.pop(Get.context!);
       await Get.find<OrderController>().getCurrentOrders();
@@ -184,13 +189,14 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false, bool gotoDashboard = false}) async {
+  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false, bool gotoDashboard = false, List<String>? reasons, String? comment}) async {
     _isLoading = true;
     update();
     List<MultipartBody> multiParts = orderServiceInterface.prepareOrderProofImages(_pickedPrescriptions);
     UpdateStatusBodyModel updateStatusBody = UpdateStatusBodyModel(
       orderId: currentOrder.id, status: status, reason: reason,
       otp: status == AppConstants.delivered || (parcel! && status == AppConstants.pickedUp) ? _otp : null,
+      isParcel: parcel, comment: comment, reasons: reasons,
     );
     ResponseModel responseModel = await orderServiceInterface.updateOrderStatus(updateStatusBody, multiParts);
     Get.back(result: responseModel.isSuccess);
@@ -270,6 +276,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getParcelCancellationReasons({required bool isBeforePickup}) async {
+    _parcelCancellationReasons = null;
     ParcelCancellationReasonsModel? parcelCancellationReasons = await orderServiceInterface.getParcelCancellationReasons(isBeforePickup: isBeforePickup);
     if(parcelCancellationReasons != null) {
       _parcelCancellationReasons = [];
@@ -291,6 +298,146 @@ class OrderController extends GetxController implements GetxService {
 
   bool isReasonSelected(String reason) {
     return _selectedParcelCancelReason.contains(reason);
+  }
+
+  void clearSelectedParcelCancelReason() {
+    _selectedParcelCancelReason.clear();
+  }
+
+  // Selected date and time
+  DateTime? _selectedDate;
+  int _selectedHour = 1;
+  int _selectedMinute = 30;
+  String _selectedPeriod = 'AM'; // AM or PM
+
+  // Available dates
+  final List<DateTime> _availableDates = [];
+
+  // Getters
+  DateTime? get selectedDate => _selectedDate;
+  int get selectedHour => _selectedHour;
+  int get selectedMinute => _selectedMinute;
+  String get selectedPeriod => _selectedPeriod;
+  List<DateTime> get availableDates => _availableDates;
+
+  String get selectedTimeFormatted {
+    return '${_selectedHour.toString().padLeft(2, '0')}:${_selectedMinute.toString().padLeft(2, '0')} $_selectedPeriod';
+  }
+
+  DateTime? get selectedDateTime {
+    if (_selectedDate == null) return null;
+
+    int hour24 = _selectedHour;
+    if (_selectedPeriod == 'PM' && _selectedHour != 12) {
+      hour24 += 12;
+    } else if (_selectedPeriod == 'AM' && _selectedHour == 12) {
+      hour24 = 0;
+    }
+
+    return DateTime(
+      _selectedDate!.year,
+      _selectedDate!.month,
+      _selectedDate!.day,
+      hour24,
+      _selectedMinute,
+    );
+  }
+
+  void initializeDates(String canceledDateTimeString, int returnDays) {
+    try {
+      // Parse canceled datetime
+      DateTime canceledDateTime = DateTime.parse(canceledDateTimeString);
+
+      // Generate available dates (from canceled date to canceled date + returnDays)
+      _availableDates.clear();
+      DateTime currentDate = DateTime.now();
+
+      for (int i = 0; i <= returnDays; i++) {
+        DateTime availableDate = DateTime(
+          canceledDateTime.year,
+          canceledDateTime.month,
+          canceledDateTime.day + i,
+        );
+
+        // Only add dates that are today or in the future
+        if (availableDate.isAfter(currentDate.subtract(const Duration(days: 1))) ||
+            _isSameDay(availableDate, currentDate)) {
+          _availableDates.add(availableDate);
+        }
+      }
+
+      // Set default selected date to the first available date
+      if (_availableDates.isNotEmpty) {
+        _selectedDate = _availableDates.first;
+      }
+
+      update();
+    } catch (e) {
+      print('Error parsing canceled datetime: $e');
+    }
+  }
+
+  void selectDate(DateTime date) {
+    if (_availableDates.contains(date)) {
+      _selectedDate = date;
+      update();
+    }
+  }
+
+  void selectHour(int hour) {
+    if (hour >= 1 && hour <= 12) {
+      _selectedHour = hour;
+      update();
+    }
+  }
+
+  void selectMinute(int minute) {
+    if (minute >= 0 && minute <= 59) {
+      _selectedMinute = minute;
+      update();
+    }
+  }
+
+  void selectPeriod(String period) {
+    if (period == 'AM' || period == 'PM') {
+      _selectedPeriod = period;
+      update();
+    }
+  }
+
+  bool isDateSelected(DateTime date) {
+    return _selectedDate != null && _isSameDay(_selectedDate!, date);
+  }
+
+  bool _isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
+
+  String formatDate(DateTime date) {
+    return DateFormat('MMM dd').format(date);
+  }
+
+  String formatDateWithDay(DateTime date) {
+    return DateFormat('EEE, MMM dd').format(date);
+  }
+
+  bool canSubmit() {
+    return _selectedDate != null;
+  }
+
+  void reset() {
+    _selectedDate = null;
+    _selectedHour = 1;
+    _selectedMinute = 30;
+    _selectedPeriod = 'AM';
+    _availableDates.clear();
+    update();
+  }
+
+  Future<void> addParcelReturnDate({required int orderId, required String returnDate}) async {
+    await orderServiceInterface.addParcelReturnDate(orderId: orderId, returnDate: returnDate);
   }
   
 }

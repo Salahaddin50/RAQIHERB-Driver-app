@@ -1,3 +1,5 @@
+import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+
 class OrderDetailsModel {
   int? id;
   int? itemId;
@@ -17,6 +19,7 @@ class OrderDetailsModel {
   int? itemCampaignId;
   double? totalAddOnPrice;
   int? vendorId;
+  ParcelCancellation? parcelCancellation;
 
   OrderDetailsModel({
     this.id,
@@ -37,6 +40,7 @@ class OrderDetailsModel {
     this.itemCampaignId,
     this.totalAddOnPrice,
     this.vendorId,
+    this.parcelCancellation,
   });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -74,6 +78,7 @@ class OrderDetailsModel {
     itemCampaignId = json['item_campaign_id'];
     totalAddOnPrice = json['total_add_on_price']?.toDouble();
     vendorId = json['vendor_id'];
+    parcelCancellation = json['parcel_cancellation'] != null ? ParcelCancellation.fromJson(json['parcel_cancellation']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -103,6 +108,9 @@ class OrderDetailsModel {
     data['item_campaign_id'] = itemCampaignId;
     data['total_add_on_price'] = totalAddOnPrice;
     data['vendor_id'] = vendorId;
+    if (parcelCancellation != null) {
+      data['parcel_cancellation'] = parcelCancellation!.toJson();
+    }
     return data;
   }
 }

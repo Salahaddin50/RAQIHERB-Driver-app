@@ -4,6 +4,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/details_custom_card.dart';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
@@ -17,6 +18,7 @@ import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dar
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/helper/string_extension.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -386,6 +388,85 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       },
                     ),
 
+                    parcel && order.parcelCancellation != null ? DetailsCustomCard(
+                      borderRadius: 0,
+                      isBorder: false,
+                      padding: EdgeInsets.all(Dimensions.paddingSizeLarge),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                        order.parcelCancellation!.returnFee != null && order.parcelCancellation!.returnFee! > 0 ? Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          ),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text(order.chargePayer == 'sender' ? 'collect_return_from_sender'.tr : 'collect_return_from_receiver'.tr, style: robotoRegular),
+
+                            Text(PriceConverterHelper.convertPrice(order.parcelCancellation!.returnFee), style: robotoBold),
+                          ]),
+                        ) : const SizedBox(),
+                        SizedBox(height: order.parcelCancellation!.returnFee != null && order.parcelCancellation!.returnFee! > 0 ? Dimensions.paddingSizeSmall : 0),
+
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          ),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('canceled_by'.tr, style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
+
+                            Text(order.parcelCancellation?.cancelBy?.toTitleCase() ?? '', style: robotoRegular),
+                          ]),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        order.parcelCancellation?.reason != null && order.parcelCancellation!.reason!.isNotEmpty ? Text('cancellation_reason'.tr, style: robotoSemiBold) : const SizedBox(),
+                        SizedBox(height: order.parcelCancellation?.reason != null && order.parcelCancellation!.reason!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+
+                        order.parcelCancellation?.reason != null && order.parcelCancellation!.reason!.isNotEmpty ? Container(
+                            padding: const EdgeInsets.all(12),
+                            width: double.maxFinite,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: List.generate(order.parcelCancellation!.reason!.length, (index) {
+                                return Row(children: [
+                                  Container(
+                                    height: 5, width: 5,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7),
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                  Expanded(child: Text(order.parcelCancellation!.reason?[index] ?? '', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)))),
+                                ]);
+                              },
+                              ),
+                            )) : const SizedBox(),
+                        SizedBox(height: order.parcelCancellation?.reason != null && order.parcelCancellation!.reason!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+
+                        order.parcelCancellation?.note != null ? Text('comments'.tr, style: robotoSemiBold) : const SizedBox(),
+                        SizedBox(height: order.parcelCancellation?.note != null ? Dimensions.paddingSizeSmall : 0),
+
+                        order.parcelCancellation?.note != null ? Container(
+                          padding: const EdgeInsets.all(12),
+                          width: double.maxFinite,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          ),
+                          child: Text(order.parcelCancellation?.note ?? '', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7))),
+                        ) : const SizedBox(),
+                      ]),
+                    ) : const SizedBox(),
+
                     (controllerOrderModel.orderNote != null && controllerOrderModel.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('additional_note'.tr, style: robotoRegular),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -639,7 +720,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Container(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
+                    color: Theme.of(context).cardColor,
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusDefault)),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -746,8 +827,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
                   Expanded(child: TextButton(
                     onPressed: () {
-                      orderController.setOrderCancelReason('');
-                      Get.dialog(CancellationDialogueWidget(orderId: widget.orderId));
+                      if(parcel!){
+                        showCustomBottomSheet(
+                          child: CancellationReasonBottomSheet(
+                            isBeforePickup: processing! || accepted! || confirmed! || handover! ? true : false,
+                            orderId: controllerOrderModel.id!,
+                          ),
+                        );
+                      }else{
+                        orderController.setOrderCancelReason('');
+                        Get.dialog(CancellationDialogueWidget(orderId: widget.orderId));
+                      }
                     },
                     style: TextButton.styleFrom(
                       minimumSize: const Size(1170, 40), padding: EdgeInsets.zero,
@@ -897,7 +987,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     child: InkWell(
                       onTap: () {
                         showCustomBottomSheet(
-                          child: CancellationReasonBottomSheet(isBeforePickup: true),
+                          child: CancellationReasonBottomSheet(
+                            isBeforePickup: processing! || accepted! || confirmed! || handover! ? true : false,
+                            orderId: controllerOrderModel.id!,
+                          ),
                         );
                       },
                       child: Center(

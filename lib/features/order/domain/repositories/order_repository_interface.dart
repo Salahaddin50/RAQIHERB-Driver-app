@@ -14,4 +14,5 @@ abstract class OrderRepositoryInterface implements RepositoryInterface {
   List<IgnoreModel> getIgnoreList();
   void setIgnoreList(List<IgnoreModel> ignoreList);
   Future<ParcelCancellationReasonsModel?> getParcelCancellationReasons({required bool isBeforePickup});
+  Future<bool> addParcelReturnDate({required int orderId, required String returnDate});
 }

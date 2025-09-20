@@ -6,7 +6,7 @@ class AppConstants {
   static const double appVersion = 3.3; ///Flutter sdk 3.32.8
   static const String fontFamily = 'Roboto';
 
-  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  static const String baseUrl = 'https://commonly-caring-teal.ngrok-free.app';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -51,6 +51,7 @@ class AppConstants {
   static const String earningReportUri = '/api/v1/delivery-man/earning-report';
   static const String earningReportInvoiceUri = '/deliveryman-earning-report-invoice';
   static const String getParcelCancellationReasons = '/api/v1/get-parcel-cancellation-reasons';
+  static const String addParcelReturnDate = '/api/v1/delivery-man/add-return-date';
 
   static const String createWithdrawRequest = '/api/v1/delivery-man/withdraw-request/create';
 
@@ -93,6 +94,8 @@ class AppConstants {
   static const String canceled = 'canceled';
   static const String failed = 'failed';
   static const String refunded = 'refunded';
+  static const String returned = 'returned';
+
 
   ///user type..
   static const String user = 'user';

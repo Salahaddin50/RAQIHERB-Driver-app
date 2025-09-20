@@ -25,4 +25,5 @@ abstract class OrderServiceInterface{
   List<IgnoreModel> tempList(DateTime currentTime, List<IgnoreModel> ignoredRequests);
   List<MultipartBody> prepareOrderProofImages(List<XFile> pickedPrescriptions);
   Future<ParcelCancellationReasonsModel?> getParcelCancellationReasons({required bool isBeforePickup});
+  Future<bool> addParcelReturnDate({required int orderId, required String returnDate});
 }

@@ -495,5 +495,15 @@
   "enter_cancellation_otp" : "Enter Cancellation OTP",
   "collect_the_otp_from_customer" : "Collect the OTP from customer",
   "return_fee" : "Return Fee",
-  "cancel_delivery" : "Cancel Delivery"
+  "cancel_delivery" : "Cancel Delivery",
+  "select_estimated_delivery_time" : "Select Estimated Delivery Time",
+  "return_fare" : "Return Fare",
+  "canceled_by" : "Canceled by",
+  "cancellation_reason" : "Cancellation Reason",
+  "return_fare_description" : "If you cancel, your parcel will be back to you when rider will be available. You will have to pay a return fee to your delivery man.",
+  "parcel_delivery_charge" : "Parcel Delivery Charge",
+  "due" : "Due",
+  "parcel_returned_otp" : "Parcel Returned OTP",
+  "parcel_received" : "Parcel Received",
+  "you_will_pay_return_fee" : "You will pay return fee"
 }

@@ -73,7 +73,18 @@ class OrderRepository implements OrderRepositoryInterface {
   Future<ResponseModel> updateOrderStatus(UpdateStatusBodyModel updateStatusBody, List<MultipartBody> proofAttachment) async {
     updateStatusBody.token = _getUserToken();
     ResponseModel responseModel;
-    Response response = await apiClient.postMultipartData(AppConstants.updateOrderStatusUri, updateStatusBody.toJson(), proofAttachment, handleError: false);
+
+    Map<String, String> data;
+
+    if (updateStatusBody.isParcel ?? false) {
+      data = {'_method': 'put', 'token' : updateStatusBody.token!, 'order_id': updateStatusBody.orderId.toString(), 'status': updateStatusBody.status.toString(),
+        'otp': updateStatusBody.otp.toString(), 'reason': updateStatusBody.reasons.toString(), 'note': updateStatusBody.comment ?? ''};
+    } else {
+      data = {'_method': 'put', 'token' : updateStatusBody.token!, 'order_id': updateStatusBody.orderId.toString(), 'status': updateStatusBody.status.toString(),
+        'otp': updateStatusBody.otp.toString(), 'reason': updateStatusBody.reason ?? ''};
+    }
+
+    Response response = await apiClient.postMultipartData(AppConstants.updateOrderStatusUri, data, proofAttachment, handleError: false);
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body['message']);
     }else {
@@ -136,6 +147,17 @@ class OrderRepository implements OrderRepositoryInterface {
       cancellationReasonsModel = ParcelCancellationReasonsModel.fromJson(response.body);
     }
     return cancellationReasonsModel;
+  }
+
+  @override
+  Future<bool> addParcelReturnDate({required int orderId, required String returnDate}) async {
+    Map<String, dynamic> data = {
+      'token': _getUserToken(),
+      'order_id': orderId,
+      'return_date': returnDate,
+    };
+    Response response = await apiClient.postData(AppConstants.addParcelReturnDate, data);
+    return response.statusCode == 200;
   }
 
   @override

@@ -2,16 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_text_field_widget.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/custom_check_box_widget.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/parcel_return_date_time_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class CancellationReasonBottomSheet extends StatefulWidget {
   final bool isBeforePickup;
-  const CancellationReasonBottomSheet({super.key, required this.isBeforePickup});
+  final int orderId;
+  const CancellationReasonBottomSheet({super.key, required this.isBeforePickup, required this.orderId});
 
   @override
   State<CancellationReasonBottomSheet> createState() => _CancellationReasonBottomSheetState();
@@ -24,6 +29,7 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
   @override
   void initState() {
     super.initState();
+    Get.find<OrderController>().clearSelectedParcelCancelReason();
     Get.find<OrderController>().getParcelCancellationReasons(isBeforePickup: widget.isBeforePickup);
   }
 
@@ -93,9 +99,21 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
               CustomButtonWidget(
                 buttonText: 'submit'.tr,
                 onPressed: () {
-                  showCustomBottomSheet(
-                    child: ParcelReturnDateTimeBottomSheet(),
-                  );
+                  if((orderController.selectedParcelCancelReason != null && orderController.selectedParcelCancelReason!.isNotEmpty) || commentController.text.isNotEmpty) {
+                    orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, back: false, reasons: orderController.selectedParcelCancelReason, comment: commentController.text.trim()).then((success) {
+                      if(success) {
+                        Get.find<ProfileController>().getProfile();
+                        Get.find<OrderController>().getCurrentOrders();
+                        if(!widget.isBeforePickup){
+                          showCustomBottomSheet(
+                            child: ParcelReturnDateTimeBottomSheet(orderId: widget.orderId, canceledDateTime: orderController.orderModel!.canceled!),
+                          );
+                        }
+                      }
+                    });
+                  }else{
+                    showCustomSnackBar('you_did_not_select_select_any_reason'.tr);
+                  }
                 },
               ),
 

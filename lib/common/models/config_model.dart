@@ -395,18 +395,21 @@ class PaymentBody {
 class ParcelCancellationBasicSetup {
   String? returnFeeStatus;
   String? returnFee;
+  String? doNotChargeReturnFeeOnDeliverymanCancel;
 
-  ParcelCancellationBasicSetup({this.returnFeeStatus, this.returnFee});
+  ParcelCancellationBasicSetup({this.returnFeeStatus, this.returnFee, this.doNotChargeReturnFeeOnDeliverymanCancel});
 
   ParcelCancellationBasicSetup.fromJson(Map<String, dynamic> json) {
     returnFeeStatus = json['return_fee_status'];
     returnFee = json['return_fee'];
+    doNotChargeReturnFeeOnDeliverymanCancel = json['do_not_charge_return_fee_on_deliveryman_cancel'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['return_fee_status'] = returnFeeStatus;
     data['return_fee'] = returnFee;
+    data['do_not_charge_return_fee_on_deliveryman_cancel'] = doNotChargeReturnFeeOnDeliverymanCancel;
     return data;
   }
 }

@@ -71,6 +71,11 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
+  Future<bool> addParcelReturnDate({required int orderId, required String returnDate}) async {
+    return orderRepositoryInterface.addParcelReturnDate(orderId: orderId, returnDate: returnDate);
+  }
+
+  @override
   List<OrderModel> processLatestOrders(List<OrderModel> latestOrderList, List<int?> ignoredIdList) {
     List<OrderModel> latestOrderList0 = [];
     for (var order in latestOrderList) {
