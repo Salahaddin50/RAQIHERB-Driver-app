@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -438,6 +436,24 @@ class OrderController extends GetxController implements GetxService {
 
   Future<void> addParcelReturnDate({required int orderId, required String returnDate}) async {
     await orderServiceInterface.addParcelReturnDate(orderId: orderId, returnDate: returnDate);
+  }
+
+  Future<void> submitParcelReturn({required int orderId}) async {
+    _isLoading = true;
+    update();
+
+    bool isSuccess = await orderServiceInterface.submitParcelReturn(orderId: orderId, orderStatus: 'returned', returnOtp: int.parse(_otp));
+    if(isSuccess){
+      getOrderWithId(orderId);
+
+      if(Get.isDialogOpen!){
+        Get.back();
+      }
+      showCustomSnackBar('parcel_returned_successfully'.tr, isError: false);
+    }
+
+    _isLoading = false;
+    update();
   }
   
 }

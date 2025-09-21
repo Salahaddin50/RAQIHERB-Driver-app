@@ -161,6 +161,18 @@ class OrderRepository implements OrderRepositoryInterface {
   }
 
   @override
+  Future<bool> submitParcelReturn({required int orderId, required String orderStatus, required int returnOtp}) async {
+    Map<String, dynamic> data = {
+      'order_id': orderId,
+      'order_status': orderStatus,
+      'return_otp': returnOtp,
+      'token': _getUserToken(),
+    };
+    Response response = await apiClient.postData(AppConstants.parcelReturn, data);
+    return response.statusCode == 200;
+  }
+
+  @override
   Future add(value) {
     throw UnimplementedError();
   }

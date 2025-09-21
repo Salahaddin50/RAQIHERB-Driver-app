@@ -26,4 +26,5 @@ abstract class OrderServiceInterface{
   List<MultipartBody> prepareOrderProofImages(List<XFile> pickedPrescriptions);
   Future<ParcelCancellationReasonsModel?> getParcelCancellationReasons({required bool isBeforePickup});
   Future<bool> addParcelReturnDate({required int orderId, required String returnDate});
+  Future<bool> submitParcelReturn({required int orderId, required String orderStatus, required int returnOtp});
 }

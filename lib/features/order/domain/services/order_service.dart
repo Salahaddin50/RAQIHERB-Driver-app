@@ -76,6 +76,11 @@ class OrderService implements OrderServiceInterface {
   }
 
   @override
+  Future<bool> submitParcelReturn({required int orderId, required String orderStatus, required int returnOtp}) async {
+    return await orderRepositoryInterface.submitParcelReturn(orderId: orderId, orderStatus: orderStatus, returnOtp: returnOtp);
+  }
+
+  @override
   List<OrderModel> processLatestOrders(List<OrderModel> latestOrderList, List<int?> ignoredIdList) {
     List<OrderModel> latestOrderList0 = [];
     for (var order in latestOrderList) {

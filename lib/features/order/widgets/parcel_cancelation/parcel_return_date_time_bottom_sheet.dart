@@ -6,6 +6,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/time_picker_widget.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
@@ -105,6 +106,21 @@ class _ParcelReturnDateTimeBottomSheetState extends State<ParcelReturnDateTimeBo
         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
         textAlign: TextAlign.center,
       ),
+      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+      Text(
+        'return_fine_description'.tr,
+        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+      Text(
+        PriceConverterHelper.convertPrice(Get.find<OrderController>().orderModel?.parcelCancellation?.dmPenaltyFee ?? 0),
+        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+        textAlign: TextAlign.center,
+      ),
+
       const SizedBox(height: Dimensions.paddingSizeLarge),
     ]);
   }
@@ -311,10 +327,31 @@ class _ParcelReturnDateTimeBottomSheetState extends State<ParcelReturnDateTimeBo
 
             Expanded(
               child: CustomButtonWidget(
+                isLoading: controller.isLoading,
                 buttonText: 'okay'.tr,
-                onPressed: controller.canSubmit()
-                    ? () => _handleSubmit(controller)
-                    : null,
+                onPressed: () {
+                  if (controller.selectedDateTime != null) {
+                    // Handle the submission logic here
+                    final selectedDateTime = controller.selectedDateTime!;
+
+                    print('Selected Date: ${controller.formatDateWithDay(selectedDateTime)}');
+                    print('Selected Time: ${controller.selectedTimeFormatted}');
+                    print('Full DateTime: $selectedDateTime');
+
+                    // You can add your API call or navigation logic here
+                    // Example: orderController.scheduleParcelReturn(widget.orderId, selectedDateTime);
+
+                    if(controller.selectedDate == null) {
+                      showCustomSnackBar('please_select_a_date'.tr);
+                    }else{
+                      controller.addParcelReturnDate(orderId: widget.orderId, returnDate: selectedDateTime.toString()).then((value) {
+                        if (Get.isBottomSheetOpen!) {
+                          Get.back();
+                        }
+                      });
+                    }
+                  }
+                },
               ),
             ),
           ]);
@@ -351,7 +388,11 @@ class _ParcelReturnDateTimeBottomSheetState extends State<ParcelReturnDateTimeBo
       if(controller.selectedDate == null) {
         showCustomSnackBar('please_select_a_date'.tr);
       }else{
-        controller.addParcelReturnDate(orderId: widget.orderId, returnDate: selectedDateTime.toString());
+        controller.addParcelReturnDate(orderId: widget.orderId, returnDate: selectedDateTime.toString()).then((value) {
+          if (Get.isBottomSheetOpen!) {
+            Get.back();
+          }
+        });
       }
     }
   }

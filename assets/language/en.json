@@ -505,5 +505,9 @@
   "due" : "Due",
   "parcel_returned_otp" : "Parcel Returned OTP",
   "parcel_received" : "Parcel Received",
-  "you_will_pay_return_fee" : "You will pay return fee"
+  "you_will_pay_return_fee" : "You will pay return fee",
+  "set_return_date_and_time" : "Set Return Date & Time",
+  "parcel_returned" : "Parcel Returned",
+  "return_fine_description" : "If you do not return the parcel within the return date, you will need to pay a fine.",
+  "parcel_returned_successfully" : "Parcel returned successfully"
 }

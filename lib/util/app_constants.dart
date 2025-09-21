@@ -7,6 +7,7 @@ class AppConstants {
   static const String fontFamily = 'Roboto';
 
   static const String baseUrl = 'https://commonly-caring-teal.ngrok-free.app';
+  //static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -52,6 +53,7 @@ class AppConstants {
   static const String earningReportInvoiceUri = '/deliveryman-earning-report-invoice';
   static const String getParcelCancellationReasons = '/api/v1/get-parcel-cancellation-reasons';
   static const String addParcelReturnDate = '/api/v1/delivery-man/add-return-date';
+  static const String parcelReturn = '/api/v1/delivery-man/parcel-return';
 
   static const String createWithdrawRequest = '/api/v1/delivery-man/withdraw-request/create';
 

@@ -7,7 +7,8 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class OtpDialog extends StatelessWidget {
-  const OtpDialog({super.key});
+  final int orderId;
+  const OtpDialog({super.key, required this.orderId});
 
   @override
   Widget build(BuildContext context) {
@@ -71,9 +72,7 @@ class OtpDialog extends StatelessWidget {
                 animationDuration: const Duration(milliseconds: 300),
                 backgroundColor: Colors.transparent,
                 enableActiveFill: true,
-                onChanged: (String text) {
-
-                },
+                onChanged: (String text) => orderController.setOtp(text),
                 beforeTextPaste: (text) => true,
               ),
             ),
@@ -82,9 +81,10 @@ class OtpDialog extends StatelessWidget {
             SizedBox(
               width: 200,
               child: CustomButtonWidget(
+                isLoading: orderController.isLoading,
                 buttonText: 'submit'.tr,
                 onPressed: () {
-
+                  orderController.submitParcelReturn(orderId: orderId);
                 },
               ),
             ),

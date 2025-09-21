@@ -100,10 +100,9 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
                 buttonText: 'submit'.tr,
                 onPressed: () {
                   if((orderController.selectedParcelCancelReason != null && orderController.selectedParcelCancelReason!.isNotEmpty) || commentController.text.isNotEmpty) {
-                    orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, back: false, reasons: orderController.selectedParcelCancelReason, comment: commentController.text.trim()).then((success) {
+                    orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, back: false, reasons: orderController.selectedParcelCancelReason, comment: commentController.text.trim()).then((success) async {
                       if(success) {
-                        Get.find<ProfileController>().getProfile();
-                        Get.find<OrderController>().getCurrentOrders();
+                        await orderController.getOrderWithId(widget.orderId);
                         if(!widget.isBeforePickup){
                           showCustomBottomSheet(
                             child: ParcelReturnDateTimeBottomSheet(orderId: widget.orderId, canceledDateTime: orderController.orderModel!.canceled!),

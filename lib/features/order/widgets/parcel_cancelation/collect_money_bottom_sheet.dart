@@ -1,4 +1,5 @@
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/otp_dialog.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -8,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CollectMoneyBottomSheet extends StatelessWidget {
-  const CollectMoneyBottomSheet({super.key});
+  final int orderId;
+  const CollectMoneyBottomSheet({super.key, required this.orderId});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,7 @@ class CollectMoneyBottomSheet extends StatelessWidget {
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                   Text(
-                    PriceConverterHelper.convertPrice(165), textAlign: TextAlign.center,
+                    PriceConverterHelper.convertPrice(orderController.orderModel?.parcelCancellation?.returnFee ?? 0), textAlign: TextAlign.center,
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                   ),
                 ]),
@@ -65,6 +67,7 @@ class CollectMoneyBottomSheet extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 onPressed: () {
                   Get.back();
+                  Get.dialog(OtpDialog(orderId: orderId));
                 },
               ),
             ]),

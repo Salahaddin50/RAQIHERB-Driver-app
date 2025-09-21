@@ -522,7 +522,7 @@ class ParcelCancellation {
   ParcelCancellation.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     orderId = json['order_id'];
-    reason = json['reason'] != null ? List<String>.from(json['reason']) : [];
+    reason = json['reason'] != null ? json['reason'].toString().replaceAll('[', '').replaceAll(']', '').split(',').map((e) => e.trim()).toList() : [];
     cancelBy = json['cancel_by'];
     note = json['note'];
     returnOtp = json['return_otp'];
