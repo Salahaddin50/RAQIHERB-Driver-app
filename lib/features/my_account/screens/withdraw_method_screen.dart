@@ -10,7 +10,7 @@ import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_delivery/features/withdraw_method/widgets/confirm_dialog_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/confirm_dialog_widget.dart';
 
 class WithdrawMethodScreen extends StatefulWidget {
   final bool isFromDashboard;

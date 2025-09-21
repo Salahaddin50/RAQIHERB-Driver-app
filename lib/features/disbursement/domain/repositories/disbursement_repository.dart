@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/withdraw_method_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_method_model.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/repositories/disbursement_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart' as disburse;
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_report_model.dart' as report;
@@ -70,13 +70,13 @@ class DisbursementRepository implements DisbursementRepositoryInterface {
 
   @override
   Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
-    Response response = await apiClient.postData(AppConstants.createWithdrawRequest, {
+    Response response = await apiClient.postData(AppConstants.withdrawRequest, {
       "token": _getUserToken(),
       "amount": amount,
-      "method_id" : methodId,
+      "id" : methodId,
       "user_note": remark
     });
-    return (response.statusCode == 200);
+    return response.statusCode == 200;
   }
 
   @override

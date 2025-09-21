@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -17,7 +17,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
 
   @override
   void initState() {
-    Get.find<CashInHandController>().getWalletPaymentList();
+    Get.find<MyAccountController>().getWalletPaymentList();
     super.initState();
   }
 
@@ -26,7 +26,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'payment_history'.tr),
 
-      body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
         return cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
           itemCount: cashInHandController.transactions!.length,
           shrinkWrap: true,

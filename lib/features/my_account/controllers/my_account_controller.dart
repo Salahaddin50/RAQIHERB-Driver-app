@@ -6,15 +6,15 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service_interface.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/services/my_account_service_interface.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 
-class CashInHandController extends GetxController implements GetxService {
-  final CashInHandServiceInterface cashInHandServiceInterface;
-  CashInHandController({required this.cashInHandServiceInterface});
+class MyAccountController extends GetxController implements GetxService {
+  final MyAccountServiceInterface myAccountServiceInterface;
+  MyAccountController({required this.myAccountServiceInterface});
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -77,7 +77,7 @@ class CashInHandController extends GetxController implements GetxService {
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await cashInHandServiceInterface.makeCollectCashPayment(amount, paymentGatewayName);
+    ResponseModel responseModel = await myAccountServiceInterface.makeCollectCashPayment(amount, paymentGatewayName);
     _isLoading = false;
     update();
     return responseModel;
@@ -85,7 +85,7 @@ class CashInHandController extends GetxController implements GetxService {
 
   Future<void> getWalletPaymentList() async {
     _transactions = null;
-    List<Transactions>? transactions = await cashInHandServiceInterface.getWalletPaymentList();
+    List<Transactions>? transactions = await myAccountServiceInterface.getWalletPaymentList();
     if(transactions != null) {
       _transactions = [];
       _transactions!.addAll(transactions);
@@ -95,7 +95,7 @@ class CashInHandController extends GetxController implements GetxService {
 
   Future<void> getWalletProvidedEarningList() async {
     _walletProvidedTransactions = null;
-    List<Transactions>? walletProvidedTransactions = await cashInHandServiceInterface.getWalletProvidedEarningList();
+    List<Transactions>? walletProvidedTransactions = await myAccountServiceInterface.getWalletProvidedEarningList();
     if(walletProvidedTransactions != null) {
       _walletProvidedTransactions = [];
       _walletProvidedTransactions!.addAll(walletProvidedTransactions);
@@ -106,7 +106,7 @@ class CashInHandController extends GetxController implements GetxService {
   Future<void> makeWalletAdjustment() async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await cashInHandServiceInterface.makeWalletAdjustment();
+    ResponseModel responseModel = await myAccountServiceInterface.makeWalletAdjustment();
     if(responseModel.isSuccess) {
       Get.find<ProfileController>().getProfile();
       Get.back();
@@ -166,7 +166,7 @@ class CashInHandController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      EarningReportModel? earningReportModel = await cashInHandServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      EarningReportModel? earningReportModel = await myAccountServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
       if (earningReportModel != null) {
         if (offset == '1') {
           _earningList = [];
@@ -220,7 +220,7 @@ class CashInHandController extends GetxController implements GetxService {
     _downloadLoading = true;
     update();
 
-    final response = await cashInHandServiceInterface.downloadEarningInvoice(dmId: dmId);
+    final response = await myAccountServiceInterface.downloadEarningInvoice(dmId: dmId);
 
     if (response.statusCode == 200) {
 

@@ -26,7 +26,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
   List<DropdownItem<int>> payments = [];
 
   int selectedIndex = -1;
-  final List<int> _suggestedAmount = [100,200,300,400,500];
+  final List<int> _suggestedAmount = [100, 200, 300, 400, 500];
 
 
   @override
@@ -238,8 +238,10 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                         methodId: disburseController.selectedWithdrawMethod!.id.toString(),
                         remark: noteController.text.trim()
                       ).then((success){
-                        Get.back();
-                        Get.dialog(const SuccessDialogWidget());
+                        if(success){
+                          Get.back();
+                          Get.dialog(const SuccessDialogWidget());
+                        }
                       });
                     }
 

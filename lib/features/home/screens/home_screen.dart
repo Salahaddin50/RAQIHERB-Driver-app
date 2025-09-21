@@ -438,7 +438,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
-                                if((profileController.profileModel!.dmMaxCashInHand != null) && (profileController.profileModel!.dmMaxCashInHand! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxCashInHand!))
+                                if((profileController.profileModel!.dmMaxMyAccount != null) && (profileController.profileModel!.dmMaxMyAccount! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxMyAccount!))
                                 TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
                               ],
                             ),
@@ -452,7 +452,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontSize: Dimensions.fontSizeDefault,
                         buttonText: 'pay_now'.tr,
                         backgroundColor: Theme.of(context).primaryColor,
-                        onPressed: () => Get.toNamed(RouteHelper.getCashInHandRoute()),
+                        onPressed: () => Get.toNamed(RouteHelper.getMyAccountRoute()),
                       ),
 
                     ]),

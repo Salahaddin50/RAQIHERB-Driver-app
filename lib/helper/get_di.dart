@@ -11,11 +11,11 @@ import 'package:sixam_mart_delivery/features/auth/domain/repositories/auth_repos
 import 'package:sixam_mart_delivery/features/auth/domain/repositories/auth_repository_interface.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/services/auth_service.dart';
 import 'package:sixam_mart_delivery/features/auth/domain/services/auth_service_interface.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/services/cash_in_hand_service_interface.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/services/my_account_service.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/services/my_account_service_interface.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/repositories/chat_repository.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/repositories/chat_repository_interface.dart';
@@ -81,8 +81,8 @@ Future<Map<String, Map<String, String>>> init() async {
   DisbursementRepositoryInterface disbursementRepositoryInterface = DisbursementRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => disbursementRepositoryInterface);
 
-  CashInHandRepositoryInterface cashInHandRepositoryInterface = CashInHandRepository(apiClient: Get.find(), sharedPreferences: Get.find());
-  Get.lazyPut(() => cashInHandRepositoryInterface);
+  MyAccountRepositoryInterface myAccountRepositoryInterface = MyAccountRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => myAccountRepositoryInterface);
 
   ForgotPasswordRepositoryInterface forgotPasswordRepositoryInterface = ForgotPasswordRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => forgotPasswordRepositoryInterface);
@@ -118,8 +118,8 @@ Future<Map<String, Map<String, String>>> init() async {
   DisbursementServiceInterface disbursementServiceInterface = DisbursementService(disbursementRepositoryInterface: Get.find());
   Get.lazyPut(() => disbursementServiceInterface);
 
-  CashInHandServiceInterface cashInHandServiceInterface = CashInHandService(cashInHandRepositoryInterface: Get.find());
-  Get.lazyPut(() => cashInHandServiceInterface);
+  MyAccountServiceInterface myAccountServiceInterface = MyAccountService(myAccountRepositoryInterface: Get.find());
+  Get.lazyPut(() => myAccountServiceInterface);
 
   ForgotPasswordServiceInterface forgotPasswordServiceInterface = ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find());
   Get.lazyPut(() => forgotPasswordServiceInterface);
@@ -151,7 +151,7 @@ Future<Map<String, Map<String, String>>> init() async {
   /// Service
   Get.lazyPut(() => HtmlService(htmlRepositoryInterface: Get.find()));
   Get.lazyPut(() => DisbursementService(disbursementRepositoryInterface: Get.find()));
-  Get.lazyPut(() => CashInHandService(cashInHandRepositoryInterface: Get.find()));
+  Get.lazyPut(() => MyAccountService(myAccountRepositoryInterface: Get.find()));
   Get.lazyPut(() => ForgotPasswordService(forgotPasswordRepositoryInterface: Get.find()));
   Get.lazyPut(() => ChatService(chatRepositoryInterface: Get.find()));
   Get.lazyPut(() => LanguageService(languageRepositoryInterface: Get.find()));
@@ -165,7 +165,7 @@ Future<Map<String, Map<String, String>>> init() async {
   /// Controller
   Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
   Get.lazyPut(() => DisbursementController(disbursementServiceInterface: Get.find()));
-  Get.lazyPut(() => CashInHandController(cashInHandServiceInterface: Get.find()));
+  Get.lazyPut(() => MyAccountController(myAccountServiceInterface: Get.find()));
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => ForgotPasswordController(forgotPasswordServiceInterface: Get.find()));
   Get.lazyPut(() => ChatController(chatServiceInterface: Get.find()));

@@ -169,7 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: ProfileButtonWidget(icon: Icons.account_balance, title: 'my_account'.tr, onTap: () {
-                  Get.toNamed(RouteHelper.getCashInHandRoute());
+                  Get.toNamed(RouteHelper.getMyAccountRoute());
                 }),
               ) : const SizedBox(),
 

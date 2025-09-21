@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
-import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/empty_state_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/empty_state_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/withdrawal_bottomsheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
-import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/payment_method_bottom_sheet_widget.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/wallet_attention_alert_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/payment_method_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/wallet_attention_alert_widget.dart';
 
 class MyAccountScreen extends StatefulWidget {
   const MyAccountScreen({super.key});
@@ -29,51 +24,29 @@ class MyAccountScreen extends StatefulWidget {
 
 class _MyAccountScreenState extends State<MyAccountScreen> {
 
-  final ScrollController scrollController = ScrollController();
-  bool isPayable = false;
-
   @override
   void initState() {
     Get.find<ProfileController>().getProfile();
-    Get.find<CashInHandController>().getWalletPaymentList();
-    Get.find<CashInHandController>().getWalletProvidedEarningList();
+    Get.find<MyAccountController>().getWalletPaymentList();
+    Get.find<MyAccountController>().getWalletProvidedEarningList();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-
-    if(Get.find<ProfileController>().profileModel == null) {
-      Get.find<ProfileController>().getProfile();
-    }
-
     return Scaffold(
-      appBar: CustomAppBarWidget(
-        title: 'my_account'.tr,
-        isBackButtonExist: true,
-        /*actionWidget: GetBuilder<ProfileController>(builder: (profileController) {
-          return Container(
-            margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(200), border: Border.all(width: 1.5, color: Theme.of(context).primaryColor)),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(200),
-              child: CustomImageWidget(
-                image: (profileController.profileModel != null && Get.find<AuthController>().isLoggedIn()) ? profileController.profileModel!.imageFullUrl ?? '' : '',
-                width: 35, height: 35, fit: BoxFit.cover,
-              ),
-            ),
-          );
-        }),*/
-      ),
+      appBar: CustomAppBarWidget(title: 'my_account'.tr),
 
-      body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
         return GetBuilder<ProfileController>(builder: (profileController) {
+
+          bool isPayable = profileController.profileModel != null && profileController.profileModel!.showPayNowButton == true;
+
           return (profileController.profileModel != null && cashInHandController.transactions != null) ? RefreshIndicator(
             onRefresh: () async {
               profileController.getProfile();
-              Get.find<CashInHandController>().getWalletPaymentList();
-              Get.find<CashInHandController>().getWalletProvidedEarningList();
-              return await Future.delayed(const Duration(seconds: 1));
+              Get.find<MyAccountController>().getWalletPaymentList();
+              Get.find<MyAccountController>().getWalletProvidedEarningList();
             },
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -92,7 +65,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                          Text(isPayable ? 'pay_able_balance'.tr : 'withdrawable_balance'.tr, style: robotoSemiBold),
+                          Text(!isPayable ? 'pay_able_balance'.tr : 'withdrawable_balance'.tr, style: robotoSemiBold),
                           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                           Text('you_can_send_withdraw_request_to_admin'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
@@ -113,23 +86,21 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                               Expanded(
                                 child: Text(
-                                  PriceConverterHelper.convertPrice(profileController.profileModel!.payableBalance),
+                                  PriceConverterHelper.convertPrice(!isPayable ? profileController.profileModel!.payableBalance : profileController.profileModel!.withDrawableBalance),
                                   style: robotoSemiBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                                   textDirection: TextDirection.ltr,
                                 ),
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                              isPayable ? InkWell(
+                              !isPayable ? InkWell(
                                 onTap: () {
-                                  if(profileController.profileModel!.showPayNowButton!) {
+                                  if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
+                                    showCustomBottomSheet(child: EmptyStateBottomSheet(noPaymentMethod: Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!));
+                                  }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > profileController.profileModel!.payableBalance!){
+                                    showCustomBottomSheet(child: const EmptyStateBottomSheet());
+                                  }else{
                                     showCustomBottomSheet(child: const PaymentMethodBottomSheetWidget());
-                                  } else {
-                                    if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
-                                      showCustomBottomSheet(child: EmptyStateBottomSheet(noPaymentMethod: Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!));
-                                    }else if(Get.find<SplashController>().configModel!.minAmountToPayDm! > profileController.profileModel!.payableBalance!){
-                                      showCustomBottomSheet(child: const EmptyStateBottomSheet());
-                                    }
                                   }
                                 },
                                 child: Container(
@@ -143,7 +114,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 ),
                               ) : InkWell(
                                 onTap: () {
-                                  Get.bottomSheet(WithdrawBottomSheet(withdrawAmount: profileController.profileModel?.payableBalance ?? 0,), isScrollControlled: true);
+                                  showCustomBottomSheet(child: WithdrawBottomSheet(withdrawAmount: profileController.profileModel?.withDrawableBalance ?? 0));
                                 },
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
@@ -165,63 +136,96 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(children: [
 
-                          InkWell(
-                            onTap: () {
-                              if(cashInHandController.selectedIndex != 0) {
-                                cashInHandController.setIndex(0);
-                              }
-                            },
-                            hoverColor: Colors.transparent,
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                if(cashInHandController.selectedIndex != 0) {
+                                  cashInHandController.setIndex(0);
+                                }
+                              },
+                              hoverColor: Colors.transparent,
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                              Text('withdraw_history'.tr, style: robotoMedium.copyWith(
-                                color: cashInHandController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
-                                fontWeight: cashInHandController.selectedIndex == 0 ? FontWeight.w600 : FontWeight.normal,
-                              )),
-                              const SizedBox(height: 3),
+                                Text('withdraw_history'.tr, style: robotoMedium.copyWith(
+                                  color: cashInHandController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: cashInHandController.selectedIndex == 0 ? FontWeight.w600 : FontWeight.normal,
+                                )),
+                                const SizedBox(height: 3),
 
-                              Container(
-                                height: 3, width: 110,
-                                margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  color: cashInHandController.selectedIndex == 0 ? Theme.of(context).primaryColor : null,
+                                Container(
+                                  height: 3, width: 110,
+                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    color: cashInHandController.selectedIndex == 0 ? Theme.of(context).primaryColor : null,
+                                  ),
                                 ),
-                              ),
 
-                            ]),
+                              ]),
+                            ),
                           ),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          InkWell(
-                            onTap: () {
-                              if(cashInHandController.selectedIndex != 1) {
-                                cashInHandController.setIndex(1);
-                              }
-                            },
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                if(cashInHandController.selectedIndex != 1) {
+                                  cashInHandController.setIndex(1);
+                                }
+                              },
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                              Text('collected_cash'.tr, style: robotoMedium.copyWith(
-                                color: cashInHandController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
-                                fontWeight: cashInHandController.selectedIndex == 1 ? FontWeight.w600 : FontWeight.normal,
-                              )),
-                              const SizedBox(height: 3),
+                                Text('payment_history'.tr, style: robotoMedium.copyWith(
+                                  color: cashInHandController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: cashInHandController.selectedIndex == 1 ? FontWeight.w600 : FontWeight.normal,
+                                )),
+                                const SizedBox(height: 3),
 
-                              Container(
-                                height: 3, width: 150,
-                                margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  color: cashInHandController.selectedIndex == 1 ? Theme.of(context).primaryColor : null,
+                                Container(
+                                  height: 3, width: 150,
+                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    color: cashInHandController.selectedIndex == 1 ? Theme.of(context).primaryColor : null,
+                                  ),
                                 ),
-                              ),
 
-                            ]),
+                              ]),
+                            ),
                           ),
+
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                if(cashInHandController.selectedIndex != 2) {
+                                  cashInHandController.setIndex(2);
+                                }
+                              },
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                Text('wallet_earning'.tr, style: robotoMedium.copyWith(
+                                  color: cashInHandController.selectedIndex == 2 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: cashInHandController.selectedIndex == 2 ? FontWeight.w600 : FontWeight.normal,
+                                )),
+                                const SizedBox(height: 3),
+
+                                Container(
+                                  height: 3, width: 150,
+                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    color: cashInHandController.selectedIndex == 2 ? Theme.of(context).primaryColor : null,
+                                  ),
+                                ),
+
+                              ]),
+                            ),
+                          ),
+
                         ]),
                       ),
 
-                      if(cashInHandController.selectedIndex == 0)
+
 
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
@@ -231,22 +235,22 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                               AmountCardWidget(
                                 title: 'pending_withdraw'.tr,
-                                amount: profileController.profileModel?.totalWithdrawn ?? 0,
-                                image: Images.balanceIcon,
+                                amount: profileController.profileModel?.pendingWithdraw ?? 0,
+                                image: Images.pendingWithdrawIcon,
                                 borderColor: Theme.of(context).primaryColor,
                               ),
 
                               AmountCardWidget(
                                 title: 'total_withdrawn'.tr,
                                 amount: profileController.profileModel?.totalWithdrawn ?? 0,
-                                image: Images.balanceIcon,
+                                image: Images.alreadyWithdrawIcon,
                                 borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                               ),
 
                               AmountCardWidget(
-                                title: 'cash_in_hand'.tr,
+                                title: 'my_account'.tr,
                                 amount: profileController.profileModel?.cashInHands ?? 0,
-                                image: Images.balanceIcon,
+                                image: Images.pendingWithdrawIcon,
                                 borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                               ),
 
@@ -255,8 +259,10 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ),
                         SizedBox(height: Dimensions.paddingSizeDefault),
 
-                        Align(alignment: Alignment.centerLeft, child: Text('withdraw_request'.tr, style: robotoSemiBold)),
+                        Align(alignment: Alignment.centerLeft, child: Text(
+                            cashInHandController.selectedIndex == 0 ? 'withdraw_request'.tr : 'transaction_history'.tr, style: robotoSemiBold)),
 
+                      if(cashInHandController.selectedIndex == 1)
                         cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
                           itemCount: cashInHandController.transactions!.length > 25 ? 25 : cashInHandController.transactions!.length,
                           shrinkWrap: true,
@@ -289,7 +295,49 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
                             : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
 
-                      //Todo: Pervious UI
+                      if(cashInHandController.selectedIndex == 2)
+                        cashInHandController.walletProvidedTransactions != null ? cashInHandController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+                          itemCount: cashInHandController.walletProvidedTransactions!.length > 25 ? 25 : cashInHandController.walletProvidedTransactions!.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return Column(children: [
+
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                                child: Row(children: [
+                                  Expanded(
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Text(PriceConverterHelper.convertPrice(cashInHandController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                      Text('${'wallet'.tr} ${cashInHandController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                                      )),
+                                    ]),
+                                  ),
+                                  Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                    Text(cashInHandController.walletProvidedTransactions![index].paymentTime.toString(),
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                    ),
+                                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                    Text(cashInHandController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                                      fontSize: Dimensions.fontSizeSmall,
+                                      color: cashInHandController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : cashInHandController.walletProvidedTransactions![index].status == 'denied'
+                                          ? Theme.of(context).colorScheme.error : Colors.blue,
+                                    )),
+                                  ]),
+                                ]),
+                              ),
+
+                              const Divider(height: 1),
+                            ]);
+                          },
+                        ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
+                            : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
+
+                      /*//Todo: Pervious UI
                       SizedBox(height: 50,),
                       Container(
                         width: context.width, height: 129,
@@ -326,7 +374,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   showDialog(
                                     context: context,
                                     builder: (BuildContext context) {
-                                      return GetBuilder<CashInHandController>(builder: (cashInHandController) {
+                                      return GetBuilder<MyAccountController>(builder: (cashInHandController) {
                                         return AlertDialog(
                                           title: Center(child: Text('cash_adjustment'.tr)),
                                           content: Text('cash_adjustment_description'.tr, textAlign: TextAlign.center),
@@ -625,7 +673,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                             ]);
                           },
                         ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
-                            : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
+                            : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),*/
 
                     ]),
 

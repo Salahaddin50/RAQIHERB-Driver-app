@@ -33,7 +33,9 @@ class ProfileModel {
   double? withDrawableBalance;
   double? totalWithdrawn;
   bool? showPayNowButton;
-  double? dmMaxCashInHand;
+  double? dmMaxMyAccount;
+  bool? showWithdrawButton;
+  double? pendingWithdraw;
 
   ProfileModel({
     this.id,
@@ -70,7 +72,9 @@ class ProfileModel {
     this.withDrawableBalance,
     this.totalWithdrawn,
     this.showPayNowButton,
-    this.dmMaxCashInHand,
+    this.dmMaxMyAccount,
+    this.showWithdrawButton,
+    this.pendingWithdraw,
   });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -108,7 +112,9 @@ class ProfileModel {
     withDrawableBalance = json['withdraw_able_balance']?.toDouble();
     totalWithdrawn = json['total_withdrawn']?.toDouble();
     showPayNowButton = json['show_pay_now_button'];
-    dmMaxCashInHand = json['dm_max_cash_in_hand']?.toDouble();
+    dmMaxMyAccount = json['dm_max_cash_in_hand']?.toDouble();
+    showWithdrawButton = json['show_withdraw_button'];
+    pendingWithdraw = json['pending_withdraw']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -147,7 +153,9 @@ class ProfileModel {
     data['withdraw_able_balance'] = withDrawableBalance;
     data['total_withdrawn'] = totalWithdrawn;
     data['show_pay_now_button'] = showPayNowButton;
-    data['dm_max_cash_in_hand'] = dmMaxCashInHand;
+    data['dm_max_cash_in_hand'] = dmMaxMyAccount;
+    data['show_withdraw_button'] = showWithdrawButton;
+    data['pending_withdraw'] = pendingWithdraw;
     return data;
   }
 }

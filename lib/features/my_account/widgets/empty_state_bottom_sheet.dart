@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -24,7 +24,7 @@ class EmptyStateBottomSheet extends StatelessWidget {
           topRight: Radius.circular(Dimensions.radiusExtraLarge),
         ),
       ),
-      child: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+      child: GetBuilder<MyAccountController>(builder: (cashInHandController) {
         return Column(mainAxisSize: MainAxisSize.min, children: [
 
           Container(

@@ -2,16 +2,16 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/earning_report_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/wallet_payment_model.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/repositories/cash_in_hand_repository_interface.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository_interface.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 
-class CashInHandRepository implements CashInHandRepositoryInterface {
+class MyAccountRepository implements MyAccountRepositoryInterface {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  CashInHandRepository({required this.apiClient, required this.sharedPreferences});
+  MyAccountRepository({required this.apiClient, required this.sharedPreferences});
 
   @override
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {

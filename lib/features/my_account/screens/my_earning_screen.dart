@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/controllers/cash_in_hand_controller.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/widgets/earning_history_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/earning_history_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
@@ -28,28 +28,28 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   void initState() {
     super.initState();
 
-    Get.find<CashInHandController>().resetEarningFilter(isUpdate: false);
-    Get.find<CashInHandController>().setOffset(1);
+    Get.find<MyAccountController>().resetEarningFilter(isUpdate: false);
+    Get.find<MyAccountController>().setOffset(1);
 
-    Get.find<CashInHandController>().getEarningReport(
-      offset: Get.find<CashInHandController>().offset.toString(),
-      startDate: Get.find<CashInHandController>().from, endDate: Get.find<CashInHandController>().to,
+    Get.find<MyAccountController>().getEarningReport(
+      offset: Get.find<MyAccountController>().offset.toString(),
+      startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
       type: 'all_types_earning',
     );
 
     scrollController.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<CashInHandController>().earningList != null
-          && !Get.find<CashInHandController>().isLoading) {
-        int pageSize = (Get.find<CashInHandController>().pageSize! / 10).ceil();
-        if (Get.find<CashInHandController>().offset < pageSize) {
-          Get.find<CashInHandController>().setOffset(Get.find<CashInHandController>().offset+1);
+          && Get.find<MyAccountController>().earningList != null
+          && !Get.find<MyAccountController>().isLoading) {
+        int pageSize = (Get.find<MyAccountController>().pageSize! / 10).ceil();
+        if (Get.find<MyAccountController>().offset < pageSize) {
+          Get.find<MyAccountController>().setOffset(Get.find<MyAccountController>().offset+1);
           debugPrint('end of the page');
-          Get.find<CashInHandController>().showBottomLoader();
-          Get.find<CashInHandController>().getEarningReport(
-            offset: Get.find<CashInHandController>().offset.toString(),
-            startDate: Get.find<CashInHandController>().from, endDate: Get.find<CashInHandController>().to,
-            type: Get.find<CashInHandController>().selectedEarningType, fromFilter: Get.find<CashInHandController>().isFiltered,
+          Get.find<MyAccountController>().showBottomLoader();
+          Get.find<MyAccountController>().getEarningReport(
+            offset: Get.find<MyAccountController>().offset.toString(),
+            startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+            type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
           );
         }
       }
@@ -58,7 +58,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CashInHandController>(builder: (cashInHandController) {
+    return GetBuilder<MyAccountController>(builder: (cashInHandController) {
       return Scaffold(
         appBar: CustomAppBarWidget(
           title: 'my_earning'.tr,
@@ -130,7 +130,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
           ]),
         ),
 
-        body: GetBuilder<CashInHandController>(builder: (cashInHandController) {
+        body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
           return cashInHandController.earningList != null ? cashInHandController.earningList!.isNotEmpty ? SingleChildScrollView(
             controller: scrollController,
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),

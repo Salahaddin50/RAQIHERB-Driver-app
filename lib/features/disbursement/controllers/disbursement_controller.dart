@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/features/cash_in_hand/domain/models/withdraw_method_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_method_model.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart' as disburse;
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_report_model.dart' as report;
 import 'package:sixam_mart_delivery/common/widgets/custom_dropdown_widget.dart';
