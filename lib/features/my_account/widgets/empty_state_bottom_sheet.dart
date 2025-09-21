@@ -24,7 +24,7 @@ class EmptyStateBottomSheet extends StatelessWidget {
           topRight: Radius.circular(Dimensions.radiusExtraLarge),
         ),
       ),
-      child: GetBuilder<MyAccountController>(builder: (cashInHandController) {
+      child: GetBuilder<MyAccountController>(builder: (myAccountController) {
         return Column(mainAxisSize: MainAxisSize.min, children: [
 
           Container(

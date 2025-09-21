@@ -26,9 +26,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'payment_history'.tr),
 
-      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
-        return cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
-          itemCount: cashInHandController.transactions!.length,
+      body: GetBuilder<MyAccountController>(builder: (myAccountController) {
+        return myAccountController.transactions != null ? myAccountController.transactions!.isNotEmpty ? ListView.builder(
+          itemCount: myAccountController.transactions!.length,
           shrinkWrap: true,
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
           physics: const BouncingScrollPhysics(),
@@ -40,15 +40,15 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(PriceConverterHelper.convertPrice(cashInHandController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Text(PriceConverterHelper.convertPrice(myAccountController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('${'paid_via'.tr} ${cashInHandController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                      Text('${'paid_via'.tr} ${myAccountController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
                     ]),
                   ),
-                  Text(cashInHandController.transactions![index].paymentTime.toString(),
+                  Text(myAccountController.transactions![index].paymentTime.toString(),
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ]),

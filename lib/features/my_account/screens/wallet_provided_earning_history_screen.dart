@@ -26,9 +26,9 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'wallet_provided_earning_history'.tr),
 
-      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
-        return cashInHandController.walletProvidedTransactions != null ? cashInHandController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
-          itemCount: cashInHandController.walletProvidedTransactions!.length,
+      body: GetBuilder<MyAccountController>(builder: (myAccountController) {
+        return myAccountController.walletProvidedTransactions != null ? myAccountController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+          itemCount: myAccountController.walletProvidedTransactions!.length,
           shrinkWrap: true,
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
           physics: const BouncingScrollPhysics(),
@@ -42,10 +42,10 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      Text(PriceConverterHelper.convertPrice(cashInHandController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Text(PriceConverterHelper.convertPrice(myAccountController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('${'wallet'.tr} ${cashInHandController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                      Text('${'wallet'.tr} ${myAccountController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
 
@@ -54,14 +54,14 @@ class _WalletProvidedHistoryScreenState extends State<WalletProvidedHistoryScree
 
                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                    Text(cashInHandController.walletProvidedTransactions![index].paymentTime.toString(),
+                    Text(myAccountController.walletProvidedTransactions![index].paymentTime.toString(),
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    Text(cashInHandController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                    Text(myAccountController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeSmall,
-                      color: cashInHandController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : cashInHandController.walletProvidedTransactions![index].status == 'denied'
+                      color: myAccountController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : myAccountController.walletProvidedTransactions![index].status == 'denied'
                           ? Theme.of(context).colorScheme.error : Colors.blue,
                     )),
 

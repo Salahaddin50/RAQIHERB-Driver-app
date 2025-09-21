@@ -58,7 +58,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<MyAccountController>(builder: (cashInHandController) {
+    return GetBuilder<MyAccountController>(builder: (myAccountController) {
       return Scaffold(
         appBar: CustomAppBarWidget(
           title: 'my_earning'.tr,
@@ -66,7 +66,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
             InkWell(
               onTap: () {
-                cashInHandController.downloadEarningInvoice(dmId: Get.find<ProfileController>().profileModel!.id!);
+                myAccountController.downloadEarningInvoice(dmId: Get.find<ProfileController>().profileModel!.id!);
               },
               child: Container(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
@@ -74,7 +74,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                   color: Theme.of(context).primaryColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
-                child: !cashInHandController.downloadLoading! ? Icon(Icons.download, size: 20,
+                child: !myAccountController.downloadLoading! ? Icon(Icons.download, size: 20,
                   color: Theme.of(context).cardColor,
                 ) : const SizedBox(
                   width: 20, height: 20,
@@ -105,7 +105,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                     ),
                   ),
 
-                  if(cashInHandController.isFiltered)
+                  if(myAccountController.isFiltered)
                     Positioned(
                       top: -4, right: -4,
                       child: Container(
@@ -130,8 +130,8 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
           ]),
         ),
 
-        body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
-          return cashInHandController.earningList != null ? cashInHandController.earningList!.isNotEmpty ? SingleChildScrollView(
+        body: GetBuilder<MyAccountController>(builder: (myAccountController) {
+          return myAccountController.earningList != null ? myAccountController.earningList!.isNotEmpty ? SingleChildScrollView(
             controller: scrollController,
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -151,7 +151,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                       child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice((cashInHandController.earningReportModel?.totalDeliveryCharge ?? 0) + (cashInHandController.earningReportModel?.totalDmTips ?? 0)),
+                        Text(PriceConverterHelper.convertPrice((myAccountController.earningReportModel?.totalDeliveryCharge ?? 0) + (myAccountController.earningReportModel?.totalDmTips ?? 0)),
                             style: robotoBold.copyWith(color: Get.isDarkMode ? Theme.of(context).primaryColor : const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
 
@@ -168,7 +168,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                       child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice(cashInHandController.earningReportModel?.totalDeliveryCharge), style: robotoBold.copyWith(color: const Color(0xffFF7E0D), fontSize: Dimensions.fontSizeExtraLarge)),
+                        Text(PriceConverterHelper.convertPrice(myAccountController.earningReportModel?.totalDeliveryCharge), style: robotoBold.copyWith(color: const Color(0xffFF7E0D), fontSize: Dimensions.fontSizeExtraLarge)),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
 
                         Text('delivery_fee_earned'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
@@ -183,7 +183,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                       child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice(cashInHandController.earningReportModel?.totalDmTips), style: robotoBold.copyWith(color: const Color(0xff006FBD), fontSize: Dimensions.fontSizeExtraLarge)),
+                        Text(PriceConverterHelper.convertPrice(myAccountController.earningReportModel?.totalDmTips), style: robotoBold.copyWith(color: const Color(0xff006FBD), fontSize: Dimensions.fontSizeExtraLarge)),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
 
                         Text('delivery_tips_earned'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
@@ -197,7 +197,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('earning_statement'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
-                Text('${cashInHandController.pageSize ?? 0} ${'result_found'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
+                Text('${myAccountController.pageSize ?? 0} ${'result_found'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor)),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -207,10 +207,10 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                   ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: cashInHandController.earningList!.length,
+                    itemCount: myAccountController.earningList!.length,
                     itemBuilder: (context, index) {
 
-                      final earning = cashInHandController.earningList![index];
+                      final earning = myAccountController.earningList![index];
                       double orderWiseTotalEarning = (earning.dmTips ?? 0) + (earning.originalDeliveryCharge ?? 0);
                       double deliveryFee = earning.originalDeliveryCharge ?? 0;
                       double deliveryTip = earning.dmTips ?? 0;
@@ -221,24 +221,24 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                         },
                         child: Column(children: [
                           Container(
-                            margin: EdgeInsets.only(bottom: index == cashInHandController.earningList!.length - 1 ? 0 : Dimensions.paddingSizeSmall),
+                            margin: EdgeInsets.only(bottom: index == myAccountController.earningList!.length - 1 ? 0 : Dimensions.paddingSizeSmall),
                             child: Row(children: [
 
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Text(
                                   PriceConverterHelper.convertPrice(
-                                  cashInHandController.selectedEarningType == 'all_types_earning' ? orderWiseTotalEarning
-                                    : cashInHandController.selectedEarningType == 'delivery_fee' ? deliveryFee : deliveryTip,
+                                  myAccountController.selectedEarningType == 'all_types_earning' ? orderWiseTotalEarning
+                                    : myAccountController.selectedEarningType == 'delivery_fee' ? deliveryFee : deliveryTip,
                                   ),
                                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                                 ),
 
                                 Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.6), fontSize: Dimensions.fontSizeSmall)),
 
-                                (cashInHandController.selectedEarningType == 'delivery_fee' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
+                                (myAccountController.selectedEarningType == 'delivery_fee' && myAccountController.selectedEarningType != 'all_types_earning') ? Text(
                                   'delivery_fee'.tr,
                                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                ) : (cashInHandController.selectedEarningType == 'delivery_tips' && cashInHandController.selectedEarningType != 'all_types_earning') ? Text(
+                                ) : (myAccountController.selectedEarningType == 'delivery_tips' && myAccountController.selectedEarningType != 'all_types_earning') ? Text(
                                   'delivery_tips'.tr,
                                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                 ) : Row(
@@ -278,7 +278,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                             ]),
                           ),
 
-                          index != cashInHandController.earningList!.length - 1 ? Padding(
+                          index != myAccountController.earningList!.length - 1 ? Padding(
                             padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeDefault),
                             child: DottedBorder(
                               options: RoundedRectDottedBorderOptions(

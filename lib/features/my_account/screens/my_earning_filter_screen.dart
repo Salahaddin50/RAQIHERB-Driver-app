@@ -21,7 +21,7 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'filter_by'.tr),
 
-      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
+      body: GetBuilder<MyAccountController>(builder: (myAccountController) {
         return Column(children: [
 
           Expanded(
@@ -31,35 +31,35 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
 
                 CustomDropdownButton(
                   hintText: 'select_earning_types'.tr,
-                  dropdownMenuItems: cashInHandController.earningTypes.map((type) => DropdownMenuItem<String>(
+                  dropdownMenuItems: myAccountController.earningTypes.map((type) => DropdownMenuItem<String>(
                     value: type,
                     child: Text(type.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   )).toList(),
                   isBorder: true,
                   backgroundColor: Theme.of(context).cardColor,
                   onChanged: (value) {
-                    cashInHandController.setEarningType(value);
+                    myAccountController.setEarningType(value);
                   },
-                  selectedValue: cashInHandController.selectedEarningType,
+                  selectedValue: myAccountController.selectedEarningType,
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                 CustomDropdownButton(
                   hintText: 'select_date_range'.tr,
-                  dropdownMenuItems: cashInHandController.dateTypes.map((range) => DropdownMenuItem<String>(
+                  dropdownMenuItems: myAccountController.dateTypes.map((range) => DropdownMenuItem<String>(
                     value: range,
                     child: Text(range.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   )).toList(),
                   isBorder: true,
                   backgroundColor: Theme.of(context).cardColor,
                   onChanged: (value) {
-                    cashInHandController.setDateType(value);
+                    myAccountController.setDateType(value);
                   },
-                  selectedValue: cashInHandController.selectedDateType,
+                  selectedValue: myAccountController.selectedDateType,
                 ),
 
                 Visibility(
-                  visible: cashInHandController.selectedDateType == 'custom_date_range',
+                  visible: myAccountController.selectedDateType == 'custom_date_range',
                   child: Container(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     margin: const EdgeInsetsDirectional.only(top: Dimensions.paddingSizeExtraLarge),
@@ -70,13 +70,13 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      cashInHandController.from != null && cashInHandController.to != null ? Text(
-                        '${cashInHandController.from} - ${cashInHandController.to}', style: robotoRegular,
+                      myAccountController.from != null && myAccountController.to != null ? Text(
+                        '${myAccountController.from} - ${myAccountController.to}', style: robotoRegular,
                       ) : Text('custom_date_range'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.5))),
 
                       InkWell(
                         onTap: () {
-                          cashInHandController.showDatePicker(context);
+                          myAccountController.showDatePicker(context);
                         },
                         child: Icon(Icons.calendar_month_rounded, color: Theme.of(context).hintColor),
                       ),
@@ -104,11 +104,11 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                   backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.25),
                   fontColor: Theme.of(context).textTheme.bodyLarge!.color,
                   onPressed: () {
-                    cashInHandController.resetEarningFilter();
-                    cashInHandController.getEarningReport(
+                    myAccountController.resetEarningFilter();
+                    myAccountController.getEarningReport(
                       offset: '1',
-                      startDate: cashInHandController.from, endDate: cashInHandController.to,
-                      type: cashInHandController.selectedEarningType,
+                      startDate: myAccountController.from, endDate: myAccountController.to,
+                      type: myAccountController.selectedEarningType,
                     ).then((value) {
                       Get.back(result: true);
                     });
@@ -120,13 +120,13 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
               Expanded(
                 child: CustomButtonWidget(
                   buttonText: 'apply_filter'.tr,
-                  isLoading: cashInHandController.isLoading,
+                  isLoading: myAccountController.isLoading,
                   onPressed: () {
-                    cashInHandController.showBottomLoader();
-                    cashInHandController.getEarningReport(
+                    myAccountController.showBottomLoader();
+                    myAccountController.getEarningReport(
                       offset: 1.toString(),
-                      startDate: cashInHandController.from, endDate: cashInHandController.to,
-                      type: cashInHandController.selectedEarningType,
+                      startDate: myAccountController.from, endDate: myAccountController.to,
+                      type: myAccountController.selectedEarningType,
                       fromFilter: true,
                     ).then((value) {
                       Get.back(result: true);

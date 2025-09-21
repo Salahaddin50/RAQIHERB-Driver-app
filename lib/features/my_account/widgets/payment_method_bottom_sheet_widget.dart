@@ -27,7 +27,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
           topRight: Radius.circular(Dimensions.radiusExtraLarge),
         ),
       ),
-      child: GetBuilder<MyAccountController>(builder: (cashInHandController) {
+      child: GetBuilder<MyAccountController>(builder: (myAccountController) {
         return Column(mainAxisSize: MainAxisSize.min, children: [
 
           Container(
@@ -70,12 +70,12 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index){
 
-                  bool isSelected = cashInHandController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == cashInHandController.digitalPaymentName;
+                  bool isSelected = myAccountController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == myAccountController.digitalPaymentName;
 
                   return InkWell(
                     onTap: (){
-                      cashInHandController.setPaymentIndex(1);
-                      cashInHandController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
+                      myAccountController.setPaymentIndex(1);
+                      myAccountController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
                     },
                     child: Container(
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -123,7 +123,7 @@ class _PaymentMethodBottomSheetWidgetState extends State<PaymentMethodBottomShee
                 buttonText: 'select'.tr,
                 onPressed: () {
                   double amount = Get.find<ProfileController>().profileModel!.payableBalance!;
-                  cashInHandController.makeCollectCashPayment(amount, cashInHandController.digitalPaymentName!);
+                  myAccountController.makeCollectCashPayment(amount, myAccountController.digitalPaymentName!);
                 }
               ),
             ),

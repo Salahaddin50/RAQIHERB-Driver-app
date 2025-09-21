@@ -37,12 +37,12 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
     return Scaffold(
       appBar: CustomAppBarWidget(title: 'my_account'.tr),
 
-      body: GetBuilder<MyAccountController>(builder: (cashInHandController) {
+      body: GetBuilder<MyAccountController>(builder: (myAccountController) {
         return GetBuilder<ProfileController>(builder: (profileController) {
 
           bool isPayable = profileController.profileModel != null && profileController.profileModel!.showPayNowButton == true;
 
-          return (profileController.profileModel != null && cashInHandController.transactions != null) ? RefreshIndicator(
+          return (profileController.profileModel != null && myAccountController.transactions != null) ? RefreshIndicator(
             onRefresh: () async {
               profileController.getProfile();
               Get.find<MyAccountController>().getWalletPaymentList();
@@ -139,16 +139,16 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                if(cashInHandController.selectedIndex != 0) {
-                                  cashInHandController.setIndex(0);
+                                if(myAccountController.selectedIndex != 0) {
+                                  myAccountController.setIndex(0);
                                 }
                               },
                               hoverColor: Colors.transparent,
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                 Text('withdraw_history'.tr, style: robotoMedium.copyWith(
-                                  color: cashInHandController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
-                                  fontWeight: cashInHandController.selectedIndex == 0 ? FontWeight.w600 : FontWeight.normal,
+                                  color: myAccountController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: myAccountController.selectedIndex == 0 ? FontWeight.w600 : FontWeight.normal,
                                 )),
                                 const SizedBox(height: 3),
 
@@ -157,7 +157,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                    color: cashInHandController.selectedIndex == 0 ? Theme.of(context).primaryColor : null,
+                                    color: myAccountController.selectedIndex == 0 ? Theme.of(context).primaryColor : null,
                                   ),
                                 ),
 
@@ -169,15 +169,15 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                if(cashInHandController.selectedIndex != 1) {
-                                  cashInHandController.setIndex(1);
+                                if(myAccountController.selectedIndex != 1) {
+                                  myAccountController.setIndex(1);
                                 }
                               },
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                 Text('payment_history'.tr, style: robotoMedium.copyWith(
-                                  color: cashInHandController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
-                                  fontWeight: cashInHandController.selectedIndex == 1 ? FontWeight.w600 : FontWeight.normal,
+                                  color: myAccountController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: myAccountController.selectedIndex == 1 ? FontWeight.w600 : FontWeight.normal,
                                 )),
                                 const SizedBox(height: 3),
 
@@ -186,7 +186,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                    color: cashInHandController.selectedIndex == 1 ? Theme.of(context).primaryColor : null,
+                                    color: myAccountController.selectedIndex == 1 ? Theme.of(context).primaryColor : null,
                                   ),
                                 ),
 
@@ -197,15 +197,15 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                if(cashInHandController.selectedIndex != 2) {
-                                  cashInHandController.setIndex(2);
+                                if(myAccountController.selectedIndex != 2) {
+                                  myAccountController.setIndex(2);
                                 }
                               },
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                 Text('wallet_earning'.tr, style: robotoMedium.copyWith(
-                                  color: cashInHandController.selectedIndex == 2 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
-                                  fontWeight: cashInHandController.selectedIndex == 2 ? FontWeight.w600 : FontWeight.normal,
+                                  color: myAccountController.selectedIndex == 2 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
+                                  fontWeight: myAccountController.selectedIndex == 2 ? FontWeight.w600 : FontWeight.normal,
                                 )),
                                 const SizedBox(height: 3),
 
@@ -214,7 +214,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                    color: cashInHandController.selectedIndex == 2 ? Theme.of(context).primaryColor : null,
+                                    color: myAccountController.selectedIndex == 2 ? Theme.of(context).primaryColor : null,
                                   ),
                                 ),
 
@@ -260,11 +260,11 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         SizedBox(height: Dimensions.paddingSizeDefault),
 
                         Align(alignment: Alignment.centerLeft, child: Text(
-                            cashInHandController.selectedIndex == 0 ? 'withdraw_request'.tr : 'transaction_history'.tr, style: robotoSemiBold)),
+                            myAccountController.selectedIndex == 0 ? 'withdraw_request'.tr : 'transaction_history'.tr, style: robotoSemiBold)),
 
-                      if(cashInHandController.selectedIndex == 1)
-                        cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
-                          itemCount: cashInHandController.transactions!.length > 25 ? 25 : cashInHandController.transactions!.length,
+                      if(myAccountController.selectedIndex == 1)
+                        myAccountController.transactions != null ? myAccountController.transactions!.isNotEmpty ? ListView.builder(
+                          itemCount: myAccountController.transactions!.length > 25 ? 25 : myAccountController.transactions!.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
@@ -275,15 +275,15 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 child: Row(children: [
                                   Expanded(
                                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Text(PriceConverterHelper.convertPrice(cashInHandController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      Text(PriceConverterHelper.convertPrice(myAccountController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                      Text('${'paid_via'.tr} ${cashInHandController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                      Text('${'paid_via'.tr} ${myAccountController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor,
                                       )),
                                     ]),
                                   ),
-                                  Text(cashInHandController.transactions![index].paymentTime.toString(),
+                                  Text(myAccountController.transactions![index].paymentTime.toString(),
                                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                                   ),
                                 ]),
@@ -295,9 +295,9 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
                             : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
 
-                      if(cashInHandController.selectedIndex == 2)
-                        cashInHandController.walletProvidedTransactions != null ? cashInHandController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
-                          itemCount: cashInHandController.walletProvidedTransactions!.length > 25 ? 25 : cashInHandController.walletProvidedTransactions!.length,
+                      if(myAccountController.selectedIndex == 2)
+                        myAccountController.walletProvidedTransactions != null ? myAccountController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+                          itemCount: myAccountController.walletProvidedTransactions!.length > 25 ? 25 : myAccountController.walletProvidedTransactions!.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
@@ -308,23 +308,23 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 child: Row(children: [
                                   Expanded(
                                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Text(PriceConverterHelper.convertPrice(cashInHandController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      Text(PriceConverterHelper.convertPrice(myAccountController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                      Text('${'wallet'.tr} ${cashInHandController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                      Text('${'wallet'.tr} ${myAccountController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                                       )),
                                     ]),
                                   ),
                                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                    Text(cashInHandController.walletProvidedTransactions![index].paymentTime.toString(),
+                                    Text(myAccountController.walletProvidedTransactions![index].paymentTime.toString(),
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                                     ),
                                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                    Text(cashInHandController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                                    Text(myAccountController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
                                       fontSize: Dimensions.fontSizeSmall,
-                                      color: cashInHandController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : cashInHandController.walletProvidedTransactions![index].status == 'denied'
+                                      color: myAccountController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : myAccountController.walletProvidedTransactions![index].status == 'denied'
                                           ? Theme.of(context).colorScheme.error : Colors.blue,
                                     )),
                                   ]),
@@ -374,7 +374,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   showDialog(
                                     context: context,
                                     builder: (BuildContext context) {
-                                      return GetBuilder<MyAccountController>(builder: (cashInHandController) {
+                                      return GetBuilder<MyAccountController>(builder: (myAccountController) {
                                         return AlertDialog(
                                           title: Center(child: Text('cash_adjustment'.tr)),
                                           content: Text('cash_adjustment_description'.tr, textAlign: TextAlign.center),
@@ -399,7 +399,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                                 Expanded(
                                                   child: InkWell(
                                                     onTap: () {
-                                                      cashInHandController.makeWalletAdjustment();
+                                                      myAccountController.makeWalletAdjustment();
                                                     },
                                                     child: Container(
                                                       height: 45,
@@ -409,7 +409,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                                         color: Theme.of(context).primaryColor,
                                                       ),
-                                                      child: !cashInHandController.isLoading ? Text('ok'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeLarge),)
+                                                      child: !myAccountController.isLoading ? Text('ok'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeLarge),)
                                                         : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white)),
                                                     ),
                                                   ),
@@ -521,15 +521,15 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                           InkWell(
                             onTap: () {
-                              if(cashInHandController.selectedIndex != 0) {
-                                cashInHandController.setIndex(0);
+                              if(myAccountController.selectedIndex != 0) {
+                                myAccountController.setIndex(0);
                               }
                             },
                             hoverColor: Colors.transparent,
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                               Text('payment_history'.tr, style: robotoMedium.copyWith(
-                                color: cashInHandController.selectedIndex == 0 ? Colors.blue : Theme.of(context).disabledColor,
+                                color: myAccountController.selectedIndex == 0 ? Colors.blue : Theme.of(context).disabledColor,
                               )),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -538,7 +538,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  color: cashInHandController.selectedIndex == 0 ? Colors.blue : null,
+                                  color: myAccountController.selectedIndex == 0 ? Colors.blue : null,
                                 ),
                               ),
 
@@ -548,14 +548,14 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                           InkWell(
                             onTap: () {
-                              if(cashInHandController.selectedIndex != 1) {
-                                cashInHandController.setIndex(1);
+                              if(myAccountController.selectedIndex != 1) {
+                                myAccountController.setIndex(1);
                               }
                             },
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                               Text('wallet_provided_earning'.tr, style: robotoMedium.copyWith(
-                                color: cashInHandController.selectedIndex == 1 ? Colors.blue : Theme.of(context).disabledColor,
+                                color: myAccountController.selectedIndex == 1 ? Colors.blue : Theme.of(context).disabledColor,
                               )),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -564,7 +564,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  color: cashInHandController.selectedIndex == 1 ? Colors.blue : null,
+                                  color: myAccountController.selectedIndex == 1 ? Colors.blue : null,
                                 ),
                               ),
 
@@ -578,13 +578,13 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                         Text("transaction_history".tr, style: robotoMedium),
 
-                        (cashInHandController.selectedIndex == 0 && cashInHandController.transactions!.isEmpty) ||
-                        (cashInHandController.selectedIndex == 1 && cashInHandController.walletProvidedTransactions!.isEmpty) ? const SizedBox() : InkWell(
+                        (myAccountController.selectedIndex == 0 && myAccountController.transactions!.isEmpty) ||
+                        (myAccountController.selectedIndex == 1 && myAccountController.walletProvidedTransactions!.isEmpty) ? const SizedBox() : InkWell(
                           onTap: () {
-                            if(cashInHandController.selectedIndex == 0) {
+                            if(myAccountController.selectedIndex == 0) {
                               Get.toNamed(RouteHelper.getTransactionHistoryRoute());
                             }
-                            if(cashInHandController.selectedIndex == 1) {
+                            if(myAccountController.selectedIndex == 1) {
                               Get.toNamed(RouteHelper.getWalletProvidedEarningRoute());
                             }
 
@@ -600,9 +600,9 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      if(cashInHandController.selectedIndex == 0)
-                        cashInHandController.transactions != null ? cashInHandController.transactions!.isNotEmpty ? ListView.builder(
-                          itemCount: cashInHandController.transactions!.length > 25 ? 25 : cashInHandController.transactions!.length,
+                      if(myAccountController.selectedIndex == 0)
+                        myAccountController.transactions != null ? myAccountController.transactions!.isNotEmpty ? ListView.builder(
+                          itemCount: myAccountController.transactions!.length > 25 ? 25 : myAccountController.transactions!.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
@@ -613,15 +613,15 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                               child: Row(children: [
                                 Expanded(
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text(PriceConverterHelper.convertPrice(cashInHandController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                    Text(PriceConverterHelper.convertPrice(myAccountController.transactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                    Text('${'paid_via'.tr} ${cashInHandController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                    Text('${'paid_via'.tr} ${myAccountController.transactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                                       fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                                     )),
                                   ]),
                                 ),
-                                Text(cashInHandController.transactions![index].paymentTime.toString(),
+                                Text(myAccountController.transactions![index].paymentTime.toString(),
                                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                                 ),
                               ]),
@@ -633,9 +633,9 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                       ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
                           : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
 
-                      if(cashInHandController.selectedIndex == 1)
-                        cashInHandController.walletProvidedTransactions != null ? cashInHandController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
-                          itemCount: cashInHandController.walletProvidedTransactions!.length > 25 ? 25 : cashInHandController.walletProvidedTransactions!.length,
+                      if(myAccountController.selectedIndex == 1)
+                        myAccountController.walletProvidedTransactions != null ? myAccountController.walletProvidedTransactions!.isNotEmpty ? ListView.builder(
+                          itemCount: myAccountController.walletProvidedTransactions!.length > 25 ? 25 : myAccountController.walletProvidedTransactions!.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
@@ -646,23 +646,23 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 child: Row(children: [
                                   Expanded(
                                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Text(PriceConverterHelper.convertPrice(cashInHandController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      Text(PriceConverterHelper.convertPrice(myAccountController.walletProvidedTransactions![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
                                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                      Text('${'wallet'.tr} ${cashInHandController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                      Text('${'wallet'.tr} ${myAccountController.walletProvidedTransactions![index].method?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                                       )),
                                     ]),
                                   ),
                                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                    Text(cashInHandController.walletProvidedTransactions![index].paymentTime.toString(),
+                                    Text(myAccountController.walletProvidedTransactions![index].paymentTime.toString(),
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                                     ),
                                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                    Text(cashInHandController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
+                                    Text(myAccountController.walletProvidedTransactions![index].status!.tr, style: robotoRegular.copyWith(
                                       fontSize: Dimensions.fontSizeSmall,
-                                      color: cashInHandController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : cashInHandController.walletProvidedTransactions![index].status == 'denied'
+                                      color: myAccountController.walletProvidedTransactions![index].status == 'approved' ? Theme.of(context).primaryColor : myAccountController.walletProvidedTransactions![index].status == 'denied'
                                           ? Theme.of(context).colorScheme.error : Colors.blue,
                                     )),
                                   ]),
