@@ -9,5 +9,5 @@ abstract class DisbursementServiceInterface {
   Future<bool> deleteMethod(int id);
   Future<report.DisbursementReportModel?> getDisbursementReport(int offset);
   Future<List<WidthDrawMethodModel>?> getWithdrawMethodList();
-  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark});
+  Future<bool> createWithdrawRequest(Map<String?, dynamic> data);
 }

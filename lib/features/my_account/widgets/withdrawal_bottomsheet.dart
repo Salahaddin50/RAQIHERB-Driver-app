@@ -35,6 +35,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
 
     amountController.text = "${widget.withdrawAmount}";
     Get.find<DisbursementController>().updateSelectedWithdrawMethod(shouldUpdate: false);
+    Get.find<DisbursementController>().setMethod(isUpdate: false);
   }
 
   @override
@@ -233,11 +234,11 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                     } else if(_convertDouble(amountController.text) <= 0){
                       showCustomSnackBar("amount_should_not_be_zero".tr);
                     } else{
-                      await disburseController.createWithdrawRequest(
-                        amount: _convertDouble(amountController.text.trim()),
-                        methodId: disburseController.selectedWithdrawMethod!.id.toString(),
-                        remark: noteController.text.trim()
-                      ).then((success){
+                      Map<String?, dynamic> data = {};
+                      data['id'] = disburseController.widthDrawMethods?[disburseController.selectedMethodIndex!].id.toString();
+                      data['amount'] = amountController.text.trim();
+                      data['sender_note'] = noteController.text.trim();
+                      await disburseController.createWithdrawRequest(data).then((success){
                         if(success){
                           Get.back();
                           Get.dialog(const SuccessDialogWidget());

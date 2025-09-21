@@ -180,9 +180,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 }),
               ) : const SizedBox(),
 
-              ProfileButtonWidget(icon: Icons.money, title: 'withdraw_method'.tr, onTap: () {
-                Get.toNamed(RouteHelper.getWithdrawMethodRoute());
-              }),
+              Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: ProfileButtonWidget(icon: Icons.money, title: 'withdraw_method'.tr, onTap: () {
+                  Get.toNamed(RouteHelper.getWithdrawMethodRoute());
+                }),
+              ),
 
               if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && profileController.profileModel!.type != 'store_wise' && profileController.profileModel!.earnings != 0)
                 Column(children: [

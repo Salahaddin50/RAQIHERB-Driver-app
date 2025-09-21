@@ -69,13 +69,8 @@ class DisbursementRepository implements DisbursementRepositoryInterface {
   }
 
   @override
-  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
-    Response response = await apiClient.postData(AppConstants.withdrawRequest, {
-      "token": _getUserToken(),
-      "amount": amount,
-      "id" : methodId,
-      "user_note": remark
-    });
+  Future<bool> createWithdrawRequest(Map<String?, dynamic> data) async {
+    Response response = await apiClient.postData('${AppConstants.withdrawRequest}?token=${_getUserToken()}', data);
     return response.statusCode == 200;
   }
 

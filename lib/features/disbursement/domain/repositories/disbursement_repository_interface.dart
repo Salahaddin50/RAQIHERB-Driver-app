@@ -5,5 +5,5 @@ abstract class DisbursementRepositoryInterface implements RepositoryInterface {
   Future<dynamic> makeDefaultMethod(Map<String?, String> data);
   Future<dynamic> getDisbursementReport(int offset);
   Future<dynamic> getWithdrawMethodList();
-  Future<dynamic> createWithdrawRequest({String? methodId, double? amount, String? remark});
+  Future<dynamic> createWithdrawRequest(Map<String?, dynamic> data);
 }

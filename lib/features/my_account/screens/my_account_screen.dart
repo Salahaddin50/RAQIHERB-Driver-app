@@ -27,6 +27,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
   @override
   void initState() {
     Get.find<ProfileController>().getProfile();
+    Get.find<MyAccountController>().getWithdrawRequestList();
     Get.find<MyAccountController>().getWalletPaymentList();
     Get.find<MyAccountController>().getWalletProvidedEarningList();
     super.initState();
@@ -65,7 +66,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                          Text(!isPayable ? 'pay_able_balance'.tr : 'withdrawable_balance'.tr, style: robotoSemiBold),
+                          Text(isPayable ? 'pay_able_balance'.tr : 'withdrawable_balance'.tr, style: robotoSemiBold),
                           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                           Text('you_can_send_withdraw_request_to_admin'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
@@ -86,14 +87,14 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                               Expanded(
                                 child: Text(
-                                  PriceConverterHelper.convertPrice(!isPayable ? profileController.profileModel!.payableBalance : profileController.profileModel!.withDrawableBalance),
+                                  PriceConverterHelper.convertPrice(isPayable ? profileController.profileModel!.payableBalance : profileController.profileModel!.withDrawableBalance),
                                   style: robotoSemiBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                                   textDirection: TextDirection.ltr,
                                 ),
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                              !isPayable ? InkWell(
+                              isPayable ? InkWell(
                                 onTap: () {
                                   if(Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!){
                                     showCustomBottomSheet(child: EmptyStateBottomSheet(noPaymentMethod: Get.find<SplashController>().configModel!.activePaymentMethodList!.isEmpty || !Get.find<SplashController>().configModel!.digitalPayment!));
@@ -144,7 +145,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                 }
                               },
                               hoverColor: Colors.transparent,
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                                 Text('withdraw_history'.tr, style: robotoMedium.copyWith(
                                   color: myAccountController.selectedIndex == 0 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
@@ -173,7 +174,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   myAccountController.setIndex(1);
                                 }
                               },
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                                 Text('payment_history'.tr, style: robotoMedium.copyWith(
                                   color: myAccountController.selectedIndex == 1 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
@@ -201,7 +202,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                                   myAccountController.setIndex(2);
                                 }
                               },
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                                 Text('wallet_earning'.tr, style: robotoMedium.copyWith(
                                   color: myAccountController.selectedIndex == 2 ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor,
@@ -225,8 +226,6 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         ]),
                       ),
 
-
-
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Padding(
@@ -248,7 +247,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                               ),
 
                               AmountCardWidget(
-                                title: 'my_account'.tr,
+                                title: 'cash_in_hand'.tr,
                                 amount: profileController.profileModel?.cashInHands ?? 0,
                                 image: Images.pendingWithdrawIcon,
                                 borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
@@ -261,6 +260,39 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                         Align(alignment: Alignment.centerLeft, child: Text(
                             myAccountController.selectedIndex == 0 ? 'withdraw_request'.tr : 'transaction_history'.tr, style: robotoSemiBold)),
+
+                      if(myAccountController.selectedIndex == 0)
+                        myAccountController.withdrawRequestList != null ? myAccountController.withdrawRequestList!.isNotEmpty ? ListView.builder(
+                          itemCount: myAccountController.withdrawRequestList!.length > 25 ? 25 : myAccountController.withdrawRequestList!.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return Column(children: [
+
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                                child: Row(children: [
+                                  Expanded(
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Text(PriceConverterHelper.convertPrice(myAccountController.withdrawRequestList![index].amount), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                      Text('${'withdraw_via'.tr} ${myAccountController.withdrawRequestList![index].bankName?.replaceAll('_', ' ').capitalize??''}', style: robotoRegular.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor,
+                                      )),
+                                    ]),
+                                  ),
+                                  Text(myAccountController.withdrawRequestList![index].requestedAt.toString(),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                                  ),
+                                ]),
+                              ),
+
+                              const Divider(height: 1),
+                            ]);
+                          },
+                        ) : Center(child: Padding(padding: const EdgeInsets.only(top: 250), child: Text('no_transaction_found'.tr)))
+                            : const Center(child: Padding(padding: EdgeInsets.only(top: 250), child: CircularProgressIndicator())),
 
                       if(myAccountController.selectedIndex == 1)
                         myAccountController.transactions != null ? myAccountController.transactions!.isNotEmpty ? ListView.builder(

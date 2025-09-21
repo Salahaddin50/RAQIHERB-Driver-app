@@ -4,6 +4,7 @@ import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository_interface.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -99,6 +100,17 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   Future<Response> downloadEarningInvoice({required int dmId}) async {
     Response response = await apiClient.getData('${AppConstants.earningReportInvoiceUri}/$dmId', handleError: false);
     return response;
+  }
+
+  @override
+  Future<List<WithdrawRequestModel>?> getWithdrawRequestList() async {
+    List<WithdrawRequestModel>? withdrawRequestList;
+    Response response = await apiClient.getData('${AppConstants.getWithdrawList}?token=${_getUserToken()}');
+    if (response.statusCode == 200) {
+      withdrawRequestList = [];
+      withdrawRequestList = (response.body as List).map((e) => WithdrawRequestModel.fromJson(e)).toList();
+    }
+    return withdrawRequestList;
   }
 
   @override

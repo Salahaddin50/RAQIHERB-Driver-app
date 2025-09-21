@@ -39,9 +39,8 @@ class DisbursementService implements DisbursementServiceInterface {
   }
 
   @override
-  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
-    return await disbursementRepositoryInterface.createWithdrawRequest(methodId: methodId, amount: amount, remark: remark);
+  Future<bool> createWithdrawRequest(Map<String?, dynamic> data) async {
+    return await disbursementRepositoryInterface.createWithdrawRequest(data);
   }
-
 
 }

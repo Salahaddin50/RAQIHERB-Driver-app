@@ -9,6 +9,7 @@ import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/services/my_account_service_interface.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 
@@ -73,6 +74,9 @@ class MyAccountController extends GetxController implements GetxService {
 
   bool? _downloadLoading = false;
   bool? get downloadLoading => _downloadLoading;
+
+  List<WithdrawRequestModel>? _withdrawRequestList;
+  List<WithdrawRequestModel>? get withdrawRequestList => _withdrawRequestList;
 
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
@@ -245,6 +249,15 @@ class MyAccountController extends GetxController implements GetxService {
     }
 
     _downloadLoading = false;
+    update();
+  }
+
+  Future<void> getWithdrawRequestList() async {
+    List<WithdrawRequestModel>? withdrawRequestList = await myAccountServiceInterface.getWithdrawRequestList();
+    if(withdrawRequestList != null) {
+      _withdrawRequestList = [];
+      _withdrawRequestList!.addAll(withdrawRequestList);
+    }
     update();
   }
 

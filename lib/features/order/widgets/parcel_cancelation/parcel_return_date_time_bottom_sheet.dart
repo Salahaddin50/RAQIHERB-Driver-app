@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
@@ -12,7 +11,7 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 
 class ParcelReturnDateTimeBottomSheet extends StatefulWidget {
   final int orderId;
-  final String canceledDateTime; // "2025-09-20 16:10:36"
+  final String canceledDateTime;
 
   const ParcelReturnDateTimeBottomSheet({
     super.key,
@@ -371,30 +370,6 @@ class _ParcelReturnDateTimeBottomSheetState extends State<ParcelReturnDateTimeBo
         ),
       ),
     );
-  }
-
-  void _handleSubmit(OrderController controller) {
-    if (controller.selectedDateTime != null) {
-      // Handle the submission logic here
-      final selectedDateTime = controller.selectedDateTime!;
-
-      print('Selected Date: ${controller.formatDateWithDay(selectedDateTime)}');
-      print('Selected Time: ${controller.selectedTimeFormatted}');
-      print('Full DateTime: $selectedDateTime');
-
-      // You can add your API call or navigation logic here
-      // Example: orderController.scheduleParcelReturn(widget.orderId, selectedDateTime);
-
-      if(controller.selectedDate == null) {
-        showCustomSnackBar('please_select_a_date'.tr);
-      }else{
-        controller.addParcelReturnDate(orderId: widget.orderId, returnDate: selectedDateTime.toString()).then((value) {
-          if (Get.isBottomSheetOpen!) {
-            Get.back();
-          }
-        });
-      }
-    }
   }
 
   @override

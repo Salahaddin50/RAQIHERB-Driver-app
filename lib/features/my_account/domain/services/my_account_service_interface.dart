@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
 
 abstract class MyAccountServiceInterface {
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName);
@@ -10,4 +11,5 @@ abstract class MyAccountServiceInterface {
   Future<ResponseModel> makeWalletAdjustment();
   Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate});
   Future<Response> downloadEarningInvoice({required int dmId});
+  Future<List<WithdrawRequestModel>?> getWithdrawRequestList();
 }

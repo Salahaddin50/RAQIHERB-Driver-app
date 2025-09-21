@@ -509,5 +509,7 @@
   "set_return_date_and_time" : "Set Return Date & Time",
   "parcel_returned" : "Parcel Returned",
   "return_fine_description" : "If you do not return the parcel within the return date, you will need to pay a fine.",
-  "parcel_returned_successfully" : "Parcel returned successfully"
+  "parcel_returned_successfully" : "Parcel returned successfully",
+  "wallet_earning" : "Wallet Earning",
+  "withdraw_via" : "Withdraw via"
 }

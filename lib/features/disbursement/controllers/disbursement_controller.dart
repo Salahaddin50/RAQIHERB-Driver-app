@@ -164,10 +164,10 @@ class DisbursementController extends GetxController implements GetxService {
     }
   }
 
-  Future<bool> createWithdrawRequest({String? methodId, double? amount, String? remark}) async {
+  Future<bool> createWithdrawRequest(Map<String?, dynamic> data) async {
     _isLoading = true;
     update();
-    bool isSuccess = await disbursementServiceInterface.createWithdrawRequest(methodId: methodId, amount: amount, remark: remark);
+    bool isSuccess = await disbursementServiceInterface.createWithdrawRequest(data);
     if(isSuccess) {
       Get.back();
       getDisbursementMethodList();
