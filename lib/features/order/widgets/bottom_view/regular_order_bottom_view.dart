@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/delivery_confirmation_section.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
@@ -26,7 +27,8 @@ class RegularOrderBottomView extends StatelessWidget {
   final OrderModel controllerOrderModel;
   final bool fromLocationScreen;
   final int orderId;
-  const RegularOrderBottomView({super.key, required this.orderController, required this.controllerOrderModel, required this.fromLocationScreen, required this.orderId});
+  final bool showDeliveryConfirmImage;
+  const RegularOrderBottomView({super.key, required this.orderController, required this.controllerOrderModel, required this.fromLocationScreen, required this.orderId, required this.showDeliveryConfirmImage});
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +102,7 @@ class RegularOrderBottomView extends StatelessWidget {
   }
 
   // Regular order confirmation actions
-  Widget _buildOrderConfirmationActions(
-      OrderController orderController,
-      OrderModel controllerOrderModel,
-      ) {
+  Widget _buildOrderConfirmationActions(OrderController orderController, OrderModel controllerOrderModel) {
     return Row(
       children: [
         Expanded(
@@ -146,10 +145,7 @@ class RegularOrderBottomView extends StatelessWidget {
   }
 
   // Regular order pickup slider
-  Widget _buildOrderPickupSlider(
-      OrderController orderController,
-      OrderModel controllerOrderModel,
-      ) {
+  Widget _buildOrderPickupSlider(OrderController orderController, OrderModel controllerOrderModel) {
     return SliderButton(
       action: () => _handleOrderPickup(orderController, controllerOrderModel),
       label: Text(
@@ -176,40 +172,40 @@ class RegularOrderBottomView extends StatelessWidget {
   }
 
   // Regular order delivery slider
-  Widget _buildOrderDeliverySlider(
-      OrderController orderController,
-      OrderModel controllerOrderModel,
-      ) {
-    return SliderButton(
-      action: () => _handleOrderDelivery(orderController, controllerOrderModel),
-      label: Text(
-        'swipe_to_deliver_order'.tr,
-        style: robotoMedium.copyWith(
-          fontSize: Dimensions.fontSizeLarge,
-          color: Theme.of(Get.context!).primaryColor,
+  Widget _buildOrderDeliverySlider(OrderController orderController, OrderModel controllerOrderModel) {
+    return Column(children: [
+      if (showDeliveryConfirmImage)
+        DeliveryConfirmationSection(),
+      SizedBox(height: showDeliveryConfirmImage ? Dimensions.paddingSizeSmall : 0),
+
+      SliderButton(
+        action: () => _handleOrderDelivery(orderController, controllerOrderModel),
+        label: Text(
+          'swipe_to_deliver_order'.tr,
+          style: robotoMedium.copyWith(
+            fontSize: Dimensions.fontSizeLarge,
+            color: Theme.of(Get.context!).primaryColor,
+          ),
         ),
+        dismissThresholds: 0.5,
+        dismissible: false,
+        shimmer: true,
+        width: 1170,
+        height: 60,
+        buttonSize: 50,
+        radius: 10,
+        icon: _buildSliderIcon(),
+        isLtr: Get.find<LocalizationController>().isLtr,
+        boxShadow: const BoxShadow(blurRadius: 0),
+        buttonColor: Theme.of(Get.context!).primaryColor,
+        backgroundColor: const Color(0xffF4F7FC),
+        baseColor: Theme.of(Get.context!).primaryColor,
       ),
-      dismissThresholds: 0.5,
-      dismissible: false,
-      shimmer: true,
-      width: 1170,
-      height: 60,
-      buttonSize: 50,
-      radius: 10,
-      icon: _buildSliderIcon(),
-      isLtr: Get.find<LocalizationController>().isLtr,
-      boxShadow: const BoxShadow(blurRadius: 0),
-      buttonColor: Theme.of(Get.context!).primaryColor,
-      backgroundColor: const Color(0xffF4F7FC),
-      baseColor: Theme.of(Get.context!).primaryColor,
-    );
+    ]);
   }
 
   // Complete delivery button (when image confirmation is required)
-  Widget _buildCompleteDeliveryButton(
-      OrderController orderController,
-      OrderModel controllerOrderModel,
-      ) {
+  Widget _buildCompleteDeliveryButton(OrderController orderController, OrderModel controllerOrderModel) {
     return CustomButtonWidget(
       buttonText: 'complete_delivery'.tr,
       onPressed: () => _handleCompleteDelivery(orderController, controllerOrderModel),
@@ -292,9 +288,7 @@ class RegularOrderBottomView extends StatelessWidget {
         VerifyDeliverySheetWidget(
           currentOrderModel: order,
           verify: orderVerificationActive,
-          orderAmount: partialPay
-              ? order.payments![1].amount!.toDouble()
-              : order.orderAmount,
+          orderAmount: partialPay ? order.payments![1].amount!.toDouble() : order.orderAmount,
           cod: cod || (partialPay && order.payments![1].paymentMethod == 'cash_on_delivery'),
         ),
         isScrollControlled: true,
@@ -305,9 +299,7 @@ class RegularOrderBottomView extends StatelessWidget {
               CollectMoneyDeliverySheetWidget(
                 currentOrderModel: order,
                 verify: orderVerificationActive,
-                orderAmount: partialPay
-                    ? order.payments![1].amount!.toDouble()
-                    : order.orderAmount,
+                orderAmount: partialPay ? order.payments![1].amount!.toDouble() : order.orderAmount,
                 cod: cod || (partialPay && order.payments![1].paymentMethod == 'cash_on_delivery'),
               ),
               isScrollControlled: true,
@@ -321,9 +313,7 @@ class RegularOrderBottomView extends StatelessWidget {
         CollectMoneyDeliverySheetWidget(
           currentOrderModel: order,
           verify: orderVerificationActive,
-          orderAmount: partialPay
-              ? order.payments![1].amount!.toDouble()
-              : order.orderAmount,
+          orderAmount: partialPay ? order.payments![1].amount!.toDouble() : order.orderAmount,
           cod: cod || (partialPay && order.payments![1].paymentMethod == 'cash_on_delivery'),
         ),
         isScrollControlled: true,
@@ -334,9 +324,7 @@ class RegularOrderBottomView extends StatelessWidget {
   Widget _buildSliderIcon() {
     return Center(
       child: Icon(
-        Get.find<LocalizationController>().isLtr
-            ? Icons.double_arrow_sharp
-            : Icons.keyboard_arrow_left,
+        Get.find<LocalizationController>().isLtr ? Icons.double_arrow_sharp : Icons.keyboard_arrow_left,
         color: Colors.white,
         size: 20.0,
       ),

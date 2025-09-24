@@ -34,8 +34,6 @@ class ParcelBottomView extends StatelessWidget {
   Widget build(BuildContext context) {
     final parcelState = _getParcelState(controllerOrderModel);
 
-    print('parcelState======>> $parcelState');
-
     switch (parcelState) {
       case ParcelState.waitingToAccept:
         return _buildParcelWaitingStatus();
@@ -376,9 +374,6 @@ class ParcelBottomView extends StatelessWidget {
 
   bool _isBeforePickup(OrderModel order) {
     final status = order.orderStatus;
-
-    print('status======>> $status');
-
     return status == AppConstants.processing || status == AppConstants.accepted || status == AppConstants.confirmed || status == AppConstants.handover;
   }
 

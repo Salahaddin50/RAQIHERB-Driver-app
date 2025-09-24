@@ -3,10 +3,8 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart_delivery/common/widgets/details_custom_card.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/delivery_confirmation_section.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/parcel_bottom_view.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/regular_order_bottom_view.dart';
-import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
@@ -85,10 +83,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
   @override
   Widget build(BuildContext context) {
-
-    bool? cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman;
-    bool selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
-
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) async{
@@ -116,12 +110,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
             bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
 
-            bool? parcel, processing, accepted, confirmed, handover, pickedUp, cod, wallet, partialPay, offlinePay;
+            bool? parcel, pickedUp, cod, wallet, partialPay, offlinePay;
 
-            bool orderVerificationActive = Get.find<SplashController>().configModel?.orderDeliveryVerification ?? false;
-
-            late bool showBottomView;
-            late bool showSlider;
             bool showDeliveryConfirmImage = false;
 
             double? deliveryCharge = 0;
@@ -174,10 +164,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
 
             if(controllerOrderModel != null){
               parcel = controllerOrderModel.orderType == 'parcel';
-              processing = controllerOrderModel.orderStatus == AppConstants.processing;
-              accepted = controllerOrderModel.orderStatus == AppConstants.accepted;
-              confirmed = controllerOrderModel.orderStatus == AppConstants.confirmed;
-              handover = controllerOrderModel.orderStatus == AppConstants.handover;
               pickedUp = controllerOrderModel.orderStatus == AppConstants.pickedUp;
               cod = controllerOrderModel.paymentMethod == 'cash_on_delivery';
               wallet = controllerOrderModel.paymentMethod == 'wallet';
@@ -185,11 +171,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
               offlinePay = controllerOrderModel.paymentMethod == 'offline_payment';
 
               showDeliveryConfirmImage = pickedUp && Get.find<SplashController>().configModel!.dmPictureUploadStatus! && controllerOrderModel.orderStatus != 'delivered';
-              bool restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
-              showBottomView = (parcel && accepted) || accepted || confirmed || processing || handover
-                  || pickedUp || (widget.isRunningOrder ?? true);
-              showSlider = (cod && accepted && !restConfModel && !selfDelivery) || handover || pickedUp
-                  || (parcel && accepted);
             }
 
             return (orderController.orderDetailsModel != null && controllerOrderModel != null) ? Column(children: [
@@ -705,306 +686,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                 ]),
               )),
 
-              //Todo: Working on bottom view
-
-              Column(
-                children: [
-                  // Common delivery confirmation images section
-                  if (!parcel && showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered')
-                    DeliveryConfirmationSection(),
-
-                  // Delegate to appropriate specialized widget
-                  //if (showBottomView)
-                    parcel ? ParcelBottomView(
-                      orderController: orderController, controllerOrderModel: controllerOrderModel, orderId: widget.orderId!,
-                      fromLocationScreen: widget.fromLocationScreen, showDeliveryConfirmImage: showDeliveryConfirmImage,
-                    ) : RegularOrderBottomView(orderController: orderController, controllerOrderModel: controllerOrderModel, fromLocationScreen: widget.fromLocationScreen, orderId: widget.orderId!),
-                ],
+              parcel ? ParcelBottomView(
+                orderController: orderController, controllerOrderModel: controllerOrderModel, orderId: widget.orderId!,
+                fromLocationScreen: widget.fromLocationScreen, showDeliveryConfirmImage: showDeliveryConfirmImage,
+              ) : RegularOrderBottomView(
+                orderController: orderController, controllerOrderModel: controllerOrderModel, fromLocationScreen: widget.fromLocationScreen,
+                orderId: widget.orderId!, showDeliveryConfirmImage: showDeliveryConfirmImage,
               ),
 
-
-              /*showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' ? Container(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                ),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('completed_after_delivery_picture'.tr, style: robotoRegular),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Container(
-                    height: 80,
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: orderController.pickedPrescriptions.length+1,
-                      itemBuilder: (context, index) {
-                        XFile? file = index == orderController.pickedPrescriptions.length ? null : orderController.pickedPrescriptions[index];
-                        if(index < 5 && index == orderController.pickedPrescriptions.length) {
-                          return InkWell(
-                            onTap: () {
-                              if(GetPlatform.isIOS) {
-                                Get.find<OrderController>().pickPrescriptionImage(isRemove: false, isCamera: false);
-                              }else {
-                                Get.bottomSheet(const CameraButtonSheetWidget());
-                              }
-                            },
-                            child: Container(
-                              height: 60, width: 60, alignment: Alignment.center, decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                            ),
-                              child:  Icon(Icons.camera_alt_sharp, color: Theme.of(context).primaryColor, size: 32),
-                            ),
-                          );
-                        }
-                        return file != null ? Container(
-                          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          ),
-                          child: Stack(children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              child: GetPlatform.isWeb ? Image.network(
-                                file.path, width: 60, height: 60, fit: BoxFit.cover,
-                              ) : Image.file(
-                                File(file.path), width: 60, height: 60, fit: BoxFit.cover,
-                              ),
-                            ),
-                          ]),
-                        ) : const SizedBox();
-                      },
-                    ),
-                  ),
-                ]),
-              ) : const SizedBox(),
-
-              showDeliveryConfirmImage && controllerOrderModel.orderStatus != 'delivered' && !parcel ? CustomButtonWidget(
-                buttonText: 'complete_delivery'.tr,
-                onPressed: () {
-                  if(orderVerificationActive){
-                    Get.find<NotificationController>().sendDeliveredNotification(controllerOrderModel.id);
-
-                    Get.bottomSheet(VerifyDeliverySheetWidget(
-                      currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                      orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
-                      cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                    ), isScrollControlled: true).then((isSuccess) {
-
-                      if(isSuccess && (cod! || (partialPay! && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'))){
-
-                        Future.delayed(const Duration(milliseconds: 800), () {
-                          Get.bottomSheet(CollectMoneyDeliverySheetWidget(
-                            currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                            orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
-                            cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                          ), isScrollControlled: true, isDismissible: false);
-                        });
-
-                      }
-                    });
-                  } else{
-                    Get.bottomSheet(CollectMoneyDeliverySheetWidget(
-                      currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                      orderAmount: partialPay! ? controllerOrderModel.payments![1].amount!.toDouble() : controllerOrderModel.orderAmount,
-                      cod: cod! || (partialPay && controllerOrderModel.payments![1].paymentMethod == 'cash_on_delivery'),
-                    ), isScrollControlled: true);
-                  }
-
-                },
-              ) : showBottomView ? ((accepted! && !parcel && (!cod || restConfModel || selfDelivery))
-               || processing! || confirmed!) ? Container(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  border: Border.all(width: 1, color: Get.isDarkMode ? Colors.grey[700]! : Colors.grey[200]!),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  processing! ? 'order_is_preparing'.tr : 'order_waiting_for_process'.tr,
-                  style: robotoMedium,
-                ),
-              ) : showSlider ? ((cod && accepted && !restConfModel && cancelPermission! && !selfDelivery)
-              || (parcel && accepted && cancelPermission!)) ? Row(children: [
-
-                Expanded(child: TextButton(
-                  onPressed: () {
-                    if(parcel!){
-                      showCustomBottomSheet(
-                        child: CancellationReasonBottomSheet(
-                          isBeforePickup: processing! || accepted! || confirmed! || handover! ? true : false,
-                          orderId: controllerOrderModel.id!,
-                        ),
-                      );
-                    }else{
-                      orderController.setOrderCancelReason('');
-                      Get.dialog(CancellationDialogueWidget(orderId: widget.orderId));
-                    }
-                  },
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(1170, 40), padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      side: BorderSide(width: 1, color: Theme.of(context).textTheme.bodyLarge!.color!),
-                    ),
-                  ),
-                  child: Text('cancel'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
-                    color: Theme.of(context).textTheme.bodyLarge!.color,
-                    fontSize: Dimensions.fontSizeLarge,
-                  )),
-                )),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-                Expanded(child: CustomButtonWidget(
-                  buttonText: 'confirm'.tr, height: 40,
-                  onPressed: () {
-                    Get.dialog(ConfirmationDialogWidget(
-                      icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
-                      description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
-                      onYesPressed: () {
-                        if((orderVerificationActive || cod!) && !parcel!) {
-                          orderController.updateOrderStatus(
-                            controllerOrderModel, parcel ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
-                            gotoDashboard: widget.fromLocationScreen? true: false,
-                          );
-                        }
-                        else if(parcel! && cod! && controllerOrderModel.chargePayer != 'sender') {
-                          orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
-                        }
-                        else if(parcel && controllerOrderModel.chargePayer == 'sender' && cod!) {
-                          orderController.updateOrderStatus(controllerOrderModel, AppConstants.handover);
-                        }
-                      },
-                    ), barrierDismissible: false);
-                  },
-                )),
-
-              ]) : Column(children: [
-
-                SliderButton(
-                  action: () {
-
-                    if((cod! && accepted! && !restConfModel && !selfDelivery) || (parcel! && accepted!)) {
-
-                      if(orderController.isLoading) {
-                        orderController.initLoading();
-                      }
-                      Get.dialog(ConfirmationDialogWidget(
-                        icon: Images.warning, title: 'are_you_sure_to_confirm'.tr,
-                        description: parcel! ? 'you_want_to_confirm_this_delivery'.tr : 'you_want_to_confirm_this_order'.tr,
-                        onYesPressed: () {
-                          orderController.updateOrderStatus(
-                            controllerOrderModel, parcel! ? AppConstants.handover : AppConstants.confirmed, back: widget.fromLocationScreen? false: true,
-                            gotoDashboard: widget.fromLocationScreen? true: false
-                          );
-                        },
-                      ), barrierDismissible: false);
-                    } else if(handover!){
-                      if(parcel && controllerOrderModel.chargePayer == 'sender' && cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                        ), isScrollControlled: true);
-                      }else {
-                        if(Get.find<ProfileController>().profileModel!.active == 1) {
-                          Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.pickedUp, back: widget.fromLocationScreen? false: true,
-                          gotoDashboard: widget.fromLocationScreen? true: false);
-                        }else {
-                          showCustomSnackBar('make_yourself_online_first'.tr);
-                        }
-                      }
-                    } else if(parcel && pickedUp!){
-                      if(orderVerificationActive && controllerOrderModel.chargePayer != 'sender' && cod) {
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isParcel: parcel, isSenderPay: false,
-                        ), isScrollControlled: true).then((value) {
-                          if(value == 'show_price_view') {
-                            Get.bottomSheet(VerifyDeliverySheetWidget(
-                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                              orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: false, isParcel: parcel,
-                            ), isScrollControlled: true);
-                          }
-                        });
-                      } else if(orderVerificationActive && controllerOrderModel.chargePayer == 'sender' && cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                        ), isScrollControlled: true).then((value) {
-                          if(value == 'show_price_view') {
-                            Get.bottomSheet(VerifyDeliverySheetWidget(
-                              currentOrderModel: controllerOrderModel, verify: false, isSetOtp: false,
-                              orderAmount: controllerOrderModel.orderAmount, cod: cod, isSenderPay: true, isParcel: parcel,
-                            ), isScrollControlled: true);
-                          }
-                        });
-                      }else if(orderVerificationActive){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      } else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
-                        gotoDashboard: widget.fromLocationScreen? true: false);
-                      }
-                    }else if(!parcel && pickedUp!){
-                      if(orderVerificationActive || cod){
-                        Get.bottomSheet(VerifyDeliverySheetWidget(
-                          currentOrderModel: controllerOrderModel, verify: orderVerificationActive,
-                          orderAmount: controllerOrderModel.orderAmount, cod: cod,
-                        ), isScrollControlled: true);
-                      }
-                      else {
-                        Get.find<OrderController>().updateOrderStatus(controllerOrderModel, AppConstants.delivered, back: widget.fromLocationScreen? false: true,
-                        gotoDashboard: widget.fromLocationScreen? true: false);
-                      }
-                    }
-                  },
-                  label: Text(
-                    (parcel && accepted) ? 'swipe_to_confirm_delivery'.tr
-                        : (cod && accepted && !restConfModel && !selfDelivery) ? 'swipe_to_confirm_order'.tr
-                        : pickedUp! ? parcel ? 'swipe_to_deliver_parcel'.tr
-                        : 'swipe_to_deliver_order'.tr : handover! ? parcel ? 'swipe_to_pick_up_parcel'.tr
-                        : 'swipe_to_pick_up_order'.tr : '',
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                  ),
-                  dismissThresholds: 0.5, dismissible: false, shimmer: true,
-                  width: 1170, height: 60, buttonSize: 50, radius: 10,
-                  icon: Center(child: Icon(
-                    Get.find<LocalizationController>().isLtr ? Icons.double_arrow_sharp : Icons.keyboard_arrow_left,
-                    color: Colors.white, size: 20.0,
-                  )),
-                  isLtr: Get.find<LocalizationController>().isLtr,
-                  boxShadow: const BoxShadow(blurRadius: 0),
-                  buttonColor: Theme.of(context).primaryColor,
-                  backgroundColor: const Color(0xffF4F7FC),
-                  baseColor: Theme.of(context).primaryColor,
-                ),
-
-                parcel ? Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
-                  child: InkWell(
-                    onTap: () {
-                      showCustomBottomSheet(
-                        child: CancellationReasonBottomSheet(
-                          isBeforePickup: processing! || accepted! || confirmed! || handover! ? true : false,
-                          orderId: controllerOrderModel.id!,
-                        ),
-                      );
-                    },
-                    child: Center(
-                      child: Text(
-                        'cancel_delivery'.tr,
-                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, decoration: TextDecoration.underline),
-                      ),
-                    ),
-                  ),
-                ) : SizedBox(),
-
-              ]) : const SizedBox() : const SizedBox(),*/
             ]) : const Center(child: CircularProgressIndicator());
           }),
         ),
