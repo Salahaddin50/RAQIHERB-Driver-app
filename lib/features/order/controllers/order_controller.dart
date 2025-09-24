@@ -75,6 +75,21 @@ class OrderController extends GetxController implements GetxService {
   final List<String> _selectedParcelCancelReason = [];
   List<String>? get selectedParcelCancelReason => _selectedParcelCancelReason;
 
+  DateTime? _selectedDate;
+  DateTime? get selectedDate => _selectedDate;
+
+  int _selectedHour = 1;
+  int get selectedHour => _selectedHour;
+
+  int _selectedMinute = 30;
+  int get selectedMinute => _selectedMinute;
+
+  String _selectedPeriod = 'AM';
+  String get selectedPeriod => _selectedPeriod;
+
+  final List<DateTime> _availableDates = [];
+  List<DateTime> get availableDates => _availableDates;
+
   void changeDeliveryImageStatus({bool isUpdate = true}){
     _showDeliveryImageField = !_showDeliveryImageField;
     if(isUpdate) {
@@ -302,22 +317,6 @@ class OrderController extends GetxController implements GetxService {
     _selectedParcelCancelReason.clear();
   }
 
-  // Selected date and time
-  DateTime? _selectedDate;
-  int _selectedHour = 1;
-  int _selectedMinute = 30;
-  String _selectedPeriod = 'AM'; // AM or PM
-
-  // Available dates
-  final List<DateTime> _availableDates = [];
-
-  // Getters
-  DateTime? get selectedDate => _selectedDate;
-  int get selectedHour => _selectedHour;
-  int get selectedMinute => _selectedMinute;
-  String get selectedPeriod => _selectedPeriod;
-  List<DateTime> get availableDates => _availableDates;
-
   String get selectedTimeFormatted {
     return '${_selectedHour.toString().padLeft(2, '0')}:${_selectedMinute.toString().padLeft(2, '0')} $_selectedPeriod';
   }
@@ -332,13 +331,7 @@ class OrderController extends GetxController implements GetxService {
       hour24 = 0;
     }
 
-    return DateTime(
-      _selectedDate!.year,
-      _selectedDate!.month,
-      _selectedDate!.day,
-      hour24,
-      _selectedMinute,
-    );
+    return DateTime(_selectedDate!.year, _selectedDate!.month, _selectedDate!.day, hour24, _selectedMinute);
   }
 
   void initializeDates(String canceledDateTimeString, int returnDays) {
@@ -371,7 +364,7 @@ class OrderController extends GetxController implements GetxService {
 
       update();
     } catch (e) {
-      print('Error parsing canceled datetime: $e');
+      debugPrint('Error parsing canceled datetime: $e');
     }
   }
 
@@ -408,9 +401,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
+    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
   }
 
   String formatDate(DateTime date) {
