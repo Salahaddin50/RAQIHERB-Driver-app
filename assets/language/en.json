@@ -511,5 +511,6 @@
   "return_fine_description" : "If you do not return the parcel within the return date, you will need to pay a fine.",
   "parcel_returned_successfully" : "Parcel returned successfully",
   "wallet_earning" : "Wallet Earning",
-  "withdraw_via" : "Withdraw via"
+  "withdraw_via" : "Withdraw via",
+  "approved" : "Approved"
 }
