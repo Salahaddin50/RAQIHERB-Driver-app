@@ -260,7 +260,21 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   ]) : const SizedBox(),
                   SizedBox(height: controllerOrderModel.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
 
-                  const Divider(height: Dimensions.paddingSizeLarge),
+                  controllerOrderModel.bringChangeAmount != null && controllerOrderModel.bringChangeAmount! > 0 ? Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    decoration: BoxDecoration(
+                      color: const Color(0XFF009AF1).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    ),
+                    child: RichText(
+                      text: TextSpan(children: [
+                        TextSpan(text: 'please_bring'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color)),
+                        TextSpan(text: ' ${PriceConverterHelper.convertPrice(controllerOrderModel.bringChangeAmount)}', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color)),
+                        TextSpan(text: ' ${'in_change_for_the_customer_when_making_the_delivery'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color)),
+                      ]),
+                    ),
+                  ) : const SizedBox(),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   InfoCardWidget(

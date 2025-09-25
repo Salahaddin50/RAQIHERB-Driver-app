@@ -512,5 +512,7 @@
   "parcel_returned_successfully" : "Parcel returned successfully",
   "wallet_earning" : "Wallet Earning",
   "withdraw_via" : "Withdraw via",
-  "approved" : "Approved"
+  "approved" : "Approved",
+  "please_bring" : "Please bring",
+  "in_change_for_the_customer_when_making_the_delivery" : "in change for the customer when making the delivery"
 }

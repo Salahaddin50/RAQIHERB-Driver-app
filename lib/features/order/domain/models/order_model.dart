@@ -85,6 +85,7 @@ class OrderModel {
   int? storeChatPermission;
   String? canceled;
   ParcelCancellation? parcelCancellation;
+  double? bringChangeAmount;
 
   OrderModel({
     this.id,
@@ -140,6 +141,7 @@ class OrderModel {
     this.storeChatPermission,
     this.canceled,
     this.parcelCancellation,
+    this.bringChangeAmount,
   });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -215,6 +217,7 @@ class OrderModel {
     storeChatPermission = json['chat_permission'];
     canceled = json['canceled'];
     parcelCancellation = json['parcel_cancellation'] != null ? ParcelCancellation.fromJson(json['parcel_cancellation']) : null;
+    bringChangeAmount = json['bring_change_amount']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -283,6 +286,7 @@ class OrderModel {
     if (parcelCancellation != null) {
       data['parcel_cancellation'] = parcelCancellation!.toJson();
     }
+    data['bring_change_amount'] = bringChangeAmount;
     return data;
   }
 }
