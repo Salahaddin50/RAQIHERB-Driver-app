@@ -6,6 +6,7 @@ import 'package:sixam_mart_delivery/features/disbursement/domain/models/disburse
 import 'package:sixam_mart_delivery/common/widgets/custom_dropdown_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/services/disbursement_service_interface.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 
 class DisbursementController extends GetxController implements GetxService {
   final DisbursementServiceInterface disbursementServiceInterface;
@@ -170,6 +171,7 @@ class DisbursementController extends GetxController implements GetxService {
     bool isSuccess = await disbursementServiceInterface.createWithdrawRequest(data);
     if(isSuccess) {
       Get.back();
+      Get.find<ProfileController>().getProfile();
       getDisbursementMethodList();
       showCustomSnackBar('add_successfully'.tr, isError: false);
     }
