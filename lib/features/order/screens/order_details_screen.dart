@@ -176,7 +176,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
             return (orderController.orderDetailsModel != null && controllerOrderModel != null) ? Column(children: [
 
               Expanded(child: SingleChildScrollView(
-                padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
                 physics: const BouncingScrollPhysics(),
                 child: Column(children: [
 
@@ -213,8 +213,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                     ),
                   ]),
 
-                  orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food'
-                  ? Column(children: [
+                  orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food' ? Column(children: [
                     const Divider(height: Dimensions.paddingSizeLarge),
 
                     Row(children: [
@@ -227,6 +226,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ),
                     ]),
                   ]) : const SizedBox(),
+                  SizedBox(height: orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food' ? Dimensions.paddingSizeSmall : 0),
 
                   controllerOrderModel.unavailableItemNote != null ? Column(
                     children: [
@@ -242,6 +242,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ]),
                     ],
                   ) : const SizedBox(),
+                  SizedBox(height: controllerOrderModel.unavailableItemNote != null ? Dimensions.paddingSizeSmall : 0),
 
                   controllerOrderModel.deliveryInstruction != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Divider(height: Dimensions.paddingSizeLarge),
