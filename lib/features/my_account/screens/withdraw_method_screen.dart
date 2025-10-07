@@ -76,25 +76,32 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                         padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                         child: Row(children: [
 
-                          Flexible(
-                            child: Text(
-                              '${method.methodName}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold,
-                            ),
+                          Expanded(
+                            child: Row(children: [
+                              Text(
+                                '${method.methodName}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold,
+                              ),
+
+                              if (method.isDefault == true) ...[
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.blue.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  ),
+                                  padding: const EdgeInsets.all(2),
+                                  child: Text(
+                                    'default'.tr,
+                                    style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeSmall),
+                                  ),
+                                ),
+                              ],
+                            ]),
                           ),
-                          SizedBox(width: method.isDefault == true ? Dimensions.paddingSizeExtraSmall : 0),
-
-                          method.isDefault == true ? Container(
-                            decoration: BoxDecoration(
-                              color: Colors.blue.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                            padding: const EdgeInsets.all(2),
-                            child: Text('default'.tr, style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeSmall)),
-                          ) : const SizedBox(),
-
-                          Spacer(),
 
                           PopupMenuButton(
+                            position: PopupMenuPosition.under,
+                            offset: const Offset(0, 8),
                             borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                             splashRadius: Dimensions.radiusLarge,
@@ -140,14 +147,12 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                                 ),
                               ),
                             ],
-                            onSelected: (value) {
+                            onSelected: (value) async {
                               if(value == 'delete') {
                                 Get.dialog(ConfirmDialogWidget(id: method.id!));
                               }else {
-                                Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
-                                disbursementController.makeDefaultMethod({'id': '${method.id}', 'is_default': '1'}, index).then((value) {
-                                  Get.back();
-                                });
+                                Get.dialog(const CustomLoaderWidget());
+                                await disbursementController.makeDefaultMethod({'id': '${method.id}', 'is_default': '1'}, index);
                               }
                             },
                           ),

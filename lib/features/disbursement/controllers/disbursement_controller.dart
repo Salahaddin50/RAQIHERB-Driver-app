@@ -113,18 +113,29 @@ class DisbursementController extends GetxController implements GetxService {
   }
 
   Future<void> makeDefaultMethod(Map<String, String> data, int index) async {
-    _index = index;
-    _isLoading = true;
-    update();
-    bool isSuccess = await disbursementServiceInterface.makeDefaultMethod(data);
-    if(isSuccess) {
+    try {
+      _index = index;
+      _isLoading = true;
+      update();
+
+      bool isSuccess = await disbursementServiceInterface.makeDefaultMethod(data);
+
+      if (isSuccess) {
+        await getDisbursementMethodList();
+        if (Get.isDialogOpen ?? false) {
+          Get.back();
+        }
+        showCustomSnackBar('set_default_method_successful'.tr, isError: false);
+      }
+    } catch (e) {
+      debugPrint('makeDefaultMethod error: $e');
+    } finally {
+      _isLoading = false;
       _index = -1;
-      getDisbursementMethodList();
-      showCustomSnackBar('set_default_method_successful'.tr, isError: false);
+      update();
     }
-    _isLoading = false;
-    update();
   }
+
 
   Future<void> deleteMethod(int id) async {
     _isDeleteLoading = true;
