@@ -514,5 +514,10 @@
   "withdraw_via" : "Withdraw via",
   "approved" : "Approved",
   "please_bring" : "Please bring",
-  "in_change_for_the_customer_when_making_the_delivery" : "in change for the customer when making the delivery"
+  "in_change_for_the_customer_when_making_the_delivery" : "in change for the customer when making the delivery",
+  "select_method" : "Select Method",
+  "default" : "Default",
+  "mark_as_default" : "Marked As Default",
+  "delete" : "Delete",
+  "withdraw_method_list" : "Withdraw Method List"
 }

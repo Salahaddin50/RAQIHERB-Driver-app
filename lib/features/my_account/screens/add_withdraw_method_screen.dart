@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_text_field_widget.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
+import 'package:sixam_mart_delivery/helper/string_extension.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_dropdown_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/text_field_widget.dart';
 
 class AddWithDrawMethodScreen extends StatefulWidget {
   const AddWithDrawMethodScreen({super.key});
@@ -34,52 +36,63 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
       return Scaffold(
         appBar: CustomAppBarWidget(title: 'add_withdraw_method'.tr),
 
-        body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        body: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-          Expanded(
-            child: Padding(
+          Flexible(
+            child: CustomCard(
+              margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
-                  Text("payment_method".tr, style: robotoBold),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      color: Theme.of(context).cardColor,
-                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
-                    ),
-                    child: CustomDropdown<int>(
-                      onChange: (int? value, int index) {
-                        disbursementController.setMethodId(index);
-                        disbursementController.setMethod();
-                      },
-                      dropdownButtonStyle: DropdownButtonStyle(
-                        height: 45,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: Dimensions.paddingSizeExtraSmall,
-                          horizontal: Dimensions.paddingSizeExtraSmall,
-                        ),
-                        primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                      ),
-                      dropdownStyle: DropdownStyle(
-                        elevation: 10,
+                  Stack(clipBehavior: Clip.none, children: [
+                    Container(
+                      height: 50,
+                      decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                        color: Theme.of(context).cardColor,
+                        border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
                       ),
-                      items: disbursementController.methodList,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 8),
-                        child: Text(
-                          disbursementController.widthDrawMethods != null && disbursementController.widthDrawMethods!.isNotEmpty
-                              ? disbursementController.widthDrawMethods![0].methodName! : 'select_payment_method'.tr,
+                      child: CustomDropdown<int>(
+                        onChange: (int? value, int index) {
+                          disbursementController.setMethodId(index);
+                          disbursementController.setMethod();
+                        },
+                        dropdownButtonStyle: DropdownButtonStyle(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: Dimensions.paddingSizeExtraSmall,
+                            horizontal: Dimensions.paddingSizeExtraSmall,
+                          ),
+                          primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                        ),
+                        dropdownStyle: DropdownStyle(
+                          elevation: 10,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                        ),
+                        items: disbursementController.methodList,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: Text(
+                            disbursementController.widthDrawMethods != null && disbursementController.widthDrawMethods!.isNotEmpty
+                                ? disbursementController.widthDrawMethods![0].methodName! : 'select_payment_method'.tr,
+                          ),
                         ),
                       ),
                     ),
-                  ),
+
+                    Positioned(
+                      left: 10, top: -10,
+                      child: Container(
+                        color: Theme.of(context).cardColor,
+                        padding: const EdgeInsets.all(2),
+                        child: Row(children: [
+                          Text('select_method'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
+                          Text(' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeExtraSmall)),
+                        ]),
+                      ),
+                    ),
+                  ]),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                   ListView.builder(
@@ -92,9 +105,9 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                         Row(children: [
 
                           Expanded(
-                            child: TextFieldWidget(
-                              titleName: disbursementController.methodFields[index].inputName.toString().replaceAll('_', ' '),
-                              hintText: disbursementController.methodFields[index].placeholder,
+                            child: CustomTextFieldWidget(
+                              labelText: disbursementController.methodFields[index].inputName.toString().replaceAll('_', ' ').toTitleCase(),
+                              hintText: disbursementController.methodFields[index].placeholder!,
                               controller: disbursementController.textControllerList[index],
                               capitalization: TextCapitalization.words,
                               inputType: disbursementController.methodFields[index].inputType == 'phone' ? TextInputType.phone : disbursementController.methodFields[index].inputType == 'number'
@@ -104,10 +117,10 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                               isRequired: disbursementController.methodFields[index].isRequired == 1,
                             ),
                           ),
+                          SizedBox(width: disbursementController.methodFields[index].inputType == 'date' ? Dimensions.paddingSizeExtraLarge : 0),
 
-                          disbursementController.methodFields[index].inputType == 'date' ?
-                          IconButton(
-                            onPressed: () async {
+                          disbursementController.methodFields[index].inputType == 'date' ? InkWell(
+                            onTap: () async {
                               DateTime? pickedDate = await showDatePicker(
                                 context: context,
                                 initialDate: DateTime.now(),
@@ -122,7 +135,7 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                               }
 
                             },
-                            icon: const Icon(Icons.date_range_sharp),
+                            child: Icon(Icons.calendar_month_sharp, color: Theme.of(context).hintColor),
                           ) : const SizedBox(),
 
                         ]),
@@ -137,38 +150,35 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
           ),
 
           Container(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
+              boxShadow: [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
             ),
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeSmall),
-                child: !disbursementController.isLoading ? CustomButtonWidget(
-                  buttonText: 'add_method'.tr,
-                  onPressed: () {
-                    bool fieldEmpty = false;
-                    for (var element in disbursementController.methodFields) {
-                      if(element.isRequired == 1){
-                        if(disbursementController.textControllerList[disbursementController.methodFields.indexOf(element)].text.isEmpty){
-                          fieldEmpty = true;
-                        }
-                      }
+            child: CustomButtonWidget(
+              isLoading: disbursementController.isLoading,
+              buttonText: 'add_method'.tr,
+              onPressed: () {
+                bool fieldEmpty = false;
+                for (var element in disbursementController.methodFields) {
+                  if(element.isRequired == 1){
+                    if(disbursementController.textControllerList[disbursementController.methodFields.indexOf(element)].text.isEmpty){
+                      fieldEmpty = true;
                     }
+                  }
+                }
 
-                    if(fieldEmpty){
-                      showCustomSnackBar('required_fields_can_not_be_empty'.tr);
-                    }else{
-                      Map<String?, String> data = {};
-                      data['withdraw_method_id'] = disbursementController.widthDrawMethods![disbursementController.selectedMethodIndex!].id.toString();
-                      for (var result in disbursementController.methodFields) {
-                        data[result.inputName] = disbursementController.textControllerList[disbursementController.methodFields.indexOf(result)].text.trim();
-                      }
-                      disbursementController.addWithdrawMethod(data);
-                    }
-                  },
-                ) : const Center(child: CircularProgressIndicator()),
-              ),
+                if(fieldEmpty){
+                  showCustomSnackBar('required_fields_can_not_be_empty'.tr);
+                }else{
+                  Map<String?, String> data = {};
+                  data['withdraw_method_id'] = disbursementController.widthDrawMethods![disbursementController.selectedMethodIndex!].id.toString();
+                  for (var result in disbursementController.methodFields) {
+                    data[result.inputName] = disbursementController.textControllerList[disbursementController.methodFields.indexOf(result)].text.trim();
+                  }
+                  disbursementController.addWithdrawMethod(data);
+                }
+              },
             ),
           ),
 

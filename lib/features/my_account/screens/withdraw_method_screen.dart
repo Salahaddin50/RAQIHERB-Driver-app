@@ -2,10 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_loader.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart';
 import 'package:sixam_mart_delivery/features/disbursement/helper/disbursement_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
+import 'package:sixam_mart_delivery/helper/string_extension.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -48,120 +51,162 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
           child: const Icon(Icons.add, color: Colors.white),
         ) : const SizedBox(),
 
-        body: disbursementController.disbursementMethodBody != null ? disbursementController.disbursementMethodBody!.methods!.isNotEmpty ? ListView.builder(
-          itemCount: disbursementController.disbursementMethodBody!.methods!.length,
-          shrinkWrap: true,
-          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-          itemBuilder: (context, index) {
-            Methods method = disbursementController.disbursementMethodBody!.methods![index];
-            return Container(
-              width: context.width,
-              margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Theme.of(context).cardColor,
-                boxShadow: [BoxShadow(color: Colors.black12.withValues(alpha: 0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(2, 3))],
-              ),
-              child: Column(children: [
+        body: disbursementController.disbursementMethodBody != null ? disbursementController.disbursementMethodBody!.methods!.isNotEmpty ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+              child: Text('withdraw_method_list'.tr, style: robotoBold),
+            ),
 
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraSmall),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: disbursementController.disbursementMethodBody!.methods!.length,
+                shrinkWrap: true,
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault, top: 2),
+                itemBuilder: (context, index) {
+                  Methods method = disbursementController.disbursementMethodBody!.methods![index];
+                  return CustomCard(
+                    width: context.width,
+                    isBorder: false,
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                    child: Column(children: [
 
-                    Flexible(
-                      child: Text(
-                        '${'payment_method'.tr} : ${method.methodName}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                      ),
-                    ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                        child: Row(children: [
 
-                    method.isDefault == true ?  Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      ),
-                      padding: const EdgeInsets.all(Dimensions.fontSizeSmall),
-                      child: Text('default_method'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),),
-                    ) : InkWell(
-                      onTap: () {
-                        disbursementController.makeDefaultMethod({'id': '${method.id}', 'is_default': '1'}, index);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.fontSizeSmall),
-                        child: !(disbursementController.isLoading && (index == disbursementController.index))
-                            ? Text('make_default'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor))
-                            : SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Theme.of(context).cardColor)),
-                      ),
-                    ),
+                          Flexible(
+                            child: Text(
+                              '${method.methodName}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold,
+                            ),
+                          ),
+                          SizedBox(width: method.isDefault == true ? Dimensions.paddingSizeExtraSmall : 0),
 
-                  ]),
-                ),
+                          method.isDefault == true ? Container(
+                            decoration: BoxDecoration(
+                              color: Colors.blue.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
+                            padding: const EdgeInsets.all(2),
+                            child: Text('default'.tr, style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeSmall)),
+                          ) : const SizedBox(),
 
-                const Divider(height: 1, thickness: 0.5),
+                          Spacer(),
 
-                Padding(
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: method.methodFields!.length,
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                            child: Row(children: [
-                              Expanded(
-                                child: Text(method.methodFields![index].userInput!.replaceAll('_', ' '),
-                                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                              ),
-                              const Text(' :  ', style: robotoRegular),
-
-                              Expanded(
-                                child: Text(
-                                  '${method.methodFields![index].userData}',
-                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                          PopupMenuButton(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                            splashRadius: Dimensions.radiusLarge,
+                            menuPadding: const EdgeInsets.all(0),
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 'status',
+                                child: Column(
+                                  children: [
+                                    ListTile(
+                                      title: Text('mark_as_default'.tr, style: robotoRegular),
+                                      trailing: SizedBox(
+                                        width: 24, height: 24,
+                                        child: Checkbox(
+                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall - 1)),
+                                          side: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
+                                          value: method.isDefault,
+                                          activeColor: Theme.of(context).primaryColor,
+                                          onChanged: (value) {
+                                            disbursementController.makeDefaultMethod({'id': '${method.id}', 'is_default': '1'}, index);
+                                          }
+                                        ),
+                                      ),
+                                      contentPadding: EdgeInsets.zero,
+                                    ),
+                                    const Divider(height: 1),
+                                  ],
                                 ),
                               ),
 
-                            ]),
-                          );
-                        },
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: ListTile(
+                                  title: Row(
+                                    children: [
+                                      Icon(CupertinoIcons.delete, size: 16, color: Colors.red),
+                                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                      Text('delete'.tr, style: robotoRegular),
+                                    ],
+                                  ),
+                                  contentPadding: EdgeInsets.zero,
+                                ),
+                              ),
+                            ],
+                            onSelected: (value) {
+                              if(value == 'delete') {
+                                Get.dialog(ConfirmDialogWidget(id: method.id!));
+                              }else {
+                                Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
+                                disbursementController.makeDefaultMethod({'id': '${method.id}', 'is_default': '1'}, index).then((value) {
+                                  Get.back();
+                                });
+                              }
+                            },
+                          ),
+                        ]),
                       ),
-                    ),
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                    InkWell(
-                      onTap: () {
-                        Get.dialog(ConfirmDialogWidget(id: method.id!));
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
-                        child: Icon(CupertinoIcons.delete, color: Theme.of(context).colorScheme.error, size: 20),
+                      Container(
+                        padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        margin: EdgeInsets.only(left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeSmall),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).disabledColor.withValues(alpha: 0.06),
+                          borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                        ),
+                        child: ListView.builder(
+                          itemCount: method.methodFields!.length,
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: index != method.methodFields!.length-1 ? Dimensions.paddingSizeDefault : 0),
+                              child: Row(children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    method.methodFields![index].userInput!.replaceAll('_', ' ').toTitleCase(), style: robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                Text(' :  ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                                Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    '${method.methodFields![index].userData}',
+                                    style: robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ]),
+                            );
+                          },
+                        ),
                       ),
-                    )
-                  ]),
-                ),
 
-              ]),
+                    ]),
 
-            );
-          },
-        ) : const _EmptyWithdrawScreen() : const Center(child: CircularProgressIndicator()),
+                  );
+                },
+              ),
+            ),
+          ],
+        ) : const EmptyWithdrawScreen() : const Center(child: CircularProgressIndicator()),
       );
     });
   }
 }
 
-class _EmptyWithdrawScreen extends StatelessWidget {
-  const _EmptyWithdrawScreen();
+class EmptyWithdrawScreen extends StatelessWidget {
+  const EmptyWithdrawScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
