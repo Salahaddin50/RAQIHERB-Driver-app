@@ -13,7 +13,6 @@ import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/confirmation_dialog_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_image_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/order/screens/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -210,12 +209,8 @@ class OrderRequestWidget extends StatelessWidget {
                       icon: Images.warning, title: 'are_you_sure_to_ignore'.tr,
                       description: parcel ? 'you_want_to_ignore_this_delivery'.tr : 'you_want_to_ignore_this_order'.tr,
                       onYesPressed: ()  {
-                        if(Get.isSnackbarOpen){
-                          Get.back();
-                        }
-                        orderController.ignoreOrder(index);
                         Get.back();
-                        showCustomSnackBar('order_ignored'.tr, isError: false);
+                        orderController.ignoreOrder(index);
                       },
                     ), barrierDismissible: false),
                     style: TextButton.styleFrom(
@@ -244,8 +239,7 @@ class OrderRequestWidget extends StatelessWidget {
                         orderController.acceptOrder(orderModel.id, index, orderModel).then((isSuccess) {
                           if(isSuccess) {
                             onTap();
-                            orderModel.orderStatus = (orderModel.orderStatus == 'pending' || orderModel.orderStatus == 'confirmed')
-                                ? 'accepted' : orderModel.orderStatus;
+                            orderModel.orderStatus = (orderModel.orderStatus == 'pending' || orderModel.orderStatus == 'confirmed') ? 'accepted' : orderModel.orderStatus;
                             Get.toNamed(
                               RouteHelper.getOrderDetailsRoute(orderModel.id),
                               arguments: OrderDetailsScreen(

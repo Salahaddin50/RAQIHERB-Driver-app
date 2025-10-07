@@ -202,7 +202,8 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false, bool gotoDashboard = false, List<String>? reasons, String? comment}) async {
+  Future<bool> updateOrderStatus(OrderModel currentOrder, String status, {bool back = false,  String? reason, bool? parcel = false,
+    bool gotoDashboard = false, List<String>? reasons, String? comment, bool stopOtherDataCall = false}) async {
     _isLoading = true;
     update();
     List<MultipartBody> multiParts = orderServiceInterface.prepareOrderProofImages(_pickedPrescriptions);
@@ -220,9 +221,11 @@ class OrderController extends GetxController implements GetxService {
       if(gotoDashboard) {
         Get.offAllNamed(RouteHelper.getInitialRoute(fromOrderDetails: true));
       }
-      Get.find<ProfileController>().getProfile();
-      getCurrentOrders();
-      currentOrder.orderStatus = status;
+      if(!stopOtherDataCall){
+        Get.find<ProfileController>().getProfile();
+        getCurrentOrders();
+        currentOrder.orderStatus = status;
+      }
       showCustomSnackBar(responseModel.message, isError: false);
     }else {
       showCustomSnackBar(responseModel.message, isError: true);

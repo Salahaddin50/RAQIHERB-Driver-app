@@ -294,7 +294,7 @@ class RegularOrderBottomView extends StatelessWidget {
         isScrollControlled: true,
       ).then((isSuccess) {
         if (isSuccess && (cod || (partialPay && order.payments![1].paymentMethod == 'cash_on_delivery'))) {
-          Future.delayed(const Duration(milliseconds: 800), () {
+          Future.delayed(const Duration(milliseconds: 500), () {
             Get.bottomSheet(
               CollectMoneyDeliverySheetWidget(
                 currentOrderModel: order,

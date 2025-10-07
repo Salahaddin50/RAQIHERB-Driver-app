@@ -520,20 +520,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: controllerOrderModel.orderProofFullUrl!.length,
                       itemBuilder: (BuildContext context, index) {
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: InkWell(
-                              onTap: () => openDialog(context, controllerOrderModel.orderProofFullUrl![index]),
-                              child: Center(child: ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                child: CustomImageWidget(
-                                  image: controllerOrderModel.orderProofFullUrl![index],
-                                  width: 100, height: 100,
-                                ),
-                              )),
-                            ),
-                          );
-                        },
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: InkWell(
+                            onTap: () => openDialog(context, controllerOrderModel.orderProofFullUrl![index]),
+                            child: Center(child: ClipRRect(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              child: CustomImageWidget(
+                                image: controllerOrderModel.orderProofFullUrl![index],
+                                width: 100, height: 100,
+                              ),
+                            )),
+                          ),
+                        );
+                      },
                     ),
 
                     const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -620,7 +620,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
 
                   (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+                    Expanded(
+                      child: Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                    SizedBox(width: Dimensions.paddingSizeSmall),
+
                     Text('(+) ${PriceConverterHelper.convertPrice(order.additionalCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
                   ]) : const SizedBox(),
                   (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),

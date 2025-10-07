@@ -51,10 +51,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
             return Column(children: [
 
-              InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getDmRegistrationSuccessRoute()),
-
-                  child: Image.asset(Images.logo, width: 200)),
+              Image.asset(Images.logo, width: 200),
               const SizedBox(height: 80),
 
               CustomTextFieldWidget(
@@ -117,7 +114,7 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               SizedBox(height: Get.find<SplashController>().configModel!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
 
-              Text('or'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+              Get.find<SplashController>().configModel!.toggleDmRegistration! ? Text('or'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)) : const SizedBox(),
 
               Get.find<SplashController>().configModel!.toggleDmRegistration! ? TextButton(
                 style: TextButton.styleFrom(
