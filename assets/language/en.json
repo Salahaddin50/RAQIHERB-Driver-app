@@ -519,5 +519,7 @@
   "default" : "Default",
   "mark_as_default" : "Marked As Default",
   "delete" : "Delete",
-  "withdraw_method_list" : "Withdraw Method List"
+  "withdraw_method_list" : "Withdraw Method List",
+  "collect_return_from_sender" : "Collect Return From Sender",
+  "collect_return_from_receiver" : "Collect Return From Receiver"
 }

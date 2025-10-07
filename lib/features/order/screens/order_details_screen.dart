@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:sixam_mart_delivery/common/widgets/details_custom_card.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/parcel_bottom_view.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/bottom_view/regular_order_bottom_view.dart';
@@ -370,11 +369,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       return OrderItemWidget(order: controllerOrderModel, orderDetails: orderController.orderDetailsModel![index]);
                     },
                   ),
+                  SizedBox(height: parcel && order.parcelCancellation != null ? Dimensions.paddingSizeLarge : 0),
 
-                  parcel && order.parcelCancellation != null ? DetailsCustomCard(
-                    borderRadius: 0,
-                    isBorder: false,
-                    padding: EdgeInsets.all(Dimensions.paddingSizeLarge),
+                  parcel && order.parcelCancellation != null ? Container(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      boxShadow: Get.isDarkMode ? null : [BoxShadow(color: Colors.grey[200]!, spreadRadius: 1, blurRadius: 5)],
+                    ),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       order.parcelCancellation!.returnFee != null && order.parcelCancellation!.returnFee! > 0 ? Container(
@@ -384,7 +387,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text(order.chargePayer == 'sender' ? 'collect_return_from_sender'.tr : 'collect_return_from_receiver'.tr, style: robotoRegular),
+                          Text(order.chargePayer != 'sender' ? 'collect_return_from_sender'.tr : 'collect_return_from_receiver'.tr, style: robotoRegular),
 
                           Text(PriceConverterHelper.convertPrice(order.parcelCancellation!.returnFee), style: robotoBold),
                         ]),
