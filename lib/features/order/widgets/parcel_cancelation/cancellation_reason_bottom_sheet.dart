@@ -95,6 +95,7 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
 
               CustomButtonWidget(
                 buttonText: 'submit'.tr,
+                isLoading: orderController.isLoading,
                 onPressed: () {
                   if((orderController.selectedParcelCancelReason != null && orderController.selectedParcelCancelReason!.isNotEmpty) || commentController.text.isNotEmpty) {
                     orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, back: false, reasons: orderController.selectedParcelCancelReason,

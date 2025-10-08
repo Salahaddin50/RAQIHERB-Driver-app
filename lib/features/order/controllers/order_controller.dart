@@ -429,8 +429,14 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> addParcelReturnDate({required int orderId, required String returnDate}) async {
+    _isLoading = true;
+    update();
+
     await orderServiceInterface.addParcelReturnDate(orderId: orderId, returnDate: returnDate);
     getOrderWithId(orderId);
+
+    _isLoading = false;
+    update();
   }
 
   Future<void> submitParcelReturn({required int orderId}) async {
