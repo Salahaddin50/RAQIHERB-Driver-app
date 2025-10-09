@@ -6,8 +6,8 @@ class AppConstants {
   static const double appVersion = 3.3; ///Flutter sdk 3.32.8
   static const String fontFamily = 'Roboto';
 
-  static const String baseUrl = 'https://commonly-caring-teal.ngrok-free.app';
-  //static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  //static const String baseUrl = 'https://commonly-caring-teal.ngrok-free.app';
+  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';

@@ -95,10 +95,10 @@ class ParcelBottomView extends StatelessWidget {
         boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ),
       child: Row(children: [
-        Expanded(
+        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? Expanded(
           child: _buildParcelCancelButton(controllerOrderModel),
-        ),
-        const SizedBox(width: Dimensions.paddingSizeSmall),
+        ) : SizedBox(),
+        SizedBox(width: (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? Dimensions.paddingSizeSmall : 0),
 
         Expanded(
           child: _buildParcelConfirmButton(orderController, controllerOrderModel),
@@ -148,7 +148,7 @@ class ParcelBottomView extends StatelessWidget {
           baseColor: Theme.of(Get.context!).primaryColor,
         ),
 
-        _buildParcelCancelOption(controllerOrderModel),
+        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(),
       ]),
     );
   }
@@ -182,7 +182,7 @@ class ParcelBottomView extends StatelessWidget {
           baseColor: Theme.of(Get.context!).primaryColor,
         ),
 
-        _buildParcelCancelOption(controllerOrderModel),
+        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(),
       ]),
     );
   }
