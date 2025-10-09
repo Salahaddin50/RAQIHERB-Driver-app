@@ -8,6 +8,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_text_field_widget.dart
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/custom_drop_down.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/success_dialog_widget.dart';
+import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
@@ -192,7 +193,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                               Theme.of(context).disabledColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(30),
                             ),
                             child: Center(
-                              child: Text('${_suggestedAmount[index]}',
+                              child: Text(PriceConverterHelper.convertPrice(_suggestedAmount[index].toDouble()),
                                 style: robotoRegular.copyWith(color: index == selectedIndex ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color),
                               ),
                             ),

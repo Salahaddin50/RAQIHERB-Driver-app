@@ -142,7 +142,8 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
                         SizedBox(height: index != disbursementController.methodFields.length-1 ? Dimensions.paddingSizeLarge : 0),
 
                       ]);
-                    }),
+                    },
+                  ),
 
                 ]),
               ),

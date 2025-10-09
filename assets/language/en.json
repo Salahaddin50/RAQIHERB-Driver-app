@@ -465,7 +465,7 @@
   "ex_doe": "Ex: Doe",
 
   "withdraw_method" : "Withdraw Method",
-  "add_withdraw_hint": "You don’t have any withdrawal information yet. Please add at least one to withdraw your earnings.",
+  "add_withdraw_hint": "You don’t have any withdrawal information yet. Please add at least one payment method to withdraw your earnings.",
   "add_withdraw_info": "Add Withdraw Info",
   "delete_this_payment_method" : "Delete this payment method ?",
   "once_delete_you_cannot_recover_this_information" : "Once Delete, you cannot recover\nthis information.",
@@ -521,5 +521,13 @@
   "delete" : "Delete",
   "withdraw_method_list" : "Withdraw Method List",
   "collect_return_from_sender" : "Collect Return From Sender",
-  "collect_return_from_receiver" : "Collect Return From Receiver"
+  "collect_return_from_receiver" : "Collect Return From Receiver",
+  "edit" : "Edit",
+  "edit_method" : "Edit Method",
+  "edit_withdraw_method" : "Edit Withdraw Method",
+  "update_successfully" : "Update Successfully",
+  "return_date_and_time" : "Return Date & Time",
+  "not_set_yet" : "Not Set Yet",
+  "collected_return_fee_from_customer" : "Collected Return Fee From Customer",
+  "collect_return_fee_from_customer" : "Collect Return Fee From Customer"
 }

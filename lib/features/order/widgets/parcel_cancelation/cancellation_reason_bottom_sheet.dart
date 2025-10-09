@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_text_field_widget.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/custom_check_box_widget.dart';
+import 'package:sixam_mart_delivery/features/order/widgets/parcel_cancelation/parcel_return_date_time_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -96,11 +98,14 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
               CustomButtonWidget(
                 buttonText: 'submit'.tr,
                 isLoading: orderController.isLoading,
-                onPressed: () {
+                onPressed: () async {
                   if((orderController.selectedParcelCancelReason != null && orderController.selectedParcelCancelReason!.isNotEmpty) || commentController.text.isNotEmpty) {
-                    orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, back: false, reasons: orderController.selectedParcelCancelReason,
-                      comment: commentController.text.trim()).then((success) async {
+                    await orderController.updateOrderStatus(OrderModel(id: widget.orderId), parcel: true, AppConstants.canceled, reasons: orderController.selectedParcelCancelReason,
+                      comment: commentController.text.trim(), stopOtherDataCall: true).then((success) async {
                       if(success) {
+                        showCustomBottomSheet(
+                          child: ParcelReturnDateTimeBottomSheet(orderId: widget.orderId, canceledDateTime: orderController.orderModel!.canceled!),
+                        );
                         await orderController.getOrderWithId(widget.orderId);
                       }
                     });

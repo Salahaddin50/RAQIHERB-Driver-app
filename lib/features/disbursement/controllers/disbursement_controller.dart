@@ -88,14 +88,14 @@ class DisbursementController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> addWithdrawMethod(Map<String?, String> data) async {
+  Future<void> addWithdrawMethod(Map<String?, String> data, {bool isUpdate = false}) async {
     _isLoading = true;
     update();
     bool isSuccess = await disbursementServiceInterface.addWithdraw(data);
     if(isSuccess) {
       Get.back();
       getDisbursementMethodList();
-      showCustomSnackBar('add_successfully'.tr, isError: false);
+      showCustomSnackBar(isUpdate ? 'update_successfully'.tr : 'add_successfully'.tr, isError: false);
     }
     _isLoading = false;
     update();
@@ -142,8 +142,10 @@ class DisbursementController extends GetxController implements GetxService {
     update();
     bool isSuccess = await disbursementServiceInterface.deleteMethod(id);
     if(isSuccess) {
-      getDisbursementMethodList();
-      Get.back();
+      await getDisbursementMethodList();
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
       showCustomSnackBar('method_delete_successfully'.tr, isError: false);
     }
     _isDeleteLoading = false;

@@ -76,6 +76,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                 Expanded(
                   child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     child: Column(children: [
 
                       Container(
@@ -163,7 +164,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                         },
                       ),
 
-                      SingleChildScrollView(
+                      myAccountController.selectedIndex == 0 ? SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
@@ -192,8 +193,8 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
 
                           ]),
                         ),
-                      ),
-                      SizedBox(height: Dimensions.paddingSizeDefault),
+                      ) : const SizedBox(),
+                      SizedBox(height: myAccountController.selectedIndex == 0 ? Dimensions.paddingSizeDefault : 0),
 
                       TransactionSectionWidget(myAccountController: myAccountController),
                     ]),

@@ -39,6 +39,7 @@ class AppConstants {
   static const String orderCancellationUri = '/api/v1/customer/order/cancellation-reasons';
   static const String deliveredOrderNotificationUri = '/api/v1/delivery-man/send-order-otp';
   static const String addWithdrawMethodUri = '/api/v1/delivery-man/withdraw-method/store';
+  static const String editWithdrawMethodUri = '/api/v1/delivery-man/withdraw-method/edit';
   static const String disbursementMethodListUri = '/api/v1/delivery-man/withdraw-method/list';
   static const String makeDefaultDisbursementMethodUri = '/api/v1/delivery-man/withdraw-method/make-default';
   static const String deleteDisbursementMethodUri = '/api/v1/delivery-man/withdraw-method/delete';

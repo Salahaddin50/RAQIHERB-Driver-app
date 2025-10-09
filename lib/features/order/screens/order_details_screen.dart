@@ -9,6 +9,7 @@ import 'package:sixam_mart_delivery/features/notification/domain/models/notifica
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart_delivery/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/responsive_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -182,17 +183,27 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   Row(children: [
                     Text('${parcel! ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                     Text(controllerOrderModel.id.toString(), style: robotoMedium),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                     const Expanded(child: SizedBox()),
                     Container(height: 7, width: 7, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.green)),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                     Text(
                       controllerOrderModel.orderStatus!.tr,
                       style: robotoRegular,
                     ),
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                  parcel && order?.orderStatus == AppConstants.canceled ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('return_date_and_time'.tr, style: robotoRegular),
+
+                    Text(order?.parcelCancellation?.returnDate != null ? DateConverterHelper.dateTimeStringToDateTime(order!.parcelCancellation!.returnDate!) : 'not_set_yet'.tr, style: robotoRegular),
+                  ]) : const SizedBox(),
+                  SizedBox(height: parcel && order?.orderStatus == AppConstants.canceled ?  Dimensions.paddingSizeLarge : 0),
 
                   Row(children: [
                     Text('${parcel ? 'charge_payer'.tr : 'item'.tr}:', style: robotoRegular),
@@ -387,7 +398,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text(order.chargePayer != 'sender' ? 'collect_return_from_sender'.tr : 'collect_return_from_receiver'.tr, style: robotoRegular),
+                          Text(order.orderStatus == AppConstants.returned ? 'collected_return_fee_from_customer'.tr : 'collect_return_fee_from_customer'.tr, style: robotoRegular),
 
                           Text(PriceConverterHelper.convertPrice(order.parcelCancellation!.returnFee), style: robotoBold),
                         ]),

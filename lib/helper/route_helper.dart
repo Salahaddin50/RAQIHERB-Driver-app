@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:sixam_mart_delivery/features/auth/screens/dm_registration_success_screen.dart';
+import 'package:sixam_mart_delivery/features/disbursement/domain/models/disbursement_method_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/screens/edit_withdraw_method_screen.dart';
 import 'package:sixam_mart_delivery/features/my_account/screens/my_earning_filter_screen.dart';
 import 'package:sixam_mart_delivery/features/my_account/screens/my_earning_screen.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
@@ -60,6 +62,7 @@ class RouteHelper {
   static const String myEarning = '/my-earning';
   static const String myEarningFilter = '/my-earning-filter';
   static const String dmRegistrationSuccess = '/dm-registration-success';
+  static const String editWithdrawMethod = '/edit-withdraw-method';
 
   static String getInitialRoute({bool? fromOrderDetails}) => '$initial?from_order_details=${fromOrderDetails.toString()}';
   static String getSplashRoute(NotificationBodyModel? body) {
@@ -117,6 +120,10 @@ class RouteHelper {
   static String getMyEarningRoute() => myEarning;
   static String getMyEarningFilterRoute() => myEarningFilter;
   static String getDmRegistrationSuccessRoute() => dmRegistrationSuccess;
+  static String getEditWithdrawMethodRoute({required Methods method}) {
+    String method0 = base64Encode(utf8.encode(jsonEncode(method.toJson())));
+    return '$editWithdrawMethod?method=$method0';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0, fromOrderDetails: Get.parameters['from_order_details'] == 'true')),
@@ -189,5 +196,9 @@ class RouteHelper {
     GetPage(name: myEarning, page: () => const MyEarningScreen()),
     GetPage(name: myEarningFilter, page: () => const MyEarningFilterScreen()),
     GetPage(name: dmRegistrationSuccess, page: () => const DmRegistrationSuccessScreen()),
+    GetPage(name: editWithdrawMethod, page: () {
+      Methods method = Methods.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['method']!.replaceAll(' ', '+')))));
+      return EditWithdrawMethodScreen(method: method);
+    }),
   ];
 }

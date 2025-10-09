@@ -55,7 +55,7 @@ class ConfirmDialogWidget extends StatelessWidget {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                  !disbursementController.isDeleteLoading ? Row(children: [
+                  Row(children: [
                     Expanded(
                       child: CustomButtonWidget(
                         buttonText: 'no'.tr,
@@ -69,11 +69,12 @@ class ConfirmDialogWidget extends StatelessWidget {
 
                     Expanded(
                       child: CustomButtonWidget(
+                        isLoading: disbursementController.isDeleteLoading,
                         buttonText: 'yes'.tr,
                         onPressed: () => disbursementController.deleteMethod(id),
                       ),
                     ),
-                  ]) : const Center(child: CircularProgressIndicator()),
+                  ]),
 
                 ]),
               ),

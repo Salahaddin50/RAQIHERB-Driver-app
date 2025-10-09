@@ -148,7 +148,7 @@ class ParcelBottomView extends StatelessWidget {
           baseColor: Theme.of(Get.context!).primaryColor,
         ),
 
-        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(),
+        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(height: 15),
       ]),
     );
   }
@@ -182,7 +182,7 @@ class ParcelBottomView extends StatelessWidget {
           baseColor: Theme.of(Get.context!).primaryColor,
         ),
 
-        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(),
+        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? _buildParcelCancelOption(controllerOrderModel) : SizedBox(height: 15),
       ]),
     );
   }
@@ -301,12 +301,7 @@ class ParcelBottomView extends StatelessWidget {
       );
     } else {
       if (Get.find<ProfileController>().profileModel!.active == 1) {
-        orderController.updateOrderStatus(
-          order,
-          AppConstants.pickedUp,
-          back: fromLocationScreen ? false : true,
-          gotoDashboard: fromLocationScreen ? true : false,
-        );
+        orderController.updateOrderStatus(order, AppConstants.pickedUp);
       } else {
         showCustomSnackBar('make_yourself_online_first'.tr);
       }

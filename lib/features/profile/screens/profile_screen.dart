@@ -188,19 +188,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
 
               if(Get.find<SplashController>().configModel!.disbursementType == 'automated' && profileController.profileModel!.type != 'store_wise' && profileController.profileModel!.earnings != 0)
-                Column(children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                    child: ProfileButtonWidget(icon: Icons.payments, title: 'disbursement'.tr, onTap: () {
-                      Get.toNamed(RouteHelper.getDisbursementRoute());
-                    }),
-                  ),
-
-                  /*ProfileButtonWidget(icon: Icons.money, title: 'disbursement_methods'.tr, onTap: () {
-                    Get.toNamed(RouteHelper.getWithdrawMethodRoute());
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                  child: ProfileButtonWidget(icon: Icons.payments, title: 'disbursement'.tr, onTap: () {
+                    Get.toNamed(RouteHelper.getDisbursementRoute());
                   }),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),*/
-                ]),
+                ),
 
               ProfileButtonWidget(icon: Icons.language, title: 'language'.tr, onTap: () {
                 _manageLanguageFunctionality();

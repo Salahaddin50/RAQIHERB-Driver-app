@@ -61,7 +61,6 @@ class RegularOrderBottomView extends StatelessWidget {
     final restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
     final selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
     final cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman ?? false;
-    final showDeliveryConfirmImage = Get.find<SplashController>().configModel!.dmPictureUploadStatus ?? false;
 
     switch (status) {
       case AppConstants.processing:
@@ -92,7 +91,7 @@ class RegularOrderBottomView extends StatelessWidget {
   Widget _buildOrderWaitingStatus() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(Get.context!).cardColor,
         boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
@@ -103,16 +102,25 @@ class RegularOrderBottomView extends StatelessWidget {
 
   // Regular order confirmation actions
   Widget _buildOrderConfirmationActions(OrderController orderController, OrderModel controllerOrderModel) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildOrderCancelButton(orderController),
-        ),
-        const SizedBox(width: Dimensions.paddingSizeSmall),
-        Expanded(
-          child: _buildOrderConfirmButton(orderController, controllerOrderModel),
-        ),
-      ],
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(Get.context!).cardColor,
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _buildOrderCancelButton(orderController),
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+          Expanded(
+            child: _buildOrderConfirmButton(orderController, controllerOrderModel),
+          ),
+        ],
+      ),
     );
   }
 
@@ -146,39 +154,49 @@ class RegularOrderBottomView extends StatelessWidget {
 
   // Regular order pickup slider
   Widget _buildOrderPickupSlider(OrderController orderController, OrderModel controllerOrderModel) {
-    return SliderButton(
-      action: () => _handleOrderPickup(orderController, controllerOrderModel),
-      label: Text(
-        'swipe_to_pick_up_order'.tr,
-        style: robotoMedium.copyWith(
-          fontSize: Dimensions.fontSizeLarge,
-          color: Theme.of(Get.context!).primaryColor,
-        ),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(Get.context!).cardColor,
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ),
-      dismissThresholds: 0.5,
-      dismissible: false,
-      shimmer: true,
-      width: 1170,
-      height: 60,
-      buttonSize: 50,
-      radius: 10,
-      icon: _buildSliderIcon(),
-      isLtr: Get.find<LocalizationController>().isLtr,
-      boxShadow: const BoxShadow(blurRadius: 0),
-      buttonColor: Theme.of(Get.context!).primaryColor,
-      backgroundColor: const Color(0xffF4F7FC),
-      baseColor: Theme.of(Get.context!).primaryColor,
+      child: SliderButton(
+        action: () => _handleOrderPickup(orderController, controllerOrderModel),
+        label: Text(
+          'swipe_to_pick_up_order'.tr,
+          style: robotoMedium.copyWith(
+            fontSize: Dimensions.fontSizeLarge,
+            color: Theme.of(Get.context!).primaryColor,
+          ),
+        ),
+        dismissThresholds: 0.5,
+        dismissible: false,
+        shimmer: true,
+        width: 1170,
+        height: 60,
+        buttonSize: 50,
+        radius: 10,
+        icon: _buildSliderIcon(),
+        isLtr: Get.find<LocalizationController>().isLtr,
+        boxShadow: const BoxShadow(blurRadius: 0),
+        buttonColor: Theme.of(Get.context!).primaryColor,
+        backgroundColor: const Color(0xffF4F7FC),
+        baseColor: Theme.of(Get.context!).primaryColor,
+      ),
     );
   }
 
   // Regular order delivery slider
   Widget _buildOrderDeliverySlider(OrderController orderController, OrderModel controllerOrderModel) {
-    return Column(children: [
-      if (showDeliveryConfirmImage)
-        DeliveryConfirmationSection(),
-      SizedBox(height: showDeliveryConfirmImage ? Dimensions.paddingSizeSmall : 0),
-
-      SliderButton(
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(Get.context!).cardColor,
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+      ),
+      child: SliderButton(
         action: () => _handleOrderDelivery(orderController, controllerOrderModel),
         label: Text(
           'swipe_to_deliver_order'.tr,
@@ -201,14 +219,30 @@ class RegularOrderBottomView extends StatelessWidget {
         backgroundColor: const Color(0xffF4F7FC),
         baseColor: Theme.of(Get.context!).primaryColor,
       ),
-    ]);
+    );
   }
 
   // Complete delivery button (when image confirmation is required)
   Widget _buildCompleteDeliveryButton(OrderController orderController, OrderModel controllerOrderModel) {
-    return CustomButtonWidget(
-      buttonText: 'complete_delivery'.tr,
-      onPressed: () => _handleCompleteDelivery(orderController, controllerOrderModel),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(Get.context!).cardColor,
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+      ),
+      child: Column(
+        children: [
+          if (showDeliveryConfirmImage)
+            DeliveryConfirmationSection(),
+          SizedBox(height: showDeliveryConfirmImage ? Dimensions.paddingSizeSmall : 0),
+
+          CustomButtonWidget(
+            buttonText: 'complete_delivery'.tr,
+            onPressed: () => _handleCompleteDelivery(orderController, controllerOrderModel),
+          ),
+        ],
+      ),
     );
   }
 
