@@ -36,7 +36,7 @@ class Methods {
   int? deliveryManId;
   int? withdrawalMethodId;
   String? methodName;
-  List<MethodFields>? methodFields;
+  List<MethodField>? methodFields;
   bool? isDefault;
   String? createdAt;
   String? updatedAt;
@@ -60,9 +60,9 @@ class Methods {
     withdrawalMethodId = json['withdrawal_method_id'];
     methodName = json['method_name'];
     if (json['method_fields'] != null) {
-      methodFields = <MethodFields>[];
+      methodFields = <MethodField>[];
       json['method_fields'].forEach((v) {
-        methodFields!.add(MethodFields.fromJson(v));
+        methodFields!.add(MethodField.fromJson(v));
       });
     }
     isDefault = json['is_default'];
@@ -87,13 +87,13 @@ class Methods {
   }
 }
 
-class MethodFields {
+class MethodField {
   String? userInput;
   String? userData;
 
-  MethodFields({this.userInput, this.userData});
+  MethodField({this.userInput, this.userData});
 
-  MethodFields.fromJson(Map<String, dynamic> json) {
+  MethodField.fromJson(Map<String, dynamic> json) {
     userInput = json['user_input'];
     userData = json['user_data'];
   }

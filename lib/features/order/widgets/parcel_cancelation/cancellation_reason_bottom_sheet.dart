@@ -58,10 +58,10 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              Text('please_select_cancellation_reason'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+              orderController.parcelCancellationReasons != null && orderController.parcelCancellationReasons!.isNotEmpty ? Text('please_select_cancellation_reason'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : SizedBox(),
 
-              Flexible(
-                child: orderController.parcelCancellationReasons != null ? orderController.parcelCancellationReasons!.isNotEmpty ? ListView.builder(
+              orderController.parcelCancellationReasons != null ? orderController.parcelCancellationReasons!.isNotEmpty ? Flexible(
+                child: ListView.builder(
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                   shrinkWrap: true,
                   itemCount: orderController.parcelCancellationReasons?.length,
@@ -75,8 +75,8 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
                       },
                     );
                   },
-                ) : Center(child: Text('no_data_found'.tr)) : const Center(child: CircularProgressIndicator()),
-              ),
+                ),
+              ) : SizedBox() : const Center(child: Padding(padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault), child: CircularProgressIndicator())),
 
               Text(
                 'comments'.tr,
@@ -110,7 +110,11 @@ class _CancellationReasonBottomSheetState extends State<CancellationReasonBottom
                       }
                     });
                   }else{
-                    showCustomSnackBar('you_did_not_select_select_any_reason'.tr);
+                    if(orderController.selectedParcelCancelReason != null && orderController.selectedParcelCancelReason!.isNotEmpty){
+                      showCustomSnackBar('you_did_not_select_any_reason'.tr);
+                    }else if(commentController.text.isNotEmpty){
+                      showCustomSnackBar('you_did_not_write_any_comment'.tr);
+                    }
                   }
                 },
               ),

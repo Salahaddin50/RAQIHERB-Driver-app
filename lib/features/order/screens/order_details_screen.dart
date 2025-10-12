@@ -222,6 +222,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                       ),
                     ),
                   ]),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   orderController.orderDetailsModel!.isNotEmpty && orderController.orderDetailsModel![0].itemDetails != null && orderController.orderDetailsModel![0].itemDetails!.moduleType == 'food' ? Column(children: [
                     const Divider(height: Dimensions.paddingSizeLarge),

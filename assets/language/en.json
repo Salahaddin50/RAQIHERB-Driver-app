@@ -529,5 +529,6 @@
   "return_date_and_time" : "Return Date & Time",
   "not_set_yet" : "Not Set Yet",
   "collected_return_fee_from_customer" : "Collected Return Fee From Customer",
-  "collect_return_fee_from_customer" : "Collect Return Fee From Customer"
+  "collect_return_fee_from_customer" : "Collect Return Fee From Customer",
+  "you_did_not_write_any_comment" : "You did not write any comment"
 }

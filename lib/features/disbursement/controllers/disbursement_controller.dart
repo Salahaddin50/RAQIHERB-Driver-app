@@ -88,6 +88,28 @@ class DisbursementController extends GetxController implements GetxService {
     }
   }
 
+  void setMethodForEdit(disburse.Methods method) {
+    _selectedWithdrawMethod = method;
+
+    if (_widthDrawMethods != null && _widthDrawMethods!.isNotEmpty) {
+      int methodIndex = _widthDrawMethods!.indexWhere((element) => element.id == method.withdrawalMethodId);
+
+      if (methodIndex != -1) {
+        _selectedMethodIndex = methodIndex;
+        setMethodId(methodIndex, canUpdate: false);
+        setMethod(isUpdate: false);
+
+        if (method.methodFields != null && method.methodFields!.isNotEmpty) {
+          for (int i = 0; i < method.methodFields!.length; i++) {
+            if (i < _textControllerList.length) {
+              _textControllerList[i].text = method.methodFields![i].userData ?? '';
+            }
+          }
+        }
+      }
+    }
+  }
+
   Future<void> addWithdrawMethod(Map<String?, String> data, {bool isUpdate = false}) async {
     _isLoading = true;
     update();

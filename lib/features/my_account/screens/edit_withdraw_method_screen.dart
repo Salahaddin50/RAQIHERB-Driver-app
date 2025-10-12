@@ -15,8 +15,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 
 class EditWithdrawMethodScreen extends StatefulWidget {
   final Methods method;
-  final int? index;
-  const EditWithdrawMethodScreen({super.key, required this.method, this.index});
+  const EditWithdrawMethodScreen({super.key, required this.method});
 
   @override
   State<EditWithdrawMethodScreen> createState() => _EditWithdrawMethodScreenState();
@@ -29,9 +28,7 @@ class _EditWithdrawMethodScreenState extends State<EditWithdrawMethodScreen> {
     super.initState();
     DisbursementController disbursementController = Get.find<DisbursementController>();
 
-    disbursementController.setMethodId(widget.index!, canUpdate: false);
-    disbursementController.setMethod(isUpdate: false);
-    disbursementController.textControllerList[widget.index!].text = widget.method.methodName ?? '';
+    disbursementController.setMethodForEdit(widget.method);
   }
 
   @override
@@ -80,7 +77,7 @@ class _EditWithdrawMethodScreenState extends State<EditWithdrawMethodScreen> {
                           padding: const EdgeInsets.only(left: 8),
                           child: Text(
                             disbursementController.widthDrawMethods != null && disbursementController.widthDrawMethods!.isNotEmpty
-                                ? disbursementController.widthDrawMethods![0].methodName! : 'select_payment_method'.tr,
+                                ? disbursementController.widthDrawMethods![disbursementController.selectedMethodIndex!].methodName! : 'select_payment_method'.tr,
                           ),
                         ),
                       ),

@@ -24,9 +24,8 @@ class _AddWithDrawMethodScreenState extends State<AddWithDrawMethodScreen> {
   @override
   void initState() {
     super.initState();
-
+    Get.find<DisbursementController>().setMethodId(0, canUpdate: false);
     Get.find<DisbursementController>().setMethod(isUpdate: false);
-
   }
 
   @override

@@ -35,6 +35,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
   Future<void> initCall() async {
 
+    Get.find<DisbursementController>().getDisbursementMethodList();
     Get.find<DisbursementController>().getWithdrawMethodList();
     disbursementHelper.enableDisbursementWarningMessage(false, canShowDialog: !widget.isFromDashboard);
   }
@@ -53,6 +54,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
 
         body: disbursementController.disbursementMethodBody != null ? disbursementController.disbursementMethodBody!.methods!.isNotEmpty ? RefreshIndicator(
           onRefresh: () async {
+            await Get.find<DisbursementController>().getDisbursementMethodList();
             await Get.find<DisbursementController>().getWithdrawMethodList();
           },
           child: Column(
@@ -173,7 +175,7 @@ class _WithdrawMethodScreenState extends State<WithdrawMethodScreen> {
                               ],
                               onSelected: (value) async {
                                 if(value == 'edit') {
-                                  Get.toNamed(RouteHelper.getEditWithdrawMethodRoute(method: method), arguments: index);
+                                  Get.toNamed(RouteHelper.getEditWithdrawMethodRoute(method: method));
                                 }else if(value == 'delete') {
                                   Get.dialog(ConfirmDialogWidget(id: method.id!), barrierDismissible: false);
                                 }else {
