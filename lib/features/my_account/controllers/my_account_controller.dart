@@ -112,7 +112,8 @@ class MyAccountController extends GetxController implements GetxService {
     update();
     ResponseModel responseModel = await myAccountServiceInterface.makeWalletAdjustment();
     if(responseModel.isSuccess) {
-      Get.find<ProfileController>().getProfile();
+      await Get.find<ProfileController>().getProfile();
+      await getWalletProvidedEarningList();
       Get.back();
       showCustomSnackBar(responseModel.message, isError: false);
     }else{

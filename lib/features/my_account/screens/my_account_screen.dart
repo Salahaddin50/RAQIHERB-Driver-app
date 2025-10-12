@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/amount_card_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/empty_state_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/tab_section_widget.dart';
@@ -67,6 +68,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
         return GetBuilder<ProfileController>(builder: (profileController) {
 
           bool isPayable = profileController.profileModel != null && profileController.profileModel!.showPayNowButton == true;
+          bool isAdjust = profileController.profileModel != null && profileController.profileModel!.adjustable == true;
 
           return (profileController.profileModel != null && myAccountController.transactions != null) ? RefreshIndicator(
             onRefresh: _refreshData,
@@ -79,7 +81,101 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: Column(children: [
 
-                      Container(
+                      isAdjust ? Container(
+                        width: context.width,
+                        padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                        ),
+                        child: Row(children: [
+
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                              Text('pay_able_balance'.tr, style: robotoSemiBold.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.5))),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                              Text(
+                                PriceConverterHelper.convertPrice(profileController.profileModel!.payableBalance),
+                                style: robotoSemiBold,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                              Text('withdrawable_balance'.tr, style: robotoSemiBold.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.5))),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                              Text(
+                                PriceConverterHelper.convertPrice(profileController.profileModel!.withDrawableBalance),
+                                style: robotoSemiBold,
+                              ),
+
+                            ]),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          InkWell(
+                            onTap: () {
+                              showDialog(context: context, builder: (BuildContext context) {
+                                return GetBuilder<MyAccountController>(builder: (myAccountController) {
+                                  return AlertDialog(
+                                    title: Center(child: Text('cash_adjustment'.tr)),
+                                    content: Text('cash_adjustment_description'.tr, textAlign: TextAlign.center),
+                                    actions: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Row(children: [
+
+                                          Expanded(
+                                            child: SizedBox(
+                                              height: 45,
+                                              child: CustomButtonWidget(
+                                                onPressed: () => Get.back(),
+                                                backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                                                buttonText: 'cancel'.tr,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+
+                                          Expanded(
+                                            child: InkWell(
+                                              onTap: () {
+                                                myAccountController.makeWalletAdjustment();
+                                              },
+                                              child: Container(
+                                                height: 45,
+                                                alignment: Alignment.center,
+                                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                                  color: Theme.of(context).primaryColor,
+                                                ),
+                                                child: !myAccountController.isLoading ? Text('ok'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeLarge),)
+                                                    : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white)),
+                                              ),
+                                            ),
+                                          ),
+
+                                        ]),
+                                      ),
+                                    ],
+                                  );
+                                });
+                              });
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusMedium),
+                                color: Theme.of(context).primaryColor,
+                              ),
+                              child: Text('adjust_payments'.tr, textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
+                            ),
+                          ),
+
+                        ]),
+                      ) : Container(
                         width: context.width,
                         padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
