@@ -3,10 +3,10 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart Delivery';
-  static const double appVersion = 3.3; ///Flutter sdk 3.32.8
+  static const double appVersion = 3.4; ///Flutter sdk 3.35.6
   static const String fontFamily = 'Roboto';
 
-  static const String baseUrl = 'https://6ammart-demo.6amdev.xyz';
+  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
