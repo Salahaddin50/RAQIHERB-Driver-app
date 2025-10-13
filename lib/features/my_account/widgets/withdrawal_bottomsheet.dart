@@ -235,10 +235,22 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                     } else if(_convertDouble(amountController.text) <= 0){
                       showCustomSnackBar("amount_should_not_be_zero".tr);
                     } else{
-                      Map<String?, dynamic> data = {};
+                      Map<String, dynamic> data = {};
                       data['id'] = disburseController.widthDrawMethods?[disburseController.selectedMethodIndex!].id.toString();
                       data['amount'] = amountController.text.trim();
                       data['sender_note'] = noteController.text.trim();
+
+                      for (int i = 0; i < disburseController.methodFields.length; i++) {
+                        var result = disburseController.methodFields[i];
+
+                        if (disburseController.selectedWithdrawMethod?.methodFields != null && disburseController.selectedWithdrawMethod!.methodFields!.isNotEmpty
+                            && i < disburseController.selectedWithdrawMethod!.methodFields!.length) {
+                          data[result.inputName!] = disburseController.selectedWithdrawMethod?.methodFields?[i].userData ?? '';
+                        } else {
+                          data[result.inputName!] = '';
+                        }
+                      }
+
                       await disburseController.createWithdrawRequest(data).then((success){
                         if(success){
                           Get.back();
@@ -246,7 +258,6 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                         }
                       });
                     }
-
                   } : null,
                 ),
 

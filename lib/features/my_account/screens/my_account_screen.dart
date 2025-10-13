@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
+import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/amount_card_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/empty_state_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/tab_section_widget.dart';
@@ -48,6 +49,8 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
     _accountController.getWithdrawRequestList();
     _accountController.getWalletPaymentList();
     _accountController.getWalletProvidedEarningList();
+    Get.find<DisbursementController>().getDisbursementMethodList();
+    Get.find<DisbursementController>().getWithdrawMethodList();
   }
 
   Future<void> _refreshData() async {
