@@ -87,7 +87,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    deliveryManId = json['delivery_man_id'];
+    deliveryManId = int.tryParse(json['delivery_man_id'].toString());
     dmTips = json['dm_tips']?.toDouble();
     createAt = json['created_at'];
     originalDeliveryCharge = json['original_delivery_charge']?.toDouble();

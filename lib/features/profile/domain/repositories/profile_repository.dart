@@ -60,12 +60,25 @@ class ProfileRepository implements ProfileRepositoryInterface {
   @override
   Future<void> recordWebSocketLocation(RecordLocationBodyModel recordLocationBody) async {
     recordLocationBody.token = _getUserToken();
-    String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
+    String uri = 'ws://192.168.1.62:6001/app/6ammart?protocol=7&client=js&version=8.4.0-rc2&flash=false';
+
+    // String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
     final wsUrl = Uri.parse(uri);
     var channel = WebSocketChannel.connect(wsUrl);
+    String data = '''{
+      "event": "client-location-update",
+      "channel": "private-user-location",
+      "data": {
+        "token":"${_getUserToken()}",
+        "latitude": "${recordLocationBody.latitude}",
+        "longitude": "${recordLocationBody.longitude}",
+        "location": "${recordLocationBody.location}"
+      }
+    }''';
 
-    channel.sink.add(jsonEncode(recordLocationBody));
-    channel.sink.close(status.goingAway);
+    // channel.sink.add(jsonEncode(recordLocationBody));
+    channel.sink.add(data);
+    channel.sink.close();
   }
 
   @override
