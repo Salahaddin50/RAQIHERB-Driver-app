@@ -14,10 +14,10 @@ dependencies:
   get: ^4.7.2
   shared_preferences: ^2.5.3
   connectivity_plus: ^7.0.0
-  firebase_core: ^4.1.1
-  firebase_messaging: ^16.0.2
-  firebase_auth: ^6.1.0
-  flutter_local_notifications: ^19.4.2
+  firebase_core: ^4.2.0
+  firebase_messaging: ^16.0.3
+  firebase_auth: ^6.1.1
+  flutter_local_notifications: ^19.5.0
   path_provider: ^2.1.5
   pin_code_fields: ^8.0.1
   http: ^1.5.0
@@ -29,7 +29,7 @@ dependencies:
   url_launcher: ^6.3.2
   vibration: ^3.1.4
   image_picker: ^1.2.0
-  phone_numbers_parser: ^9.0.15
+  phone_numbers_parser: ^9.0.16
   country_code_picker: ^3.4.1
   audioplayers: ^6.5.1
   flutter_widget_from_html_core: ^0.17.0
