@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
@@ -287,7 +285,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+              // padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               child: GetBuilder<ProfileController>(builder: (profileController) {
 
                 return Column(children: [
@@ -297,179 +295,207 @@ class _HomeScreenState extends State<HomeScreen> {
                     bool hasActiveOrder = orderController.currentOrderList == null || orderController.currentOrderList!.isNotEmpty;
                     bool hasMoreOrder = orderController.currentOrderList != null && orderController.currentOrderList!.length > 1;
 
-                    return Column(children: [
-
-                      hasActiveOrder ? TitleWidget(
-                        title: 'active_order'.tr, showOrderCount: true, orderCount: orderController.currentOrderList?.length ?? 0,
-                          onTap: hasMoreOrder ? () {
-                          Get.toNamed(RouteHelper.getRunningOrderRoute(), arguments: const RunningOrderScreen());
-                        } : null,
-                      ) : const SizedBox(),
-                      SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeExtraSmall : 0),
-
-                      orderController.currentOrderList == null ? OrderShimmerWidget(
-                        isEnabled: orderController.currentOrderList == null,
-                      ) : orderController.currentOrderList!.isNotEmpty ? OrderWidget(
-                        orderModel: orderController.currentOrderList![0], isRunningOrder: true, orderIndex: 0,
-                      ) : const SizedBox(),
-                      SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeDefault : 0),
-
-                    ]);
-                  }),
-
-                  (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Column(children: [
-
-                    TitleWidget(title: 'earnings'.tr),
-                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                    Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                    return Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        color: Theme.of(context).primaryColor,
+                        color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                       ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                       child: Column(children: [
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+                        hasActiveOrder ? TitleWidget(
+                          title: 'active_order'.tr, showOrderCount: true, orderCount: orderController.currentOrderList?.length ?? 0,
+                            onTap: hasMoreOrder ? () {
+                            Get.toNamed(RouteHelper.getRunningOrderRoute(), arguments: const RunningOrderScreen());
+                          } : null,
+                        ) : const SizedBox(),
+                        SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeExtraSmall : 0),
 
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
-                          Image.asset(Images.wallet, width: 60, height: 60),
-                          const SizedBox(width: Dimensions.paddingSizeLarge),
-
-                          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                            Text(
-                              'balance'.tr,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                            ),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                            profileController.profileModel != null ? Text(
-                              PriceConverterHelper.convertPrice(profileController.profileModel!.balance),
-                              style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                            ) : Container(height: 30, width: 60, color: Colors.white),
-
-                          ]),
-                        ]),
-                        const SizedBox(height: 30),
-                        Row(children: [
-
-                          EarningWidget(
-                            title: 'today'.tr,
-                            amount: profileController.profileModel?.todaysEarning,
-                          ),
-                          Container(height: 30, width: 1, color: Theme.of(context).cardColor),
-
-                          EarningWidget(
-                            title: 'this_week'.tr,
-                            amount: profileController.profileModel?.thisWeekEarning,
-                          ),
-                          Container(height: 30, width: 1, color: Theme.of(context).cardColor),
-
-                          EarningWidget(
-                            title: 'this_month'.tr,
-                            amount: profileController.profileModel?.thisMonthEarning,
-                          ),
-
-                        ]),
+                        orderController.currentOrderList == null ? OrderShimmerWidget(
+                          isEnabled: orderController.currentOrderList == null,
+                        ) : orderController.currentOrderList!.isNotEmpty ? OrderWidget(
+                          orderModel: orderController.currentOrderList![0], isRunningOrder: true, orderIndex: 0, cardWidth: context.width * 0.9,
+                        )/*SizedBox(
+                          height: 200,
+                          child: ListView.builder(
+                              itemCount: orderController.currentOrderList!.length,
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 3),
+                              itemBuilder: (context, index) {
+                            return Padding(
+                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                              child: OrderWidget(
+                                orderModel: orderController.currentOrderList![index], isRunningOrder: true, orderIndex: index, cardWidth: context.width * 0.9,
+                              ),
+                            );
+                          }),
+                        )*/ : const SizedBox(),
+                        SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeDefault : 0),
 
                       ]),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeDefault),
-                  ]) : const SizedBox(),
+                    );
+                  }),
 
-                  TitleWidget(title: 'orders'.tr),
-                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                    child: Column(children: [
+                      (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Column(children: [
 
-                  (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Row(children: [
+                        TitleWidget(title: 'earnings'.tr),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    OrderCountCardWidget(
-                      title: 'todays_orders'.tr,
-                      value: profileController.profileModel?.todaysOrderCount.toString(),
-                    ),
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                    OrderCountCardWidget(
-                      title: 'this_week_orders'.tr,
-                      value: profileController.profileModel?.thisWeekOrderCount.toString(),
-                    ),
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                    OrderCountCardWidget(
-                      title: 'total_orders'.tr,
-                      value: profileController.profileModel?.orderCount.toString(),
-                    ),
-
-                  ]) : Column(children: [
-
-                    Row(children: [
-
-                      Expanded(child: CountCardWidget(
-                        title: 'todays_orders'.tr, backgroundColor: const Color(0xffE5EAFF), height: 180,
-                        value: profileController.profileModel?.todaysOrderCount.toString(),
-                      )),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                      Expanded(child: CountCardWidget(
-                        title: 'this_week_orders'.tr, backgroundColor: const Color(0xffE84E50).withValues(alpha: 0.2), height: 180,
-                        value: profileController.profileModel?.thisWeekOrderCount.toString(),
-                      )),
-
-                    ]),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    CountCardWidget(
-                      title: 'total_orders'.tr, backgroundColor: const Color(0xffE1FFD8), height: 140,
-                      value: profileController.profileModel?.orderCount.toString(),
-                    ),
-
-                  ]),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                  profileController.profileModel != null ? profileController.profileModel!.cashInHands! > 0 ? CustomCard(
-                    height: 85, width: MediaQuery.of(context).size.width,
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
-                    child: Row(children: [
-
-                      Expanded(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-
-                          RichText(
-                            text: TextSpan(
-                              children: [
-                                TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                                if((profileController.profileModel!.dmMaxMyAccount != null) && (profileController.profileModel!.dmMaxMyAccount! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxMyAccount!))
-                                TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
-                              ],
-                            ),
+                        Container(
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).primaryColor,
                           ),
+                          child: Column(children: [
+
+                            Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+                              Image.asset(Images.wallet, width: 60, height: 60),
+                              const SizedBox(width: Dimensions.paddingSizeLarge),
+
+                              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                Text(
+                                  'balance'.tr,
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                profileController.profileModel != null ? Text(
+                                  PriceConverterHelper.convertPrice(profileController.profileModel!.balance),
+                                  style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                ) : Container(height: 30, width: 60, color: Colors.white),
+
+                              ]),
+                            ]),
+                            const SizedBox(height: 30),
+                            Row(children: [
+
+                              EarningWidget(
+                                title: 'today'.tr,
+                                amount: profileController.profileModel?.todaysEarning,
+                              ),
+                              Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+
+                              EarningWidget(
+                                title: 'this_week'.tr,
+                                amount: profileController.profileModel?.thisWeekEarning,
+                              ),
+                              Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+
+                              EarningWidget(
+                                title: 'this_month'.tr,
+                                amount: profileController.profileModel?.thisMonthEarning,
+                              ),
+
+                            ]),
+
+                          ]),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
+                      ]) : const SizedBox(),
+
+                      TitleWidget(title: 'orders'.tr),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                      (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Row(children: [
+
+                        OrderCountCardWidget(
+                          title: 'todays_orders'.tr,
+                          value: profileController.profileModel?.todaysOrderCount.toString(),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                        OrderCountCardWidget(
+                          title: 'this_week_orders'.tr,
+                          value: profileController.profileModel?.thisWeekOrderCount.toString(),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                        OrderCountCardWidget(
+                          title: 'total_orders'.tr,
+                          value: profileController.profileModel?.orderCount.toString(),
+                        ),
+
+                      ]) : Column(children: [
+
+                        Row(children: [
+
+                          Expanded(child: CountCardWidget(
+                            title: 'todays_orders'.tr, backgroundColor: const Color(0xffE5EAFF), height: 180,
+                            value: profileController.profileModel?.todaysOrderCount.toString(),
+                          )),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Expanded(child: CountCardWidget(
+                            title: 'this_week_orders'.tr, backgroundColor: const Color(0xffE84E50).withValues(alpha: 0.2), height: 180,
+                            value: profileController.profileModel?.thisWeekOrderCount.toString(),
+                          )),
+
                         ]),
-                      ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      CustomButtonWidget(
-                        width: 90, height: 40,
-                        isBold: false,
-                        fontSize: Dimensions.fontSizeDefault,
-                        buttonText: 'pay_now'.tr,
-                        backgroundColor: Theme.of(context).primaryColor,
-                        onPressed: () => Get.toNamed(RouteHelper.getMyAccountRoute()),
-                      ),
+                        CountCardWidget(
+                          title: 'total_orders'.tr, backgroundColor: const Color(0xffE1FFD8), height: 140,
+                          value: profileController.profileModel?.orderCount.toString(),
+                        ),
 
+                      ]),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                      profileController.profileModel != null ? profileController.profileModel!.cashInHands! > 0 ? CustomCard(
+                        height: 85, width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
+                        child: Row(children: [
+
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                              Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                              RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                                    if((profileController.profileModel!.dmMaxMyAccount != null) && (profileController.profileModel!.dmMaxMyAccount! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxMyAccount!))
+                                      TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
+                                  ],
+                                ),
+                              ),
+                            ]),
+                          ),
+
+                          CustomButtonWidget(
+                            width: 90, height: 40,
+                            isBold: false,
+                            fontSize: Dimensions.fontSizeDefault,
+                            buttonText: 'pay_now'.tr,
+                            backgroundColor: Theme.of(context).primaryColor,
+                            onPressed: () => Get.toNamed(RouteHelper.getMyAccountRoute()),
+                          ),
+
+                        ]),
+                      ) : const SizedBox() : Shimmer(
+                        duration: const Duration(seconds: 2),
+                        enabled: true,
+                        child: Container(
+                          height: 85, width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).shadowColor,
+                          ),
+                        ),
+                      ),
                     ]),
-                  ) : const SizedBox() : Shimmer(
-                    duration: const Duration(seconds: 2),
-                    enabled: true,
-                    child: Container(
-                      height: 85, width: MediaQuery.of(context).size.width,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        color: Theme.of(context).shadowColor,
-                      ),
-                    ),
                   ),
+
+
 
                 ]);
               }),
