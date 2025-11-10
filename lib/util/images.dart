@@ -57,6 +57,8 @@ class Images {
   static const String pendingWithdrawIcon = 'assets/image/pending_withdraw_icon.png';
   static const String alreadyWithdrawIcon = 'assets/image/already_withdraw_icon.png';
   static const String verification = 'assets/image/verification.png';
+  static const String orderNotification = 'assets/image/order_notification.png';
+  static const String otherNotification = 'assets/image/other_notification.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

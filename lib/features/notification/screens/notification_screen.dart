@@ -79,6 +79,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                 bool isSeen = notificationController.getSeenNotificationIdList()!.contains(notificationController.notificationList![index].id);
 
+                print(notificationController.notificationList![index].data?.type);
                 return Padding(
                   padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -116,8 +117,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                               height: 60, width: 60,
                               fit: BoxFit.cover,
                             ),
-                          ) : const CustomAssetImageWidget(
-                            image: Images.orderIcon,
+                          ) : CustomAssetImageWidget(
+                            image: (notificationController.notificationList![index].data?.type == 'order_status') ? Images.orderNotification : Images.otherNotification,
                             height: 60, width: 60,
                           ),
                           const SizedBox(width: Dimensions.paddingSizeDefault),
