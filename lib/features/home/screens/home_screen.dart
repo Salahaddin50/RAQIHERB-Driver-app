@@ -342,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Column(children: [
 
                         TitleWidget(title: 'earnings'.tr),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Container(
                           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
@@ -355,16 +355,23 @@ class _HomeScreenState extends State<HomeScreen> {
                             Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                               const SizedBox(width: Dimensions.paddingSizeSmall),
-                              Image.asset(Images.wallet, width: 60, height: 60),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(50),
+                                ),
+                                padding: const EdgeInsets.all(10),
+                                child: Image.asset(Images.wallet, width: 40, height: 40),
+                              ),
                               const SizedBox(width: Dimensions.paddingSizeLarge),
 
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                 Text(
                                   'balance'.tr,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor.withValues(alpha: 0.8)),
                                 ),
-                                const SizedBox(height: Dimensions.paddingSizeSmall),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                 profileController.profileModel != null ? Text(
                                   PriceConverterHelper.convertPrice(profileController.profileModel!.balance),
@@ -381,13 +388,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 title: 'today'.tr,
                                 amount: profileController.profileModel?.todaysEarning,
                               ),
-                              Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+                              Container(height: 30, width: 1, color: Theme.of(context).cardColor.withValues(alpha: 0.8)),
 
                               EarningWidget(
                                 title: 'this_week'.tr,
                                 amount: profileController.profileModel?.thisWeekEarning,
                               ),
-                              Container(height: 30, width: 1, color: Theme.of(context).cardColor),
+                              Container(height: 30, width: 1, color: Theme.of(context).cardColor.withValues(alpha: 0.8)),
 
                               EarningWidget(
                                 title: 'this_month'.tr,
@@ -449,27 +456,45 @@ class _HomeScreenState extends State<HomeScreen> {
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      profileController.profileModel != null ? profileController.profileModel!.cashInHands! > 0 ? CustomCard(
-                        height: 85, width: MediaQuery.of(context).size.width,
+                      profileController.profileModel != null ? profileController.profileModel!.cashInHands! > 0 ? Container(
+                        width: MediaQuery.of(context).size.width,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                          boxShadow: [BoxShadow(color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05), blurRadius: 20, spreadRadius: 0, offset: const Offset(0, 5))],
+
+                        ),
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
-                        child: Row(children: [
+                        child: Column(children: [
 
-                          Expanded(
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                              Text(PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-
-                              RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                                    if((profileController.profileModel!.dmMaxMyAccount != null) && (profileController.profileModel!.dmMaxMyAccount! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxMyAccount!))
-                                      TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
-                                  ],
-                                ),
-                              ),
-                            ]),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(50),
+                            ),
+                            padding: const EdgeInsets.all(10),
+                            child: Image.asset(Images.payMoney, height: 40,),
                           ),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text(
+                            PriceConverterHelper.convertPrice(profileController.profileModel!.cashInHands),
+                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(text: 'cash_in_your_hand'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.8))),
+
+                                if((profileController.profileModel!.dmMaxMyAccount != null) && (profileController.profileModel!.dmMaxMyAccount! > 0) && (profileController.profileModel!.cashInHands! > profileController.profileModel!.dmMaxMyAccount!))
+                                  TextSpan(text: ' (${'limit_exceeded'.tr})', style: robotoRegular.copyWith(color: ColorResources.red, fontSize: Dimensions.fontSizeSmall - 2)),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           CustomButtonWidget(
                             width: 90, height: 40,

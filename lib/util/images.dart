@@ -17,6 +17,7 @@ class Images {
   static const String list = 'assets/image/list.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String money = 'assets/image/money.png';
+  static const String payMoney = 'assets/image/pay_money.png';
   static const String profileBg = 'assets/image/profile_bg.png';
   static const String support = 'assets/image/support.png';
   static const String notificationIn = 'assets/image/notification_in.png';
