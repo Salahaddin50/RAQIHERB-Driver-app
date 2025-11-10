@@ -7,6 +7,7 @@ import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.da
 import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_confirmation_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/address/domain/models/record_location_body_model.dart';
+import 'package:sixam_mart_delivery/features/home/widgets/location_access_dialog.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/models/profile_model.dart';
 import 'package:sixam_mart_delivery/features/profile/domain/repositories/profile_repository_interface.dart';
 import 'package:geocoding/geocoding.dart' as geo_coding;
@@ -65,52 +66,27 @@ class ProfileService implements ProfileServiceInterface {
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
 
-    while(Get.isBottomSheetOpen == true) {
+    while(Get.isDialogOpen == true) {
       Get.back();
     }
 
     if(permission == LocationPermission.denied) {
-      showCustomBottomSheet(
-        child: CustomConfirmationBottomSheet(
-          title: 'location_access_needed'.tr,
-          description: 'you_denied'.tr,
-          image: Images.locationAccessIcon,
-          buttonWidget: Padding(
-            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
-            child: CustomButtonWidget(
-              onPressed: () async {
-                Get.back();
-                await Geolocator.openAppSettings();
-                Future.delayed(const Duration(seconds: 3), () {
-                  if(GetPlatform.isAndroid) checkPermission(callback);
-                });
-              },
-              buttonText: 'allow_location_permission'.tr,
-            ),
-          ),
-        ),
-      );
+      Get.dialog(LocationAccessDialog(onConfirm: () async {
+        Get.back();
+        await Geolocator.openAppSettings();
+        Future.delayed(const Duration(seconds: 3), () {
+          if(GetPlatform.isAndroid) checkPermission(callback);
+        });
+      },
+      ));
     }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      showCustomBottomSheet(
-        child: CustomConfirmationBottomSheet(
-          title: 'location_access_needed'.tr,
-          description: permission == LocationPermission.whileInUse ? 'you_denied'.tr : 'you_denied_forever'.tr,
-          image: Images.locationAccessIcon,
-          buttonWidget: Padding(
-            padding: const EdgeInsets.only(bottom: 20, top: 10, left: 30, right: 30),
-            child: CustomButtonWidget(
-              onPressed: () async {
-                Get.back();
-                await Geolocator.openAppSettings();
-                Future.delayed(const Duration(seconds: 3), () {
-                  if(GetPlatform.isAndroid) checkPermission(callback);
-                });
-              },
-              buttonText: 'allow_location_permission'.tr,
-            ),
-          ),
-        ),
-      );
+      Get.dialog(LocationAccessDialog(onConfirm: () async {
+        await Geolocator.openAppSettings();
+        Future.delayed(const Duration(seconds: 3), () {
+          if(GetPlatform.isAndroid) checkPermission(callback);
+        });
+      },
+      ));
     }else {
       callback();
     }
