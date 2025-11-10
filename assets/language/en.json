@@ -544,5 +544,7 @@
   "welcome_back" : "Welcome Back",
   "resend" : "Resend",
   "we_have_sent_a_verification_code_to" : "We've sent a verification code to",
-  "incorrect_otp" : "Incorrect OTP"
+  "incorrect_otp" : "Incorrect OTP",
+  "days_since_joining" : "Days Since Joining",
+  "order_completed" : "Order Completed"
 }

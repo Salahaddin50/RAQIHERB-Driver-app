@@ -5,11 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileButtonWidget extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? iconImage;
   final String title;
   final bool? isButtonActive;
   final Function onTap;
-  const ProfileButtonWidget({super.key, required this.icon, required this.title, required this.onTap, this.isButtonActive});
+  const ProfileButtonWidget({
+    super.key, this.icon, required this.title, required this.onTap,
+    this.isButtonActive, this.iconImage,
+  }) : assert (icon != null || iconImage != null, 'Either icon or iconImage must be provided');
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,12 @@ class ProfileButtonWidget extends StatelessWidget {
         ),
         child: Row(children: [
 
-          Icon(icon, size: 25),
+          iconImage != null ? Image.asset(
+            iconImage!,
+            height: 25, width: 25,
+            color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.7),
+          ) : Icon(icon, size: 25),
+
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Expanded(child: Text(title, style: robotoRegular)),

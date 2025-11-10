@@ -60,6 +60,19 @@ class Images {
   static const String orderNotification = 'assets/image/order_notification.png';
   static const String otherNotification = 'assets/image/other_notification.png';
 
+  static const String settingIcon = 'assets/image/setting.png';
+  static const String notificationBall = 'assets/image/notification-bing.png';
+  static const String message = 'assets/image/messages.png';
+  static const String earning = 'assets/image/earning_menu.png';
+  static const String security = 'assets/image/shield-security.png';
+  static const String editUser = 'assets/image/user-edit.png';
+  static const String document = 'assets/image/document-text.png';
+  static const String trash = 'assets/image/trash.png';
+  static const String home = 'assets/image/home.png';
+  static const String request = 'assets/image/request.png';
+  static const String bag = 'assets/image/bag.png';
+  static const String userP = 'assets/image/user_pp.png';
+
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';
   static const String orderIcon = 'assets/image/order_on_the_way_icon.svg';
