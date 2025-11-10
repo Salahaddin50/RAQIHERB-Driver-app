@@ -14,6 +14,9 @@ class ForgotPasswordController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  bool _resendOtpLoading = false;
+  bool get resendOtpLoading => _resendOtpLoading;
+
   String _verificationCode = '';
   String get verificationCode => _verificationCode;
 
@@ -33,10 +36,10 @@ class ForgotPasswordController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> forgetPassword(String? email) async {
-    _isLoading = true;
+    _resendOtpLoading = true;
     update();
     ResponseModel responseModel = await forgotPasswordServiceInterface.forgetPassword(email);
-    _isLoading = false;
+    _resendOtpLoading = false;
     update();
     return responseModel;
   }
@@ -74,14 +77,14 @@ class ForgotPasswordController extends GetxController implements GetxService {
   }
 
   Future<void> firebaseVerifyPhoneNumber(String phoneNumber, {bool canRoute = true}) async {
-    _isLoading = true;
+    _resendOtpLoading = true;
     update();
 
     await FirebaseAuth.instance.verifyPhoneNumber(
       phoneNumber: phoneNumber,
       verificationCompleted: (PhoneAuthCredential credential) {},
       verificationFailed: (FirebaseAuthException e) {
-        _isLoading = false;
+        _resendOtpLoading = false;
         update();
 
         if(e.code == 'invalid-phone-number') {
@@ -92,7 +95,7 @@ class ForgotPasswordController extends GetxController implements GetxService {
 
       },
       codeSent: (String vId, int? resendToken) {
-        _isLoading = false;
+        _resendOtpLoading = false;
         update();
 
         if(canRoute) {
