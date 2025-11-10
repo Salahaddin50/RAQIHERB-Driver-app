@@ -539,5 +539,7 @@
   "improve_delivery_efficiency_and_accuracy" : "Improve delivery efficiency & accuracy",
   "your_location_is_only_used_for_delivery_and_never_shared_with_third_parties" : "Your location is only used for delivery and never shared with third parties.",
   "note" : "Note",
-  "see_all" : "See All"
+  "see_all" : "See All",
+  "login" : "Login",
+  "welcome_back" : "Welcome Back"
 }
