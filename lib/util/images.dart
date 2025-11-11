@@ -72,6 +72,7 @@ class Images {
   static const String request = 'assets/image/request.png';
   static const String bag = 'assets/image/bag.png';
   static const String userP = 'assets/image/user_pp.png';
+  static const String online = 'assets/image/online_status.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

@@ -33,7 +33,16 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
         return Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          color: Theme.of(context).cardColor,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+              spreadRadius: 1,
+              blurRadius: 5,
+            )],
+          ),
+          margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: htmlController.htmlText != null ? SingleChildScrollView(
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             physics: const BouncingScrollPhysics(),

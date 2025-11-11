@@ -1,4 +1,5 @@
 import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_ink_well_widget.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -92,7 +93,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       ),
                     ) : const SizedBox(),
 
-                    InkWell(
+                    CustomInkWellWidget(
                       onTap: () {
                         notificationController.addSeenNotificationId(notificationController.notificationList![index].id!);
 
@@ -103,10 +104,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           },
                         );
                       },
+                      radius: Dimensions.radiusDefault,
                       child: Container(
                         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                         decoration: BoxDecoration(
-                          color: isSeen ? null : Theme.of(context).disabledColor.withValues(alpha: 0.05),
+                          color: isSeen ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                         child: Row(children: [
@@ -119,7 +121,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ),
                           ) : CustomAssetImageWidget(
                             image: (notificationController.notificationList![index].data?.type == 'order_status') ? Images.orderNotification : Images.otherNotification,
-                            height: 60, width: 60,
+                            height: 25, width: 25,
                           ),
                           const SizedBox(width: Dimensions.paddingSizeDefault),
 
@@ -138,8 +140,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                 Text(
-                                  DateConverterHelper.convertTimeDifferenceInMinutes(notificationController.notificationList![index].createdAt!),
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color),
+                                  DateConverterHelper.beforeTimeFormat(notificationController.notificationList![index].createdAt!),
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                                 ),
 
                               ]),

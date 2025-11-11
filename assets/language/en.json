@@ -546,5 +546,7 @@
   "we_have_sent_a_verification_code_to" : "We've sent a verification code to",
   "incorrect_otp" : "Incorrect OTP",
   "days_since_joining" : "Days Since Joining",
-  "order_completed" : "Order Completed"
+  "order_completed" : "Order Completed",
+  "online_status" : "Online Status",
+  "manage_your_delivery_availability" : "Manage your delivery availability"
 }

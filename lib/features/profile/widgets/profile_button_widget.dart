@@ -34,8 +34,8 @@ class ProfileButtonWidget extends StatelessWidget {
           iconImage != null ? Image.asset(
             iconImage!,
             height: 25, width: 25,
-            color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.7),
-          ) : Icon(icon, size: 25),
+            color: Theme.of(context).disabledColor,
+          ) : Icon(icon, size: 25, color: Theme.of(context).disabledColor),
 
           const SizedBox(width: Dimensions.paddingSizeSmall),
 

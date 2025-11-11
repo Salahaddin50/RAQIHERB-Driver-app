@@ -184,81 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }),
             onPressed: () => Get.toNamed(RouteHelper.getNotificationRoute()),
           ),
-          GetBuilder<ProfileController>(builder: (profileController) {
-            return GetBuilder<OrderController>(builder: (orderController) {
-              return (profileController.profileModel != null && orderController.currentOrderList != null) ? FlutterSwitch(
-                width: 75, height: 30, valueFontSize: Dimensions.fontSizeExtraSmall, showOnOff: true,
-                activeText: 'online'.tr, inactiveText: 'offline'.tr, activeColor: Theme.of(context).primaryColor,
-                value: profileController.profileModel!.active == 1, onToggle: (bool isActive) async {
-                  if(!isActive && orderController.currentOrderList!.isNotEmpty) {
-                    showCustomBottomSheet(
-                      child: CustomConfirmationBottomSheet(
-                        title: 'you_cant_go_offline'.tr,
-                        description: 'you_can_not_go_offline_now'.tr,
-                        buttonWidget: Padding(
-                          padding: const EdgeInsets.only(bottom: 20, top: 10),
-                          child: CustomButtonWidget(
-                            width: 150,
-                            onPressed: () {
-                              Get.back();
-                            },
-                            buttonText: 'okay'.tr,
-                          ),
-                        ),
-                      ),
-                    );
-                  }else {
-                    if(!isActive) {
-                      showCustomBottomSheet(
-                        child: CustomConfirmationBottomSheet(
-                          title: 'go_offline'.tr,
-                          description: 'are_you_sure_to_offline'.tr,
-                          image: Images.dmOfflineIcon,
-                          buttonWidget: Padding(
-                            padding: const EdgeInsets.only(
-                              left: 40, right: 40, bottom: 20, top: 10,
-                            ),
-                            child: Row(children: [
 
-                              Expanded(
-                                child: CustomButtonWidget(
-                                  onPressed: () {
-                                    profileController.updateActiveStatus();
-                                  },
-                                  buttonText: 'yes_proceed'.tr,
-                                ),
-                              ),
-                              const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                              Expanded(
-                                child: CustomButtonWidget(
-                                  onPressed: () {
-                                    Get.back();
-                                  },
-                                  buttonText: 'cancel'.tr,
-                                  backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                                  fontColor: Theme.of(context).disabledColor,
-                                  isBorder: true,
-                                ),
-                              ),
-
-                            ]),
-                          ),
-                        ),
-                      );
-                    }else {
-                      LocationPermission permission = await Geolocator.checkPermission();
-                      if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-                        _checkPermission(() => profileController.updateActiveStatus());
-                      }else {
-                        profileController.updateActiveStatus();
-                      }
-                    }
-                  }
-                },
-              ) : const SizedBox();
-            });
-          }),
           const SizedBox(width: Dimensions.paddingSizeSmall),
         ],
       ),
@@ -580,34 +506,5 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     ) : const SizedBox();
-  }
-
-  void _checkPermission(Function callback) async {
-    LocationPermission permission = await Geolocator.requestPermission();
-    permission = await Geolocator.checkPermission();
-
-    while(Get.isDialogOpen == true) {
-      Get.back();
-    }
-
-    if(permission == LocationPermission.denied) {
-      Get.dialog(LocationAccessDialog(onConfirm: () async {
-        Get.back();
-        final perm = await Geolocator.requestPermission();
-        if(perm == LocationPermission.deniedForever) await Geolocator.openAppSettings();
-        if(GetPlatform.isAndroid) _checkPermission(callback);
-      }));
-    }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
-      Get.dialog(LocationAccessDialog(onConfirm: () async {
-        Get.back();
-        await Geolocator.openAppSettings();
-        Future.delayed(const Duration(seconds: 3), () {
-          if(GetPlatform.isAndroid) _checkPermission(callback);
-        });
-      },
-      ));
-    }else {
-      callback();
-    }
   }
 }
