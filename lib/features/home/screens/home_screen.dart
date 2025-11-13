@@ -466,7 +466,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if(isBatteryPermission)
               Padding(
                 padding: EdgeInsets.only(right: 8.0),
-                child: Image.asset(Images.allertIcon, height: 24, width: 24),
+                child: Image.asset(Images.allertIcon, height: 20, width: 20),
               ),
 
             Expanded(

@@ -59,7 +59,7 @@ class PaymentInformationDialogWidget extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('payment_method'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
-                  Text(disbursement.withdrawMethod!.methodName!, style: robotoBold),
+                  Text(disbursement.withdrawMethod?.methodName??'not_found'.tr, style: robotoBold),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 

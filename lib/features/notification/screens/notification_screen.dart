@@ -116,7 +116,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           notificationController.notificationList![index].data?.type == 'push_notification' ? ClipOval(
                             child: CustomImageWidget(
                               image: '${notificationController.notificationList![index].imageFullUrl}',
-                              height: 60, width: 60,
+                              height: 30, width: 30,
                               fit: BoxFit.cover,
                             ),
                           ) : CustomAssetImageWidget(
