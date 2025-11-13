@@ -74,6 +74,8 @@ class Images {
   static const String userP = 'assets/image/user_pp.png';
   static const String online = 'assets/image/online_status.png';
   static const String allertIcon = 'assets/image/allert.png';
+  static const String emptyWallet = 'assets/image/empty-wallet.png';
+  static const String translation = 'assets/image/translate.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

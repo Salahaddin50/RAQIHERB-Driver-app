@@ -278,22 +278,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ) : SizedBox(),
               SizedBox(height: GetPlatform.isAndroid ? Dimensions.paddingSizeSmall : 0),
 
+
+              ProfileButtonWidget(iconImage: Images.security, title: 'change_password'.tr, onTap: () {
+                Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
+              }),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
               ProfileButtonWidget(iconImage: Images.message, title: 'conversation'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getConversationListRoute());
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
-                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                child: ProfileButtonWidget(icon: Icons.account_balance, title: 'my_account'.tr, onTap: () {
-                  Get.toNamed(RouteHelper.getMyAccountRoute());
-                }),
-              ) : const SizedBox(),
+
+              ProfileButtonWidget(iconImage: Images.translation, title: 'language'.tr, onTap: () {
+                _manageLanguageFunctionality();
+              }),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              ProfileButtonWidget(iconImage: Images.editUser, title: 'edit_profile'.tr, onTap: () {
+                Get.toNamed(RouteHelper.getUpdateProfileRoute());
+              }),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: ProfileButtonWidget(iconImage: Images.earning, title: 'my_earning'.tr, onTap: () {
                   Get.toNamed(RouteHelper.getMyEarningRoute());
+                }),
+              ) : const SizedBox(),
+
+              (profileController.profileModel != null && profileController.profileModel!.earnings == 1) ? Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: ProfileButtonWidget(iconImage: Images.emptyWallet, title: 'my_account'.tr, onTap: () {
+                  Get.toNamed(RouteHelper.getMyAccountRoute());
                 }),
               ) : const SizedBox(),
 
@@ -311,21 +328,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Get.toNamed(RouteHelper.getDisbursementRoute());
                   }),
                 ),
-
-              ProfileButtonWidget(icon: Icons.language, title: 'language'.tr, onTap: () {
-                _manageLanguageFunctionality();
-              }),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              ProfileButtonWidget(iconImage: Images.security, title: 'change_password'.tr, onTap: () {
-                Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
-              }),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              ProfileButtonWidget(iconImage: Images.editUser, title: 'edit_profile'.tr, onTap: () {
-                Get.toNamed(RouteHelper.getUpdateProfileRoute());
-              }),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               ProfileButtonWidget(iconImage: Images.document, title: 'terms_condition'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getTermsRoute());
@@ -397,11 +399,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
             
-          allow ? Text(
-            '(${AppConstants.appName} -> Battery -> Select Optimized)',
+          Text(
+            allow ? '(${AppConstants.appName} -> Battery -> Select Optimized or any Recommended)' : 'Or (${AppConstants.appName} ->  Battery -> No restriction)',
             textAlign: TextAlign.center,
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-          ) : const SizedBox(),
+          ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
             
           _buildInfoText("you_will_be_able_to_get_order_notification_even_if_you_are_not_in_the_app".tr),

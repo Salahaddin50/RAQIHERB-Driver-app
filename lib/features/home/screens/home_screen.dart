@@ -280,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   color: Theme.of(context).cardColor.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(50),
                                 ),
-                                padding: const EdgeInsets.all(10),
+                                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall),
                                 child: Image.asset(Images.wallet, width: 40, height: 40),
                               ),
                               const SizedBox(width: Dimensions.paddingSizeLarge),
@@ -289,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                 Text(
                                   'balance'.tr,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor.withValues(alpha: 0.8)),
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor.withValues(alpha: 0.9)),
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -301,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                               ]),
                             ]),
-                            const SizedBox(height: 30),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
                             Row(children: [
 
                               EarningWidget(

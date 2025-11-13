@@ -548,5 +548,12 @@
   "days_since_joining" : "Days Since Joining",
   "order_completed" : "Order Completed",
   "online_status" : "Online Status",
-  "manage_your_delivery_availability" : "Manage your delivery availability"
+  "manage_your_delivery_availability" : "Manage your delivery availability",
+  "home" : "Home",
+  "request" : "Request",
+  "just_now" : "Just now",
+  "ago" : "ago",
+  "week" : "week",
+  "month" : "month",
+  "year" : "year"
 }

@@ -161,12 +161,12 @@ class DateConverterHelper {
     for (final unit in units) {
       if (seconds < unit.cutoffSeconds) {
         final int value = (seconds / unit.conversionFactor).floor();
-        return '$value ${'${unit.unitName}${value == 1 ? '' : 's'}'.tr} ${'ago'.tr}';
+        return '$value ${unit.unitName.tr} ${'ago'.tr}';
       }
     }
 
     final int years = (seconds / 31536000).floor();
-    return '$years ${'year${years == 1 ? '' : 's'}'.tr} ${'ago'.tr}';
+    return '$years ${'year'.tr} ${'ago'.tr}';
   }
 
 }
