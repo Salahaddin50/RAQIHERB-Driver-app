@@ -30,7 +30,7 @@ class OrderWidget extends StatelessWidget {
         );
       },
       child: CustomCard(
-        // width: cardWidth,
+        isBorder: true,
         child: Column(children: [
 
           Container(
@@ -38,7 +38,7 @@ class OrderWidget extends StatelessWidget {
             child: Row(children: [
 
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(parcel ? 'delivery'.tr : 'order'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                Text(parcel ? 'parcel'.tr : 'order'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
 
                 Row(children: [
                   Text('# ${orderModel.id} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
@@ -51,6 +51,7 @@ class OrderWidget extends StatelessWidget {
 
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
+                const SizedBox(height: 2),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
                   decoration: BoxDecoration(
@@ -90,14 +91,7 @@ class OrderWidget extends StatelessWidget {
                   ),
                 ),
 
-                parcel ? Container(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                  ),
-                  child: Text('parcel'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),
-                ) : const SizedBox(),
+                const SizedBox(),
 
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -120,7 +114,7 @@ class OrderWidget extends StatelessWidget {
           // Spacer(),
 
           Container(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
               borderRadius: const BorderRadius.only(
@@ -140,7 +134,7 @@ class OrderWidget extends StatelessWidget {
                   minimumSize: Size(100, 35),
                   padding: EdgeInsets.zero,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     side: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.3)),
                   ),
                 ),
@@ -178,7 +172,7 @@ class OrderWidget extends StatelessWidget {
                   minimumSize: Size(100, 35),
                   padding: EdgeInsets.zero,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     side: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
                   ),
                 ),

@@ -1,10 +1,6 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_confirmation_bottom_sheet.dart';
 import 'package:sixam_mart_delivery/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart_delivery/features/home/widgets/location_access_dialog.dart';
 import 'package:sixam_mart_delivery/features/home/widgets/order_count_card_widget.dart';
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
@@ -24,8 +20,6 @@ import 'package:sixam_mart_delivery/features/home/widgets/count_card_widget.dart
 import 'package:sixam_mart_delivery/features/home/widgets/earning_widget.dart';
 import 'package:sixam_mart_delivery/features/order/screens/running_order_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_switch/flutter_switch.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -175,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                   height: 10, width: 10, decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor, shape: BoxShape.circle,
+                  color: Theme.of(context).colorScheme.error, shape: BoxShape.circle,
                   border: Border.all(width: 1, color: Theme.of(context).cardColor),
                 ),
                 )) : const SizedBox(),
@@ -465,44 +459,32 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: InkWell(
         onTap: onTap,
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+        child: Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Row(children: [
+
+            if(isBatteryPermission)
+              Padding(
+                padding: EdgeInsets.only(right: 8.0),
+                child: Image.asset(Images.allertIcon, height: 24, width: 24),
+              ),
+
+            Expanded(
               child: Row(children: [
-
-                if(isBatteryPermission)
-                  const Padding(
-                    padding: EdgeInsets.only(right: 8.0),
-                    child: Icon(Icons.warning_rounded, color: Colors.yellow,),
+                Flexible(
+                  child: Text(
+                    isBatteryPermission ? 'for_better_performance_allow_notification_to_run_in_background'.tr
+                        : 'notification_is_disabled_please_allow_notification'.tr,
+                    maxLines: 2, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.white),
                   ),
-
-                Expanded(
-                  child: Row(children: [
-                    Flexible(
-                      child: Text(
-                        isBatteryPermission ? 'for_better_performance_allow_notification_to_run_in_background'.tr
-                            : 'notification_is_disabled_please_allow_notification'.tr,
-                        maxLines: 2, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.white),
-                      ),
-                    ),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
-                    const Icon(Icons.arrow_circle_right_rounded, color: Colors.white, size: 24,),
-                  ]),
                 ),
-
-                const SizedBox(width: 20),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+                const Icon(Icons.arrow_circle_right_rounded, color: Colors.white, size: 24,),
               ]),
             ),
 
-            Positioned(
-              top: 5, right: 5,
-              child: InkWell(
-                onTap: closeOnTap,
-                child: const Icon(Icons.clear, color: Colors.white, size: 18),
-              ),
-            ),
-          ],
+            // const SizedBox(width: 20),
+          ]),
         ),
       ),
     ) : const SizedBox();

@@ -388,7 +388,7 @@
   "back_press_again_to_exit": "Back press again to exit",
 
   "notification_is_disabled_please_allow_notification" : "Notification is disabled. Please allow notification",
-  "for_better_performance_allow_notification_to_run_in_background" : "For better performance, allow notification to run in the background",
+  "for_better_performance_allow_notification_to_run_in_background" : "For better performance allow app to run in the background",
   "system_notification" : "System notification",
   "background_notification" : "Background notification",
   "allow" : "Allow",
