@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,7 +10,6 @@ import 'package:sixam_mart_delivery/features/profile/domain/repositories/profile
 import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
-import 'package:web_socket_channel/status.dart' as status;
 
 class ProfileRepository implements ProfileRepositoryInterface {
   final ApiClient apiClient;
@@ -60,9 +58,8 @@ class ProfileRepository implements ProfileRepositoryInterface {
   @override
   Future<void> recordWebSocketLocation(RecordLocationBodyModel recordLocationBody) async {
     recordLocationBody.token = _getUserToken();
-    String uri = 'ws://192.168.1.62:6001/app/6ammart?protocol=7&client=js&version=8.4.0-rc2&flash=false';
 
-    // String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/delivery-man/live-location?appKey=${Get.find<SplashController>().configModel!.webSocketKey!}';
+    String uri = '${Get.find<SplashController>().configModel!.webSocketUri!}:${Get.find<SplashController>().configModel!.webSocketPort!}/app/6ammart?protocol=7&client=js&version=8.4.0-rc2&flash=false';
     final wsUrl = Uri.parse(uri);
     var channel = WebSocketChannel.connect(wsUrl);
     String data = '''{
