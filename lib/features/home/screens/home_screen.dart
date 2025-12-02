@@ -444,7 +444,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      if(Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true)
+                      if(Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true || (Get.find<ProfileController>().profileModel?.referalEarning != null && Get.find<ProfileController>().profileModel!.referalEarning! > 0))
                         InkWell(
                         onTap: () {
                           Get.to(()=> const ReferAndEarnScreen());

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/refer_and_earn/controllers/refer_and_earn_controller.dart';
+import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -16,7 +17,6 @@ class ReferralEarnBottomSheetWidget extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Container(
-        // height: Get.height * 0.4,
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -119,7 +119,7 @@ class ReferralEarnBottomSheetWidget extends StatelessWidget {
                       ),
                       children: [
                         TextSpan(
-                          text: '${PriceConverterHelper.convertPrice(Get.find<ProfileController>().profileModel?.referalEarning ?? 0)} ',
+                          text: '${PriceConverterHelper.convertPrice(Get.find<SplashController>().configModel?.dmReferralData?.dmReferalAmount ?? 0)} ',
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                         ),
                         TextSpan(
