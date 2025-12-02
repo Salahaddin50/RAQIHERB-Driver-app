@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_ink_well_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/refer_and_earn/controllers/refer_and_earn_controller.dart';
-import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/custom_title.dart';
 import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/earning_card_widget.dart';
+import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
@@ -45,8 +46,8 @@ class ReferralEarningScreen extends StatelessWidget {
                   Image.asset(Images.referCoin,height: 40,width: 40)
                 ]),
               ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              // CustomTitle(title: 'earning_history'.tr, color: Theme.of(context).textTheme.bodyMedium!.color),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                 child: Row(children: [
@@ -57,13 +58,24 @@ class ReferralEarningScreen extends StatelessWidget {
                     )),
                   ),
 
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Theme.of(context).primaryColor, width: 1),
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  CustomInkWellWidget(
+                    onTap: () {
+                      Get.bottomSheet(FilterBottomSheetWidget(
+                        onApply: (dateRange, startDate, endDate) {
+                          referAndEarnController.setDateRange(dateRange!, startDate: startDate, endDate: endDate);
+                          referAndEarnController.getEarningHistoryList(1);
+                        },
+                        onReset: () {},
+                      ));
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      ),
+                      padding: EdgeInsets.all(3),
+                      child: Icon(Icons.filter_list, color: Theme.of(context).primaryColor),
                     ),
-                    padding: EdgeInsets.all(3),
-                    child: Icon(Icons.filter_list, color: Theme.of(context).primaryColor),
                   ),
 
                 ]),

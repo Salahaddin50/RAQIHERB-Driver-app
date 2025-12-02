@@ -9,8 +9,8 @@ import '../repositories/refer_and_earn_repository_interface.dart';
     ReferEarnService({required this.referEarnRepositoryInterface});
 
     @override
-    Future<Response> getEarningHistoryList(int offset) async{
-      return await referEarnRepositoryInterface.getEarningHistoryList(offset);
+    Future<Response> getEarningHistoryList(int offset, String type, String? startDate, String? endDate) async{
+      return await referEarnRepositoryInterface.getEarningHistoryList(offset, type, startDate, endDate);
     }
 
     @override

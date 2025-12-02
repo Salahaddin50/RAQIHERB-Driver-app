@@ -16,8 +16,8 @@ class ReferEarnRepository implements ReferEarnRepositoryInterface{
   }
 
   @override
-  Future<Response> getEarningHistoryList(int offset) async{
-    return await apiClient.getData('${AppConstants.referralEarningList}?limit=10&offset=$offset&token=${_getUserToken()}');
+  Future<Response> getEarningHistoryList(int offset, String type, String? startDate, String? endDate) async{
+    return await apiClient.getData('${AppConstants.referralEarningList}?limit=10&offset=$offset&date_range=$type&start_date=${startDate??''}&end_date=${endDate??''}&token=${_getUserToken()}');
   }
 
   @override
