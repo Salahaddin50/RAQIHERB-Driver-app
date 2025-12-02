@@ -38,6 +38,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _referTextController = TextEditingController();
   final TextEditingController _identityNumberController = TextEditingController();
 
   final FocusNode _fNameNode = FocusNode();
@@ -347,6 +348,17 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                             ),
                           ]),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          (authController.selectedDmType == 'freelancer') ? Padding(
+                            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge),
+                            child: CustomTextFieldWidget(
+                              hintText: 'Ex: SPECIAL2025',
+                              labelText: 'referral_code'.tr,
+                              controller: _referTextController,
+                              inputAction: TextInputAction.done,
+                              isRequired: true,
+                            ),
+                          ) : const SizedBox(),
 
                           addressController.zoneList != null ? Stack(clipBehavior: Clip.none, children: [
                             CustomDropdownButton(
