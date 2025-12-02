@@ -5,6 +5,9 @@ import 'package:sixam_mart_delivery/features/home/widgets/order_count_card_widge
 import 'package:sixam_mart_delivery/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart_delivery/features/refer_and_earn/screens/refer_and_earn_screen.dart';
+import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/refer_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/app_constants.dart';
@@ -437,6 +440,53 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
+
+
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                      if(Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true)
+                        InkWell(
+                        onTap: () {
+                          Get.to(()=> const ReferAndEarnScreen());
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).disabledColor.withValues(alpha: 0.125),
+                            // boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)],
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+                            Expanded(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text('invite_and_get_rewards'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                Text('share_code_with_your_friends'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.7))),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                Row(
+                                  children: [
+                                    CustomButtonWidget(
+                                      height: 30, width: 130,
+                                      buttonText: 'invite_friends'.tr,
+                                      fontSize: Dimensions.fontSizeSmall,
+                                      onPressed: (){
+                                        Get.bottomSheet(const ReferBottomSheet(), isScrollControlled: true);
+                                      },
+                                    ),
+                                  ],
+                                ),
+
+                              ]),
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                            Image.asset(Images.shareImage, width: 100,)
+                          ]),
+                        ),
+                      ),
+
                     ]),
                   ),
 

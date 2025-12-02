@@ -169,6 +169,10 @@ class DateConverterHelper {
     return '$years ${'year'.tr} ${'ago'.tr}';
   }
 
+  static String isoStringToDateTimeString(String dateTime) {
+    return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(isoStringToLocalDate(dateTime));
+  }
+
 }
 
 class _TimeUnit {

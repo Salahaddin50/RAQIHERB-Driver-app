@@ -76,6 +76,14 @@ class Images {
   static const String allertIcon = 'assets/image/allert.png';
   static const String emptyWallet = 'assets/image/empty-wallet.png';
   static const String translation = 'assets/image/translate.png';
+  static const String shareImage = 'assets/image/share.png';
+  static const String homeReferralIcon = 'assets/image/home_referral_icon.png';
+  static const String referralIcon1 = 'assets/image/referral_icon.png';
+  static const String referralIcon2 = 'assets/image/referral_icon_2.png';
+  static const String referralIcon3 = 'assets/image/referral_icon_3.png';
+  static const String crossIcon = 'assets/image/cross_icon.png';
+  static const String loyaltyPoint = 'assets/image/loyalty_point.png';
+  static const String referCoin = 'assets/image/refer_coin.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';
