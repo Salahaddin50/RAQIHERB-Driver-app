@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/loyalty_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/referral_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository_interface.dart';
@@ -94,6 +96,40 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
       earningReportModel = EarningReportModel.fromJson(response.body);
     }
     return earningReportModel;
+  }
+
+  @override
+  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? startDate, String? endDate}) async {
+    ReferralReportModel? referralReportModel;
+    Response response;
+
+    if(startDate != null && endDate != null) {
+      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+    } else {
+      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+    }
+
+    if(response.statusCode == 200) {
+      referralReportModel = ReferralReportModel.fromJson(response.body);
+    }
+    return referralReportModel;
+  }
+
+  @override
+  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? startDate, String? endDate}) async {
+    LoyaltyReportModel? loyaltyReportModel;
+    Response response;
+
+    if(startDate != null && endDate != null) {
+      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+    } else {
+      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+    }
+
+    if(response.statusCode == 200) {
+      loyaltyReportModel = LoyaltyReportModel.fromJson(response.body);
+    }
+    return loyaltyReportModel;
   }
 
   @override

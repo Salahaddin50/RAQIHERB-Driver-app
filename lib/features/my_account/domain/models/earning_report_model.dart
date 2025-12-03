@@ -81,6 +81,8 @@ class Data {
   double? deliveryFeeComission;
   String? moduleType;
   Order? order;
+  double? referralEarning;
+  double? loyaltyPointEarning;
 
   Data({
     this.id,
@@ -91,6 +93,8 @@ class Data {
     this.deliveryFeeComission,
     this.moduleType,
     this.order,
+    this.referralEarning,
+    this.loyaltyPointEarning,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -102,6 +106,8 @@ class Data {
     deliveryFeeComission = json['delivery_fee_comission']?.toDouble();
     moduleType = json['module_type'];
     order = json['order'] != null ? Order.fromJson(json['order']) : null;
+    referralEarning = json['referral_earning']?.toDouble();
+    loyaltyPointEarning = json['loyalty_point_earning']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -116,6 +122,8 @@ class Data {
     if (order != null) {
       data['order'] = order!.toJson();
     }
+    data['referral_earning'] = referralEarning;
+    data['loyalty_point_earning'] = loyaltyPointEarning;
     return data;
   }
 }

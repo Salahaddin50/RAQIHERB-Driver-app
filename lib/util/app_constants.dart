@@ -59,6 +59,8 @@ class AppConstants {
   static const String getWithdrawList = '/api/v1/delivery-man/get-withdraw-list';
   static const String withdrawRequest = '/api/v1/delivery-man/request-withdraw';
   static const String referralEarningList = '/api/v1/delivery-man/referral-earning-list';
+  static const String referralReportUri = '/api/v1/delivery-man/referral-report';
+  static const String loyaltyReportUri = '/api/v1/delivery-man/loyalty-report';
 
   ///chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

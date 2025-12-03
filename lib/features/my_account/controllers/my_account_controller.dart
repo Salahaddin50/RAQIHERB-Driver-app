@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/loyalty_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/referral_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
@@ -77,6 +79,15 @@ class MyAccountController extends GetxController implements GetxService {
 
   List<WithdrawRequestModel>? _withdrawRequestList;
   List<WithdrawRequestModel>? get withdrawRequestList => _withdrawRequestList;
+
+  ReferralReportModel? _referralReportModel;
+  ReferralReportModel? get referralReportModel => _referralReportModel;
+
+  List<RefrealEarnings>? _referralEarningsList;
+  List<RefrealEarnings>? get referralEarningsList => _referralEarningsList;
+
+  List<LoyalityPoints>? _loyalityPoints;
+  List<LoyalityPoints>? get loyalityPoints => _loyalityPoints;
 
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
@@ -179,6 +190,69 @@ class MyAccountController extends GetxController implements GetxService {
         _earningReportModel = earningReportModel;
         _earningList!.addAll(earningReportModel.earning!.data!);
         _pageSize = earningReportModel.earning!.total;
+        _isLoading = false;
+        _isFiltered = fromFilter;
+        update();
+      }
+    }else {
+      if(isLoading) {
+        _isLoading = false;
+        update();
+      }
+    }
+  }
+
+
+  Future<void> getReferralReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+
+    if(offset == '1') {
+      _offsetList = [];
+      _offset = 1;
+      _earningList = null;
+      update();
+    }
+    if (!_offsetList.contains(offset)) {
+      _offsetList.add(offset);
+
+      ReferralReportModel? referralRepostModel = await myAccountServiceInterface.getReferralReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      if (referralRepostModel != null) {
+        if (offset == '1') {
+          _earningList = [];
+        }
+        _referralReportModel = referralRepostModel;
+        _referralEarningsList!.addAll(referralRepostModel.refrealEarnings!);
+        _pageSize = referralRepostModel.total;
+        _isLoading = false;
+        _isFiltered = fromFilter;
+        update();
+      }
+    }else {
+      if(isLoading) {
+        _isLoading = false;
+        update();
+      }
+    }
+  }
+
+  Future<void> getLoyaltyReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+
+    if(offset == '1') {
+      _offsetList = [];
+      _offset = 1;
+      _earningList = null;
+      update();
+    }
+    if (!_offsetList.contains(offset)) {
+      _offsetList.add(offset);
+
+      LoyaltyReportModel? loyaltyRepostModel = await myAccountServiceInterface.getLoyaltyReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      if (loyaltyRepostModel != null) {
+        if (offset == '1') {
+          _earningList = [];
+        }
+        // _referralReportModel = referralRepostModel;
+        _loyalityPoints!.addAll(loyaltyRepostModel.loyalityPoints!);
+        _pageSize = loyaltyRepostModel.total;
         _isLoading = false;
         _isFiltered = fromFilter;
         update();
