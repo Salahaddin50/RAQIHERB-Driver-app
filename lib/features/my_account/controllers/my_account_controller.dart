@@ -208,7 +208,7 @@ class MyAccountController extends GetxController implements GetxService {
     if(offset == '1') {
       _offsetList = [];
       _offset = 1;
-      _earningList = null;
+      _referralEarningsList = null;
       update();
     }
     if (!_offsetList.contains(offset)) {
@@ -217,7 +217,7 @@ class MyAccountController extends GetxController implements GetxService {
       ReferralReportModel? referralRepostModel = await myAccountServiceInterface.getReferralReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
       if (referralRepostModel != null) {
         if (offset == '1') {
-          _earningList = [];
+          _referralEarningsList = [];
         }
         _referralReportModel = referralRepostModel;
         _referralEarningsList!.addAll(referralRepostModel.refrealEarnings!);
@@ -239,7 +239,7 @@ class MyAccountController extends GetxController implements GetxService {
     if(offset == '1') {
       _offsetList = [];
       _offset = 1;
-      _earningList = null;
+      _loyalityPoints = null;
       update();
     }
     if (!_offsetList.contains(offset)) {
@@ -248,7 +248,7 @@ class MyAccountController extends GetxController implements GetxService {
       LoyaltyReportModel? loyaltyRepostModel = await myAccountServiceInterface.getLoyaltyReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
       if (loyaltyRepostModel != null) {
         if (offset == '1') {
-          _earningList = [];
+          _loyalityPoints = [];
         }
         // _referralReportModel = referralRepostModel;
         _loyalityPoints!.addAll(loyaltyRepostModel.loyalityPoints!);

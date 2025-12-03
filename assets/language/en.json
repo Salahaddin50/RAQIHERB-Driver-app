@@ -586,5 +586,7 @@
   "our_refer_and_earn_program_is_temporarily_paused": "Our Refer & Earn program is temporarily paused, but great rewards are just around the corner! Keep an eye out for its return and get ready to earn big!",
   "referral_code": "Referral Code",
   "referral": "Referral",
-  "loyalty_point": "Loyalty Point"
+  "loyalty_point": "Loyalty Point",
+  "transaction_id": "Transaction id",
+  "converted_to_wallet": "Converted to Wallet"
 }

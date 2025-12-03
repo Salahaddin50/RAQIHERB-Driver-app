@@ -7,6 +7,10 @@ import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/earning_history_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/reports/earning_report_card.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/reports/loyalty_view_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/reports/order_view_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/reports/refer_view_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
@@ -33,12 +37,14 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
     Get.find<MyAccountController>().resetEarningFilter(isUpdate: false);
     Get.find<MyAccountController>().setOffset(1);
+    Get.find<MyAccountController>().setEarningType('all_types_earning');
+    _getFilteredEarnings();
 
-    Get.find<MyAccountController>().getEarningReport(
-      offset: Get.find<MyAccountController>().offset.toString(),
-      startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-      type: 'all_types_earning',
-    );
+    // Get.find<MyAccountController>().getEarningReport(
+    //   offset: Get.find<MyAccountController>().offset.toString(),
+    //   startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+    //   type: 'all_types_earning',
+    // );
 
     scrollController.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
@@ -49,11 +55,12 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
           Get.find<MyAccountController>().setOffset(Get.find<MyAccountController>().offset+1);
           debugPrint('end of the page');
           Get.find<MyAccountController>().showBottomLoader();
-          Get.find<MyAccountController>().getEarningReport(
-            offset: Get.find<MyAccountController>().offset.toString(),
-            startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-            type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
-          );
+          _getFilteredEarnings();
+          // Get.find<MyAccountController>().getEarningReport(
+          //   offset: Get.find<MyAccountController>().offset.toString(),
+          //   startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+          //   type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+          // );
         }
       }
     });
@@ -63,25 +70,33 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
     setState(() {
       _selectedTabIndex = index;
     });
+    Get.find<MyAccountController>().setOffset(1);
+    Get.find<MyAccountController>().setEarningType('all_types_earning');
+    _getFilteredEarnings();
   }
 
-  List<Data> _getFilteredEarnings(List<Data> earningList) {
+  void _getFilteredEarnings() {
     if (_selectedTabIndex == 0) {
-      // Order - filter by delivery charges and tips
-      return earningList.where((earning) =>
-        (earning.originalDeliveryCharge != null && earning.originalDeliveryCharge! > 0) ||
-        (earning.dmTips != null && earning.dmTips! > 0)
-      ).toList();
+      // Order
+      Get.find<MyAccountController>().getEarningReport(
+        offset: Get.find<MyAccountController>().offset.toString(),
+        startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+      );
     } else if (_selectedTabIndex == 1) {
       // Referral
-      return earningList.where((earning) =>
-        earning.referralEarning != null && earning.referralEarning! > 0
-      ).toList();
+      Get.find<MyAccountController>().getReferralReport(
+        offset: Get.find<MyAccountController>().offset.toString(),
+        startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+      );
     } else {
       // Loyalty Point
-      return earningList.where((earning) =>
-        earning.loyaltyPointEarning != null && earning.loyaltyPointEarning! > 0
-      ).toList();
+      Get.find<MyAccountController>().getLoyaltyReport(
+        offset: Get.find<MyAccountController>().offset.toString(),
+        startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+      );
     }
   }
 
@@ -172,8 +187,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
             );
           }
           
-          final filteredEarnings = _getFilteredEarnings(myAccountController.earningList!);
-          
           return CustomScrollView(
             controller: scrollController,
             slivers: [
@@ -250,117 +263,9 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                 sliver: SliverToBoxAdapter(
                   child: CustomCard(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                    child: filteredEarnings.isNotEmpty ? ListView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: filteredEarnings.length,
-                      itemBuilder: (context, index) {
-                        final earning = filteredEarnings[index];
-                        double orderWiseTotalEarning = (earning.dmTips ?? 0) + (earning.originalDeliveryCharge ?? 0);
-                        double deliveryFee = earning.originalDeliveryCharge ?? 0;
-                        double deliveryTip = earning.dmTips ?? 0;
-                        double referralAmount = earning.referralEarning ?? 0;
-                        double loyaltyPointAmount = earning.loyaltyPointEarning ?? 0;
-
-                        // Determine the amount to display based on selected tab
-                        double displayAmount = _selectedTabIndex == 0 
-                          ? orderWiseTotalEarning 
-                          : _selectedTabIndex == 1 
-                            ? referralAmount 
-                            : loyaltyPointAmount;
-
-                        return InkWell(
-                          onTap: () {
-                            showCustomBottomSheet(child: EarningHistoryBottomSheet(data: earning));
-                          },
-                          child: Column(children: [
-                            Container(
-                              margin: EdgeInsets.only(bottom: index == filteredEarnings.length - 1 ? 0 : Dimensions.paddingSizeSmall),
-                              child: Row(children: [
-                                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text(
-                                    PriceConverterHelper.convertPrice(displayAmount),
-                                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                                  ),
-
-                                  if (earning.order?.id != null)
-                                    Text('${'order'.tr} #${earning.order?.id}', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.6), fontSize: Dimensions.fontSizeSmall)),
-
-                                  // Display earning type based on tab
-                                  if (_selectedTabIndex == 0)
-                                    Row(
-                                      children: [
-                                        if (earning.originalDeliveryCharge != 0) 
-                                          Text(
-                                            'delivery_fee'.tr,
-                                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                          ),
-
-                                        if (earning.originalDeliveryCharge != 0 && earning.dmTips != 0) 
-                                          Text(', ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                                        if (earning.dmTips != 0) 
-                                          Text(
-                                            'delivery_tips'.tr,
-                                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                          ),
-                                      ],
-                                    )
-                                  else if (_selectedTabIndex == 1)
-                                    Text(
-                                      'referral'.tr,
-                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                    )
-                                  else
-                                    Text(
-                                      'loyalty_point'.tr,
-                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                    ),
-                                ]),
-                                const Spacer(),
-
-                                Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                  Text(DateConverterHelper.utcToDateTime(earning.createAt!), style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                                  const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                                  Container(
-                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).hintColor.withValues(alpha: 0.1),
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                    ),
-                                    child: Icon(Icons.arrow_forward_ios, size: 12,
-                                      color: Theme.of(context).hintColor,
-                                    ),
-                                  ),
-                                ]),
-                              ]),
-                            ),
-
-                            if (index != filteredEarnings.length - 1) 
-                              Padding(
-                                padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeDefault),
-                                child: DottedBorder(
-                                  options: RoundedRectDottedBorderOptions(
-                                    color: Theme.of(context).hintColor.withValues(alpha: 0.2), strokeWidth: 1, dashPattern: const [4, 8],
-                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
-                                    radius: Radius.zero,
-                                  ),
-                                  child: Container(),
-                                ),
-                              ),
-                          ]),
-                        );
-                      },
-                    ) : Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                        child: Text(
-                          'no_earning_found'.tr, 
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                        ),
-                      ),
-                    ),
+                    child: _selectedTabIndex == 0 ? OrderViewWidget(myAccountController: myAccountController)
+                        : _selectedTabIndex == 1 ? ReferViewWidget(myAccountController: myAccountController)
+                        : LoyaltyViewWidget(myAccountController: myAccountController),
                   ),
                 ),
               ),
@@ -446,7 +351,5 @@ class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(_StickyTabBarDelegate oldDelegate) {
     return oldDelegate.maxExtent != 50 || oldDelegate.minExtent != 50 || child != oldDelegate.child;
-
-    return false;
   }
 }
