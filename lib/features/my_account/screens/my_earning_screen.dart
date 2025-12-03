@@ -11,6 +11,7 @@ import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 
 class MyEarningScreen extends StatefulWidget {
@@ -131,64 +132,23 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
         ),
 
         body: GetBuilder<MyAccountController>(builder: (myAccountController) {
+          double totalEarning = (myAccountController.earningReportModel?.totalDeliveryCharge ?? 0) + (myAccountController.earningReportModel?.totalDmTips ?? 0) + (myAccountController.earningReportModel?.totalReferal ?? 0) + (myAccountController.earningReportModel?.totalLoyaltyPointEarning ?? 0);
           return myAccountController.earningList != null ? myAccountController.earningList!.isNotEmpty ? SingleChildScrollView(
             controller: scrollController,
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               SizedBox(
-                height: 90,
+                height: 120,
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(children: [
 
-                    Container(
-                      width: 170,
-                      margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      decoration: BoxDecoration(
-                        color: const Color(0xff313F38).withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      ),
-                      child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice((myAccountController.earningReportModel?.totalDeliveryCharge ?? 0) + (myAccountController.earningReportModel?.totalDmTips ?? 0)),
-                            style: robotoBold.copyWith(color: Get.isDarkMode ? Theme.of(context).primaryColor : const Color(0xff313F38), fontSize: Dimensions.fontSizeExtraLarge)),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
-
-                        Text('total_earning'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
-                      ]),
-                    ),
-
-                    Container(
-                      width: 170,
-                      margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      decoration: BoxDecoration(
-                        color: const Color(0xffFF7E0D).withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      ),
-                      child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice(myAccountController.earningReportModel?.totalDeliveryCharge), style: robotoBold.copyWith(color: const Color(0xffFF7E0D), fontSize: Dimensions.fontSizeExtraLarge)),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
-
-                        Text('delivery_fee_earned'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
-                      ]),
-                    ),
-
-                    Container(
-                      width: 170,
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      decoration: BoxDecoration(
-                        color: const Color(0xff006FBD).withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      ),
-                      child: Column(children: [
-                        Text(PriceConverterHelper.convertPrice(myAccountController.earningReportModel?.totalDmTips), style: robotoBold.copyWith(color: const Color(0xff006FBD), fontSize: Dimensions.fontSizeExtraLarge)),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
-
-                        Text('delivery_tips_earned'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
-                      ]),
-                    )
+                    _earningCard(context: context, image: Images.totalEarning, price: totalEarning, title: 'total_earning'.tr),
+                    _earningCard(context: context, image: Images.deliveryFeeEarned, price: myAccountController.earningReportModel?.totalDeliveryCharge??0, title: 'delivery_fee_earned'.tr),
+                    _earningCard(context: context, image: Images.deliveryTipsEarned, price: myAccountController.earningReportModel?.totalDmTips??0, title: 'delivery_tips_earned'.tr),
+                    _earningCard(context: context, image: Images.refferalIcon, price: myAccountController.earningReportModel?.totalReferal??0, title: 'referral'.tr),
+                    _earningCard(context: context, image: Images.loyaltyPoint2, price: myAccountController.earningReportModel?.totalLoyaltyPointEarning??0, title: 'loyalty_point'.tr),
 
                   ]),
                 ),
@@ -303,5 +263,30 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
         }),
       );
     });
+  }
+
+  Widget _earningCard({required BuildContext context, required String image, required double price, required String title}) {
+    return Container(
+      width: 170,
+      margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), width: 1),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Image.asset(image, height: 30, width: 30),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+        Text(
+          PriceConverterHelper.convertPrice(price),
+          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+        ),
+        const SizedBox(height: Dimensions.paddingSizeExtraSmall - 2),
+
+        Text(title, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
+      ]),
+    );
   }
 }

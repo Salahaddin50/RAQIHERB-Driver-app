@@ -5,6 +5,8 @@ class EarningReportModel {
   String? type;
   String? limit;
   String? offset;
+  double? totalLoyaltyPointEarning;
+  double? totalReferal;
 
   EarningReportModel({
     this.earning,
@@ -13,6 +15,8 @@ class EarningReportModel {
     this.type,
     this.limit,
     this.offset,
+    this.totalLoyaltyPointEarning,
+    this.totalReferal,
   });
 
   EarningReportModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +26,8 @@ class EarningReportModel {
     type = json['type'];
     limit = json['limit'];
     offset = json['offset'];
+    totalLoyaltyPointEarning = json['total_loyalty_point_earning']?.toDouble();
+    totalReferal = json['total_referal']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -34,6 +40,8 @@ class EarningReportModel {
     data['type'] = type;
     data['limit'] = limit;
     data['offset'] = offset;
+    data['total_loyalty_point_earning'] = totalLoyaltyPointEarning;
+    data['total_referal'] = totalReferal;
     return data;
   }
 }
