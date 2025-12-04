@@ -2,9 +2,9 @@ class LoyaltyReportModel {
   List<LoyalityPoints>? loyalityPoints;
   int? total;
   double? totalLoyaltyPointEarning;
-  int? totalReferal;
-  int? totalDmTips;
-  int? totalDeliveryCharge;
+  double? totalReferal;
+  double? totalDmTips;
+  double? totalDeliveryCharge;
   double? totalAdminCommission;
   String? type;
   String? limit;
@@ -30,11 +30,11 @@ class LoyaltyReportModel {
       });
     }
     total = json['total'];
-    totalLoyaltyPointEarning = json['total_loyalty_point_earning'];
-    totalReferal = json['total_referal'];
-    totalDmTips = json['total_dm_tips'];
-    totalDeliveryCharge = json['total_delivery_charge'];
-    totalAdminCommission = json['total_admin_commission'];
+    totalLoyaltyPointEarning = json['total_loyalty_point_earning']?.toDouble();
+    totalReferal = json['total_referal']?.toDouble();
+    totalDmTips = json['total_dm_tips']?.toDouble();
+    totalDeliveryCharge = json['total_delivery_charge']?.toDouble();
+    totalAdminCommission = json['total_admin_commission']?.toDouble();
     type = json['type'];
     limit = json['limit'];
     offset = json['offset'];

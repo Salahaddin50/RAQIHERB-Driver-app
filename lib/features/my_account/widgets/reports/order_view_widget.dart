@@ -10,7 +10,7 @@ class OrderViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return myAccountController.earningList!.isNotEmpty ? ListView.builder(
+    return myAccountController.earningList != null ? myAccountController.earningList!.isNotEmpty ? ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: myAccountController.earningList!.length,
@@ -33,6 +33,6 @@ class OrderViewWidget extends StatelessWidget {
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
         ),
       ),
-    );
+    ) : Center(child: CircularProgressIndicator());
   }
 }

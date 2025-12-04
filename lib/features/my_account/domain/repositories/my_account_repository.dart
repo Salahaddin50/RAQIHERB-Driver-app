@@ -82,14 +82,14 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
     EarningReportModel? earningReportModel;
     Response response;
 
     if(startDate != null && endDate != null) {
-      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
     } else {
-      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.earningReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=&end_date=&token=${_getUserToken()}');
     }
 
     if(response.statusCode == 200) {
@@ -99,14 +99,14 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? startDate, String? endDate}) async {
+  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
     ReferralReportModel? referralReportModel;
     Response response;
 
     if(startDate != null && endDate != null) {
-      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
     } else {
-      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.referralReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=&end_date=&token=${_getUserToken()}');
     }
 
     if(response.statusCode == 200) {
@@ -116,14 +116,14 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? startDate, String? endDate}) async {
+  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
     LoyaltyReportModel? loyaltyReportModel;
     Response response;
 
     if(startDate != null && endDate != null) {
-      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=$startDate&end_date=$endDate&token=${_getUserToken()}');
     } else {
-      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&start_date=&end_date=&token=${_getUserToken()}');
+      response = await apiClient.getData('${AppConstants.loyaltyReportUri}?limit=10&offset=$offset&type=$type&date_range=$dateRange&start_date=&end_date=&token=${_getUserToken()}');
     }
 
     if(response.statusCode == 200) {

@@ -33,18 +33,18 @@ class MyAccountService implements MyAccountServiceInterface {
   }
 
   @override
-  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
-    return await myAccountRepositoryInterface.getEarningReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getEarningReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
   }
 
   @override
-  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? startDate, String? endDate}) async {
-    return await myAccountRepositoryInterface.getReferralReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
+  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getReferralReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
   }
 
   @override
-  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? startDate, String? endDate}) async {
-    return await myAccountRepositoryInterface.getLoyaltyReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
+  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getLoyaltyReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
   }
 
   @override

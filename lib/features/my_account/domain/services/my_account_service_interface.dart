@@ -11,9 +11,9 @@ abstract class MyAccountServiceInterface {
   Future<List<Transactions>?> getWalletPaymentList();
   Future<List<Transactions>?> getWalletProvidedEarningList();
   Future<ResponseModel> makeWalletAdjustment();
-  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate});
-  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? startDate, String? endDate});
-  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? startDate, String? endDate});
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate});
+  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate});
+  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate});
   Future<Response> downloadEarningInvoice({required int dmId});
   Future<List<WithdrawRequestModel>?> getWithdrawRequestList();
 }

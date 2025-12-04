@@ -71,7 +71,7 @@ class MyAccountController extends GetxController implements GetxService {
   final List<String> _dateTypes = ['all_time', 'custom_date_range'];
   List<String> get dateTypes => _dateTypes;
 
-  String? _selectedDateType = 'all_time';
+  String? _selectedDateType = 'this_year';
   String? get selectedDateType => _selectedDateType;
 
   bool? _downloadLoading = false;
@@ -171,7 +171,14 @@ class MyAccountController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getEarningReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+  Future<void> setDateRange({required String from, required String to}) async {
+    _from = from.split(' ')[0];
+    _to = to.split(' ')[0];
+    update();
+    debugPrint('===$_from / ===$_to');
+  }
+
+  Future<void> getEarningReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
 
     if(offset == '1') {
       _offsetList = [];
@@ -182,7 +189,7 @@ class MyAccountController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      EarningReportModel? earningReportModel = await myAccountServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      EarningReportModel? earningReportModel = await myAccountServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
       if (earningReportModel != null) {
         if (offset == '1') {
           _earningList = [];
@@ -203,7 +210,7 @@ class MyAccountController extends GetxController implements GetxService {
   }
 
 
-  Future<void> getReferralReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+  Future<void> getReferralReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
 
     if(offset == '1') {
       _offsetList = [];
@@ -214,7 +221,7 @@ class MyAccountController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      ReferralReportModel? referralRepostModel = await myAccountServiceInterface.getReferralReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      ReferralReportModel? referralRepostModel = await myAccountServiceInterface.getReferralReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
       if (referralRepostModel != null) {
         if (offset == '1') {
           _referralEarningsList = [];
@@ -234,7 +241,7 @@ class MyAccountController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getLoyaltyReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+  Future<void> getLoyaltyReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
 
     if(offset == '1') {
       _offsetList = [];
@@ -245,7 +252,7 @@ class MyAccountController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      LoyaltyReportModel? loyaltyRepostModel = await myAccountServiceInterface.getLoyaltyReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      LoyaltyReportModel? loyaltyRepostModel = await myAccountServiceInterface.getLoyaltyReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
       if (loyaltyRepostModel != null) {
         if (offset == '1') {
           _loyalityPoints = [];
@@ -286,10 +293,11 @@ class MyAccountController extends GetxController implements GetxService {
 
   void resetEarningFilter({bool isUpdate = true}) {
     _selectedEarningType = 'all_types_earning';
-    _selectedDateType = 'all_time';
+    _selectedDateType = 'this_year';
     _from = null;
     _to = null;
     _isFiltered = false;
+    _offset = 1;
     if(isUpdate) {
       update();
     }

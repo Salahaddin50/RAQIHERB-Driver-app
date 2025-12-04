@@ -10,11 +10,14 @@ import 'package:intl/intl.dart';
 class FilterBottomSheetWidget extends StatefulWidget {
   final Function(String? dateRange, String? startDate, String? endDate)? onApply;
   final VoidCallback? onReset;
-  
+  final String? startDate;
+  final String? endDate;
+  final String? type;
+
   const FilterBottomSheetWidget({
     super.key,
     this.onApply,
-    this.onReset,
+    this.onReset, this.startDate, this.endDate, this.type,
   });
 
   @override
@@ -35,7 +38,17 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
   @override
   void initState() {
     super.initState();
-    _selectedDateRange = Get.find<ReferAndEarnController>().dateRange ?? 'custom_date_range';
+    if(widget.startDate != null && widget.endDate != null) {
+      DateTime start = DateTime.parse(widget.startDate!);
+      DateTime end = DateTime.parse(widget.endDate!);
+      _customDateRange = DateTimeRange(start: start, end: end);
+    }
+
+    if(widget.type == 'custom') {
+      _selectedDateRange = 'custom_date_range';
+    } else {
+      _selectedDateRange = widget.type ?? Get.find<ReferAndEarnController>().dateRange ?? 'custom_date_range';
+    }
   }
 
   Future<void> _selectCustomDateRange() async {

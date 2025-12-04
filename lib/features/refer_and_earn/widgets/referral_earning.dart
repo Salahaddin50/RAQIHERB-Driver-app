@@ -5,7 +5,7 @@ import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.da
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/refer_and_earn/controllers/refer_and_earn_controller.dart';
 import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/earning_card_widget.dart';
-import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/filter_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';

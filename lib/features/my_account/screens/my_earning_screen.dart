@@ -1,20 +1,14 @@
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
+import 'package:sixam_mart_delivery/common/widgets/filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
-import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/earning_history_bottom_sheet.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/reports/earning_report_card.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/reports/loyalty_view_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/reports/order_view_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/reports/refer_view_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
-import 'package:sixam_mart_delivery/helper/route_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -70,32 +64,40 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
     setState(() {
       _selectedTabIndex = index;
     });
+    Get.find<MyAccountController>().resetEarningFilter();
     Get.find<MyAccountController>().setOffset(1);
     Get.find<MyAccountController>().setEarningType('all_types_earning');
     _getFilteredEarnings();
   }
 
-  void _getFilteredEarnings() {
+  void _getFilteredEarnings({bool fromFilter = false}) {
+    print('===_getFilteredEarnings===> $_selectedTabIndex');
     if (_selectedTabIndex == 0) {
       // Order
       Get.find<MyAccountController>().getEarningReport(
         offset: Get.find<MyAccountController>().offset.toString(),
         startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+        type: Get.find<MyAccountController>().selectedEarningType,
+        dateRange: Get.find<MyAccountController>().selectedDateType,
+        fromFilter: fromFilter,
       );
     } else if (_selectedTabIndex == 1) {
       // Referral
       Get.find<MyAccountController>().getReferralReport(
         offset: Get.find<MyAccountController>().offset.toString(),
         startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+        type: Get.find<MyAccountController>().selectedEarningType,
+        fromFilter: fromFilter, //Get.find<MyAccountController>().isFiltered,
+        dateRange: Get.find<MyAccountController>().selectedDateType,
       );
     } else {
       // Loyalty Point
       Get.find<MyAccountController>().getLoyaltyReport(
         offset: Get.find<MyAccountController>().offset.toString(),
         startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-        type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
+        type: Get.find<MyAccountController>().selectedEarningType,
+        fromFilter: fromFilter,//Get.find<MyAccountController>().isFiltered,
+        dateRange: Get.find<MyAccountController>().selectedDateType,
       );
     }
   }
@@ -103,6 +105,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MyAccountController>(builder: (myAccountController) {
+      print('=======jfjkifjf===> ${myAccountController.isFiltered}');
       return Scaffold(
         appBar: CustomAppBarWidget(
           title: 'my_earning'.tr,
@@ -133,7 +136,26 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
             InkWell(
               onTap: () {
-                Get.toNamed(RouteHelper.getMyEarningFilterRoute());
+                // Get.toNamed(RouteHelper.getMyEarningFilterRoute());
+                Get.bottomSheet(FilterBottomSheetWidget(
+                  startDate: myAccountController.from,
+                  endDate: myAccountController.to,
+                  type: myAccountController.selectedDateType,
+                  onApply: (dateRange, startDate, endDate) async {
+                    print('===onApply===> $dateRange, $startDate, $endDate');
+                    if(startDate != null && endDate != null) {
+                      await myAccountController.setDateRange(from: startDate, to: endDate);
+                    }
+                    if(dateRange != null) {
+                      myAccountController.setDateType(dateRange);
+                      _getFilteredEarnings(fromFilter: true);
+                    }
+                  },
+                  onReset: () {
+                    myAccountController.resetEarningFilter();
+                    _getFilteredEarnings();
+                  },
+                ));
               },
               child: Stack(
                 clipBehavior: Clip.none,
@@ -176,16 +198,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
         body: GetBuilder<MyAccountController>(builder: (myAccountController) {
           double totalEarning = (myAccountController.earningReportModel?.totalDeliveryCharge ?? 0) + (myAccountController.earningReportModel?.totalDmTips ?? 0) + (myAccountController.earningReportModel?.totalReferal ?? 0) + (myAccountController.earningReportModel?.totalLoyaltyPointEarning ?? 0);
-          
-          if (myAccountController.earningList == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          
-          if (myAccountController.earningList!.isEmpty) {
-            return Center(
-              child: Text('no_earning_found'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-            );
-          }
           
           return CustomScrollView(
             controller: scrollController,
@@ -283,7 +295,9 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   Widget _buildTab({required BuildContext context, required String title, required int index}) {
     return InkWell(
       onTap: () {
-        _onTabChanged(index);
+        if(index != _selectedTabIndex) {
+          _onTabChanged(index);
+        }
       },
       child: Container(
         decoration: BoxDecoration(
