@@ -79,19 +79,19 @@ class LoyalityPoints {
     id = json['id'];
     transactionId = json['transaction_id'];
     transactionType = json['transaction_type'];
-    convertedAmount = json['converted_amount'];
+    convertedAmount = json['converted_amount']?.toDouble();
     point = json['point'];
     createdAt = json['created_at'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['transaction_id'] = this.transactionId;
-    data['transaction_type'] = this.transactionType;
-    data['converted_amount'] = this.convertedAmount;
-    data['point'] = this.point;
-    data['created_at'] = this.createdAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['transaction_id'] = transactionId;
+    data['transaction_type'] = transactionType;
+    data['converted_amount'] = convertedAmount;
+    data['point'] = point;
+    data['created_at'] = createdAt;
     return data;
   }
 }

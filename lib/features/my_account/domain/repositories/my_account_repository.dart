@@ -150,6 +150,16 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate}) async {
+    return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&date_range=$dateRange&start_date=${startDate??''}&end_date=${endDate??''}&token=${_getUserToken()}');
+  }
+
+  @override
+  Future<Response> convertPoint(String point) async {
+    return await apiClient.getData('${AppConstants.pointConvertUri}?points=$point&token=${_getUserToken()}');
+  }
+
+  @override
   Future add(value) {
     throw UnimplementedError();
   }

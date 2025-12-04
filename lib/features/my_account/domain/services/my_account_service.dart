@@ -57,4 +57,14 @@ class MyAccountService implements MyAccountServiceInterface {
     return await myAccountRepositoryInterface.getWithdrawRequestList();
   }
 
+  @override
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate);
+  }
+
+  @override
+  Future<Response> convertPoint(String point) async {
+    return await myAccountRepositoryInterface.convertPoint(point);
+  }
+
 }

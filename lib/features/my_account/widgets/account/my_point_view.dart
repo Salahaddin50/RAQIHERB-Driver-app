@@ -1,0 +1,182 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.dart';
+import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/account/point_to_wallet_money_widget.dart';
+import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
+import 'package:sixam_mart_delivery/util/dimensions.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
+import 'package:sixam_mart_delivery/util/styles.dart';
+
+class MyPointView extends StatefulWidget {
+  const MyPointView({super.key});
+
+  @override
+  State<MyPointView> createState() => _MyPointViewState();
+}
+
+class _MyPointViewState extends State<MyPointView> {
+  final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
+  
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: SingleChildScrollView(
+        controller: scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: GetBuilder<ProfileController>(builder: (profileController){
+          return GetBuilder<MyAccountController>(builder: (myAccountController){
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  ),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('convert_able_point'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                    const SizedBox(height: 3),
+                    Text('convert_loyalty_point_to_wallet_money_once_you_have_enough_balance'.tr,
+                      style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7)
+                      ),
+                    ),
+
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      child: Row(children: [
+                        Image.asset(Images.payMoneyImage, height: 30,),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        Expanded(
+                          child: Text('${profileController.profileModel?.loyaltyPoint ?? "0"}',
+                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+
+                        InkWell(
+                          onTap: () {
+                            if(Get.find<SplashController>().configModel?.dmLoyalityPointData?.dmLoyalityPointStatus == true){
+                              showDialog(barrierDismissible: false,
+                                context: context, builder: (_) => const PointToWalletMoneyWidget(),
+                              );
+                            }else{
+                              showCustomSnackBar('point_conversion_is_currently_unavailable'.tr);
+                            }
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).primaryColor,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
+                            padding: const EdgeInsets.all(7),
+                            child: Icon(Icons.arrow_forward_ios_rounded, color: Theme.of(context).cardColor, size: 20,),
+                          ),
+                        ),
+
+                      ]),
+                    ),
+                  ]),
+                ),
+
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                  child: Text("point_history".tr, style: robotoBold),
+                ),
+
+
+                myAccountController.loyaltyPointModel != null ? (myAccountController.loyaltyPointModel?.loyalityPoints?.isNotEmpty ?? false) ? PaginatedListViewWidget(
+                  scrollController: scrollController,
+                  totalSize: myAccountController.loyaltyPointModel?.total,
+                  offset: int.tryParse(myAccountController.loyaltyPointModel?.offset??'1'),
+                  onPaginate: (int? offset) async => await myAccountController.getLoyaltyPointList(
+                    offset: Get.find<MyAccountController>().offset,
+                    startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+                    fromFilter: Get.find<MyAccountController>().isFiltered,
+                    dateRange: Get.find<MyAccountController>().selectedDateType,
+                  ),
+                  productView: ListView.builder(
+                    itemCount:  myAccountController.loyaltyPointModel?.loyalityPoints?.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding:  EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+
+
+                      var point = myAccountController.loyaltyPointModel?.loyalityPoints?[index];
+                      return Column(children: [
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Flexible(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text('${"id".tr}: ${point?.transactionId}',
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                    style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
+                                )),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                Text(DateConverterHelper.formatUtcTime(point!.createdAt!),
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                ),
+                              ]),
+                            ),
+
+                            Flexible(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                Text('${point.point ?? 0}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                Text(point.transactionType?.tr ?? "", style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
+                                )),
+                              ]),
+                            ),
+
+                          ]),
+                        ),
+
+                        const Divider(height: 1, thickness: 0.5,),
+                      ]);
+                    },
+                  ),
+                ) : SizedBox(
+                  height: Get.height * 0.3,
+                  child: Center(child: Text('no_point_history_found'.tr)),
+                ): SizedBox(
+                  height: Get.height * 0.3,
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+              ]),
+            );
+          });
+        }),
+      ),
+    );
+  }
+}

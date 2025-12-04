@@ -16,4 +16,6 @@ abstract class MyAccountServiceInterface {
   Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate});
   Future<Response> downloadEarningInvoice({required int dmId});
   Future<List<WithdrawRequestModel>?> getWithdrawRequestList();
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate});
+  Future<Response> convertPoint(String point);
 }

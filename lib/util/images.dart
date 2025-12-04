@@ -89,6 +89,7 @@ class Images {
   static const String deliveryTipsEarned = 'assets/image/deliveryTipsEarned.png';
   static const String refferalIcon = 'assets/image/refferalIcon.png';
   static const String loyaltyPoint2 = 'assets/image/loyaltyPoint.png';
+  static const String payMoneyImage = 'assets/image/pay_money_image.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

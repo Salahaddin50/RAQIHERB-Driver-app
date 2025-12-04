@@ -115,6 +115,13 @@ class DateConverterHelper {
     return DateFormat('${_timeFormatter()}\nd-MMM-yyyy ').format(dateTime.toLocal());
   }
 
+  static String formatUtcTime(String utcString) {
+    DateTime dateTime = DateTime.parse(utcString).toLocal();
+
+    final formatter = DateFormat('dd MMM yyyy ${_timeFormatter()}');
+    return formatter.format(dateTime);
+  }
+
   static String beforeTimeFormat(String time, {DateTime? now, int showFullDateThreshold = 30}) {
     final currentTime = now ?? DateTime.now();
     DateTime pastTime = dateTimeStringToDate(time);

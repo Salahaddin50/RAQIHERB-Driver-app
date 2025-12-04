@@ -588,5 +588,19 @@
   "referral": "Referral",
   "loyalty_point": "Loyalty Point",
   "transaction_id": "Transaction id",
-  "converted_to_wallet": "Converted to Wallet"
+  "converted_to_wallet": "Converted to Wallet",
+  "wallet_overview": "Wallet Overview",
+  "my_point": "My Point",
+  "convert_able_point" : "Convert-able Point",
+  "convert_loyalty_point_to_wallet_money_once_you_have_enough_balance" : "Convert loyalty point to wallet money once you have enough balance.",
+  "point_history" : "Point History",
+  "earn_on_order_completion" : "Earn on Order Completion",
+  "convert_point_to_wallet_money" : "Convert Point to Wallet Money",
+  "conversion_rate_is" : "Conversion rate is",
+  "convert_point" : "Convert Point",
+  "convertible_amount": "Convertible amount",
+  "enter_point": "Enter point",
+  "please_input_point": "Please enter valid point",
+  "minimum_conversion_point": "Minimum conversion point is",
+  "pont_converted_successfully": "Point converted successfully"
 }

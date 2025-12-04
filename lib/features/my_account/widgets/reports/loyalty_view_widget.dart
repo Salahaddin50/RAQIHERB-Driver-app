@@ -10,19 +10,19 @@ class LoyaltyViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return myAccountController.loyalityPoints != null ? myAccountController.loyalityPoints!.isNotEmpty ? ListView.builder(
+    return myAccountController.loyalityPointsReport != null ? myAccountController.loyalityPointsReport!.isNotEmpty ? ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: myAccountController.loyalityPoints!.length,
+      itemCount: myAccountController.loyalityPointsReport!.length,
       itemBuilder: (context, index) {
         return EarningReportCard(
           index: index,
           myAccountController: myAccountController,
           earning: null,
           refrealEarnings: null,
-          loyalityPoints: myAccountController.loyalityPoints![index],
-          createdAt: myAccountController.loyalityPoints![index].createdAt!,
-          showDivider: index != myAccountController.loyalityPoints!.length - 1,
+          loyalityPoints: myAccountController.loyalityPointsReport![index],
+          createdAt: myAccountController.loyalityPointsReport![index].createdAt!,
+          showDivider: index != myAccountController.loyalityPointsReport!.length - 1,
         );
       },
     ) : Center(
