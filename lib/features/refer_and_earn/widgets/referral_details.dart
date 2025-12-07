@@ -26,7 +26,7 @@ class ReferralDetails extends StatelessWidget {
         SingleChildScrollView(
           child: Column(children: [
             const SizedBox(height: Dimensions.paddingSizeDefault),
-            Image.asset(Images.homeReferralIcon,height: 120,width: 120),
+            Image.asset(Images.homeReferralIcon,height: 120, width: 120),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Text('invite_friend_getRewards'.tr,style: robotoBold.copyWith(fontSize: 16)),

@@ -222,6 +222,7 @@ class _MyPointViewState extends State<MyPointView> {
 
 
                       var point = myAccountController.loyaltyPointModel?.loyalityPoints?[index];
+                      bool isCredit = point?.type == 'credit';
                       return Column(children: [
 
                         Padding(
@@ -244,7 +245,10 @@ class _MyPointViewState extends State<MyPointView> {
 
                             Flexible(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                Text('${point.point ?? 0}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,),
+                                Text(
+                                  '${isCredit ? '+' : '-'} ${point.point ?? 0}',
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: isCredit ? Colors.green : Colors.red), textDirection: TextDirection.ltr,
+                                ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                 Text(point.transactionType?.tr ?? "", style: robotoRegular.copyWith(

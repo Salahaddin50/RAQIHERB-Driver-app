@@ -66,6 +66,8 @@ class LoyalityPoints {
   double? convertedAmount;
   int? point;
   String? createdAt;
+  String? reference;
+  String? type;
 
   LoyalityPoints(
       {this.id,
@@ -73,7 +75,10 @@ class LoyalityPoints {
         this.transactionType,
         this.convertedAmount,
         this.point,
-        this.createdAt});
+        this.createdAt,
+        this.reference,
+        this.type,
+      });
 
   LoyalityPoints.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -82,6 +87,8 @@ class LoyalityPoints {
     convertedAmount = json['converted_amount']?.toDouble();
     point = json['point'];
     createdAt = json['created_at'];
+    reference = json['reference'];
+    type = json['point_conversion_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -92,6 +99,8 @@ class LoyalityPoints {
     data['converted_amount'] = convertedAmount;
     data['point'] = point;
     data['created_at'] = createdAt;
+    data['reference'] = reference;
+    data['point_conversion_type'] = type;
     return data;
   }
 }
