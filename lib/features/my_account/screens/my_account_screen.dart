@@ -1,26 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_asset_image_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_bottom_sheet_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/custom_button_widget.dart';
 import 'package:sixam_mart_delivery/features/disbursement/controllers/disbursement_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/account/my_point_view.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/account/wallet_overview_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/amount_card_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/empty_state_bottom_sheet.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/tab_section_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/transaction_section_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/withdrawal_bottomsheet.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
-import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
-import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/payment_method_bottom_sheet_widget.dart';
-import 'package:sixam_mart_delivery/features/my_account/widgets/wallet_attention_alert_widget.dart';
 
 class MyAccountScreen extends StatefulWidget {
   const MyAccountScreen({super.key});
@@ -68,12 +55,22 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
   }
 
   Future<void> _refreshData() async {
-    await Future.wait([
-      _profileController.getProfile(),
-      _accountController.getWithdrawRequestList(),
-      _accountController.getWalletPaymentList(),
-      _accountController.getWalletProvidedEarningList(),
-    ]);
+    if(selectedIndex == 0) {
+      await Future.wait([
+        _profileController.getProfile(),
+        _accountController.getWithdrawRequestList(),
+        _accountController.getWalletPaymentList(),
+        _accountController.getWalletProvidedEarningList(),
+      ]);
+    } else {
+      _accountController.getLoyaltyPointList(
+        offset: 1,
+        startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+        fromFilter: false,
+        dateRange: Get.find<MyAccountController>().selectedDateType,
+      );
+    }
+
   }
 
   @override

@@ -103,7 +103,7 @@ class ProfileModel {
     todaysOrderCount = json['todays_order_count'];
     thisWeekOrderCount = json['this_week_order_count'];
     cashInHands = json['cash_in_hands']?.toDouble();
-    earnings = json['earning'];
+    earnings = int.tryParse(json['earning'].toString());
     type = json['type'];
     balance = json['balance']?.toDouble();
     todaysEarning = json['todays_earning']?.toDouble();

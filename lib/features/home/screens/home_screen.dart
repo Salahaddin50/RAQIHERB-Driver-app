@@ -211,6 +211,10 @@ class _HomeScreenState extends State<HomeScreen> {
               // padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               child: GetBuilder<ProfileController>(builder: (profileController) {
 
+                bool showReferAndEarn = Get.find<ProfileController>().profileModel != null && Get.find<ProfileController>().profileModel!.earnings == 1
+                    && (Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true
+                        || (Get.find<ProfileController>().profileModel?.referalEarning != null && Get.find<ProfileController>().profileModel!.referalEarning! > 0));
+
                 return Column(children: [
 
                   GetBuilder<OrderController>(builder: (orderController) {
@@ -444,7 +448,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      if(Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true || (Get.find<ProfileController>().profileModel?.referalEarning != null && Get.find<ProfileController>().profileModel!.referalEarning! > 0))
+                      if(showReferAndEarn)
                         InkWell(
                         onTap: () {
                           Get.to(()=> const ReferAndEarnScreen());
