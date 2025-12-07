@@ -600,7 +600,13 @@
   "convert_point" : "Convert Point",
   "convertible_amount": "Convertible amount",
   "enter_point": "Enter point",
+  "loading": "Loading...",
+  "id": "ID",
   "please_input_point": "Please enter valid point",
   "minimum_conversion_point": "Minimum conversion point is",
-  "pont_converted_successfully": "Point converted successfully"
+  "pont_converted_successfully": "Point converted successfully",
+  "no_point_history_found": "No Point History Found",
+  "stay_tuned_to_earn_points": "Stay Tuned to Earn Points",
+  "our_loyalty_program_is_temporary_paused": "Our Loyalty Program is temporarily paused. Stay tuned for upcoming updates and new reward opportunities!",
+  "your_loyalty_points_are_safe": "Your loyalty points are safe! The Loyalty Program is temporarily paused, and you’ll be able to use your points once it’s reactivated."
 }

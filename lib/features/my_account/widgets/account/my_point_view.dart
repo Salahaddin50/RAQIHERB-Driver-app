@@ -28,12 +28,20 @@ class _MyPointViewState extends State<MyPointView> {
   
   @override
   Widget build(BuildContext context) {
+    if(!Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmLoyalityPointStatus!) {
+      return Expanded(child: emptyView('your_loyalty_points_are_safe'.tr, context));
+    }
     return Expanded(
       child: SingleChildScrollView(
         controller: scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         child: GetBuilder<ProfileController>(builder: (profileController){
           return GetBuilder<MyAccountController>(builder: (myAccountController){
+            if(myAccountController.loyaltyPointModel == null) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (myAccountController.loyaltyPointModel?.loyalityPoints?.isEmpty ?? false) {
+              return emptyView('our_loyalty_program_is_temporary_paused'.tr, context);
+            }
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -178,5 +186,36 @@ class _MyPointViewState extends State<MyPointView> {
         }),
       ),
     );
+  }
+
+  Widget emptyView(String text, BuildContext context) {
+    return Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+      SizedBox(height: context.height * 0.2),
+
+      Image.asset(Images.payMoneyImage, height: 70),
+      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+      Text(
+        'stay_tuned_to_earn_points'.tr,
+        style: robotoBold.copyWith(
+          fontSize: Dimensions.fontSizeDefault,
+          color: Theme.of(context).textTheme.bodySmall?.color,
+        ),
+      ),
+      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: robotoRegular.copyWith(
+            fontSize: Dimensions.fontSizeSmall,
+            color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7),
+          ),
+        ),
+      ),
+
+    ]);
   }
 }

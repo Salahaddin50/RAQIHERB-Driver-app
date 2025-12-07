@@ -460,7 +460,7 @@ class DmLoyalityPointData {
   DmLoyalityPointData({this.dmLoyalityPointStatus, this.dmLoyalityPointPerOrder, this.dmLoyalityPointConversionRate, this.dmMinLoyalityPointToConvert});
 
   DmLoyalityPointData.fromJson(Map<String, dynamic> json) {
-    dmLoyalityPointStatus = json['dm_loyality_point_status'];
+    dmLoyalityPointStatus = json['dm_loyality_point_status']??false;
     dmLoyalityPointPerOrder = json['dm_loyality_point_per_order'];
     dmLoyalityPointConversionRate = json['dm_loyality_point_conversion_rate'];
     dmMinLoyalityPointToConvert = json['dm_min_loyality_point_to_convert'];
