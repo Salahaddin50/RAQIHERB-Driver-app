@@ -227,21 +227,21 @@ class WalletOverviewWidget extends StatelessWidget {
                             title: 'pending_withdraw'.tr,
                             amount: profileController.profileModel?.pendingWithdraw ?? 0,
                             image: Images.pendingWithdrawIcon,
-                            borderColor: Theme.of(context).primaryColor,
+                            borderColor: Theme.of(context).disabledColor.withValues(alpha: 0.2),
                           ),
 
                           AmountCardWidget(
                             title: 'total_withdrawn'.tr,
                             amount: profileController.profileModel?.totalWithdrawn ?? 0,
                             image: Images.alreadyWithdrawIcon,
-                            borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                            borderColor: Theme.of(context).disabledColor.withValues(alpha: 0.2),
                           ),
 
                           AmountCardWidget(
                             title: 'cash_in_hand'.tr,
                             amount: profileController.profileModel?.cashInHands ?? 0,
                             image: Images.pendingWithdrawIcon,
-                            borderColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                            borderColor: Theme.of(context).disabledColor.withValues(alpha: 0.2),
                           ),
 
                         ]),

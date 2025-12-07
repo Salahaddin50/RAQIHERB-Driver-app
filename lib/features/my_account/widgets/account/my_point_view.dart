@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
+import 'package:sixam_mart_delivery/common/widgets/filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/account/point_to_wallet_money_widget.dart';
@@ -24,6 +25,14 @@ class _MyPointViewState extends State<MyPointView> {
   @override
   void initState() {
     super.initState();
+
+    Get.find<MyAccountController>().resetEarningFilter();
+    Get.find<MyAccountController>().getLoyaltyPointList(
+      offset: 1,
+      startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
+      fromFilter: false,
+      dateRange: Get.find<MyAccountController>().selectedDateType,
+    );
   }
   
   @override
@@ -39,7 +48,7 @@ class _MyPointViewState extends State<MyPointView> {
           return GetBuilder<MyAccountController>(builder: (myAccountController){
             if(myAccountController.loyaltyPointModel == null) {
               return const Center(child: CircularProgressIndicator());
-            } else if (myAccountController.loyaltyPointModel?.loyalityPoints?.isEmpty ?? false) {
+            } else if (!myAccountController.isFiltered && myAccountController.loyaltyPointModel!.loyalityPoints != null && myAccountController.loyaltyPointModel!.loyalityPoints!.isEmpty) {
               return emptyView('our_loyalty_program_is_temporary_paused'.tr, context);
             }
             return Padding(
@@ -112,7 +121,85 @@ class _MyPointViewState extends State<MyPointView> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                  child: Text("point_history".tr, style: robotoBold),
+                  child: Row(
+                    children: [
+                      Text("point_history".tr, style: robotoBold),
+                      const Spacer(),
+
+                      InkWell(
+                        onTap: () {
+                          // Get.toNamed(RouteHelper.getMyEarningFilterRoute());
+                          Get.bottomSheet(FilterBottomSheetWidget(
+                            startDate: myAccountController.from,
+                            endDate: myAccountController.to,
+                            type: myAccountController.selectedDateType,
+                            onApply: (dateRange, startDate, endDate) async {
+                              print('===onApply===> $dateRange, $startDate, $endDate');
+                              if(startDate != null && endDate != null) {
+                                await myAccountController.setDateRange(from: startDate, to: endDate);
+                              }
+                              if(dateRange != null) {
+                                myAccountController.setDateType(dateRange);
+                                Get.find<MyAccountController>().setOffset(1);
+                                myAccountController.getLoyaltyPointList(
+                                  offset: myAccountController.offset,
+                                  startDate: myAccountController.from, endDate: myAccountController.to,
+                                  fromFilter: true,
+                                  dateRange: myAccountController.selectedDateType,
+                                );
+                              }
+                            },
+                            onReset: () {
+                              myAccountController.resetEarningFilter();
+                              Get.back();
+                              myAccountController.getLoyaltyPointList(
+                                offset: myAccountController.offset,
+                                startDate: myAccountController.from, endDate: myAccountController.to,
+                                fromFilter: false,
+                                dateRange: myAccountController.selectedDateType,
+                              );
+                            },
+                          ));
+                        },
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                border: Border.all(color: Theme.of(context).primaryColor),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                              child: Icon(Icons.filter_list_sharp,
+                                size: 20,
+                                color: Theme.of(context).primaryColor,
+                              ),
+                            ),
+
+                            if(myAccountController.isFiltered)
+                              Positioned(
+                                top: -4, right: -4,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  padding: const EdgeInsets.all(2),
+                                  child: Container(
+                                    height: 10, width: 10,
+                                    decoration: const BoxDecoration(
+                                      color: Colors.redAccent,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
 
 

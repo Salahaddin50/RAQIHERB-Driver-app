@@ -19,7 +19,10 @@ import 'package:sixam_mart_delivery/features/refer_and_earn/domain/models/transa
     String? get dateRange => _dateRange;
 
     String _startDate = '';
+    String get startDate => _startDate;
+
     String _end_date = '';
+    String get endDate => _end_date;
 
     void setReferralTypeIndex(int index, {bool isUpdate = false}){
       referralTypeIndex = index;
@@ -30,8 +33,8 @@ import 'package:sixam_mart_delivery/features/refer_and_earn/domain/models/transa
 
     void setDateRange(String dateRange, {String? startDate, String? endDate}){
       _dateRange = dateRange;
-      _startDate = startDate??'';
-      _end_date = endDate??'';
+      _startDate = startDate?.split(' ').first??'';
+      _end_date = endDate?.split(' ').first??'';
     }
 
     Future<Response> getEarningHistoryList (int offset) async{

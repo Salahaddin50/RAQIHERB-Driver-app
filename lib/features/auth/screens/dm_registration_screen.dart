@@ -659,7 +659,7 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
                         identityNumber: identityNumber, identityType: authController.selectedIdentityType,
                         earning: authController.selectedDmTypeId, zoneId: addressController.selectedDeliveryZoneId,
-                        vehicleId: authController.selectedVehicleId,
+                        vehicleId: authController.selectedVehicleId, referCode: _referTextController.text,
                       ));
                     }
                   }

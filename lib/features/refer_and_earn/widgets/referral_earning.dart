@@ -61,6 +61,9 @@ class ReferralEarningScreen extends StatelessWidget {
                   CustomInkWellWidget(
                     onTap: () {
                       Get.bottomSheet(FilterBottomSheetWidget(
+                        startDate: referAndEarnController.startDate,
+                        endDate: referAndEarnController.endDate,
+                        type: referAndEarnController.dateRange,
                         onApply: (dateRange, startDate, endDate) {
                           referAndEarnController.setDateRange(dateRange!, startDate: startDate, endDate: endDate);
                           referAndEarnController.getEarningHistoryList(1);

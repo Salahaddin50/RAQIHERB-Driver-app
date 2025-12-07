@@ -38,7 +38,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
   @override
   void initState() {
     super.initState();
-    if(widget.startDate != null && widget.endDate != null) {
+    if(widget.startDate != null && widget.endDate != null && widget.startDate!.isNotEmpty && widget.endDate!.isNotEmpty) {
       DateTime start = DateTime.parse(widget.startDate!);
       DateTime end = DateTime.parse(widget.endDate!);
       _customDateRange = DateTimeRange(start: start, end: end);

@@ -107,6 +107,7 @@ class MyAccountController extends GetxController implements GetxService {
         _loyaltyPointModel!.offset = LoyaltyPointModel.fromJson(response.body).offset;
         _loyaltyPointModel!.total = LoyaltyPointModel.fromJson(response.body).total;
       }
+      _isFiltered = fromFilter;
       _isLoading = false;
     } else {
       _isLoading = false;
