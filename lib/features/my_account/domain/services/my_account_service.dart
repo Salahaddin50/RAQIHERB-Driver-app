@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/loyalty_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/referral_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/repositories/my_account_repository_interface.dart';
@@ -31,8 +33,18 @@ class MyAccountService implements MyAccountServiceInterface {
   }
 
   @override
-  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? startDate, String? endDate}) async {
-    return await myAccountRepositoryInterface.getEarningReport(offset: offset, type: type, startDate: startDate, endDate: endDate);
+  Future<EarningReportModel?> getEarningReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getEarningReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
+  }
+
+  @override
+  Future<ReferralReportModel?> getReferralReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getReferralReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
+  }
+
+  @override
+  Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getLoyaltyReport(offset: offset, type: type, dateRange: dateRange, startDate: startDate, endDate: endDate);
   }
 
   @override
@@ -43,6 +55,16 @@ class MyAccountService implements MyAccountServiceInterface {
   @override
   Future<List<WithdrawRequestModel>?> getWithdrawRequestList() async {
     return await myAccountRepositoryInterface.getWithdrawRequestList();
+  }
+
+  @override
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate}) async {
+    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate);
+  }
+
+  @override
+  Future<Response> convertPoint(String point) async {
+    return await myAccountRepositoryInterface.convertPoint(point);
   }
 
 }

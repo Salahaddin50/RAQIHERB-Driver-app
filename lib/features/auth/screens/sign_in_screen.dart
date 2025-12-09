@@ -52,7 +52,13 @@ class _SignInScreenState extends State<SignInScreen> {
             return Column(children: [
 
               Image.asset(Images.logo, width: 200),
-              const SizedBox(height: 80),
+              const SizedBox(height: 50),
+
+              Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              Text('welcome_back'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.7))),
+              const SizedBox(height: 40),
 
               CustomTextFieldWidget(
                 hintText: 'xxx-xxxx-xxxx',
@@ -124,8 +130,8 @@ class _SignInScreenState extends State<SignInScreen> {
                   Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
                 },
                 child: RichText(text: TextSpan(children: [
-                  TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.underline)),
-                  TextSpan(text: 'delivery_man'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color, decoration: TextDecoration.underline)),
+                  TextSpan(text: '${'join_as_a'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                  TextSpan(text: 'delivery_man'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, decoration: TextDecoration.underline, decorationColor: Theme.of(context).primaryColor)),
                 ])),
               ) : const SizedBox(),
 

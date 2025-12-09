@@ -15,7 +15,8 @@ class OrderWidget extends StatelessWidget {
   final OrderModel orderModel;
   final bool isRunningOrder;
   final int orderIndex;
-  const OrderWidget({super.key, required this.orderModel, required this.isRunningOrder, required this.orderIndex});
+  final double cardWidth;
+  const OrderWidget({super.key, required this.orderModel, required this.isRunningOrder, required this.orderIndex, required this.cardWidth});
 
   @override
   Widget build(BuildContext context) {
@@ -29,25 +30,20 @@ class OrderWidget extends StatelessWidget {
         );
       },
       child: CustomCard(
+        isBorder: true,
         child: Column(children: [
 
           Container(
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-            decoration: BoxDecoration(
-              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault),
-              ),
-            ),
             child: Row(children: [
 
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${parcel ? 'delivery'.tr : 'order'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                Text(parcel ? 'parcel'.tr : 'order'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
 
                 Row(children: [
                   Text('# ${orderModel.id} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                  parcel ? const SizedBox() : Text('(${orderModel.detailsCount} ${'item'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor)),
+                  parcel ? const SizedBox() : Text('(${orderModel.detailsCount} ${'item'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                 ]),
               ]),
 
@@ -55,6 +51,7 @@ class OrderWidget extends StatelessWidget {
 
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
+                const SizedBox(height: 2),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
                   decoration: BoxDecoration(
@@ -78,28 +75,23 @@ class OrderWidget extends StatelessWidget {
           ),
 
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 0),
             child: Column(children: [
               Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start, children: [
-                Image.asset((parcel || orderModel.orderStatus == 'picked_up') ? Images.personIcon : Images.house, width: 20, height: 20),
+                parcel
+                    ? Image.asset((parcel || orderModel.orderStatus == 'picked_up') ? Images.personIcon : Images.house, width: 20, height: 20)
+                    : Icon(Icons.store, size: 18, color: Theme.of(context).hintColor),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                 Expanded(
                   child: Text(
-                    parcel ? 'customer_location'.tr : (parcel && orderModel.orderStatus == 'picked_up') ? 'receiver_location'.tr : 'store_location'.tr,
+                    parcel ? 'customer_location'.tr : (parcel && orderModel.orderStatus == 'picked_up') ? 'receiver_location'.tr : orderModel.storeName?? 'store_not_found'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ),
 
-                parcel ? Container(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                  ),
-                  child: Text('parcel'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),
-                ) : const SizedBox(),
+                const SizedBox(),
 
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -114,43 +106,86 @@ class OrderWidget extends StatelessWidget {
                   maxLines: 1, overflow: TextOverflow.ellipsis,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                InkWell(
-                  onTap: () async {
-                    String url;
-                    if(parcel && (orderModel.orderStatus == 'picked_up')) {
-                      url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.receiverDetails!.latitude}'
-                          ',${orderModel.receiverDetails!.longitude}&mode=d';
-                    }else if(parcel) {
-                      url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress!.latitude}'
-                          ',${orderModel.deliveryAddress!.longitude}&mode=d';
-                    }else if(orderModel.orderStatus == 'picked_up') {
-                      url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress!.latitude}'
-                          ',${orderModel.deliveryAddress!.longitude}&mode=d';
-                    }else {
-                      url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat ?? '0'}'
-                          ',${orderModel.storeLng ?? '0'}&mode=d';
-                    }
-                    if (await canLaunchUrlString(url)) {
-                      await launchUrlString(url, mode: LaunchMode.externalApplication);
-                    } else {
-                      showCustomSnackBar('${'could_not_launch'.tr} $url');
-                    }
-                  },
-                  child: Row(children: [
-                    Icon(Icons.directions, size: 20, color: Theme.of(context).primaryColor),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                    Text(
-                      'direction'.tr,
-                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
-                    ),
-                  ]),
-                ),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('details'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, decoration: TextDecoration.underline, decorationColor: Theme.of(context).primaryColor)),
+            ]),
+          ),
+          // Spacer(),
+
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault),
+              ),
+            ),
+            child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+              TextButton(
+                onPressed: () {
+                  Get.toNamed(
+                    RouteHelper.getOrderDetailsRoute(orderModel.id),
+                    arguments: OrderDetailsScreen(orderId: orderModel.id, isRunningOrder: isRunningOrder, orderIndex: orderIndex),
+                  );
+                },
+                style: TextButton.styleFrom(
+                  backgroundColor: Theme.of(context).cardColor,
+                  minimumSize: Size(100, 35),
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    side: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.3)),
+                  ),
+                ),
+                child: Text(
+                  'details'.tr,
+                  style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall),
+                ),
+              ),
+              const SizedBox(width: 16.0),
+
+              TextButton(
+                onPressed: () async {
+                  String url;
+                  if(parcel && (orderModel.orderStatus == 'picked_up')) {
+                    url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.receiverDetails!.latitude}'
+                        ',${orderModel.receiverDetails!.longitude}&mode=d';
+                  }else if(parcel) {
+                    url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress!.latitude}'
+                        ',${orderModel.deliveryAddress!.longitude}&mode=d';
+                  }else if(orderModel.orderStatus == 'picked_up') {
+                    url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.deliveryAddress!.latitude}'
+                        ',${orderModel.deliveryAddress!.longitude}&mode=d';
+                  }else {
+                    url = 'https://www.google.com/maps/dir/?api=1&destination=${orderModel.storeLat ?? '0'}'
+                        ',${orderModel.storeLng ?? '0'}&mode=d';
+                  }
+                  if (await canLaunchUrlString(url)) {
+                    await launchUrlString(url, mode: LaunchMode.externalApplication);
+                  } else {
+                    showCustomSnackBar('${'could_not_launch'.tr} $url');
+                  }
+                },
+                style: TextButton.styleFrom(
+                  backgroundColor: Theme.of(context).primaryColor,
+                  minimumSize: Size(100, 35),
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    side: BorderSide(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
+                  ),
+                ),
+                child: Row(children: [
+                  Icon(Icons.directions, size: 16, color: Theme.of(context).cardColor),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                  Text(
+                    'direction'.tr,
+                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                  ),
+                ]),
+              ),
             ]),
           ),
 

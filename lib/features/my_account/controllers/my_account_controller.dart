@@ -7,6 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sixam_mart_delivery/api/api_checker.dart';
 import 'package:sixam_mart_delivery/common/models/response_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/earning_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/loyalty_point_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/loyalty_report_model.dart';
+import 'package:sixam_mart_delivery/features/my_account/domain/models/referral_report_model.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/wallet_payment_model.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/domain/models/withdraw_request_model.dart';
@@ -69,7 +72,7 @@ class MyAccountController extends GetxController implements GetxService {
   final List<String> _dateTypes = ['all_time', 'custom_date_range'];
   List<String> get dateTypes => _dateTypes;
 
-  String? _selectedDateType = 'all_time';
+  String? _selectedDateType = 'this_year';
   String? get selectedDateType => _selectedDateType;
 
   bool? _downloadLoading = false;
@@ -77,6 +80,56 @@ class MyAccountController extends GetxController implements GetxService {
 
   List<WithdrawRequestModel>? _withdrawRequestList;
   List<WithdrawRequestModel>? get withdrawRequestList => _withdrawRequestList;
+
+  ReferralReportModel? _referralReportModel;
+  ReferralReportModel? get referralReportModel => _referralReportModel;
+
+  List<RefrealEarnings>? _referralEarningsList;
+  List<RefrealEarnings>? get referralEarningsList => _referralEarningsList;
+
+  List<LoyalityPoints>? _loyalityPointsReport;
+  List<LoyalityPoints>? get loyalityPointsReport => _loyalityPointsReport;
+
+  // List<LoyalityPoints>? _loyalityPoints;
+  // List<LoyalityPoints>? get loyalityPoints => _loyalityPoints;
+  LoyaltyPointModel? _loyaltyPointModel;
+  LoyaltyPointModel? get loyaltyPointModel => _loyaltyPointModel;
+
+  Future<Response> getLoyaltyPointList({required int offset, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+    _isLoading = true;
+
+    Response? response = await myAccountServiceInterface.getLoyaltyPointList(offset: offset.toString(), dateRange: dateRange, startDate: startDate, endDate: endDate);
+    if (response!.statusCode == 200) {
+      if (offset == 1) {
+        _loyaltyPointModel = LoyaltyPointModel.fromJson(response.body);
+      } else {
+        _loyaltyPointModel!.loyalityPoints!.addAll(LoyaltyPointModel.fromJson(response.body).loyalityPoints!);
+        _loyaltyPointModel!.offset = LoyaltyPointModel.fromJson(response.body).offset;
+        _loyaltyPointModel!.total = LoyaltyPointModel.fromJson(response.body).total;
+      }
+      _isFiltered = fromFilter;
+      _isLoading = false;
+    } else {
+      _isLoading = false;
+    }
+    update();
+    return response;
+  }
+
+  Future<Response> convertPoint(String point) async {
+    _isLoading = true;
+    update();
+    Response response = await myAccountServiceInterface.convertPoint(point);
+    if (response.statusCode == 200) {
+      getLoyaltyPointList(offset: 1, dateRange: 'this_year', startDate: null, endDate: null);
+      Get.find<ProfileController>().getProfile();
+      _isLoading = false;
+    } else {
+      _isLoading = false;
+    }
+    update();
+    return response;
+  }
 
   Future<ResponseModel> makeCollectCashPayment(double amount, String paymentGatewayName) async {
     _isLoading = true;
@@ -160,7 +213,14 @@ class MyAccountController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getEarningReport({required String offset, required String? type, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+  Future<void> setDateRange({required String from, required String to}) async {
+    _from = from.split(' ')[0];
+    _to = to.split(' ')[0];
+    update();
+    debugPrint('===$_from / ===$_to');
+  }
+
+  Future<void> getEarningReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
 
     if(offset == '1') {
       _offsetList = [];
@@ -171,7 +231,7 @@ class MyAccountController extends GetxController implements GetxService {
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
 
-      EarningReportModel? earningReportModel = await myAccountServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, startDate: startDate, endDate: endDate);
+      EarningReportModel? earningReportModel = await myAccountServiceInterface.getEarningReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
       if (earningReportModel != null) {
         if (offset == '1') {
           _earningList = [];
@@ -179,6 +239,69 @@ class MyAccountController extends GetxController implements GetxService {
         _earningReportModel = earningReportModel;
         _earningList!.addAll(earningReportModel.earning!.data!);
         _pageSize = earningReportModel.earning!.total;
+        _isLoading = false;
+        _isFiltered = fromFilter;
+        update();
+      }
+    }else {
+      if(isLoading) {
+        _isLoading = false;
+        update();
+      }
+    }
+  }
+
+
+  Future<void> getReferralReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+
+    if(offset == '1') {
+      _offsetList = [];
+      _offset = 1;
+      _referralEarningsList = null;
+      update();
+    }
+    if (!_offsetList.contains(offset)) {
+      _offsetList.add(offset);
+
+      ReferralReportModel? referralRepostModel = await myAccountServiceInterface.getReferralReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
+      if (referralRepostModel != null) {
+        if (offset == '1') {
+          _referralEarningsList = [];
+        }
+        _referralReportModel = referralRepostModel;
+        _referralEarningsList!.addAll(referralRepostModel.refrealEarnings!);
+        _pageSize = referralRepostModel.total;
+        _isLoading = false;
+        _isFiltered = fromFilter;
+        update();
+      }
+    }else {
+      if(isLoading) {
+        _isLoading = false;
+        update();
+      }
+    }
+  }
+
+  Future<void> getLoyaltyReport({required String offset, required String? type, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+
+    if(offset == '1') {
+      _offsetList = [];
+      _offset = 1;
+      _loyalityPointsReport = null;
+      update();
+    }
+    if (!_offsetList.contains(offset)) {
+      _offsetList.add(offset);
+
+      LoyaltyReportModel? loyaltyRepostModel = await myAccountServiceInterface.getLoyaltyReport(offset: offset, type: type == 'all_types_earning' ? 'all' : type, dateRange: dateRange, startDate: startDate, endDate: endDate);
+      if (loyaltyRepostModel != null) {
+        if (offset == '1') {
+          _loyalityPointsReport = [];
+        }
+        // _referralReportModel = referralRepostModel;
+        _loyalityPointsReport!.addAll(loyaltyRepostModel.loyalityPoints!);
+        _pageSize = loyaltyRepostModel.total;
         _isLoading = false;
         _isFiltered = fromFilter;
         update();
@@ -212,10 +335,11 @@ class MyAccountController extends GetxController implements GetxService {
 
   void resetEarningFilter({bool isUpdate = true}) {
     _selectedEarningType = 'all_types_earning';
-    _selectedDateType = 'all_time';
+    _selectedDateType = 'this_year';
     _from = null;
     _to = null;
     _isFiltered = false;
+    _offset = 1;
     if(isUpdate) {
       update();
     }

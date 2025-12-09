@@ -13,6 +13,7 @@ class OrderCountCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: CustomCard(
+        isBorder: false,
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeLarge),
         child: Column(children: [
 

@@ -104,14 +104,14 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                   backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.25),
                   fontColor: Theme.of(context).textTheme.bodyLarge!.color,
                   onPressed: () {
-                    myAccountController.resetEarningFilter();
-                    myAccountController.getEarningReport(
-                      offset: '1',
-                      startDate: myAccountController.from, endDate: myAccountController.to,
-                      type: myAccountController.selectedEarningType,
-                    ).then((value) {
-                      Get.back(result: true);
-                    });
+                    // myAccountController.resetEarningFilter();
+                    // myAccountController.getEarningReport(
+                    //   offset: '1',
+                    //   startDate: myAccountController.from, endDate: myAccountController.to,
+                    //   type: myAccountController.selectedEarningType,
+                    // ).then((value) {
+                    //   Get.back(result: true);
+                    // });
                   },
                 ),
               ),
@@ -122,15 +122,15 @@ class _MyEarningFilterScreenState extends State<MyEarningFilterScreen> {
                   buttonText: 'apply_filter'.tr,
                   isLoading: myAccountController.isLoading,
                   onPressed: () {
-                    myAccountController.showBottomLoader();
-                    myAccountController.getEarningReport(
-                      offset: 1.toString(),
-                      startDate: myAccountController.from, endDate: myAccountController.to,
-                      type: myAccountController.selectedEarningType,
-                      fromFilter: true,
-                    ).then((value) {
-                      Get.back(result: true);
-                    });
+                    // myAccountController.showBottomLoader();
+                    // myAccountController.getEarningReport(
+                    //   offset: 1.toString(),
+                    //   startDate: myAccountController.from, endDate: myAccountController.to,
+                    //   type: myAccountController.selectedEarningType,
+                    //   fromFilter: true,
+                    // ).then((value) {
+                    //   Get.back(result: true);
+                    // });
                   },
                 ),
               ),

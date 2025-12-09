@@ -48,6 +48,8 @@ class ConfigModel {
   int? parcelCancellationStatus;
   ParcelCancellationBasicSetup? parcelCancellationBasicSetup;
   ParcelReturnTimeFee? parcelReturnTimeFee;
+  DmLoyalityPointData? dmLoyalityPointData;
+  DmReferralData? dmReferralData;
 
   ConfigModel({
     this.businessName,
@@ -99,6 +101,8 @@ class ConfigModel {
     this.parcelCancellationStatus,
     this.parcelCancellationBasicSetup,
     this.parcelReturnTimeFee,
+    this.dmLoyalityPointData,
+    this.dmReferralData,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -162,6 +166,8 @@ class ConfigModel {
     parcelCancellationStatus = json['parcel_cancellation_status'];
     parcelCancellationBasicSetup = json['parcel_cancellation_basic_setup'] != null ? ParcelCancellationBasicSetup.fromJson(json['parcel_cancellation_basic_setup']) : null;
     parcelReturnTimeFee = json['parcel_return_time_fee'] != null ? ParcelReturnTimeFee.fromJson(json['parcel_return_time_fee']) : null;
+    dmLoyalityPointData = json['dm_loyality_point_data'] != null ? DmLoyalityPointData.fromJson(json['dm_loyality_point_data']) : null;
+    dmReferralData = json['dm_referral_data'] != null ? DmReferralData.fromJson(json['dm_referral_data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -226,6 +232,12 @@ class ConfigModel {
     }
     if (parcelReturnTimeFee != null) {
       data['parcel_return_time_fee'] = parcelReturnTimeFee!.toJson();
+    }
+    if (dmLoyalityPointData != null) {
+      data['dm_loyality_point_data'] = dmLoyalityPointData!.toJson();
+    }
+    if (dmReferralData != null) {
+      data['dm_referral_data'] = dmReferralData!.toJson();
     }
     return data;
   }
@@ -435,6 +447,53 @@ class ParcelReturnTimeFee {
     data['parcel_return_time'] = parcelReturnTime;
     data['return_time_type'] = returnTimeType;
     data['return_fee_for_dm'] = returnFeeForDm;
+    return data;
+  }
+}
+
+class DmLoyalityPointData {
+  bool? dmLoyalityPointStatus;
+  int? dmLoyalityPointPerOrder;
+  int? dmLoyalityPointConversionRate;
+  int? dmMinLoyalityPointToConvert;
+
+  DmLoyalityPointData({this.dmLoyalityPointStatus, this.dmLoyalityPointPerOrder, this.dmLoyalityPointConversionRate, this.dmMinLoyalityPointToConvert});
+
+  DmLoyalityPointData.fromJson(Map<String, dynamic> json) {
+    dmLoyalityPointStatus = json['dm_loyality_point_status']??false;
+    dmLoyalityPointPerOrder = json['dm_loyality_point_per_order'];
+    dmLoyalityPointConversionRate = json['dm_loyality_point_conversion_rate'];
+    dmMinLoyalityPointToConvert = json['dm_min_loyality_point_to_convert'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['dm_loyality_point_status'] = dmLoyalityPointStatus;
+    data['dm_loyality_point_per_order'] = dmLoyalityPointPerOrder;
+    data['dm_loyality_point_conversion_rate'] = dmLoyalityPointConversionRate;
+    data['dm_min_loyality_point_to_convert'] = dmMinLoyalityPointToConvert;
+    return data;
+  }
+}
+
+class DmReferralData {
+  bool? dmReferalStatus;
+  double? dmReferalAmount;
+  double? dmReferalBonus;
+
+  DmReferralData({this.dmReferalStatus, this.dmReferalAmount, this.dmReferalBonus});
+
+  DmReferralData.fromJson(Map<String, dynamic> json) {
+    dmReferalStatus = json['dm_referal_status'];
+    dmReferalAmount = json['dm_referal_amount']?.toDouble();
+    dmReferalBonus = json['dm_referal_bonus']?.toDouble();
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['dm_referal_status'] = dmReferalStatus;
+    data['dm_referal_amount'] = dmReferalAmount;
+    data['dm_referal_bonus'] = dmReferalBonus;
     return data;
   }
 }

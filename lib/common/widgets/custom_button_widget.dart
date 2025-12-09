@@ -24,7 +24,7 @@ class CustomButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
-      backgroundColor: onPressed == null ? Theme.of(context).disabledColor : transparent ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
+      backgroundColor: onPressed == null ? Theme.of(context).disabledColor.withValues(alpha: 0.5) : transparent ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
       minimumSize: Size(width != null ? width! : Dimensions.webMaxWidth, height != null ? height! : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -56,10 +56,10 @@ class CustomButtonWidget extends StatelessWidget {
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
           ) : const SizedBox(),
           Text(buttonText, textAlign: TextAlign.center, style: isBold ? robotoBold.copyWith(
-            color: fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+            color: onPressed == null ? Theme.of(context).textTheme.bodyLarge!.color : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           ) : robotoRegular.copyWith(
-            color: fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+            color: onPressed == null ? Theme.of(context).textTheme.bodyLarge!.color : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           )),
         ]),

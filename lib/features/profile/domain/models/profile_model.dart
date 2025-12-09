@@ -36,6 +36,9 @@ class ProfileModel {
   double? dmMaxMyAccount;
   bool? showWithdrawButton;
   double? pendingWithdraw;
+  String? refCode;
+  double? referalEarning;
+  int? loyaltyPoint;
 
   ProfileModel({
     this.id,
@@ -75,6 +78,9 @@ class ProfileModel {
     this.dmMaxMyAccount,
     this.showWithdrawButton,
     this.pendingWithdraw,
+    this.refCode,
+    this.referalEarning,
+    this.loyaltyPoint,
   });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -97,7 +103,7 @@ class ProfileModel {
     todaysOrderCount = json['todays_order_count'];
     thisWeekOrderCount = json['this_week_order_count'];
     cashInHands = json['cash_in_hands']?.toDouble();
-    earnings = json['earning'];
+    earnings = int.tryParse(json['earning'].toString());
     type = json['type'];
     balance = json['balance']?.toDouble();
     todaysEarning = json['todays_earning']?.toDouble();
@@ -115,6 +121,9 @@ class ProfileModel {
     dmMaxMyAccount = json['dm_max_cash_in_hand']?.toDouble();
     showWithdrawButton = json['show_withdraw_button'];
     pendingWithdraw = json['pending_withdraw']?.toDouble();
+    refCode = json['ref_code'];
+    referalEarning = json['referal_earning']?.toDouble();
+    loyaltyPoint = json['loyalty_point'];
   }
 
   Map<String, dynamic> toJson() {
@@ -156,6 +165,9 @@ class ProfileModel {
     data['dm_max_cash_in_hand'] = dmMaxMyAccount;
     data['show_withdraw_button'] = showWithdrawButton;
     data['pending_withdraw'] = pendingWithdraw;
+    data['ref_code'] = refCode;
+    data['referal_earning'] = referalEarning;
+    data['loyalty_point'] = loyaltyPoint;
     return data;
   }
 }

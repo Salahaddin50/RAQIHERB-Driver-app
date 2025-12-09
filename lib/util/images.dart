@@ -17,6 +17,7 @@ class Images {
   static const String list = 'assets/image/list.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String money = 'assets/image/money.png';
+  static const String payMoney = 'assets/image/pay_money.png';
   static const String profileBg = 'assets/image/profile_bg.png';
   static const String support = 'assets/image/support.png';
   static const String notificationIn = 'assets/image/notification_in.png';
@@ -55,6 +56,40 @@ class Images {
   static const String coin = 'assets/image/coin.png';
   static const String pendingWithdrawIcon = 'assets/image/pending_withdraw_icon.png';
   static const String alreadyWithdrawIcon = 'assets/image/already_withdraw_icon.png';
+  static const String verification = 'assets/image/verification.png';
+  static const String orderNotification = 'assets/image/order_notification.png';
+  static const String otherNotification = 'assets/image/other_notification.png';
+
+  static const String settingIcon = 'assets/image/setting.png';
+  static const String notificationBall = 'assets/image/notification-bing.png';
+  static const String message = 'assets/image/messages.png';
+  static const String earning = 'assets/image/earning_menu.png';
+  static const String security = 'assets/image/shield-security.png';
+  static const String editUser = 'assets/image/user-edit.png';
+  static const String document = 'assets/image/document-text.png';
+  static const String trash = 'assets/image/trash.png';
+  static const String home = 'assets/image/home.png';
+  static const String request = 'assets/image/request.png';
+  static const String bag = 'assets/image/bag.png';
+  static const String userP = 'assets/image/user_pp.png';
+  static const String online = 'assets/image/online_status.png';
+  static const String allertIcon = 'assets/image/allert.png';
+  static const String emptyWallet = 'assets/image/empty-wallet.png';
+  static const String translation = 'assets/image/translate.png';
+  static const String shareImage = 'assets/image/share.png';
+  static const String homeReferralIcon = 'assets/image/home_referral_icon.png';
+  static const String referralIcon1 = 'assets/image/referral_icon.png';
+  static const String referralIcon2 = 'assets/image/referral_icon_2.png';
+  static const String referralIcon3 = 'assets/image/referral_icon_3.png';
+  static const String crossIcon = 'assets/image/cross_icon.png';
+  static const String loyaltyPoint = 'assets/image/loyalty_point.png';
+  static const String referCoin = 'assets/image/refer_coin.png';
+  static const String totalEarning = 'assets/image/totalEarning.png';
+  static const String deliveryFeeEarned = 'assets/image/deliveryFeeEarned.png';
+  static const String deliveryTipsEarned = 'assets/image/deliveryTipsEarned.png';
+  static const String refferalIcon = 'assets/image/refferalIcon.png';
+  static const String loyaltyPoint2 = 'assets/image/loyaltyPoint.png';
+  static const String payMoneyImage = 'assets/image/pay_money_image.png';
 
   ///Svg Images
   static const String changePasswordBgImage = 'assets/image/change_password_bg_image.svg';

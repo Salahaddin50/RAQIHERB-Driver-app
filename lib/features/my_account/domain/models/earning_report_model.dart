@@ -5,6 +5,8 @@ class EarningReportModel {
   String? type;
   String? limit;
   String? offset;
+  double? totalLoyaltyPointEarning;
+  double? totalReferal;
 
   EarningReportModel({
     this.earning,
@@ -13,6 +15,8 @@ class EarningReportModel {
     this.type,
     this.limit,
     this.offset,
+    this.totalLoyaltyPointEarning,
+    this.totalReferal,
   });
 
   EarningReportModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +26,8 @@ class EarningReportModel {
     type = json['type'];
     limit = json['limit'];
     offset = json['offset'];
+    totalLoyaltyPointEarning = json['total_loyalty_point_earning']?.toDouble();
+    totalReferal = json['total_referal']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -34,6 +40,8 @@ class EarningReportModel {
     data['type'] = type;
     data['limit'] = limit;
     data['offset'] = offset;
+    data['total_loyalty_point_earning'] = totalLoyaltyPointEarning;
+    data['total_referal'] = totalReferal;
     return data;
   }
 }
@@ -73,6 +81,8 @@ class Data {
   double? deliveryFeeComission;
   String? moduleType;
   Order? order;
+  double? referralEarning;
+  double? loyaltyPointEarning;
 
   Data({
     this.id,
@@ -83,17 +93,21 @@ class Data {
     this.deliveryFeeComission,
     this.moduleType,
     this.order,
+    this.referralEarning,
+    this.loyaltyPointEarning,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    deliveryManId = json['delivery_man_id'];
+    deliveryManId = int.tryParse(json['delivery_man_id'].toString());
     dmTips = json['dm_tips']?.toDouble();
     createAt = json['created_at'];
     originalDeliveryCharge = json['original_delivery_charge']?.toDouble();
     deliveryFeeComission = json['delivery_fee_comission']?.toDouble();
     moduleType = json['module_type'];
     order = json['order'] != null ? Order.fromJson(json['order']) : null;
+    referralEarning = json['referral_earning']?.toDouble();
+    loyaltyPointEarning = json['loyalty_point_earning']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -108,6 +122,8 @@ class Data {
     if (order != null) {
       data['order'] = order!.toJson();
     }
+    data['referral_earning'] = referralEarning;
+    data['loyalty_point_earning'] = loyaltyPointEarning;
     return data;
   }
 }

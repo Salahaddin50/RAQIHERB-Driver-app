@@ -90,6 +90,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                     inputType: TextInputType.visiblePassword,
                     isPassword: true,
                     prefixIcon: Icons.lock,
+                    showLabelText: false,
                     onChanged: (value){
                       if(value != null && value.isNotEmpty){
                         if(!authController.showPassView){
@@ -115,6 +116,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                     inputType: TextInputType.visiblePassword,
                     prefixIcon: Icons.lock,
                     isPassword: true,
+                    showLabelText: false,
                     onChanged: (String text) => setState(() {}),
                   ),
 

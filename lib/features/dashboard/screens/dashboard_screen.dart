@@ -19,6 +19,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart_delivery/util/images.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -141,23 +142,25 @@ class DashboardScreenState extends State<DashboardScreen> {
         }
       },
       child: Scaffold(
-        bottomNavigationBar: GetPlatform.isDesktop ? const SizedBox() : BottomAppBar(
-          elevation: 5,
-          notchMargin: 5,
-          shadowColor: Colors.grey[300],
-          shape: const CircularNotchedRectangle(),
-
-          child: Padding(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-            child: Row(children: [
-              BottomNavItemWidget(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-              BottomNavItemWidget(iconData: Icons.list_alt_rounded, isSelected: _pageIndex == 1, pageIndex: 1, onTap: () {
-                _navigateRequestPage();
-              }),
-              BottomNavItemWidget(iconData: Icons.shopping_bag, isSelected: _pageIndex == 2, onTap: () => _setPage(2)),
-              BottomNavItemWidget(iconData: Icons.person, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-            ]),
+        bottomNavigationBar: GetPlatform.isDesktop ? const SizedBox() : Container(
+          // elevation: 5,
+          // notchMargin: 5,
+          // shadowColor: Colors.grey[300],
+          // shape: const CircularNotchedRectangle(),
+          height: 55 + MediaQuery.of(context).padding.bottom,
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),
+          padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+          child: Row(children: [
+            BottomNavItemWidget(iconData: Images.home, label: 'home'.tr, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+            BottomNavItemWidget(iconData: Images.request, label: 'request'.tr, isSelected: _pageIndex == 1, pageIndex: 1, onTap: () {
+              _navigateRequestPage();
+            }),
+            BottomNavItemWidget(iconData: Images.bag, label: 'orders'.tr, isSelected: _pageIndex == 2, onTap: () => _setPage(2)),
+            BottomNavItemWidget(iconData: Images.userP, label: 'profile'.tr, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+          ]),
         ),
         body: PageView.builder(
           controller: _pageController,

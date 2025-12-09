@@ -87,7 +87,8 @@ class OrderRequestWidget extends StatelessWidget {
                     children: [
 
                   Text(
-                    '${DateConverterHelper.timeDistanceInMin(orderModel.createdAt!)} ${'mins_ago'.tr}',
+                    DateConverterHelper.beforeTimeFormat(orderModel.createdAt!),
+                    // '${DateConverterHelper.timeDistanceInMin(orderModel.createdAt!)} ${'mins_ago'.tr}',
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),

@@ -3,10 +3,12 @@ import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart Delivery';
-  static const double appVersion = 3.4; ///Flutter sdk 3.35.6
+  static const double appVersion = 3.5; ///Flutter sdk 3.38.1
   static const String fontFamily = 'Roboto';
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'https://commonly-caring-teal.ngrok-free.app';
+  // static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  // static const String baseUrl = 'https://6ammart-admin.6amtech.com';
 
   static const String configUri = '/api/v1/config';
   static const String forgetPasswordUri = '/api/v1/auth/delivery-man/forgot-password';
@@ -56,6 +58,11 @@ class AppConstants {
   static const String parcelReturn = '/api/v1/delivery-man/parcel-return';
   static const String getWithdrawList = '/api/v1/delivery-man/get-withdraw-list';
   static const String withdrawRequest = '/api/v1/delivery-man/request-withdraw';
+  static const String referralEarningList = '/api/v1/delivery-man/referral-earning-list';
+  static const String referralReportUri = '/api/v1/delivery-man/referral-report';
+  static const String loyaltyReportUri = '/api/v1/delivery-man/loyalty-report';
+  static const String loyaltyPointListUri = '/api/v1/delivery-man/loyalty-point-list';
+  static const String pointConvertUri = '/api/v1/delivery-man/convert-loyalty-points';
 
   ///chat url
   static const String getConversationListUri = '/api/v1/delivery-man/message/list';

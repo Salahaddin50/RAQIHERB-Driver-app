@@ -86,6 +86,7 @@ class EarningListWidget extends StatelessWidget {
           date: selectedIndex == 0 ? DateConverterHelper.utcToDateTime(item.requestedAt) : item.paymentTime.toString(),
           status: item.status,
           statusColor: _getStatusColor(context, item.status),
+          fromWalletEarning: selectedIndex == 2,
         );
       },
     );
@@ -109,7 +110,8 @@ class TransactionItemWidget extends StatelessWidget {
   final String date;
   final String status;
   final Color statusColor;
-  const TransactionItemWidget({super.key, required this.amount, required this.method, required this.date, required this.status, required this.statusColor});
+  final bool fromWalletEarning;
+  const TransactionItemWidget({super.key, required this.amount, required this.method, required this.date, required this.status, required this.statusColor, required this.fromWalletEarning});
 
   @override
   Widget build(BuildContext context) {
@@ -119,10 +121,34 @@ class TransactionItemWidget extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                PriceConverterHelper.convertPrice(amount),
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                textDirection: TextDirection.ltr,
+              Row(
+                children: [
+                  Text(
+                    PriceConverterHelper.convertPrice(amount),
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                    textDirection: TextDirection.ltr,
+                  ),
+
+                  if(fromWalletEarning)
+                    Container(
+                      decoration: BoxDecoration(
+                        color: statusColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Dimensions.paddingSizeExtraSmall,
+                        vertical: 2,
+                      ),
+                      margin: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                      child: Text(
+                        status.tr,
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: statusColor,
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -146,6 +172,7 @@ class TransactionItemWidget extends StatelessWidget {
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
+            if(!fromWalletEarning)
             Text(
               status.tr,
               style: robotoRegular.copyWith(

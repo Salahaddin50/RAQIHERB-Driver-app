@@ -23,7 +23,7 @@ class ForgetPassScreen extends StatefulWidget {
 class _ForgetPassScreenState extends State<ForgetPassScreen> {
   final TextEditingController _numberController = TextEditingController();
   String? _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
-  final String? _countryCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code;
+  String? _countryCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code;
 
   @override
   Widget build(BuildContext context) {
@@ -43,41 +43,21 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
               child: Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
             ),
 
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                color: Theme.of(context).cardColor,
-              ),
-              child: Row(children: [
-
-                CountryCodePicker(
-                  onChanged: (CountryCode countryCode) {
-                    _countryDialCode = countryCode.dialCode;
-                  },
-                  initialSelection: _countryCode,
-                  favorite: [_countryDialCode!],
-                  showDropDownButton: true,
-                  padding: EdgeInsets.zero,
-                  dialogBackgroundColor: Theme.of(context).cardColor,
-                  backgroundColor: Theme.of(context).cardColor,
-                  showFlagMain: true,
-                  textStyle: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                  ),
-                ),
-
-                Expanded(child: CustomTextFieldWidget(
-                  controller: _numberController,
-                  inputType: TextInputType.phone,
-                  inputAction: TextInputAction.done,
-                  hintText: 'xxx-xxx-xxxxx'.tr,
-                  labelText: 'phone'.tr,
-                  onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
-                )),
-
-              ]),
+            CustomTextFieldWidget(
+              hintText: 'xxx-xxxx-xxxx',
+              labelText: 'phone_number'.tr,
+              controller: _numberController,
+              inputType: TextInputType.phone,
+              inputAction: TextInputAction.done,
+              isPhone: true,
+              isRequired: true,
+              onCountryChanged: (CountryCode countryCode) {
+                _countryDialCode = countryCode.dialCode;
+                _countryCode = countryCode.code;
+              },
+              countryDialCode: _countryCode ?? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
             ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             GetBuilder<ForgotPasswordController>(builder: (forgotPasswordController) {
               return !forgotPasswordController.isLoading ? CustomButtonWidget(

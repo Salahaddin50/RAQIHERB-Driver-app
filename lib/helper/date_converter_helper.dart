@@ -115,4 +115,81 @@ class DateConverterHelper {
     return DateFormat('${_timeFormatter()}\nd-MMM-yyyy ').format(dateTime.toLocal());
   }
 
+  static String formatUtcTime(String utcString) {
+    DateTime dateTime = DateTime.parse(utcString).toLocal();
+
+    final formatter = DateFormat('dd MMM yyyy ${_timeFormatter()}');
+    return formatter.format(dateTime);
+  }
+
+  static String beforeTimeFormat(String time, {DateTime? now, int showFullDateThreshold = 30}) {
+    final currentTime = now ?? DateTime.now();
+    DateTime pastTime = dateTimeStringToDate(time);
+    final Duration difference = currentTime.difference(pastTime);
+
+    if (difference.isNegative) {
+      return 'in the future';
+    }
+
+    final int seconds = difference.inSeconds;
+
+    if (seconds < 60) {
+      return 'just_now'.tr;
+    }
+
+    if (seconds < 86400) { // Less than 1 day
+      final int totalMinutes = difference.inMinutes;
+      final int hours = (totalMinutes / 60).floor();
+      final int minutes = totalMinutes % 60;
+
+      if (hours > 0) {
+        final String hourText = '${hours}h';
+        final String minuteText = minutes > 0 ? ' ${minutes}min' : '';
+        return '$hourText$minuteText ${'ago'.tr}';
+      } else {
+        return '${minutes}min ${'ago'.tr}';
+      }
+    } else if (seconds < 604800) { // Less than 7 days
+      final int totalHours = difference.inHours;
+      final int days = (totalHours / 24).floor();
+      final int hours = totalHours % 24;
+
+      final String dayText = '${days}d';
+      final String hourText = hours > 0 ? ' ${hours}h' : '';
+      return '$dayText$hourText ${'ago'.tr}';
+    }
+
+    List<_TimeUnit> units = [
+      _TimeUnit(cutoffSeconds: 2592000, unitName: 'week'.tr, conversionFactor: 604800),
+      _TimeUnit(cutoffSeconds: 31536000, unitName: 'month'.tr, conversionFactor: 2592000),
+      _TimeUnit(cutoffSeconds: 999999999999, unitName: 'year'.tr, conversionFactor: 31536000),
+    ];
+
+    for (final unit in units) {
+      if (seconds < unit.cutoffSeconds) {
+        final int value = (seconds / unit.conversionFactor).floor();
+        return '$value ${unit.unitName.tr} ${'ago'.tr}';
+      }
+    }
+
+    final int years = (seconds / 31536000).floor();
+    return '$years ${'year'.tr} ${'ago'.tr}';
+  }
+
+  static String isoStringToDateTimeString(String dateTime) {
+    return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(isoStringToLocalDate(dateTime));
+  }
+
+}
+
+class _TimeUnit {
+  final int cutoffSeconds;
+  final String unitName;
+  final int conversionFactor;
+
+  const _TimeUnit({
+    required this.cutoffSeconds,
+    required this.unitName,
+    required this.conversionFactor,
+  });
 }
