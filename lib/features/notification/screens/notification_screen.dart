@@ -80,7 +80,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                 bool isSeen = notificationController.getSeenNotificationIdList()!.contains(notificationController.notificationList![index].id);
 
-                print(notificationController.notificationList![index].data?.type);
                 return Padding(
                   padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

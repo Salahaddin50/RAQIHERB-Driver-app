@@ -10,23 +10,24 @@ class LoyaltyReportModel {
   String? limit;
   String? offset;
 
-  LoyaltyReportModel(
-      {this.loyalityPoints,
-        this.total,
-        this.totalLoyaltyPointEarning,
-        this.totalReferal,
-        this.totalDmTips,
-        this.totalDeliveryCharge,
-        this.totalAdminCommission,
-        this.type,
-        this.limit,
-        this.offset});
+  LoyaltyReportModel({
+    this.loyalityPoints,
+    this.total,
+    this.totalLoyaltyPointEarning,
+    this.totalReferal,
+    this.totalDmTips,
+    this.totalDeliveryCharge,
+    this.totalAdminCommission,
+    this.type,
+    this.limit,
+    this.offset,
+  });
 
   LoyaltyReportModel.fromJson(Map<String, dynamic> json) {
     if (json['loyalityPoints'] != null) {
       loyalityPoints = <LoyalityPoints>[];
       json['loyalityPoints'].forEach((v) {
-        loyalityPoints!.add(new LoyalityPoints.fromJson(v));
+        loyalityPoints!.add(LoyalityPoints.fromJson(v));
       });
     }
     total = json['total'];
@@ -41,20 +42,19 @@ class LoyaltyReportModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.loyalityPoints != null) {
-      data['loyalityPoints'] =
-          this.loyalityPoints!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (loyalityPoints != null) {
+      data['loyalityPoints'] = loyalityPoints!.map((v) => v.toJson()).toList();
     }
-    data['total'] = this.total;
-    data['total_loyalty_point_earning'] = this.totalLoyaltyPointEarning;
-    data['total_referal'] = this.totalReferal;
-    data['total_dm_tips'] = this.totalDmTips;
-    data['total_delivery_charge'] = this.totalDeliveryCharge;
-    data['total_admin_commission'] = this.totalAdminCommission;
-    data['type'] = this.type;
-    data['limit'] = this.limit;
-    data['offset'] = this.offset;
+    data['total'] = total;
+    data['total_loyalty_point_earning'] = totalLoyaltyPointEarning;
+    data['total_referal'] = totalReferal;
+    data['total_dm_tips'] = totalDmTips;
+    data['total_delivery_charge'] = totalDeliveryCharge;
+    data['total_admin_commission'] = totalAdminCommission;
+    data['type'] = type;
+    data['limit'] = limit;
+    data['offset'] = offset;
     return data;
   }
 }
@@ -69,16 +69,16 @@ class LoyalityPoints {
   String? reference;
   String? type;
 
-  LoyalityPoints(
-      {this.id,
-        this.transactionId,
-        this.transactionType,
-        this.convertedAmount,
-        this.point,
-        this.createdAt,
-        this.reference,
-        this.type,
-      });
+  LoyalityPoints({
+    this.id,
+    this.transactionId,
+    this.transactionType,
+    this.convertedAmount,
+    this.point,
+    this.createdAt,
+    this.reference,
+    this.type,
+  });
 
   LoyalityPoints.fromJson(Map<String, dynamic> json) {
     id = json['id'];

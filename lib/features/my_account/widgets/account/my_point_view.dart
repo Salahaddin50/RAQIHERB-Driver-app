@@ -134,7 +134,6 @@ class _MyPointViewState extends State<MyPointView> {
                             endDate: myAccountController.to,
                             type: myAccountController.selectedDateType,
                             onApply: (dateRange, startDate, endDate) async {
-                              print('===onApply===> $dateRange, $startDate, $endDate');
                               if(startDate != null && endDate != null) {
                                 await myAccountController.setDateRange(from: startDate, to: endDate);
                               }

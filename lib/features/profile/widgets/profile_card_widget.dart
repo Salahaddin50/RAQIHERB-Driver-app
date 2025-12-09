@@ -1,7 +1,6 @@
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class ProfileCardWidget extends StatelessWidget {
   final String title;
@@ -15,7 +14,6 @@ class ProfileCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-        // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 850 : 200]!, blurRadius: 5, spreadRadius: 1)],
       ),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Text(data, style: robotoMedium.copyWith(

@@ -71,7 +71,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   }
 
   void _getFilteredEarnings({bool fromFilter = false}) {
-    print('===_getFilteredEarnings===> $_selectedTabIndex');
     if (_selectedTabIndex == 0) {
       // Order
       Get.find<MyAccountController>().getEarningReport(
@@ -105,7 +104,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MyAccountController>(builder: (myAccountController) {
-      print('=======jfjkifjf===> ${myAccountController.isFiltered}');
       return Scaffold(
         appBar: CustomAppBarWidget(
           title: 'my_earning'.tr,
@@ -142,7 +140,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                   endDate: myAccountController.to,
                   type: myAccountController.selectedDateType,
                   onApply: (dateRange, startDate, endDate) async {
-                    print('===onApply===> $dateRange, $startDate, $endDate');
                     if(startDate != null && endDate != null) {
                       await myAccountController.setDateRange(from: startDate, to: endDate);
                     }

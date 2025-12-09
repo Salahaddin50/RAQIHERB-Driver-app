@@ -10,24 +10,24 @@ class ReferralReportModel {
   String? offset;
   int? total;
 
-  ReferralReportModel(
-      {this.refrealEarnings,
-        this.totalLoyaltyPointEarning,
-        this.totalReferal,
-        this.totalDmTips,
-        this.totalDeliveryCharge,
-        this.totalAdminCommission,
-        this.type,
-        this.limit,
-        this.offset,
-        this.total,
-      });
+  ReferralReportModel({
+    this.refrealEarnings,
+    this.totalLoyaltyPointEarning,
+    this.totalReferal,
+    this.totalDmTips,
+    this.totalDeliveryCharge,
+    this.totalAdminCommission,
+    this.type,
+    this.limit,
+    this.offset,
+    this.total,
+  });
 
   ReferralReportModel.fromJson(Map<String, dynamic> json) {
     if (json['refrealEarnings'] != null) {
       refrealEarnings = <RefrealEarnings>[];
       json['refrealEarnings'].forEach((v) {
-        refrealEarnings!.add(new RefrealEarnings.fromJson(v));
+        refrealEarnings!.add(RefrealEarnings.fromJson(v));
       });
     }
     totalLoyaltyPointEarning = json['total_loyalty_point_earning']?.toDouble();
@@ -42,19 +42,18 @@ class ReferralReportModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.refrealEarnings != null) {
-      data['refrealEarnings'] =
-          this.refrealEarnings!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (refrealEarnings != null) {
+      data['refrealEarnings'] = refrealEarnings!.map((v) => v.toJson()).toList();
     }
-    data['total_loyalty_point_earning'] = this.totalLoyaltyPointEarning;
-    data['total_referal'] = this.totalReferal;
-    data['total_dm_tips'] = this.totalDmTips;
-    data['total_delivery_charge'] = this.totalDeliveryCharge;
-    data['total_admin_commission'] = this.totalAdminCommission;
-    data['type'] = this.type;
-    data['limit'] = this.limit;
-    data['offset'] = this.offset;
+    data['total_loyalty_point_earning'] = totalLoyaltyPointEarning;
+    data['total_referal'] = totalReferal;
+    data['total_dm_tips'] = totalDmTips;
+    data['total_delivery_charge'] = totalDeliveryCharge;
+    data['total_admin_commission'] = totalAdminCommission;
+    data['type'] = type;
+    data['limit'] = limit;
+    data['offset'] = offset;
     return data;
   }
 }
@@ -75,11 +74,11 @@ class RefrealEarnings {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['transaction_id'] = this.transactionId;
-    data['amount'] = this.amount;
-    data['created_at'] = this.createdAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['transaction_id'] = transactionId;
+    data['amount'] = amount;
+    data['created_at'] = createdAt;
     return data;
   }
 }
