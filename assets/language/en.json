@@ -608,5 +608,9 @@
   "no_point_history_found": "No Point History Found",
   "stay_tuned_to_earn_points": "Stay Tuned to Earn Points",
   "our_loyalty_program_is_temporary_paused": "Our Loyalty Program is temporarily paused. Stay tuned for upcoming updates and new reward opportunities!",
-  "your_loyalty_points_are_safe": "Your loyalty points are safe! The Loyalty Program is temporarily paused, and you’ll be able to use your points once it’s reactivated."
+  "your_loyalty_points_are_safe": "Your loyalty points are safe! The Loyalty Program is temporarily paused, and you’ll be able to use your points once it’s reactivated.",
+  "deliver_to_front_door": "Deliver to front door",
+  "deliver_the_reception_desk": "Deliver to the reception desk",
+  "avoid_calling_phone": "Avoid Calling Phone",
+  "come_with_no_sound": "Come with no sound"
 }

@@ -263,7 +263,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                           text: '${'delivery_instruction'.tr}: ',
                           style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
                           children: <TextSpan>[
-                            TextSpan(text: controllerOrderModel.deliveryInstruction!,
+                            TextSpan(text: controllerOrderModel.deliveryInstruction!.tr,
                                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)
                             )
                           ]
