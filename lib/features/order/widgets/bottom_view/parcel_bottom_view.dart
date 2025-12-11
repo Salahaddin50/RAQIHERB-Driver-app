@@ -57,11 +57,10 @@ class ParcelBottomView extends StatelessWidget {
 
   ParcelState _getParcelState(OrderModel order) {
     final status = order.orderStatus;
-    final cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman ?? false;
 
     switch (status) {
       case AppConstants.accepted || AppConstants.confirmed:
-        return cancelPermission ? ParcelState.readyToConfirm : ParcelState.waitingToAccept;
+        return ParcelState.readyToConfirm;
       case AppConstants.handover:
         return ParcelState.readyToPickup;
       case AppConstants.pickedUp:
@@ -88,6 +87,8 @@ class ParcelBottomView extends StatelessWidget {
 
   // Parcel confirmation actions (Cancel/Confirm buttons)
   Widget _buildParcelConfirmationActions(OrderController orderController, OrderModel controllerOrderModel) {
+    final cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman ?? false;
+
     return Container(
       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
@@ -95,10 +96,10 @@ class ParcelBottomView extends StatelessWidget {
         boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ),
       child: Row(children: [
-        (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? Expanded(
+        (cancelPermission && (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!)) ? Expanded(
           child: _buildParcelCancelButton(controllerOrderModel),
         ) : SizedBox(),
-        SizedBox(width: (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!) ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(width: (cancelPermission && (controllerOrderModel.isGuest! && controllerOrderModel.orderStatus == 'pending') || (!controllerOrderModel.isGuest!)) ? Dimensions.paddingSizeSmall : 0),
 
         Expanded(
           child: _buildParcelConfirmButton(orderController, controllerOrderModel),
@@ -214,7 +215,7 @@ class ParcelBottomView extends StatelessWidget {
 
   // Parcel return action
   Widget _buildParcelReturnOption(OrderModel order) {
-    return !_isBeforePickup(order) ? Container(
+    return !(order.parcelCancellation?.beforePickup == 1) ? Container(
       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(Get.context!).cardColor,

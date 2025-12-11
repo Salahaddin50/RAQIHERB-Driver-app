@@ -226,8 +226,6 @@ class _MyPointViewState extends State<MyPointView> {
                       bool isCredit = point?.type == 'credit';
                       bool isOrder = point?.transactionType == 'earn_on_order_completion';
 
-                      print('===${point?.transactionType}');
-
                       return Column(children: [
 
                         Padding(

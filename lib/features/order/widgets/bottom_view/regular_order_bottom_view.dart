@@ -60,7 +60,6 @@ class RegularOrderBottomView extends StatelessWidget {
     final cod = order.paymentMethod == 'cash_on_delivery';
     final restConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel != 'deliveryman';
     final selfDelivery = Get.find<ProfileController>().profileModel!.type != 'zone_wise';
-    final cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman ?? false;
 
     switch (status) {
       case AppConstants.processing:
@@ -71,7 +70,7 @@ class RegularOrderBottomView extends StatelessWidget {
         if (!cod || restConfModel || selfDelivery) {
           return RegularOrderState.waitingToProcess;
         }
-        return cancelPermission ? RegularOrderState.readyToConfirm : RegularOrderState.waitingToProcess;
+        return RegularOrderState.readyToConfirm;
 
       case AppConstants.handover:
         return RegularOrderState.readyToPickup;
@@ -102,6 +101,10 @@ class RegularOrderBottomView extends StatelessWidget {
 
   // Regular order confirmation actions
   Widget _buildOrderConfirmationActions(OrderController orderController, OrderModel controllerOrderModel) {
+
+    final deliverymanConfModel = Get.find<SplashController>().configModel!.orderConfirmationModel == 'deliveryman';
+    final cancelPermission = Get.find<SplashController>().configModel!.canceledByDeliveryman ?? false;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -109,18 +112,16 @@ class RegularOrderBottomView extends StatelessWidget {
         color: Theme.of(Get.context!).cardColor,
         boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildOrderCancelButton(orderController),
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
+      child: Row(children: [
+        cancelPermission ? Expanded(
+          child: _buildOrderCancelButton(orderController),
+        ) : SizedBox(),
+        SizedBox(width: cancelPermission ? Dimensions.paddingSizeSmall : 0),
 
-          Expanded(
-            child: _buildOrderConfirmButton(orderController, controllerOrderModel),
-          ),
-        ],
-      ),
+        deliverymanConfModel ? Expanded(
+          child: _buildOrderConfirmButton(orderController, controllerOrderModel),
+        ) : SizedBox(),
+      ]),
     );
   }
 
@@ -131,7 +132,7 @@ class RegularOrderBottomView extends StatelessWidget {
         Get.dialog(CancellationDialogueWidget(orderId: orderId));
       },
       style: TextButton.styleFrom(
-        minimumSize: const Size(1170, 40),
+        minimumSize: const Size(1170, 50),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           side: BorderSide(color: Theme.of(Get.context!).textTheme.bodyLarge!.color!),
@@ -147,7 +148,6 @@ class RegularOrderBottomView extends StatelessWidget {
   Widget _buildOrderConfirmButton(OrderController orderController, OrderModel order) {
     return CustomButtonWidget(
       buttonText: 'confirm'.tr,
-      height: 40,
       onPressed: () => _handleOrderConfirmation(orderController, order),
     );
   }
