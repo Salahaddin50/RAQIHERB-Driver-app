@@ -111,7 +111,10 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
 
             InkWell(
               onTap: () {
-                myAccountController.downloadEarningInvoice(dmId: Get.find<ProfileController>().profileModel!.id!);
+                myAccountController.downloadEarningInvoice(
+                  dmId: Get.find<ProfileController>().profileModel!.id!,
+                  earningType: _selectedTabIndex == 0 ? null : _selectedTabIndex == 1 ? 'referral_earning' : 'loyalty_earning',
+                );
               },
               child: Container(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),

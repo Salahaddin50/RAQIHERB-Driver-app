@@ -133,8 +133,14 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<Response> downloadEarningInvoice({required int dmId}) async {
-    Response response = await apiClient.getData('${AppConstants.earningReportInvoiceUri}/$dmId', handleError: false);
+  Future<Response> downloadEarningInvoice({required int dmId, String? earningType}) async {
+    Response response;
+
+    if(earningType != null){
+      response = await apiClient.getData('${AppConstants.earningReportInvoiceUri}/$dmId?earning_type=$earningType', handleError: false);
+    }else{
+      response = await apiClient.getData('${AppConstants.earningReportInvoiceUri}/$dmId', handleError: false);
+    }
     return response;
   }
 
@@ -150,8 +156,8 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate}) async {
-    return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&date_range=$dateRange&start_date=${startDate??''}&end_date=${endDate??''}&token=${_getUserToken()}');
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType}) async {
+    return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&date_range=$dateRange&start_date=${startDate??''}&end_date=${endDate??''}&type=$transactionType&token=${_getUserToken()}');
   }
 
   @override

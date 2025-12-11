@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
-import 'package:sixam_mart_delivery/common/widgets/filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/paginated_list_view_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
+import 'package:sixam_mart_delivery/features/my_account/widgets/account/point_filter_bottom_sheet_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/account/point_to_wallet_money_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
@@ -32,6 +32,7 @@ class _MyPointViewState extends State<MyPointView> {
       startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
       fromFilter: false,
       dateRange: Get.find<MyAccountController>().selectedDateType,
+      transactionType: Get.find<MyAccountController>().selectedTransactionType,
     );
   }
   
@@ -128,8 +129,7 @@ class _MyPointViewState extends State<MyPointView> {
 
                       InkWell(
                         onTap: () {
-                          // Get.toNamed(RouteHelper.getMyEarningFilterRoute());
-                          Get.bottomSheet(FilterBottomSheetWidget(
+                          Get.bottomSheet(PointFilterBottomSheetWidget(
                             startDate: myAccountController.from,
                             endDate: myAccountController.to,
                             type: myAccountController.selectedDateType,
@@ -145,6 +145,7 @@ class _MyPointViewState extends State<MyPointView> {
                                   startDate: myAccountController.from, endDate: myAccountController.to,
                                   fromFilter: true,
                                   dateRange: myAccountController.selectedDateType,
+                                  transactionType: myAccountController.selectedTransactionType,
                                 );
                               }
                             },
@@ -156,6 +157,7 @@ class _MyPointViewState extends State<MyPointView> {
                                 startDate: myAccountController.from, endDate: myAccountController.to,
                                 fromFilter: false,
                                 dateRange: myAccountController.selectedDateType,
+                                transactionType: myAccountController.selectedTransactionType,
                               );
                             },
                           ));
@@ -211,6 +213,7 @@ class _MyPointViewState extends State<MyPointView> {
                     startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
                     fromFilter: Get.find<MyAccountController>().isFiltered,
                     dateRange: Get.find<MyAccountController>().selectedDateType,
+                    transactionType: Get.find<MyAccountController>().selectedTransactionType,
                   ),
                   productView: ListView.builder(
                     itemCount:  myAccountController.loyaltyPointModel?.loyalityPoints?.length,
@@ -219,9 +222,12 @@ class _MyPointViewState extends State<MyPointView> {
                     padding:  EdgeInsets.zero,
                     itemBuilder: (context, index) {
 
-
                       var point = myAccountController.loyaltyPointModel?.loyalityPoints?[index];
                       bool isCredit = point?.type == 'credit';
+                      bool isOrder = point?.transactionType == 'earn_on_order_completion';
+
+                      print('===${point?.transactionType}');
+
                       return Column(children: [
 
                         Padding(
@@ -229,7 +235,7 @@ class _MyPointViewState extends State<MyPointView> {
                           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Flexible(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text('${"id".tr}: ${point?.transactionId}',
+                                Text('${isOrder ? 'order_id'.tr : "transaction_id".tr}: ${isOrder ? point?.reference : point?.transactionId}',
                                     maxLines: 1, overflow: TextOverflow.ellipsis,
                                     style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,

@@ -51,6 +51,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
       startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
       fromFilter: false,
       dateRange: Get.find<MyAccountController>().selectedDateType,
+      transactionType: Get.find<MyAccountController>().selectedTransactionType,
     );
   }
 
@@ -68,6 +69,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
         startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
         fromFilter: false,
         dateRange: Get.find<MyAccountController>().selectedDateType,
+        transactionType: Get.find<MyAccountController>().selectedTransactionType,
       );
     }
 
@@ -116,8 +118,6 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
                   );
                 }),
           ),
-
-          // const SizedBox(height: Dimensions.paddingSizeSmall),
 
           selectedIndex == 0 ? const WalletOverviewWidget() : const MyPointView(),
         ]),

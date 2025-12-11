@@ -7,7 +7,6 @@ import 'package:sixam_mart_delivery/common/widgets/custom_snackbar_widget.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
-import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -20,12 +19,6 @@ class ReferBottomSheet extends StatefulWidget {
 }
 
 class _ReferBottomSheetState extends State<ReferBottomSheet> {
-
-  @override
-  void initState() {
-    super.initState();
-    // Get.find<ReferAndEarnController>().getReferralDetails();
-  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -112,9 +105,9 @@ class _ReferBottomSheetState extends State<ReferBottomSheet> {
           CustomButtonWidget(
             onPressed: () async{
               await SharePlus.instance.share(
-                  ShareParams(text: 'Greetings, \n ${Get.find<SplashController>().configModel?.businessName} is the best ride share & parcel delivery platform in the country.'
-                      ' If you are new to this don’t forget to use \n "${Get.find<ProfileController>().profileModel?.refCode ?? ''}" \n as the referral code while sign up into ${Get.find<SplashController>().configModel?.businessName} & you will get rewarded.'
-                      '\n\n ${AppConstants.baseUrl}')
+                ShareParams(
+                  text: 'Let\'s manage your day to day life smartly & effortlessly \nGreetings, \n${Get.find<SplashController>().configModel?.businessName} is the best delivery platform in the country. Use my referral code ${Get.find<ProfileController>().profileModel?.refCode ?? ''} while sign-up and get a discount on your first ride/order!',
+                ),
               );
             },
             width: Get.width * 0.5,

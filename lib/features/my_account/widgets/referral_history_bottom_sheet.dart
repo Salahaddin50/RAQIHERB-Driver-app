@@ -63,9 +63,9 @@ class ReferralHistoryBottomSheet extends StatelessWidget {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('refer_and_earn'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text('refer_and_earn'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
-                  Text(PriceConverterHelper.convertPrice(refrealEarnings?.amount??0), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(refrealEarnings?.amount??0), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 ]),
 
               ]),

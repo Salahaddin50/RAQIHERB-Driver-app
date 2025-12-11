@@ -108,6 +108,13 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
 
               Divider(color: Theme.of(context).primaryColor.withValues(alpha: .25)),
 
+              Text('${'convertible_amount'.tr}: '
+                  '${PriceConverterHelper.convertPrice(
+                  _convertDouble(amountController.text) / Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmLoyalityPointConversionRate!)}',
+                style: robotoRegular,
+                textAlign: TextAlign.center,
+              ),
+
               Padding(
                 padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall,
                   bottom: Dimensions.paddingSizeDefault,
@@ -153,34 +160,35 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                 )),
               ),
 
-              Text('${'convertible_amount'.tr}: '
-                  '${PriceConverterHelper.convertPrice(
-                  _convertDouble(amountController.text) / Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmLoyalityPointConversionRate!)}',
-                style: robotoRegular,
+              (int.tryParse(amountController.text) ?? 0) < Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmMinLoyalityPointToConvert! ?
+              Text('${'conversion_point_must_be_at_least'.tr} ${Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmMinLoyalityPointToConvert}',
+                style: robotoRegular.copyWith(color: Colors.red, fontSize: Dimensions.fontSizeSmall),
                 textAlign: TextAlign.center,
-              ),
+              ) : (int.tryParse(amountController.text) ?? 0) > (Get.find<ProfileController>().profileModel?.loyaltyPoint ?? 0) ?
+              Text('${'you_can_convert_up_to'.tr} ${Get.find<ProfileController>().profileModel?.loyaltyPoint} ${'points'.tr}',
+                style: robotoRegular.copyWith(color: Colors.red, fontSize: Dimensions.fontSizeSmall),
+                textAlign: TextAlign.center,
+              ) : SizedBox(),
 
               Container(
                 padding:const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault,
                   top: Dimensions.paddingSizeExtraLarge,
                 ),
-                margin: const EdgeInsets.symmetric(horizontal: 35),
+                margin: const EdgeInsets.symmetric(horizontal: 50),
                 child: CustomButtonWidget(
                   buttonText: 'convert_point'.tr,
                   isLoading: myAccountController.isLoading,
-                  backgroundColor:
-                  (Get.find<ProfileController>().profileModel?.loyaltyPoint ?? 0) >=
-                      _convertDouble(amountController.text) ?
-                  Theme.of(context).primaryColor :
-                  Theme.of(context).hintColor,
+                  backgroundColor: Theme.of(context).primaryColor,
+                  disabledColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+                  disabledFontColor: Colors.white,
+                  isBold: false,
                   radius: 10,
-                  onPressed: (Get.find<ProfileController>().profileModel?.loyaltyPoint ?? 0) >=
-                      _convertDouble(amountController.text) ? (){
+                  onPressed: (Get.find<ProfileController>().profileModel?.loyaltyPoint ?? 0) >= _convertDouble(amountController.text) ? (){
                     String point = amountController.text;
                     if((Get.find<ProfileController>().profileModel?.loyaltyPoint ?? 0) >= 0){
                       if(point.isEmpty) {
                         showCustomSnackBar('please_input_point'.tr,);
-                      }else if(double.parse(point)< Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmMinLoyalityPointToConvert!) {
+                      }else if((int.tryParse(point) ?? 0) < Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmMinLoyalityPointToConvert!) {
                         showCustomSnackBar('${'minimum_conversion_point'.tr}: '
                             '${Get.find<SplashController>().configModel!.dmLoyalityPointData!.dmMinLoyalityPointToConvert!}',
                         );

@@ -143,16 +143,12 @@ class DashboardScreenState extends State<DashboardScreen> {
       },
       child: Scaffold(
         bottomNavigationBar: GetPlatform.isDesktop ? const SizedBox() : Container(
-          // elevation: 5,
-          // notchMargin: 5,
-          // shadowColor: Colors.grey[300],
-          // shape: const CircularNotchedRectangle(),
-          height: 55 + MediaQuery.of(context).padding.bottom,
+          height: 70 + MediaQuery.of(context).padding.bottom,
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),
-          padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+          padding: EdgeInsets.only(top: 14),
           child: Row(children: [
             BottomNavItemWidget(iconData: Images.home, label: 'home'.tr, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
             BottomNavItemWidget(iconData: Images.request, label: 'request'.tr, isSelected: _pageIndex == 1, pageIndex: 1, onTap: () {

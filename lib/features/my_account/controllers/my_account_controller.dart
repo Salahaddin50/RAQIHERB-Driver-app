@@ -90,15 +90,21 @@ class MyAccountController extends GetxController implements GetxService {
   List<LoyalityPoints>? _loyalityPointsReport;
   List<LoyalityPoints>? get loyalityPointsReport => _loyalityPointsReport;
 
-  // List<LoyalityPoints>? _loyalityPoints;
-  // List<LoyalityPoints>? get loyalityPoints => _loyalityPoints;
   LoyaltyPointModel? _loyaltyPointModel;
   LoyaltyPointModel? get loyaltyPointModel => _loyaltyPointModel;
 
-  Future<Response> getLoyaltyPointList({required int offset, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false}) async {
+  String _selectedTransactionType = 'both';
+  String get selectedTransactionType => _selectedTransactionType;
+
+  void setSelectedTransactionType(String type) {
+    _selectedTransactionType = type;
+    update();
+  }
+
+  Future<Response> getLoyaltyPointList({required int offset, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false, required String transactionType}) async {
     _isLoading = true;
 
-    Response? response = await myAccountServiceInterface.getLoyaltyPointList(offset: offset.toString(), dateRange: dateRange, startDate: startDate, endDate: endDate);
+    Response? response = await myAccountServiceInterface.getLoyaltyPointList(offset: offset.toString(), dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType);
     if (response!.statusCode == 200) {
       if (offset == 1) {
         _loyaltyPointModel = LoyaltyPointModel.fromJson(response.body);
@@ -121,7 +127,7 @@ class MyAccountController extends GetxController implements GetxService {
     update();
     Response response = await myAccountServiceInterface.convertPoint(point);
     if (response.statusCode == 200) {
-      getLoyaltyPointList(offset: 1, dateRange: 'this_year', startDate: null, endDate: null);
+      getLoyaltyPointList(offset: 1, dateRange: 'this_year', startDate: null, endDate: null, transactionType: 'both');
       Get.find<ProfileController>().getProfile();
       _isLoading = false;
     } else {
@@ -345,11 +351,11 @@ class MyAccountController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> downloadEarningInvoice({required int dmId}) async {
+  Future<void> downloadEarningInvoice({required int dmId, String? earningType}) async {
     _downloadLoading = true;
     update();
 
-    final response = await myAccountServiceInterface.downloadEarningInvoice(dmId: dmId);
+    final response = await myAccountServiceInterface.downloadEarningInvoice(dmId: dmId, earningType: earningType);
 
     if (response.statusCode == 200) {
 

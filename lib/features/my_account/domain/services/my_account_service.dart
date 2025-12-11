@@ -48,8 +48,8 @@ class MyAccountService implements MyAccountServiceInterface {
   }
 
   @override
-  Future<Response> downloadEarningInvoice({required int dmId}) async {
-    return await myAccountRepositoryInterface.downloadEarningInvoice(dmId: dmId);
+  Future<Response> downloadEarningInvoice({required int dmId, String? earningType}) async {
+    return await myAccountRepositoryInterface.downloadEarningInvoice(dmId: dmId, earningType: earningType);
   }
 
   @override
@@ -58,8 +58,8 @@ class MyAccountService implements MyAccountServiceInterface {
   }
 
   @override
-  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate}) async {
-    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate);
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType}) async {
+    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType);
   }
 
   @override

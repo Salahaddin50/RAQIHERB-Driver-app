@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart_delivery/api/api_client.dart';
@@ -107,7 +108,17 @@ class OrderRepository implements OrderRepositoryInterface {
   @override
   Future<ResponseModel> acceptOrder(int? orderID) async {
     ResponseModel responseModel;
-    Response response = await apiClient.postData(AppConstants.acceptOrderUri, {"_method": "put", 'token': _getUserToken(), 'order_id': orderID}, handleError: false);
+    final Position locationResult = await Geolocator.getCurrentPosition();
+    Response response = await apiClient.postData(
+        AppConstants.acceptOrderUri,
+        {
+          "_method": "put",
+          'token': _getUserToken(),
+          'order_id': orderID,
+          'lat': locationResult.latitude,
+          'lng': locationResult.longitude,
+        },
+        handleError: false);
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body['message']);
     }else {

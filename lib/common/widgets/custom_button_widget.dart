@@ -18,13 +18,15 @@ class CustomButtonWidget extends StatelessWidget {
   final bool isLoading;
   final bool isBold;
   final bool isBorder;
+  final Color? disabledColor;
+  final Color? disabledFontColor;
   const CustomButtonWidget({super.key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.radius = 10, this.icon, this.backgroundColor, this.fontColor, this.isLoading = false, this.isBold = true, this.isBorder = false});
+    this.fontSize, this.radius = 10, this.icon, this.backgroundColor, this.fontColor, this.isLoading = false, this.isBold = true, this.isBorder = false, this.disabledColor, this.disabledFontColor});
 
   @override
   Widget build(BuildContext context) {
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
-      backgroundColor: onPressed == null ? Theme.of(context).disabledColor.withValues(alpha: 0.5) : transparent ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
+      backgroundColor: onPressed == null ? (disabledColor ?? Theme.of(context).disabledColor.withValues(alpha: 0.5)) : transparent ? Colors.transparent : backgroundColor ?? Theme.of(context).primaryColor,
       minimumSize: Size(width != null ? width! : Dimensions.webMaxWidth, height != null ? height! : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -56,10 +58,10 @@ class CustomButtonWidget extends StatelessWidget {
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
           ) : const SizedBox(),
           Text(buttonText, textAlign: TextAlign.center, style: isBold ? robotoBold.copyWith(
-            color: onPressed == null ? Theme.of(context).textTheme.bodyLarge!.color : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+            color: onPressed == null ? (disabledFontColor ?? Theme.of(context).textTheme.bodyLarge!.color) : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           ) : robotoRegular.copyWith(
-            color: onPressed == null ? Theme.of(context).textTheme.bodyLarge!.color : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+            color: onPressed == null ? (disabledFontColor ?? Theme.of(context).textTheme.bodyLarge!.color) : fontColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           )),
         ]),

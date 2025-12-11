@@ -63,10 +63,10 @@ class LoyaltyHistoryBottomSheet extends StatelessWidget {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('${loyalityPoints?.point??0} ${'point'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text('${loyalityPoints?.point??0} ${'point'.tr}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
                   Icon(Icons.arrow_forward, color: Theme.of(context).hintColor),
-                  Text(PriceConverterHelper.convertPrice(loyalityPoints?.convertedAmount??0), style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge)),
+                  Text(PriceConverterHelper.convertPrice(loyalityPoints?.convertedAmount??0), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 ]),
 
               ]),
