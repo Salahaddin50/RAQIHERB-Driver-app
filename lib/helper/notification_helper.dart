@@ -78,6 +78,8 @@ class NotificationHelper {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }else if(message.data['type'] == 'otp'){
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
+      }else if(message.data['type'] == 'deliveryman_referral'){
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }else {
         String? type = message.data['type'];
 
@@ -213,6 +215,8 @@ class NotificationHelper {
         return _handleMessageNotification(data);
       case 'withdraw':
         return NotificationBodyModel(notificationType: NotificationType.withdraw);
+      case 'deliveryman_referral':
+        return NotificationBodyModel(notificationType: NotificationType.general);
       default:
         return NotificationBodyModel(notificationType: NotificationType.general);
     }

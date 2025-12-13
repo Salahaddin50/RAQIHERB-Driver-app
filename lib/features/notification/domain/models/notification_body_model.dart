@@ -11,6 +11,8 @@ enum NotificationType{
   cash_collect,
   unassign,
   withdraw,
+  // ignore: constant_identifier_names
+  deliveryman_referral,
 }
 
 class NotificationBodyModel {
@@ -62,6 +64,7 @@ class NotificationBodyModel {
       NotificationType.cash_collect.toString(): NotificationType.cash_collect,
       NotificationType.unassign.toString(): NotificationType.unassign,
       NotificationType.withdraw.toString(): NotificationType.withdraw,
+      NotificationType.deliveryman_referral.toString(): NotificationType.deliveryman_referral,
     };
 
     return enumMap[enumString] ?? NotificationType.general;
