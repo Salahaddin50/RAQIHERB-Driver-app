@@ -226,9 +226,9 @@ class OrderController extends GetxController implements GetxService {
         getCurrentOrders();
         currentOrder.orderStatus = status;
       }
-      showCustomSnackBar(responseModel.message, isError: false);
+      showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: false);
     }else {
-      showCustomSnackBar(responseModel.message, isError: true);
+      showCustomSnackBar(responseModel.message, isError: true, getXSnackBar: false);
     }
     _isLoading = false;
     update();
