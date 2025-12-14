@@ -618,5 +618,6 @@
   "credit": "إضافة",
   "you_can_convert_up_to": "يمكنك تحويل ما يصل إلى",
   "points": "نقاط",
-  "conversion_point_must_be_at_least": "يجب أن تكون نقاط التحويل على الأقل"
+  "conversion_point_must_be_at_least": "يجب أن تكون نقاط التحويل على الأقل",
+  "transaction_type" : "نوع المعاملة"
 }

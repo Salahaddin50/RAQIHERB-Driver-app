@@ -618,5 +618,6 @@
   "credit": "ক্রেডিট",
   "you_can_convert_up_to": "আপনি রূপান্তর করতে পারেন সর্বোচ্চ",
   "points": "পয়েন্ট",
-  "conversion_point_must_be_at_least": "রূপান্তর পয়েন্ট কমপক্ষে হতে হবে"
+  "conversion_point_must_be_at_least": "রূপান্তর পয়েন্ট কমপক্ষে হতে হবে",
+  "transaction_type" : "ট্রানজেকশন টাইপ"
 }
