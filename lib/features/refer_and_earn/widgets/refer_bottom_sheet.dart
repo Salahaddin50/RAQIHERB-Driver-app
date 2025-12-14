@@ -106,7 +106,7 @@ class _ReferBottomSheetState extends State<ReferBottomSheet> {
             onPressed: () async{
               await SharePlus.instance.share(
                 ShareParams(
-                  text: 'Let\'s manage your day to day life smartly & effortlessly \nGreetings, \n${Get.find<SplashController>().configModel?.businessName} is the best delivery platform in the country. Use my referral code ${Get.find<ProfileController>().profileModel?.refCode ?? ''} while sign-up and get a discount on your first ride/order!',
+                  text: 'Let\'s manage your day to day life smartly & effortlessly \nGreetings, \n${Get.find<SplashController>().configModel?.businessName} is the best delivery platform in the country. Use my referral code "${Get.find<ProfileController>().profileModel?.refCode ?? ''}" while sign-up and get a discount on your first ride/order!',
                 ),
               );
             },
