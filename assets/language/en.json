@@ -619,5 +619,6 @@
   "credit": "Credit",
   "you_can_convert_up_to": "You can convert up to",
   "points": "points",
-  "conversion_point_must_be_at_least": "Conversion point must be at least"
+  "conversion_point_must_be_at_least": "Conversion point must be at least",
+  "transaction_type" : "Transaction Type"
 }

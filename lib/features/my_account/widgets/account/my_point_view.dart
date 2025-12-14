@@ -32,7 +32,7 @@ class _MyPointViewState extends State<MyPointView> {
       startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
       fromFilter: false,
       dateRange: Get.find<MyAccountController>().selectedDateType,
-      transactionType: Get.find<MyAccountController>().selectedTransactionType,
+      transactionType: Get.find<MyAccountController>().selectedTransactionType ?? 'both',
     );
   }
   
@@ -145,7 +145,7 @@ class _MyPointViewState extends State<MyPointView> {
                                   startDate: myAccountController.from, endDate: myAccountController.to,
                                   fromFilter: true,
                                   dateRange: myAccountController.selectedDateType,
-                                  transactionType: myAccountController.selectedTransactionType,
+                                  transactionType: myAccountController.selectedTransactionType ?? 'both',
                                 );
                               }
                             },
@@ -157,7 +157,7 @@ class _MyPointViewState extends State<MyPointView> {
                                 startDate: myAccountController.from, endDate: myAccountController.to,
                                 fromFilter: false,
                                 dateRange: myAccountController.selectedDateType,
-                                transactionType: myAccountController.selectedTransactionType,
+                                transactionType: myAccountController.selectedTransactionType ?? 'both',
                               );
                             },
                           ));
@@ -213,7 +213,7 @@ class _MyPointViewState extends State<MyPointView> {
                     startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
                     fromFilter: Get.find<MyAccountController>().isFiltered,
                     dateRange: Get.find<MyAccountController>().selectedDateType,
-                    transactionType: Get.find<MyAccountController>().selectedTransactionType,
+                    transactionType: Get.find<MyAccountController>().selectedTransactionType ?? 'both',
                   ),
                   productView: ListView.builder(
                     itemCount:  myAccountController.loyaltyPointModel?.loyalityPoints?.length,

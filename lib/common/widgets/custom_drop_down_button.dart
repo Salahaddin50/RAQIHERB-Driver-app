@@ -18,6 +18,7 @@ class CustomDropdownButton extends StatefulWidget {
   final String? selectedValue;
   final List<DropdownMenuItem<String>>? dropdownMenuItems;
   final List<Widget> Function(BuildContext)? selectedItemBuilder;
+  final double? maxHeight;
 
   const CustomDropdownButton({
     super.key,
@@ -34,6 +35,7 @@ class CustomDropdownButton extends StatefulWidget {
     this.selectedValue,
     this.dropdownMenuItems,
     this.selectedItemBuilder,
+    this.maxHeight,
   });
 
   @override
@@ -52,6 +54,7 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
       child: DropdownButtonFormField2<String>(
         isExpanded: true,
         decoration: InputDecoration(
+          isDense: true,
           contentPadding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           focusedBorder: _border(),
           enabledBorder: _border(),
@@ -94,13 +97,14 @@ class _CustomDropdownButtonState extends State<CustomDropdownButton> {
           icon: Icon(Icons.keyboard_arrow_down, color: Theme.of(context).disabledColor),
         ),
         dropdownStyleData: DropdownStyleData(
-          maxHeight: 300,
+          maxHeight: widget.maxHeight ?? 300,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
         ),
         menuItemStyleData: const MenuItemStyleData(
-          padding: EdgeInsets.symmetric(horizontal: 16),
+          height: 36,
+          padding: EdgeInsets.symmetric(horizontal: 12),
         ),
       ),
     );

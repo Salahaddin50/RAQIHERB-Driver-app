@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_app_bar_widget.dart';
 import 'package:sixam_mart_delivery/common/widgets/custom_card.dart';
 import 'package:sixam_mart_delivery/common/widgets/filter_bottom_sheet_widget.dart';
+import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/controllers/my_account_controller.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/reports/loyalty_view_widget.dart';
 import 'package:sixam_mart_delivery/features/my_account/widgets/reports/order_view_widget.dart';
@@ -192,7 +193,7 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
                 ],
               ),
             ),
-
+            SizedBox(width: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeSmall + 2),
           ]),
         ),
 

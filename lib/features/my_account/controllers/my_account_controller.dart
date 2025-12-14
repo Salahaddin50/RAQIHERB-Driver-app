@@ -93,8 +93,8 @@ class MyAccountController extends GetxController implements GetxService {
   LoyaltyPointModel? _loyaltyPointModel;
   LoyaltyPointModel? get loyaltyPointModel => _loyaltyPointModel;
 
-  String _selectedTransactionType = 'both';
-  String get selectedTransactionType => _selectedTransactionType;
+  String? _selectedTransactionType;
+  String? get selectedTransactionType => _selectedTransactionType;
 
   void setSelectedTransactionType(String type) {
     _selectedTransactionType = type;

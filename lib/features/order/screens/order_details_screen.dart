@@ -198,12 +198,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> with WidgetsBin
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  parcel && order?.orderStatus == AppConstants.canceled ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  parcel && order?.orderStatus == AppConstants.canceled && !(order?.parcelCancellation?.beforePickup == 1) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('return_date_and_time'.tr, style: robotoRegular),
 
                     Text(order?.parcelCancellation?.returnDate != null ? DateConverterHelper.dateTimeStringToDateTime(order!.parcelCancellation!.returnDate!) : 'not_set_yet'.tr, style: robotoRegular),
                   ]) : const SizedBox(),
-                  SizedBox(height: parcel && order?.orderStatus == AppConstants.canceled ?  Dimensions.paddingSizeLarge : 0),
+                  SizedBox(height: parcel && order?.orderStatus == AppConstants.canceled && !(order?.parcelCancellation?.beforePickup == 1) ? Dimensions.paddingSizeLarge : 0),
 
                   Row(children: [
                     Text('${parcel ? 'charge_payer'.tr : 'item'.tr}:', style: robotoRegular),

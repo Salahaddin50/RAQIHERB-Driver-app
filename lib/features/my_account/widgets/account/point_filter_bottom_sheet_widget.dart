@@ -170,6 +170,7 @@ class _PointFilterBottomSheetWidgetState extends State<PointFilterBottomSheetWid
                     )).toList(),
                     isBorder: true,
                     backgroundColor: Theme.of(context).cardColor,
+                    maxHeight: 100,
                     onChanged: (value) {
                       setState(() {
                         _selectedDateRange = value;
