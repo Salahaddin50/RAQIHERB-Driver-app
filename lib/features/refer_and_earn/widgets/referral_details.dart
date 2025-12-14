@@ -8,7 +8,6 @@ import 'package:sixam_mart_delivery/features/refer_and_earn/controllers/refer_an
 import 'package:sixam_mart_delivery/features/refer_and_earn/widgets/referral_earn_bottomsheet_widget.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/helper/price_converter_helper.dart';
-import 'package:sixam_mart_delivery/util/app_constants.dart';
 import 'package:sixam_mart_delivery/util/dimensions.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 import 'package:sixam_mart_delivery/util/styles.dart';
@@ -56,98 +55,107 @@ class ReferralDetails extends StatelessWidget {
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge * 1.5),
 
-            IntrinsicHeight(
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                Container(
-                  width: Get.width * 0.25,
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                  ),
-                  child: Column(children: [
-                    Align(alignment: Alignment.topRight,
-                      child: Container(
-                        decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor.withValues(alpha: 0.75),
-                            shape: BoxShape.circle
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-
-                        child: const Text('1'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+              child: SizedBox(
+                height: 150,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children: [
+                    Container(
+                      width: 140,
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                       ),
+                      child: Column(children: [
+                        Align(alignment: Alignment.topRight,
+                          child: Container(
+                            decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor.withValues(alpha: 0.75),
+                                shape: BoxShape.circle
+                            ),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+
+                            child: const Text('1'),
+                          ),
+                        ),
+
+                        Image.asset(Images.referralIcon1,height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Text('invite_or_share_the_code'.tr, textAlign: TextAlign.center,style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6)
+                        ))
+                      ]),
                     ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                    Image.asset(Images.referralIcon1,height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                    Container(
+                      width: 140,
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
+                      ),
+                      child: Column(children: [
+                        Align(alignment: Alignment.topRight,
+                          child: Container(
+                            decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor.withValues(alpha: 0.75),
+                                shape: BoxShape.circle
+                            ),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-                    Text('invite_or_share_the_code'.tr, textAlign: TextAlign.center,style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
-                      color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6)
-                    ))
+                            child: const Text('2'),
+                          ),
+                        ),
+
+                        Image.asset(Images.referralIcon2, height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Text('your_friend_sign_up'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6),
+                        ))
+                      ]),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    Container(
+                      width: 140,
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
+                      ),
+                      child: Column(children: [
+                        Align(alignment: Alignment.topRight,
+                          child: Container(
+                            decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor.withValues(alpha: 0.75),
+                                shape: BoxShape.circle
+                            ),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+
+                            child: const Text('3'),
+                          ),
+                        ),
+
+                        Image.asset(Images.referralIcon3,height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Text('both_you_and_friend_will'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6),
+                        ))
+                      ]),
+                    ),
                   ]),
                 ),
-
-                Container(
-                  width: Get.width * 0.25,
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                  ),
-                  child: Column(children: [
-                    Align(alignment: Alignment.topRight,
-                      child: Container(
-                        decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor.withValues(alpha: 0.75),
-                            shape: BoxShape.circle
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-
-                        child: const Text('2'),
-                      ),
-                    ),
-
-                    Image.asset(Images.referralIcon2, height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    Text('your_friend_sign_up'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
-                      color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6),
-                    ))
-                  ]),
-                ),
-
-                Container(
-                  width: Get.width * 0.25,
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall,right: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-                  ),
-                  child: Column(children: [
-                    Align(alignment: Alignment.topRight,
-                      child: Container(
-                        decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor.withValues(alpha: 0.75),
-                            shape: BoxShape.circle
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-
-                        child: const Text('3'),
-                      ),
-                    ),
-
-                    Image.asset(Images.referralIcon3,height: 24,width: 24,color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).textTheme.bodyLarge!.color),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    Text('both_you_and_friend_will'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
-                      color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.6),
-                    ))
-                  ]),
-                ),
-              ]),
+              ),
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -184,9 +192,9 @@ class ReferralDetails extends StatelessWidget {
             CustomButtonWidget(
               onPressed: () async{
                 await SharePlus.instance.share(
-                  ShareParams(text: 'Greetings, \n ${Get.find<SplashController>().configModel?.businessName} is the best ride share & parcel delivery platform in the country.'
-                      ' If you are new to this don’t forget to use \n "${Get.find<ProfileController>().profileModel?.refCode ?? ''}" \n as the referral code while sign up into ${Get.find<SplashController>().configModel?.businessName} & you will get rewarded.'
-                      '\n\n ${AppConstants.baseUrl}')
+                  ShareParams(
+                    text: 'Greetings, \n${Get.find<SplashController>().configModel?.businessName} is the best delivery platform in the country. Use my referral code "${Get.find<ProfileController>().profileModel?.refCode ?? ''}" while sign-up and get a discount on your first ride/order!',
+                  ),
                 );
               },
               width: Get.width * 0.5,

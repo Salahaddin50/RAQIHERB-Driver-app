@@ -11,6 +11,7 @@ import 'package:sixam_mart_delivery/features/language/widgets/language_bottom_sh
 import 'package:sixam_mart_delivery/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart_delivery/features/profile/widgets/notification_status_change_bottom_sheet.dart';
+import 'package:sixam_mart_delivery/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart_delivery/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart_delivery/common/controllers/theme_controller.dart';
 import 'package:sixam_mart_delivery/helper/route_helper.dart';
@@ -83,6 +84,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<ProfileController>(builder: (profileController) {
+
+        bool showReferAndEarn = Get.find<ProfileController>().profileModel != null && Get.find<ProfileController>().profileModel!.earnings == 1
+            && (Get.find<SplashController>().configModel?.dmReferralData?.dmReferalStatus == true
+                || (Get.find<ProfileController>().profileModel?.referalEarning != null && Get.find<ProfileController>().profileModel!.referalEarning! > 0));
+
         return profileController.profileModel == null ? const Center(child: CircularProgressIndicator()) : ProfileBgWidget(
           backButton: false,
           circularImage: Container(
@@ -289,7 +295,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-
               ProfileButtonWidget(iconImage: Images.translation, title: 'language'.tr, onTap: () {
                 _manageLanguageFunctionality();
               }),
@@ -328,6 +333,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Get.toNamed(RouteHelper.getDisbursementRoute());
                   }),
                 ),
+
+              if(showReferAndEarn)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: ProfileButtonWidget(iconImage: Images.earning, title: 'refer_and_earn'.tr, onTap: () {
+                  Get.to(()=> const ReferAndEarnScreen());
+                }),
+              ),
 
               ProfileButtonWidget(iconImage: Images.document, title: 'terms_condition'.tr, onTap: () {
                 Get.toNamed(RouteHelper.getTermsRoute());

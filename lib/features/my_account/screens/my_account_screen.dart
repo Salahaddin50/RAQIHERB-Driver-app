@@ -90,33 +90,33 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
           SizedBox(
             height: 50,
             child: ListView.builder(
-                itemCount: types.length,
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                itemBuilder: (context, index) {
-                  bool isSelected = selectedIndex == index;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
-                    child: InkWell(
-                      onTap: () {
-                        setState(() {
-                          selectedIndex = index;
-                        });
-                      },
-                      borderRadius: BorderRadius.circular(50),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                          border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
-                          color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                        alignment: Alignment.center,
-                        child: Text(types[index].tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: isSelected ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyLarge!.color)),
+              itemCount: types.length,
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+              itemBuilder: (context, index) {
+                bool isSelected = selectedIndex == index;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
+                  child: InkWell(
+                    onTap: () {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                    borderRadius: BorderRadius.circular(50),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(50),
+                        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
+                        color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                       ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      alignment: Alignment.center,
+                      child: Text(types[index].tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: isSelected ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyLarge!.color)),
                     ),
-                  );
-                }),
+                  ),
+                );
+              }),
           ),
 
           selectedIndex == 0 ? const WalletOverviewWidget() : const MyPointView(),

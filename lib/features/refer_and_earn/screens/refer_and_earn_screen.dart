@@ -27,7 +27,6 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
     super.initState();
     Get.find<ReferAndEarnController>().getEarningHistoryList(1);
     Get.find<ReferAndEarnController>().setDateRange('this_year');
-    // Get.find<ReferAndEarnController>().getReferralDetails();
     Get.find<ProfileController>().getProfile();
     Get.find<ReferAndEarnController>().setReferralTypeIndex(0);
   }

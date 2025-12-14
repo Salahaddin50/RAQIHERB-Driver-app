@@ -233,11 +233,10 @@ class _MyPointViewState extends State<MyPointView> {
                           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Flexible(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text('${isOrder ? 'order_id'.tr : "transaction_id".tr}: ${isOrder ? point?.reference : point?.transactionId}',
-                                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-                                )),
+                                Text(
+                                  '${isOrder ? 'order_id'.tr : "transaction_id".tr}: ${isOrder ? point?.reference : point?.transactionId}',
+                                  maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                 Text(DateConverterHelper.formatUtcTime(point!.createdAt!),

@@ -208,7 +208,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Expanded(
             child: SingleChildScrollView(
-              // padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               child: GetBuilder<ProfileController>(builder: (profileController) {
 
                 bool showReferAndEarn = Get.find<ProfileController>().profileModel != null && Get.find<ProfileController>().profileModel!.earnings == 1
@@ -242,21 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           isEnabled: orderController.currentOrderList == null,
                         ) : orderController.currentOrderList!.isNotEmpty ? OrderWidget(
                           orderModel: orderController.currentOrderList![0], isRunningOrder: true, orderIndex: 0, cardWidth: context.width * 0.9,
-                        )/*SizedBox(
-                          height: 200,
-                          child: ListView.builder(
-                              itemCount: orderController.currentOrderList!.length,
-                              scrollDirection: Axis.horizontal,
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 3),
-                              itemBuilder: (context, index) {
-                            return Padding(
-                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                              child: OrderWidget(
-                                orderModel: orderController.currentOrderList![index], isRunningOrder: true, orderIndex: index, cardWidth: context.width * 0.9,
-                              ),
-                            );
-                          }),
-                        )*/ : const SizedBox(),
+                        ) : const SizedBox(),
                         SizedBox(height: hasActiveOrder ? Dimensions.paddingSizeDefault : 0),
 
                       ]),
@@ -444,8 +429,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
-
-
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       if(showReferAndEarn)
@@ -457,7 +440,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                             color: Theme.of(context).disabledColor.withValues(alpha: 0.125),
-                            // boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)],
                           ),
                           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                           child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [

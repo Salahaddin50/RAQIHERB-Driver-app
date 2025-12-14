@@ -620,5 +620,6 @@
   "you_can_convert_up_to": "You can convert up to",
   "points": "points",
   "conversion_point_must_be_at_least": "Conversion point must be at least",
-  "transaction_type" : "Transaction Type"
+  "transaction_type" : "Transaction Type",
+  "successfully_converted_to_wallet_money" : "Successfully Converted to Wallet Money"
 }

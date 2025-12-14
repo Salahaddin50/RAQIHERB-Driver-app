@@ -180,7 +180,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                   myAccountController.convertPoint(enteredPoint.toString()).then((value) {
                     if (value.statusCode == 200) {
                       Get.back();
-                      showCustomSnackBar('pont_converted_successfully'.tr, isError: false);
+                      showCustomSnackBar('successfully_converted_to_wallet_money'.tr, isError: false);
                     }
                   });
                 } : null,
