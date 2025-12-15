@@ -68,7 +68,11 @@ class ReferralEarningScreen extends StatelessWidget {
                           referAndEarnController.setDateRange(dateRange!, startDate: startDate, endDate: endDate);
                           referAndEarnController.getEarningHistoryList(1);
                         },
-                        onReset: () {},
+                        onReset: () {
+                          Get.back();
+                          referAndEarnController.setDateRange('this_year', startDate: null, endDate: null);
+                          referAndEarnController.getEarningHistoryList(1);
+                        },
                       ));
                     },
                     child: Container(
@@ -85,9 +89,7 @@ class ReferralEarningScreen extends StatelessWidget {
               ),
               Divider(thickness: .25,color: Theme.of(context).primaryColor.withValues(alpha: 0.25)),
 
-              referAndEarnController.referralModel?.refrealEarnings != null ?
-              (referAndEarnController.referralModel!.refrealEarnings!.isNotEmpty) ?
-              Expanded(
+              (referAndEarnController.referralModel?.refrealEarnings != null && !referAndEarnController.isLoading) ? (referAndEarnController.referralModel!.refrealEarnings!.isNotEmpty) ? Expanded(
                 child: SingleChildScrollView(
                   controller: referAndEarnController.scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -115,8 +117,7 @@ class ReferralEarningScreen extends StatelessWidget {
               ) : Center(child: Padding(
                 padding:  EdgeInsets.only(top: Get.height * 0.15),
                 child: Text('no_transaction_found'.tr),
-              ),) :
-              const Center(child: CircularProgressIndicator()),
+              )) : const Center(child: CircularProgressIndicator()),
 
             ]);
           }),

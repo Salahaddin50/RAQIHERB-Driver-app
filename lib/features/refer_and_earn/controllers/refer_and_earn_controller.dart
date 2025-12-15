@@ -37,6 +37,8 @@ import 'package:sixam_mart_delivery/features/refer_and_earn/domain/models/refer_
 
     Future<Response> getEarningHistoryList (int offset) async{
       isLoading = true;
+      update();
+
       Response response = await referEarnServiceInterface.getEarningHistoryList(offset, _dateRange??'this_year', _startDate, _endDate);
       if (response.statusCode == 200) {
         isLoading = false;
