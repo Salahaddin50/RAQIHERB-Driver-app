@@ -78,13 +78,13 @@ class OrderController extends GetxController implements GetxService {
   DateTime? _selectedDate;
   DateTime? get selectedDate => _selectedDate;
 
-  int _selectedHour = 1;
+  int _selectedHour = 11;
   int get selectedHour => _selectedHour;
 
-  int _selectedMinute = 30;
+  int _selectedMinute = 59;
   int get selectedMinute => _selectedMinute;
 
-  String _selectedPeriod = 'AM';
+  String _selectedPeriod = 'PM';
   String get selectedPeriod => _selectedPeriod;
 
   final List<DateTime> _availableDates = [];
@@ -421,9 +421,9 @@ class OrderController extends GetxController implements GetxService {
 
   void reset() {
     _selectedDate = null;
-    _selectedHour = 1;
-    _selectedMinute = 30;
-    _selectedPeriod = 'AM';
+    _selectedHour = 11;
+    _selectedMinute = 59;
+    _selectedPeriod = 'PM';
     _availableDates.clear();
     update();
   }

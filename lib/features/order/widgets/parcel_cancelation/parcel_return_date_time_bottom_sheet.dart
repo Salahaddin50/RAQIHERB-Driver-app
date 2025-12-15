@@ -293,6 +293,8 @@ class _ParcelReturnDateTimeBottomSheetState extends State<ParcelReturnDateTimeBo
 
                 if(controller.selectedDate == null) {
                   showCustomSnackBar('please_select_a_date'.tr);
+                }else if(selectedDateTime.isBefore(DateTime.now().add(const Duration(minutes: 1)))){
+                  showCustomSnackBar('return_date_and_time_must_be_in_future'.tr);
                 }else{
                   controller.addParcelReturnDate(orderId: widget.orderId, returnDate: selectedDateTime.toString()).then((value) {
                     if (Get.isBottomSheetOpen!) {

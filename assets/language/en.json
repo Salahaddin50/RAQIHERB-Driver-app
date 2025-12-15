@@ -621,5 +621,6 @@
   "points": "points",
   "conversion_point_must_be_at_least": "Conversion point must be at least",
   "transaction_type" : "Transaction Type",
-  "successfully_converted_to_wallet_money" : "Successfully Converted to Wallet Money"
+  "successfully_converted_to_wallet_money" : "Successfully Converted to Wallet Money",
+  "return_date_and_time_must_be_in_future" : "Return date and time must be in future"
 }

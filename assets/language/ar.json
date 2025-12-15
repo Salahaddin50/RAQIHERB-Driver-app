@@ -619,5 +619,6 @@
   "you_can_convert_up_to": "يمكنك تحويل ما يصل إلى",
   "points": "نقاط",
   "conversion_point_must_be_at_least": "يجب أن تكون نقاط التحويل على الأقل",
-  "transaction_type" : "نوع المعاملة"
+  "transaction_type" : "نوع المعاملة",
+  "return_date_and_time_must_be_in_future" : "يجب أن يكون تاريخ ووقت الإرجاع في المستقبل"
 }

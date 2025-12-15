@@ -619,5 +619,6 @@
   "you_can_convert_up_to": "Puedes convertir hasta",
   "points": "puntos",
   "conversion_point_must_be_at_least": "El punto de conversión debe ser al menos",
-  "transaction_type" : "Tipo de Transacción"
+  "transaction_type" : "Tipo de Transacción",
+  "return_date_and_time_must_be_in_future" : "La fecha y hora de devolución deben ser en el futuro"
 }
