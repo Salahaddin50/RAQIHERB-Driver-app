@@ -47,15 +47,17 @@ class _MyPointViewState extends State<MyPointView> {
         physics: const AlwaysScrollableScrollPhysics(),
         child: GetBuilder<ProfileController>(builder: (profileController){
           return GetBuilder<MyAccountController>(builder: (myAccountController){
-            if(myAccountController.loyaltyPointModel == null) {
-              return const Center(child: CircularProgressIndicator());
+            if(myAccountController.loyaltyPointModel == null || myAccountController.isLoading) {
+              return Padding(
+                padding: const EdgeInsets.only(top: 250),
+                child: const Center(child: CircularProgressIndicator()),
+              );
             } else if (!myAccountController.isFiltered && myAccountController.loyaltyPointModel!.loyalityPoints != null && myAccountController.loyaltyPointModel!.loyalityPoints!.isEmpty) {
               return emptyView('our_loyalty_program_is_temporary_paused'.tr, context);
             }
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
 
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -118,8 +120,8 @@ class _MyPointViewState extends State<MyPointView> {
                     ),
                   ]),
                 ),
-
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                   child: Row(
@@ -157,7 +159,7 @@ class _MyPointViewState extends State<MyPointView> {
                                 startDate: myAccountController.from, endDate: myAccountController.to,
                                 fromFilter: false,
                                 dateRange: myAccountController.selectedDateType,
-                                transactionType: myAccountController.selectedTransactionType ?? 'both',
+                                transactionType: 'both',
                               );
                             },
                           ));
@@ -202,7 +204,6 @@ class _MyPointViewState extends State<MyPointView> {
                     ],
                   ),
                 ),
-
 
                 myAccountController.loyaltyPointModel != null ? (myAccountController.loyaltyPointModel?.loyalityPoints?.isNotEmpty ?? false) ? PaginatedListViewWidget(
                   scrollController: scrollController,

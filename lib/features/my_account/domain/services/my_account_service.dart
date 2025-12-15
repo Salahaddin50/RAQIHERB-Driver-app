@@ -58,8 +58,8 @@ class MyAccountService implements MyAccountServiceInterface {
   }
 
   @override
-  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType}) async {
-    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType);
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType, bool? fromFilter}) async {
+    return await myAccountRepositoryInterface.getLoyaltyPointList(offset: offset, dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType, fromFilter: fromFilter);
   }
 
   @override

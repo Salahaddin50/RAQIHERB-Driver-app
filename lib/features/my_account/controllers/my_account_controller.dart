@@ -104,7 +104,7 @@ class MyAccountController extends GetxController implements GetxService {
   Future<Response> getLoyaltyPointList({required int offset, required String? dateRange, required String? startDate, required String? endDate, bool fromFilter = false, required String transactionType}) async {
     _isLoading = true;
 
-    Response? response = await myAccountServiceInterface.getLoyaltyPointList(offset: offset.toString(), dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType);
+    Response? response = await myAccountServiceInterface.getLoyaltyPointList(offset: offset.toString(), dateRange: dateRange, startDate: startDate, endDate: endDate, transactionType: transactionType, fromFilter: fromFilter);
     if (response!.statusCode == 200) {
       if (offset == 1) {
         _loyaltyPointModel = LoyaltyPointModel.fromJson(response.body);
@@ -127,7 +127,7 @@ class MyAccountController extends GetxController implements GetxService {
     update();
     Response response = await myAccountServiceInterface.convertPoint(point);
     if (response.statusCode == 200) {
-      getLoyaltyPointList(offset: 1, dateRange: 'this_year', startDate: null, endDate: null, transactionType: 'both');
+      await getLoyaltyPointList(offset: 1, dateRange: 'this_year', startDate: null, endDate: null, fromFilter: false, transactionType: 'both');
       Get.find<ProfileController>().getProfile();
       _isLoading = false;
     } else {
@@ -346,6 +346,7 @@ class MyAccountController extends GetxController implements GetxService {
     _to = null;
     _isFiltered = false;
     _offset = 1;
+    _selectedTransactionType = null;
     if(isUpdate) {
       update();
     }

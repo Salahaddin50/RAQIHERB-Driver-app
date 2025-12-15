@@ -14,6 +14,6 @@ abstract class MyAccountRepositoryInterface implements RepositoryInterface {
   Future<LoyaltyReportModel?> getLoyaltyReport({String? offset, String? type, String? dateRange, String? startDate, String? endDate});
   Future<Response> downloadEarningInvoice({required int dmId, String? earningType});
   Future<List<WithdrawRequestModel>?> getWithdrawRequestList();
-  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType});
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType, bool? fromFilter});
   Future<Response> convertPoint(String point);
 }

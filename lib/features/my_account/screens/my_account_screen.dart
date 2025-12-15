@@ -64,7 +64,7 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
         _accountController.getWalletProvidedEarningList(),
       ]);
     } else {
-      _accountController.getLoyaltyPointList(
+      await _accountController.getLoyaltyPointList(
         offset: 1,
         startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
         fromFilter: false,
@@ -81,8 +81,8 @@ class _MyAccountScreenState extends State<MyAccountScreen> {
       appBar: CustomAppBarWidget(title: 'my_account'.tr),
 
       body: RefreshIndicator(
-        onRefresh: () {
-          return _refreshData();
+        onRefresh: () async {
+          return await _refreshData();
         },
         child: Column(children: [
           const SizedBox(height: Dimensions.paddingSizeSmall),

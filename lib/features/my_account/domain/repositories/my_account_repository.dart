@@ -156,8 +156,12 @@ class MyAccountRepository implements MyAccountRepositoryInterface {
   }
 
   @override
-  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType}) async {
-    return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&date_range=$dateRange&start_date=${startDate??''}&end_date=${endDate??''}&type=$transactionType&token=${_getUserToken()}');
+  Future<Response?> getLoyaltyPointList({String? offset, String? dateRange, String? startDate, String? endDate, String? transactionType, bool? fromFilter}) async {
+    if(fromFilter == true){
+      return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&date_range=$dateRange&start_date=${startDate??''}&end_date=${endDate??''}&type=$transactionType&token=${_getUserToken()}');
+    }else{
+      return await apiClient.getData('${AppConstants.loyaltyPointListUri}?limit=10&offset=$offset&token=${_getUserToken()}');
+    }
   }
 
   @override

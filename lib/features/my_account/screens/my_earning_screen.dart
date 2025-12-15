@@ -35,12 +35,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
     Get.find<MyAccountController>().setEarningType('all_types_earning');
     _getFilteredEarnings();
 
-    // Get.find<MyAccountController>().getEarningReport(
-    //   offset: Get.find<MyAccountController>().offset.toString(),
-    //   startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-    //   type: 'all_types_earning',
-    // );
-
     scrollController.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
           && Get.find<MyAccountController>().earningList != null
@@ -51,11 +45,6 @@ class _MyEarningScreenState extends State<MyEarningScreen> {
           debugPrint('end of the page');
           Get.find<MyAccountController>().showBottomLoader();
           _getFilteredEarnings();
-          // Get.find<MyAccountController>().getEarningReport(
-          //   offset: Get.find<MyAccountController>().offset.toString(),
-          //   startDate: Get.find<MyAccountController>().from, endDate: Get.find<MyAccountController>().to,
-          //   type: Get.find<MyAccountController>().selectedEarningType, fromFilter: Get.find<MyAccountController>().isFiltered,
-          // );
         }
       }
     });
