@@ -356,7 +356,6 @@ class _DmRegistrationScreenState extends State<DmRegistrationScreen> {
                               labelText: 'referral_code'.tr,
                               controller: _referTextController,
                               inputAction: TextInputAction.done,
-                              isRequired: true,
                             ),
                           ) : const SizedBox(),
 
