@@ -48,7 +48,7 @@ class OtpDialog extends StatelessWidget {
             SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 60),
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: PinCodeTextField(
                 length: 4,
                 appContext: context,

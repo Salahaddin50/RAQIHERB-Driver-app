@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_delivery/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart_delivery/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart_delivery/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart_delivery/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart_delivery/helper/date_converter_helper.dart';
@@ -162,7 +163,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               ]),
 
                               Positioned(
-                                right: 0, top: 0,
+                                right: Get.find<LocalizationController>().isLtr ? 0 : null,
+                                left: Get.find<LocalizationController>().isLtr ? null : 0,
+                                top: 0,
                                 child: Text(
                                   DateConverterHelper.localDateToStringAMPM(DateConverterHelper.dateTimeStringToDate(conversation.lastMessageTime!)),
                                   style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
@@ -170,7 +173,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                 ),
                               ),
 
-                              conversation.unreadMessageCount! > 0 ? Positioned(right: 0, bottom: 0,
+                              conversation.unreadMessageCount! > 0 ? Positioned(
+                                right: Get.find<LocalizationController>().isLtr ? 0 : null,
+                                left: Get.find<LocalizationController>().isLtr ? null : 0,
+                                bottom: 0,
                                 child: Container(
                                   padding: EdgeInsets.all((conversation.lastMessage!.senderId == user?.id) ? Dimensions.paddingSizeExtraSmall : 0.0),
                                   decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
