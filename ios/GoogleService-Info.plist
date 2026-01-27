@@ -3,21 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1000163153346-dut1f04ahq32eeovgrnoep81pe91af3q.apps.googleusercontent.com</string>
+	<string>416846890437-grfvos5ujlefi3ba6onrvap8glov6vss.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1000163153346-dut1f04ahq32eeovgrnoep81pe91af3q</string>
+	<string>com.googleusercontent.apps.416846890437-grfvos5ujlefi3ba6onrvap8glov6vss</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>416846890437-6ritvtfn40039rgnj93e0u0rd03gacll.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDjxRDIuTc6ErANoftU-FtgLBSUxMlLCeA</string>
+	<string>AIzaSyAvqOXgm-XEGYHWfO7BGJZFYYu_hN1UlgU</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1000163153346</string>
+	<string>416846890437</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.sixamtech.6amMartDelivery</string>
+	<string>com.raqiherb.deliveryapp</string>
 	<key>PROJECT_ID</key>
-	<string>ammart-8885e</string>
+	<string>raqiherb-8cbd2</string>
 	<key>STORAGE_BUCKET</key>
-	<string>ammart-8885e.appspot.com</string>
+	<string>raqiherb-8cbd2.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1000163153346:ios:505069d74110b22a06b25b</string>
+	<string>1:416846890437:ios:d07f0b4739858bd0bdb7ac</string>
 </dict>
 </plist>
