@@ -74,7 +74,7 @@ class ProfileService implements ProfileServiceInterface {
         });
       },
       ));
-    }else if(permission == LocationPermission.deniedForever || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
+    }else if(permission == LocationPermission.deniedForever /* || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse) */) {
       Get.dialog(LocationAccessDialog(onConfirm: () async {
         await Geolocator.openAppSettings();
         Future.delayed(const Duration(seconds: 3), () {
