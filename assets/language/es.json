@@ -620,5 +620,6 @@
   "points": "puntos",
   "conversion_point_must_be_at_least": "El punto de conversión debe ser al menos",
   "transaction_type" : "Tipo de Transacción",
-  "return_date_and_time_must_be_in_future" : "La fecha y hora de devolución deben ser en el futuro"
+  "return_date_and_time_must_be_in_future" : "La fecha y hora de devolución deben ser en el futuro",
+  "from_running_notification_in_background": "¿Desde la notificación en ejecución en segundo plano?"
 }

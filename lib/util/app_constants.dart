@@ -115,7 +115,7 @@ class AppConstants {
     LanguageModel(imageUrl: Images.russian, languageName: 'Russian', countryCode: 'RU', languageCode: 'ru'),
     LanguageModel(imageUrl: Images.azerbaijani, languageName: 'Azerbaijani', countryCode: 'AZ', languageCode: 'az'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
-    LanguageModel(imageUrl: Images.spanish, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
-    LanguageModel(imageUrl: Images.bangla, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
+    // LanguageModel(imageUrl: Images.spanish, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
+    // LanguageModel(imageUrl: Images.bangla, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
   ];
 }

@@ -620,5 +620,6 @@
   "points": "পয়েন্ট",
   "conversion_point_must_be_at_least": "রূপান্তর পয়েন্ট কমপক্ষে হতে হবে",
   "transaction_type" : "ট্রানজেকশন টাইপ",
-  "return_date_and_time_must_be_in_future" : "রিটার্নের তারিখ এবং সময় অবশ্যই ফিউটারে হতে হবে"
+  "return_date_and_time_must_be_in_future" : "রিটার্নের তারিখ এবং সময় অবশ্যই ফিউটারে হতে হবে",
+  "from_running_notification_in_background": "ব্যাকগ্রাউন্ডে চলমান নোটিফিকেশন থেকে?"
 }
