@@ -150,7 +150,7 @@ class DashboardScreenState extends State<DashboardScreen> {
           ),
           padding: EdgeInsets.only(top: 14),
           child: Row(children: [
-            BottomNavItemWidget(iconData: Images.home, label: 'home'.tr, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+            BottomNavItemWidget(iconData: Images.home, label: 'home_nav'.tr, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
             BottomNavItemWidget(iconData: Images.request, label: 'request'.tr, isSelected: _pageIndex == 1, pageIndex: 1, onTap: () {
               _navigateRequestPage();
             }),

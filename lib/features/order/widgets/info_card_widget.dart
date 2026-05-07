@@ -74,7 +74,7 @@ class InfoCardWidget extends StatelessWidget {
 
             showButton ? Row(children: [
 
-              TextButton.icon(
+              Expanded(child: TextButton.icon(
                 onPressed: () async {
                   if(await canLaunchUrlString('tel:$phone')) {
                     launchUrlString('tel:$phone', mode: LaunchMode.externalApplication);
@@ -87,18 +87,18 @@ class InfoCardWidget extends StatelessWidget {
                   'call'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                 ),
-              ),
+              )),
 
-              isStore && isChatAllow ? order.isGuest! ? const SizedBox() : TextButton.icon(
+              isStore && isChatAllow ? order.isGuest! ? const SizedBox() : Expanded(child: TextButton.icon(
                 onPressed: messageOnTap as void Function()?,
                 icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
                 label: Text(
                   'chat'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                 ),
-              ) : const SizedBox(),
+              )) : const SizedBox(),
 
-              TextButton.icon(
+              Expanded(child: TextButton.icon(
                 onPressed: () async {
                   String url ='https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&mode=d';
                   if (await canLaunchUrlString(url)) {
@@ -112,7 +112,7 @@ class InfoCardWidget extends StatelessWidget {
                   'direction'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
-              ),
+              )),
 
             ]) : const SizedBox(height: Dimensions.paddingSizeDefault),
 

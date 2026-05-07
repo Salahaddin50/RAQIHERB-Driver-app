@@ -288,7 +288,7 @@
   "discount": "Скидка",
   "coupon_discount": "Купон Скидка",
   "vat_tax": "НДС/налог",
-  "delivery_man_tips": "Советы курьеру",
+  "delivery_man_tips": "Чаевые курьеру",
   "delivery_fee": "Стоимость доставки",
   "paid_by_wallet": "Оплачено через кошелек",
   "due_amount": "Сумма к оплате",
@@ -546,7 +546,7 @@
   "online_status": "Онлайн-статус",
   "manage_your_delivery_availability": "Управляйте доступностью доставки",
   "home": "Дом",
-  "request": "запрос",
+  "request": "Запрос",
   "just_now": "прямо сейчас",
   "ago": "до",
   "week": "неделя",
@@ -616,5 +616,6 @@
   "points": "точка",
   "conversion_point_must_be_at_least": "Точка перехода должна быть не менее",
   "transaction_type": "Тип транзакции",
-  "return_date_and_time_must_be_in_future": "Дата и время возвращения должны быть в будущем."
+  "return_date_and_time_must_be_in_future": "Дата и время возвращения должны быть в будущем.",
+  "home_nav": "Главная страница"
 }

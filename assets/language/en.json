@@ -288,7 +288,7 @@
   "discount": "Discount",
   "coupon_discount": "Coupon Discount",
   "vat_tax": "Vat/Tax",
-  "delivery_man_tips": "Deliveryman Tips",
+  "delivery_man_tips": "Tip for courier",
   "delivery_fee": "Delivery Fee",
   "paid_by_wallet": "Paid by Wallet",
   "due_amount": "Due Amount",
@@ -616,5 +616,6 @@
   "points": "point",
   "conversion_point_must_be_at_least": "The transition point must be at least",
   "transaction_type": "Transaction type",
-  "return_date_and_time_must_be_in_future": "Return date and time must be in the future"
+  "return_date_and_time_must_be_in_future": "Return date and time must be in the future",
+  "home_nav": "Home"
 }

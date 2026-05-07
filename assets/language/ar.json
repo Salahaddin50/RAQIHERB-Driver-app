@@ -621,5 +621,6 @@
   "conversion_point_must_be_at_least": "يجب أن تكون نقاط التحويل على الأقل",
   "transaction_type" : "نوع المعاملة",
   "return_date_and_time_must_be_in_future" : "يجب أن يكون تاريخ ووقت الإرجاع في المستقبل",
-  "from_running_notification_in_background": "من إشعار التشغيل في الخلفية؟"
+  "from_running_notification_in_background": "من إشعار التشغيل في الخلفية؟",
+  "home_nav": "الرئيسية"
 }
